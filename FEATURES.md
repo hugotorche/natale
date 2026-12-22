@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-22
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `f357c38`
 - **Shipped:** The map fills a square card. The ranking is the same height and is numbered from 1. The chart fills the width underneath and shows the whole curve. On a desktop the chart view fits the window. The header no longer has a copy button. The address bar is the link.
 - **Limits:** still eleven registers. Spain, Portugal, Italy, Germany, Denmark, Norway, Czechia, and Luxembourg do not publish a full national birth series, so they are not in the ranking. No quarter was published. Belgium’s reachable files are municipal. Do not sum them.
 
