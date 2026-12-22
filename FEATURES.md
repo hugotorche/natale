@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `d35bdf2`
 - **Shipped:** The ranking says Order by, and the buttons are Local, Shift, Traditional, and Foreign. Foreign puts the largest foreign share first.
 - **Limits:** the default order stays Local. The registers and the shares are unchanged.
 
