@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natale</title>
-  <meta name="description" content="You are alive, what is your name?">
+  <meta name="description" content="What is your name?">
   <meta name="theme-color" content="#0c100e">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <a class="mark" href="./"><span class="star" aria-hidden="true">✶</span>Natale</a>
+    <div class="brand">
+      <a class="mark" href="./"><span class="star" aria-hidden="true">✶</span>Natale</a>
+      <p class="tagline">What is your name?</p>
+    </div>
     <nav class="tabs" aria-label="Sections">
       <a id="tab-chart" href="#/FR">Chart</a>
       <a id="tab-sources" href="#/FR/sources">Sources</a>
     </nav>
   </header>
   <main class="screen">
-    <p class="lead">You are alive, what is your name?</p>
     <section class="board" aria-label="Europe and the ranking">
       <div class="map-card">
         <p class="kicker">Europe</p>
@@ -63,10 +65,17 @@
     <article id="sources-view" hidden>
       <h1 id="source-name"></h1>
       <p class="map-note" id="map-note"></p>
-      <p class="source-kicker" id="source-kicker"></p>
-      <p id="source-vintage"></p>
-      <div id="method"></div>
-      <ul id="sources"></ul>
+      <div class="source-layout">
+        <div class="source-copy">
+          <p class="source-kicker" id="source-kicker"></p>
+          <p id="source-vintage"></p>
+          <div id="method"></div>
+        </div>
+        <div class="source-links">
+          <p class="kicker">Sources</p>
+          <ul id="sources"></ul>
+        </div>
+      </div>
       <details class="numbers">
         <summary>Every year</summary>
         <div class="table-wrap" id="table"></div>

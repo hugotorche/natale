@@ -63,6 +63,13 @@ body {
   color: #1a1408;
 }
 
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  min-width: 0;
+}
+
 .mark {
   color: var(--ink);
   font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
@@ -70,6 +77,18 @@ body {
   letter-spacing: 0.24em;
   text-decoration: none;
   text-transform: uppercase;
+  flex: 0 0 auto;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--ink);
+  font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: clamp(22px, 2.1vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .star { color: var(--gold); letter-spacing: 0; margin-right: 10px; }
@@ -86,16 +105,6 @@ body {
 .dossier { color: var(--muted); }
 
 .screen { padding: 2px 0 20px; }
-
-.lead {
-  margin: 6px 0 0;
-  font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
-  font-size: clamp(26px, 2.55vw, 38px);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-  white-space: nowrap;
-}
 
 .sample, .map-note, .rank-note, .grain-note, .origin-note, .method p {
   color: var(--muted);
@@ -356,8 +365,12 @@ h1 {
 }
 .bar i { display: block; height: 100%; background: var(--gold); }
 
-#sources-view { max-width: 68ch; }
+#sources-view { width: 100%; max-width: none; }
 #sources-view h1 { margin-top: 8px; font-size: 36px; }
+.source-layout { display: block; }
+.source-links { margin-top: 8px; }
+#sources { margin: 8px 0 0; padding-left: 18px; }
+#sources li { margin: 8px 0; line-height: 1.45; }
 .status { margin: 6px 0 0; font-size: 13px; }
 .status:empty { display: none; }
 .source-kicker {
@@ -373,8 +386,7 @@ h1 {
 
 #sources a, .sources a { color: var(--gold); }
 .numbers { margin-top: 18px; padding: 12px 14px; }
-#sources { margin: 8px 0 0; padding-left: 18px; }
-#sources li { margin: 6px 0; }
+
 .sources { margin-top: 14px; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 12px; }
@@ -386,8 +398,8 @@ summary { cursor: pointer; }
 
 @media (min-width: 980px) {
   .board {
-    grid-template-columns: min(480px, 40vh) minmax(0, 1fr);
-    grid-template-rows: min(480px, 40vh);
+    grid-template-columns: min(560px, 48vh) minmax(0, 1fr);
+    grid-template-rows: min(560px, 48vh);
     align-items: stretch;
   }
   .map-card, .rank-card {
@@ -417,6 +429,13 @@ summary { cursor: pointer; }
   #score { flex: 0 0 auto; }
   #readout { flex: 1; min-height: 0; overflow: auto; }
   .legend { margin: 0 0 6px; gap: 6px; }
+  .source-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
+    gap: 28px 36px;
+    align-items: start;
+  }
+  .source-links { margin-top: 0; }
 }
 
 @media (min-width: 980px) and (min-height: 740px) {
@@ -462,9 +481,9 @@ summary { cursor: pointer; }
 }
 
 @media (max-width: 700px) {
-  .top, .rank-head { flex-direction: column; align-items: flex-start; }
+  .top, .rank-head, .brand { flex-direction: column; align-items: flex-start; }
   .tabs { align-self: flex-end; }
-  .lead { font-size: 32px; white-space: normal; }
+  .tagline { font-size: 26px; white-space: normal; }
   h1 { font-size: 32px; }
   .rank-table .quiet { display: none; }
   .sorts { width: 100%; }

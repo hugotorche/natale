@@ -174,7 +174,7 @@ function chartLines(series) {
   const hidden = names.filter((name) => !shown.includes(name));
   shown.sort((a, b) => originValues[b][originValues[b].length - 1] - originValues[a][originValues[a].length - 1]);
   shown.forEach((name) => {
-    add("origin:" + name, name, ORIGIN_COLORS[name] || "#8eb7d6", originValues[name], "origin");
+    add("origin:" + name, name, originColor(name), originValues[name], "origin");
   });
   if (hidden.length) {
     const values = series.map((_, index) => {
@@ -185,8 +185,25 @@ function chartLines(series) {
       add("origin:other", "Other foreign", "#9aa7b2", values, "origin");
     }
   }
-  add("unclassified", LABELS.unclassified, COLORS.unclassified, series.map((row) => Number(row.unclassified || 0)), "tail");
+  const tail = series.map((row) => Number(row.unclassified || 0));
+  if (tail.some((value) => value > 0)) {
+    add("unclassified", LABELS.unclassified, COLORS.unclassified, tail, "tail");
+  }
   return lines;
+}
+
+function originColor(name) {
+  if (ORIGIN_COLORS[name]) return ORIGIN_COLORS[name];
+  const palette = ["#d7a15a", "#7eb0d4", "#c9a6e0", "#8fbfa8", "#e09a78", "#b7c4d4", "#e4d39a", "#d98b9a", "#9bb7a0", "#c4b48a"];
+  let hash = 0;
+  for (const ch of name) hash = (hash * 33 + ch.charCodeAt(0)) >>> 0;
+  return palette[hash % palette.length];
+}
+
+function linesAt(series, index) {
+  return chartLines(series)
+    .map((line) => ({ line, value: Number(line.values[index]) || 0 }))
+    .sort((a, b) => b.value - a.value || a.line.label.localeCompare(b.line.label));
 }
 
 function lineLeaders(row, line) {
@@ -234,7 +251,8 @@ function renderRank() {
   const table = document.createElement("table");
   table.className = "rank-table";
   const head = document.createElement("tr");
-  for (const [text, quiet] of [["#", false], ["Register", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true], ["Unclassified", true]]) {
+  const showTail = state.index.countries.some((country) => Number(country.unclassified) >= 0.1);
+  for (const [text, quiet] of [["#", false], ["Register", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true]].concat(showTail ? [["Unclassified", true]] : [])) {
     const th = document.createElement("th");
     th.textContent = text;
     if (text === "#") th.className = "place";
@@ -256,14 +274,20 @@ function renderRank() {
     link.href = escapeHash(country.iso2);
     link.textContent = country.name;
     name.append(link);
+    if (country.coverage) {
+      const note = document.createElement("span");
+      note.className = "quiet";
+      note.textContent = " · " + country.coverage;
+      name.append(note);
+    }
     tr.append(name);
     const cells = [
       [formatPct(country.continuity), "local"],
       [formatShift(country.shift), ""],
       [formatPct(country.traditional), "quiet"],
       [formatPct(country.foreign), "quiet"],
-      [formatPct(country.unclassified), "quiet"],
     ];
+    if (showTail) cells.push([formatPct(country.unclassified), "quiet"]);
     for (const [text, className] of cells) {
       const td = document.createElement("td");
       td.textContent = text;
@@ -525,7 +549,8 @@ function renderReadout(index) {
   const title = document.createElement("h2");
   title.textContent = formatPeriod(row.period);
   host.append(title);
-  for (const line of chartLines(series)) {
+  for (const { line, value } of linesAt(series, index)) {
+    if (value <= 0) continue;
     const item = document.createElement("div");
     item.className = "row";
     if (state.highlight && state.highlight !== line.id) item.style.opacity = "0.35";
@@ -537,7 +562,7 @@ function renderReadout(index) {
     name.textContent = line.label;
     const pct = document.createElement("span");
     pct.className = "pct";
-    pct.textContent = formatLineShare(line.values[index]);
+    pct.textContent = formatLineShare(value);
     item.append(swatch, name, pct);
     const leaders = lineLeaders(row, line).slice(0, 3);
     if (leaders.length) {
@@ -606,7 +631,8 @@ function renderTip(index, event) {
   year.className = "tip-year";
   year.textContent = formatPeriod(row.period);
   tip.append(year);
-  for (const line of chartLines(series)) {
+  for (const { line, value } of linesAt(series, index)) {
+    if (value <= 0) continue;
     const item = document.createElement("div");
     item.className = "tip-row";
     if (state.highlight && state.highlight !== line.id) item.style.opacity = "0.4";
@@ -615,7 +641,7 @@ function renderTip(index, event) {
     const name = document.createElement("span");
     name.textContent = line.label;
     const pct = document.createElement("b");
-    pct.textContent = formatLineShare(line.values[index]);
+    pct.textContent = formatLineShare(value);
     item.append(swatch, name, pct);
     tip.append(item);
   }

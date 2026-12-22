@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### The reading
+
+- **Date:** 2026-12-22
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** The question sits beside the wordmark: "What is your name?" The tooltip and the year card list the largest share first and leave out the zeros. The Europe card is wider. Sources use the width of the page. A name under the commonness bar is read: a language of the country stays local, and another language is foreign. Unclassified is off the chart and off the ranking. Norway (Statistics Norway table 10467, 1990–2025) is the twelfth register, marked `≥200` because the file is not every birth.
+- **Limits:** not every country drawn on the map. Spain, Portugal, Italy, Germany, Denmark, Luxembourg, and Czechia still do not publish a national count series that can sit next to France. Belgium’s national workbook is the right file, and the download from this machine was a challenge page. Quarters stay off the page. Continuity rose because the old grey tail was mostly local. The figure is still a name stock, not a verdict. Norway hides counts under 4 and changes definition in 2021.
+
 ### The desk
 
 - **Date:** 2026-12-22

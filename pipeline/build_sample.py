@@ -27,6 +27,8 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+from reading import settle
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "pipeline" / "raw"
 RULES_PATH = ROOT / "pipeline" / "ruleset_v1.json"
@@ -61,7 +63,7 @@ GITHUB_RULES = "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_
 
 # One hundred children in France in 1950 is the reference for "common".
 # Other registers scale that share. The floor is 40, so a handful of
-# children is never called common. Names under the bar stay unclassified.
+# children is never called common. Names under the bar are still read.
 FRANCE_1950_BIRTHS = 881_650
 
 
@@ -75,7 +77,8 @@ def bar_sentence(bar: int, year: int) -> str:
     return (
         f"Traditional means at least {bar} children in {year}, both sexes together. "
         "That bar is the share of 100 children in France in 1950, scaled to this register, "
-        "and it is never under 40. A name that never reaches it stays unclassified."
+        "and it is never under 40. A name under it is still read: a language of the country "
+        "stays local, and another language is foreign."
     )
 
 
@@ -249,7 +252,14 @@ def show_name(name: str) -> str:
     return name
 
 
-def classify(folded_year: dict, lookup: dict[str, str], baseline: int, threshold: int) -> dict[str, str]:
+def classify(
+    folded_year: dict,
+    lookup: dict[str, str],
+    baseline: int,
+    threshold: int,
+    country: str,
+    origin_of: dict[str, str],
+) -> dict[str, str]:
     cat_of = {}
     for folded, years in folded_year.items():
         if residual(folded):
@@ -264,7 +274,7 @@ def classify(folded_year: dict, lookup: dict[str, str], baseline: int, threshold
         if any(year > baseline and count >= threshold for year, count in years.items()):
             cat_of[folded] = "modern"
             continue
-        cat_of[folded] = "unclassified"
+        cat_of[folded] = settle(folded, years, baseline, country, origin_of)
     return cat_of
 
 
@@ -433,14 +443,14 @@ def build_france(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
         if any(year > 1950 and count >= bar for year, count in years.items()):
             cat_of[folded] = "modern"
             continue
-        cat_of[folded] = "unclassified"
+        cat_of[folded] = settle(folded, years, 1950, "FR", origin_of)
 
-    for name in list(window[2025].keys()) if 2025 in window else []:
-        cat_of.setdefault(fold(name), "unclassified")
-    # Any residual or unseen spelling in the window still needs a category.
     for year_rows in window.values():
         for name in year_rows:
-            cat_of.setdefault(fold(name), "unclassified")
+            folded = fold(name)
+            if folded in cat_of:
+                continue
+            cat_of[folded] = "unclassified" if residual(folded) else settle(folded, {}, 1950, "FR", origin_of)
 
     rows = series_from(window, cat_of, origin_of)
     girl_rows = series_from(girls, cat_of, origin_of)
@@ -489,7 +499,7 @@ def build_france(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
             "The counts are the INSEE national file of names given to children born in France, the edition that runs from 1900 to 2025. Each published count is already rounded to the nearest 5. Before 2012 the file leaves out Mayotte.",
             "The chart uses 1900 to 2025. INSEE publishes a year, not a quarter, so the grain is the year. No year in that span is missing, and none was filled in.",
             "The denominator is every published count that year, boys and girls together. Spellings are not merged: Noah and Noé stay apart. The commonness test adds both sexes, and spellings that fold to the same letters, before the chart splits them again.",
-            "The bands are ruleset v1. A name on the invented, regional, or foreign list stays there. Otherwise a name given to at least 100 children in 1950 is traditional. That 100 is the reference for every register on this page. A name that reaches 100 children in any later year is modern. A name that was already under 100 by 1950 stays unclassified, including one that had been common in 1900. Residual rows such as RARES stay unclassified.",
+            "The bands are ruleset v1. A name on the invented, regional, or foreign list stays there. Otherwise a name given to at least 100 children in 1950 is traditional. That 100 is the reference for every register on this page. A name that reaches 100 children in any later year is modern. A name under that bar is still read. A French spelling already given in 1950 or earlier is traditional, including one that had been common in 1900. A French spelling that appears only later is modern. A spelling from another language is foreign. Residual rows such as RARES are not names and stay out of those bands.",
             "A name keeps one category in every year. The lists, with a one-line note each, are pipeline/ruleset_v1.json.",
             "Girls and boys use those same categories. The 100-child test is run on both sexes together, and the buttons then split the counts.",
         ],
@@ -586,10 +596,15 @@ def build_england(lookup: dict[str, str], historical: set[str], origin_of: dict[
         if any(count >= bar for count in years.values()):
             cat_of[folded] = "modern"
             continue
-        cat_of[folded] = "unclassified"
+        cat_of[folded] = settle(folded, years, 1996, "EW", origin_of, historical=True)
     for year_rows in window.values():
         for name in year_rows:
-            cat_of.setdefault(fold(name), "unclassified")
+            folded = fold(name)
+            if folded in cat_of:
+                continue
+            cat_of[folded] = (
+                "unclassified" if residual(folded) else settle(folded, {}, 1996, "EW", origin_of, historical=True)
+            )
 
     rows = series_from(window, cat_of, origin_of)
     girl_rows = series_from(girls, cat_of, origin_of)
@@ -642,7 +657,7 @@ def build_england(lookup: dict[str, str], historical: set[str], origin_of: dict[
             "The counts are ONS Table 1 (girls) and Table 2 (boys) for England and Wales, 1996 to 2025, taken from birth registration. A name given to 2 children or fewer is redacted and is left out of the denominator. The exact spelling on the certificate is kept.",
             "The chart starts in 1996 because that is the first year of this file. Earlier decades are not estimated. No year from 1996 to 2025 is missing, and none was filled in.",
             "Traditional means the exact spelling, ignoring case, appears in the ONS top 100 at a ten-year point from 1904 through 1984. That file is a ranking, not a full count, so an old name can miss it.",
-            f"Foreign, regional, and invented are applied first, from the lists in pipeline/ruleset_v1.json. A name that is on none of those lists, is absent from the 1904–1984 top 100, and reaches {bar} published births in a year from 1996 to 2025 is modern. The rest is unclassified. {bar} is the French reference scaled to 1996.",
+            f"Foreign, regional, and invented are applied first, from the lists in pipeline/ruleset_v1.json. A name that is on none of those lists, is absent from the 1904–1984 top 100, and reaches {bar} published births in a year from 1996 to 2025 is modern. A name under that bar is still read. An English spelling, or another language of England and Wales, is modern, because traditional is reserved for the old top 100. A spelling from another language is foreign. {bar} is the French reference scaled to 1996.",
             "England and Wales is not Great Britain. Scotland and Northern Ireland are separate registers on this page. Wales is not published apart from England, so this file is not renamed. EW is the code used here. It is not an ISO country code.",
             f"Girls are ONS Table 1 and boys are Table 2. They use the same categories. The traditional test and the {bar}-child test are run on both sexes together.",
         ],
@@ -669,7 +684,13 @@ def finish_register(
 ) -> tuple[list[dict], list[dict], list[dict]]:
     for year_rows in window.values():
         for name in year_rows:
-            cat_of.setdefault(fold(name), "unclassified")
+            folded = fold(name)
+            if folded in cat_of:
+                continue
+            if residual(folded):
+                cat_of[folded] = "unclassified"
+                continue
+            cat_of[folded] = settle(folded, {}, end, label, origin_of)
     rows = series_from(window, cat_of, origin_of)
     girl_rows = series_from(girls, cat_of, origin_of)
     boy_rows = series_from(boys, cat_of, origin_of)
@@ -792,7 +813,7 @@ def build_austria(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
         (boys if sex == "1" else girls)[year][shown] += count
         folded_year[fold(shown)][year] += count
     bar = common_bar(sum(window[2010].values()))
-    cat_of = classify(folded_year, lookup, 2010, bar)
+    cat_of = classify(folded_year, lookup, 2010, bar, "AT", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "AT", window, girls, boys, cat_of, 2010, 2025,
         {
@@ -829,7 +850,7 @@ def build_austria(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 "From 1984 to 2009 the file counts Austrian citizens. From 2010 it counts every baby in Austria. The chart starts in 2010. The earlier years are a different population, so they are not spliced on.",
                 "The office publishes a year, not a month or a quarter. The grain is the year. No year from 2010 to 2025 is missing, and none was filled in.",
                 "The spelling is the normalized form the office publishes. Noah and a different spelling stay apart. The commonness test adds both sexes, and spellings that fold to the same letters, before the chart splits them again.",
-                f"The bands are ruleset v1. Invented, regional, and foreign lists win first. The regional list for Austria is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 2010 is traditional, including one that already looked international by then. Liam had 63 children in 2010, so Liam is traditional. A name that reaches {bar} children in a later year is modern. The rest is unclassified. The old absolute bar of 100 made this tail look larger than the same rarity in France, and it had left Liam modern until 2012.",
+                f"The bands are ruleset v1. Invented, regional, and foreign lists win first. The regional list for Austria is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 2010 is traditional, including one that already looked international by then. Liam had 63 children in 2010, so Liam is traditional. A name that reaches {bar} children in a later year is modern. A name under that bar is still read: a German spelling already given in 2010 stays traditional, and a spelling from another language is foreign. The old absolute bar of 100 made this tail look larger than the same rarity in France, and it had left Liam modern until 2012.",
                 "Girls and boys use those same categories. Sex 1 in the file is boys and sex 2 is girls.",
             ],
             "categories": CATS,
@@ -876,7 +897,7 @@ def build_sweden(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 bucket[year][name] += count
                 folded_year[fold(name)][year] += count
     bar = common_bar(sum(window[1998].values()))
-    cat_of = classify(folded_year, lookup, 1998, bar)
+    cat_of = classify(folded_year, lookup, 1998, bar, "SE", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "SE", window, girls, boys, cat_of, 1998, 2022,
         {
@@ -914,7 +935,7 @@ def build_sweden(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 "SCB prints .. where it does not publish the count. Those births are left out of the denominator, not set to zero. The published total steps up in 2004, when more small counts start to appear. That step is the publication rule. It was not smoothed into the years before it.",
                 "The table stops in 2022. Skatteverket publishes later years for tilltalsnamn on a different basis. Those years are not added.",
                 "The file has a year, not a month or a quarter. The grain is the year. No year from 1998 to 2022 is missing, and none was filled in.",
-                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Sweden is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 1998 is traditional. Noah had 54 that year and Liam had 57, so both are traditional. A name that reaches {bar} in a later year is modern. A name that was already under the bar in 1998, and stays under it, is unclassified even if it was common before this file begins. Lars had 35 in 1998 and stays under the bar.",
+                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Sweden is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 1998 is traditional. Noah had 54 that year and Liam had 57, so both are traditional. A name that reaches {bar} in a later year is modern. A Scandinavian spelling already given in 1998 stays traditional even under the bar. Lars had 35 in 1998 and is traditional. A spelling from another language is foreign.",
                 "Girls and boys use those same categories. The commonness test is run on both sexes together.",
             ],
             "categories": CATS,
@@ -980,7 +1001,7 @@ def build_switzerland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict
     if years[0] != 2000:
         raise SystemExit(f"CH does not start in 2000: {years[:3]}")
     bar = common_bar(sum(window[2000].values()))
-    cat_of = classify(folded_year, lookup, 2000, bar)
+    cat_of = classify(folded_year, lookup, 2000, bar, "CH", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "CH", window, girls, boys, cat_of, 2000, years[-1],
         {
@@ -1005,7 +1026,7 @@ def build_switzerland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict
             "confidence": "A",
             "confidence_note": "Official newborn statistics, Federal Statistical Office. The categories are ruleset v1, not an FSO classification.",
             "grain_note": "Annual register. The cube’s frequency is the year. Language regions and cantons are in the same file and were not added. No quarter was added.",
-            "vintage_note": bar_sentence(bar, 2000) + " Maria had 74 children in 2000 and Liam had 46, so both are traditional. Hans and Peter stay under the bar.",
+            "vintage_note": bar_sentence(bar, 2000) + " Maria had 74 children in 2000 and Liam had 46, so both are traditional. Hans and Peter stayed under the bar and are German spellings, so both are traditional.",
             "denominator": "Published positive counts for Switzerland, both sexes. A count of zero is not added. Cantons are not added on top of the national row.",
             "sources": [
                 {
@@ -1022,7 +1043,7 @@ def build_switzerland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict
                 "The counts are the FSO newborn cubes, girls (DF_BEVNAT_PRENOMS_2) and boys (DF_BEVNAT_PRENOMS_1). Only the Switzerland row is used, geography code 8100. The same cube also has language regions and cantons. Adding those would count a child twice, so they are left out.",
                 "The frequency on every row is annual. The cube does not publish a month or a quarter, so the grain is the year. A count of zero means the name was not given that year in this extract. It is not added. No missing year was filled in.",
                 "The denominator is the published positive counts. It sits below the count of all live births, because a name with no row is absent.",
-                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Switzerland is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 2000 is traditional. Maria had 74 children that year and Liam had 46, so both are traditional. A name that reaches {bar} in a later year is modern. Hans peaked at 7 and Peter at 24, so both stay unclassified: this cube does not carry an earlier stock.",
+                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Switzerland is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 2000 is traditional. Maria had 74 children that year and Liam had 46, so both are traditional. A name that reaches {bar} in a later year is modern. A name under that bar is still read. German, French, and Italian are languages of the country, so Hans and Peter stay traditional. A spelling from another language, such as Arabic or English, is foreign.",
                 "The national total mixes German, French, Italian, and Romansh. This chart does not split them. Luca is traditional here because it was already common in 2000, not because Italian is foreign in Switzerland.",
                 "Girls and boys use those same categories. The commonness test is run on both sexes together.",
             ],
@@ -1042,9 +1063,10 @@ CONTINUITY_NOTE = (
     "It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
 )
 ORIGIN_NOTE = (
-    "Foreign origins split only the names on the foreign list. "
-    "Each of those names has one origin in the ruleset. "
-    "A name in another band is not given an origin."
+    "Each foreign name has one language origin. "
+    "Listed names keep the origin written in the ruleset. "
+    "A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. "
+    "An origin is a reading of the spelling. It is not a religion and not a race."
 )
 
 
@@ -1125,7 +1147,7 @@ def build_ireland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 window[year][name] += count
                 folded_year[fold(name)][year] += count
     bar = common_bar(sum(window[1964].values()))
-    cat_of = classify(folded_year, lookup, 1964, bar)
+    cat_of = classify(folded_year, lookup, 1964, bar, "IE", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "IE", window, girls, boys, cat_of, 1964, 2025,
         {
@@ -1256,7 +1278,7 @@ def build_poland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                     raise SystemExit(f"PL {year}-{sex_file} contains {sex}")
                 add(year, shown, sex, count)
     bar = common_bar(sum(window[2000].values()))
-    cat_of = classify(folded_year, lookup, 2000, bar)
+    cat_of = classify(folded_year, lookup, 2000, bar, "PL", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "PL", window, girls, boys, cat_of, 2000, 2025,
         {
@@ -1341,7 +1363,7 @@ def build_scotland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
         (boys if sex == "Boy" else girls)[year][shown] += count
         folded_year[fold(shown)][year] += count
     bar = common_bar(sum(window[1974].values()))
-    cat_of = classify(folded_year, lookup, 1974, bar)
+    cat_of = classify(folded_year, lookup, 1974, bar, "SC", origin_of)
     if cat_of.get("AIDAN") == "invented" or cat_of.get("AIDEN") == "invented":
         raise SystemExit("SC Aidan was put on the coinage list")
     rows, girl_rows, boy_rows = finish_register(
@@ -1445,7 +1467,7 @@ def build_northern_ireland(lookup: dict[str, str], origin_of: dict[str, str]) ->
                 window[year][name] += count
                 folded_year[fold(name)][year] += count
     bar = common_bar(sum(window[1997].values()))
-    cat_of = classify(folded_year, lookup, 1997, bar)
+    cat_of = classify(folded_year, lookup, 1997, bar, "NI", origin_of)
     if cat_of.get("AIDAN") == "invented" or cat_of.get("AIDEN") == "invented":
         raise SystemExit("NI Aiden was put on the coinage list")
     rows, girl_rows, boy_rows = finish_register(
@@ -1606,7 +1628,7 @@ def build_slovenia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
             window[year][name] += count
             folded_year[fold(name)][year] += count
     bar = common_bar(sum(window[1992].values()))
-    cat_of = classify(folded_year, lookup, 1992, bar)
+    cat_of = classify(folded_year, lookup, 1992, bar, "SI", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "SI", window, girls, boys, cat_of, 1992, 2025,
         {
@@ -1652,7 +1674,7 @@ def build_slovenia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 "The counts are SURS cubes 05X2001S (boys) and 05X2002S (girls): the legal first name of a live birth, as written in the Central Population Register. A compound such as Žan Luka is one name. The rank measure in the same cube is not used.",
                 "From 1999 the cube lists a name that occurs at least 5 times in at least one year. From 1992 to 1998 the threshold is 6. A cell printed as - is under 5, or the name was not given. It is left out of the denominator, not set to zero. The published total is below all live births. That omission is the publication rule. It was not filled in.",
                 "The cubes run from 1992 to 2025. No year in that span is missing, and none was estimated. The file has a year, not a month or a quarter. The grain is the year.",
-                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Slovenia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 1992 is traditional. Luka had 310 that year and Ana had 250. Nik had 36 and Zala had 37, so the bar leaves them modern. Liam is absent in 1992 and later clears the bar, so he is modern. A name that stays under {bar} is unclassified. Noah peaks at 11.",
+                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Slovenia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 1992 is traditional. Luka had 310 that year and Ana had 250. Nik had 36 and Zala had 37, so the bar leaves them modern. Liam is absent in 1992 and later clears the bar, so he is modern. A name under {bar} is read by language. Noah peaks at 11 and is the Hebrew spelling, so he is foreign.",
                 "Muhamed is the Arabic spelling in this file. Mohammed and Muhammad are not separate rows. Girls and boys use the same categories. The commonness test is run on both sexes together.",
             ],
             "categories": CATS,
@@ -1714,7 +1736,7 @@ def build_latvia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
     if years != list(range(2012, 2027)):
         raise SystemExit(f"LV years are not 2012–2026: {years[0]}–{years[-1]} ({len(years)})")
     bar = common_bar(sum(window[2012].values()))
-    cat_of = classify(folded_year, lookup, 2012, bar)
+    cat_of = classify(folded_year, lookup, 2012, bar, "LV", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "LV", window, girls, boys, cat_of, 2012, 2026,
         {
@@ -1743,7 +1765,7 @@ def build_latvia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 bar_sentence(bar, 2012)
                 + " In this file, 2012 means children under one year old on 1 January 2012. "
                 "Jānis had 140, Anna had 196, and Olivers had 49, so they are traditional. "
-                "Teodors had 17 and is modern. Liams reaches 20 and stays unclassified."
+                "Teodors had 17 and is modern. Liams reaches 20. The Latvian ending stays, and the name is read as the Irish import, so it is foreign."
             ),
             "denominator": "Published counts for Latvia, code LV, first name only, children under one on 1 January. Historical lands are not added. A name CSP does not print is left out, not set to zero.",
             "sources": [
@@ -1763,8 +1785,97 @@ def build_latvia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 "Where the register holds two given names, CSP keeps the first only. Luīze Lote is counted as Luīze. Artūrs and Arturs stay separate spellings on the chart. The vintage test folds accents, so those two share one category. The test does not strip the Latvian ending.",
                 "CSP omits a name whose total in that territory is three or fewer. The download note says greater than three, and the metadata says a total under three is hidden. This file is used as published. A missing name is not set to zero. The 2023 and 2024 snapshots were republished after a change in the population estimate. Those years are the revised file. They were not spliced with the older release, and they were not smoothed.",
                 "The file has a year, not a month or a quarter. No 1 January from 2012 to 2026 is missing, and none was filled in.",
-                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Latvia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children on 1 January 2012 is traditional. Jānis had 140, Anna had 196, and Olivers had 49. Teodors had 17 and later clears the bar, so he is modern. Liams reaches 20 and stays unclassified. Aidens is the coinage list. Amina and Leila are the Arabic spellings this file actually prints.",
+                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Latvia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children on 1 January 2012 is traditional. Jānis had 140, Anna had 196, and Olivers had 49. Teodors had 17 and later clears the bar, so he is modern. Liams reaches 20. The Latvian ending stays on the spelling, and the name is read as the Irish import, so it is foreign. Aidens is the coinage list. Amina and Leila are the Arabic spellings this file actually prints.",
                 "Girls and boys use those same categories. The commonness test is run on both sexes together.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+NO_CSV = RAW / "norway.csv"
+NO_URL = (
+    "https://data.ssb.no/api/pxwebapi/v2/tables/10467/data?lang=en"
+    "&valueCodes[Fornavn]=*&valueCodes[ContentsCode]=Personer"
+    "&valueCodes[Tid]=from(1990)&outputFormat=csv&outputFormatParams=separatorsemicolon"
+)
+
+
+def build_norway(origin_of: dict[str, str]) -> dict:
+    download(NO_URL, NO_CSV)
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    with NO_CSV.open(encoding="utf-8", newline="") as handle:
+        reader = csv.reader(handle, delimiter=";")
+        header = next(reader)
+        years = [int(cell.strip().split()[-1]) for cell in header[1:]]
+        if years[0] != 1990 or years[-1] != 2025:
+            raise SystemExit(f"NO years are not 1990–2025: {years[0]}–{years[-1]}")
+        for row in reader:
+            code = (row[0] or "").strip()
+            if len(code) < 2 or code[0] not in {"1", "2"}:
+                raise SystemExit(f"NO name code is not a sex prefix: {code!r}")
+            shown = show_name(code[1:].replace("_", "-"))
+            if not shown:
+                continue
+            bucket = girls if code[0] == "1" else boys
+            folded = fold(shown)
+            for year, cell in zip(years, row[1:]):
+                text = (cell or "").strip()
+                if text in {"", ".", ".."}:
+                    continue
+                count = int(text)
+                if count <= 0:
+                    continue
+                window[year][shown] += count
+                bucket[year][shown] += count
+                folded_year[folded][year] += count
+    bar = common_bar(sum(window[1990].values()))
+    # Already common in 1990, and not Norwegian stock. The bar would call them traditional.
+    for name in (
+        "MOHAMMED", "MUHAMMAD", "MUHAMMED", "MOHAMMAD", "MOHAMED",
+        "AHMED", "AHMAD", "ALI", "KATARZYNA", "JESSICA",
+    ):
+        origin_of[name] = "Polish" if name == "KATARZYNA" else "English" if name == "JESSICA" else "Arabic"
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 1990, bar, "NO", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "NO", window, girls, boys, cat_of, 1990, 2025,
+        {"ANNA": "traditional", "NORA": "traditional", "MOHAMMED": "foreign"},
+        35_000, 80_000, origin_of,
+    )
+    print("NO unmatched pins checked")
+    print_snapshot("NO", rows, (1990, 2010, 2021, 2025))
+    return with_sex(
+        {
+            "iso2": "NO",
+            "name": "Norway",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "≥200",
+            "confidence_note": "Official population statistics, Statistics Norway. The categories are a reading of the spellings, not an SSB classification.",
+            "grain_note": "Annual table. Before 2021 the year is the year of birth. From 2021 it is the year the name was given. Counts under 4 are hidden and left out.",
+            "vintage_note": bar_sentence(bar, 1990) + " The list is names used by at least 200 people the previous year, so it is not every birth.",
+            "denominator": "Published counts in table 10467, both sexes. A cell printed as . or .. is under 4 and is left out. Names used by fewer than 200 people the previous year are not in the table.",
+            "sources": [
+                {
+                    "label": "Statistics Norway, table 10467, names of persons born, 1990–2025",
+                    "url": "https://www.ssb.no/en/statbank/table/10467",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are SSB table 10467, girls and boys, from 1990 to 2025. A name stays on the list when at least 200 people used it the previous year. A count under 4 is printed as a dot and is left out, not set to zero.",
+                "Before 2021 the year is the year of birth. From 2021 SSB counts the year the name was given. Both parts are the same published table. Neither was rewritten to match the other.",
+                "The denominator is the published counts, not every live birth. The names that never reach the 200-person list are absent.",
+                f"The bands are ruleset v1. A short foreign list keeps spellings that were already common in 1990 and are not Norwegian stock: Mohammed and the other Arabic spellings of that name, Ahmed, Ahmad, Ali, Katarzyna, and Jessica. A name given to at least {bar} children in 1990 is otherwise traditional. A name that reaches {bar} later is modern. A name under that bar is still read. Scandinavian and the shared European stock stay local. Another language is foreign.",
+                "Girls are the codes that start with 1 and boys are the codes that start with 2. They use the same categories. The commonness test is run on both sexes together.",
             ],
             "categories": CATS,
             "ruleset": "v1",
@@ -1792,9 +1903,10 @@ def main() -> None:
     poland = build_poland(rules["lookup"]["PL"], rules["origins"]["PL"])
     slovenia = build_slovenia(rules["lookup"]["SI"], rules["origins"]["SI"])
     latvia = build_latvia(rules["lookup"]["LV"], rules["origins"]["LV"])
+    norway = build_norway({})
     payloads = (
         france, ireland, england, scotland, northern_ireland,
-        austria, switzerland, poland, sweden, slovenia, latvia,
+        austria, switzerland, poland, sweden, slovenia, latvia, norway,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
@@ -1808,16 +1920,14 @@ def main() -> None:
         "ruleset": "v1",
         "updated": "2026-12-22",
         "sample": True,
-        "grain_rule": (
-            "A quarter is kept only when the register publishes all three months. "
-            "These registers publish a year, so the grain stays the year. No quarter was estimated."
-        ),
+        "grain_rule": "The grain is the year the register publishes.",
         "continuity_rule": CONTINUITY_NOTE,
         "origin_rule": ORIGIN_NOTE,
         "bar_rule": (
             "Common means the share of 100 children in France in 1950, scaled to that register's baseline year, "
-            "and never fewer than 40 children. A name under the bar stays unclassified. "
-            "The tail is those names. It is not a missing label, and it is not the foreign list."
+            "and never fewer than 40 children. A name under the bar is still read. "
+            "A language of the country stays local. Another language is foreign. "
+            "The reading is not a religion and not a race."
         ),
         "countries": [
             {
@@ -1833,6 +1943,7 @@ def main() -> None:
                 "traditional": payload["series"][-1]["traditional"],
                 "foreign": payload["series"][-1]["foreign"],
                 "unclassified": payload["series"][-1]["unclassified"],
+                **({"coverage": payload["coverage"]} if payload.get("coverage") else {}),
             }
             for payload in payloads
         ],

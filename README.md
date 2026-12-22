@@ -1,8 +1,8 @@
 # Natale
 
-You are alive, what is your name?
+What is your name?
 
-This cut is a sample. It is not the 50-country panel. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab.
+The question sits beside the wordmark. This cut is twelve official registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
 
 ## In this cut
 
@@ -17,16 +17,17 @@ This cut is a sample. It is not the 50-country panel. The page is static and is 
 - **Sweden.** Statistics Sweden, newborns, 1998–2022. Annual. Confidence A. Later years are a different publication and are not joined on.
 - **Slovenia.** SURS, live births, 1992–2025. Annual. Confidence A. A count under 5 is left out. The commonness bar is 40.
 - **Latvia.** CSP, children under one year old in the resident population on 1 January, 2012–2026. Annual. Confidence A. The national row only. The year on the chart is that 1 January.
+- **Norway.** Statistics Norway, table 10467, 1990–2025. Annual. Confidence A. Marked `≥200`. The list is names already used by at least 200 people. Counts under 4 are left out. From 2021 the year is the year of naming, not the year of birth.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart. The map and the ranking open a register. There is no second finder.
 
-A quarter is kept only when a register publishes all three months of that quarter. These eleven do not, so the grain stays the year. A missing period stays blank.
+These registers publish a year. A quarter is not added. A missing period stays blank.
 
-The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. Common means the share of 100 children in France in 1950, scaled to that register, and never fewer than 40 children. Names under that bar stay in Unclassified. An empty regional list leaves that band at zero. Each foreign name has one origin, and that origin is its own line when it reaches 0.2. An origin is not a religion and not a race.
+The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. Common means the share of 100 children in France in 1950, scaled to that register, and never fewer than 40 children. A name under that bar is still read. A language of the country stays local. Another language is foreign, and that language is its origin. An unknown spelling takes the country’s own languages. Unclassified is off this cut. An empty regional list leaves that band at zero. Each foreign origin is its own line when it reaches 0.2. An origin is not a religion and not a race.
 
-Continuity is the share in traditional, modern local, and regional. The ranking places that share next to the foreign share and the unclassified share. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict.
+Continuity is the share in traditional, modern local, and regional. The ranking places that share next to the foreign share. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict. The tooltip and the year card list the largest share first.
 
-The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the sentence stays on one line. The map fills a square, the ranking beside it is numbered, and the chart fills the width under them.
+The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the question stays on the wordmark’s line. The Europe card is wider than before, the ranking beside it is numbered, and the chart fills the width under them.
 
 ## Run it
 

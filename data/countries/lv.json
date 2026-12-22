@@ -5,7 +5,7 @@
   "confidence": "A",
   "confidence_note": "Official resident-infant names, Central Statistical Bureau of Latvia. The categories are ruleset v1, not a CSP classification.",
   "grain_note": "One row per 1 January, 2012 to 2026. CSP does not publish a month or a quarter. No quarter was added.",
-  "vintage_note": "Traditional means at least 40 children in 2012, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name that never reaches it stays unclassified. In this file, 2012 means children under one year old on 1 January 2012. Jānis had 140, Anna had 196, and Olivers had 49, so they are traditional. Teodors had 17 and is modern. Liams reaches 20 and stays unclassified.",
+  "vintage_note": "Traditional means at least 40 children in 2012, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. In this file, 2012 means children under one year old on 1 January 2012. Jānis had 140, Anna had 196, and Olivers had 49, so they are traditional. Teodors had 17 and is modern. Liams reaches 20. The Latvian ending stays, and the name is read as the Irish import, so it is foreign.",
   "denominator": "Published counts for Latvia, code LV, first name only, children under one on 1 January. Historical lands are not added. A name CSP does not print is left out, not set to zero.",
   "sources": [
     {
@@ -27,9 +27,9 @@
     "Where the register holds two given names, CSP keeps the first only. Luīze Lote is counted as Luīze. Artūrs and Arturs stay separate spellings on the chart. The vintage test folds accents, so those two share one category. The test does not strip the Latvian ending.",
     "CSP omits a name whose total in that territory is three or fewer. The download note says greater than three, and the metadata says a total under three is hidden. This file is used as published. A missing name is not set to zero. The 2023 and 2024 snapshots were republished after a change in the population estimate. Those years are the revised file. They were not spliced with the older release, and they were not smoothed.",
     "The file has a year, not a month or a quarter. No 1 January from 2012 to 2026 is missing, and none was filled in.",
-    "The bands are ruleset v1. Invented and foreign lists win first. The regional list for Latvia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least 40 children on 1 January 2012 is traditional. Jānis had 140, Anna had 196, and Olivers had 49. Teodors had 17 and later clears the bar, so he is modern. Liams reaches 20 and stays unclassified. Aidens is the coinage list. Amina and Leila are the Arabic spellings this file actually prints.",
+    "The bands are ruleset v1. Invented and foreign lists win first. The regional list for Latvia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least 40 children on 1 January 2012 is traditional. Jānis had 140, Anna had 196, and Olivers had 49. Teodors had 17 and later clears the bar, so he is modern. Liams reaches 20. The Latvian ending stays on the spelling, and the name is read as the Irish import, so it is foreign. Aidens is the coinage list. Amina and Leila are the Arabic spellings this file actually prints.",
     "Girls and boys use those same categories. The commonness test is run on both sexes together.",
-    "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
     "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
   ],
   "categories": [
@@ -45,12 +45,12 @@
     {
       "period": "2012",
       "births": 16993,
-      "traditional": 69.7,
+      "traditional": 90.1,
       "modern": 9.2,
       "regional": 0.0,
-      "foreign": 0.1,
+      "foreign": 0.7,
       "invented": 0.0,
-      "unclassified": 21.0,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -89,31 +89,93 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 11,
-            "share": 0.1
-          }
-        ],
-        "invented": [],
-        "unclassified": [
-          {
-            "name": "Aleksis",
-            "births": 38,
-            "share": 0.2
-          },
-          {
             "name": "Nils",
             "births": 36,
             "share": 0.2
           },
           {
-            "name": "Rainers",
-            "births": 34,
-            "share": 0.2
+            "name": "Renāte",
+            "births": 17,
+            "share": 0.1
+          },
+          {
+            "name": "Nika",
+            "births": 15,
+            "share": 0.1
           }
-        ]
+        ],
+        "invented": [],
+        "unclassified": []
       },
       "origins": [
+        {
+          "origin": "Scandinavian",
+          "births": 36,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 36,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 29,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Renāte",
+              "births": 17,
+              "share": 0.1
+            },
+            {
+              "name": "Annika",
+              "births": 12,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 22,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 15,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 17,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Svetlana",
+              "births": 7,
+              "share": 0.0
+            },
+            {
+              "name": "Tatjana",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "Olga",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
         {
           "origin": "Arabic",
           "births": 11,
@@ -125,18 +187,30 @@
               "share": 0.1
             }
           ]
+        },
+        {
+          "origin": "Italian",
+          "births": 5,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
         }
       ]
     },
     {
       "period": "2013",
       "births": 18083,
-      "traditional": 68.1,
-      "modern": 10.6,
+      "traditional": 85.7,
+      "modern": 13.5,
       "regional": 0.0,
-      "foreign": 0.1,
+      "foreign": 0.8,
       "invented": 0.0,
-      "unclassified": 21.2,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -175,36 +249,93 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 8,
-            "share": 0.0
+            "name": "Nils",
+            "births": 32,
+            "share": 0.2
           },
           {
-            "name": "Amina",
-            "births": 4,
-            "share": 0.0
+            "name": "Annika",
+            "births": 26,
+            "share": 0.1
+          },
+          {
+            "name": "Nika",
+            "births": 19,
+            "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Vadims",
-            "births": 38,
-            "share": 0.2
-          },
-          {
-            "name": "Māris",
-            "births": 37,
-            "share": 0.2
-          },
-          {
-            "name": "Rolands",
-            "births": 35,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
+        {
+          "origin": "German",
+          "births": 47,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 26,
+              "share": 0.1
+            },
+            {
+              "name": "Renāte",
+              "births": 13,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 32,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 32,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 27,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 19,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 18,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Tatjana",
+              "births": 10,
+              "share": 0.1
+            },
+            {
+              "name": "Olga",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
         {
           "origin": "Arabic",
           "births": 12,
@@ -221,18 +352,30 @@
               "share": 0.0
             }
           ]
+        },
+        {
+          "origin": "Italian",
+          "births": 10,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 10,
+              "share": 0.1
+            }
+          ]
         }
       ]
     },
     {
       "period": "2014",
       "births": 18769,
-      "traditional": 67.5,
-      "modern": 11.1,
+      "traditional": 85.4,
+      "modern": 13.8,
       "regional": 0.0,
-      "foreign": 0.1,
+      "foreign": 0.8,
       "invented": 0.0,
-      "unclassified": 21.3,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -271,36 +414,76 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 13,
+            "name": "Annika",
+            "births": 30,
+            "share": 0.2
+          },
+          {
+            "name": "Renāte",
+            "births": 25,
             "share": 0.1
           },
           {
-            "name": "Amina",
-            "births": 7,
-            "share": 0.0
+            "name": "Nika",
+            "births": 24,
+            "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Linards",
-            "births": 39,
-            "share": 0.2
-          },
-          {
-            "name": "Jūlija",
-            "births": 35,
-            "share": 0.2
-          },
-          {
-            "name": "Lote",
-            "births": 35,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
+        {
+          "origin": "German",
+          "births": 61,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 30,
+              "share": 0.2
+            },
+            {
+              "name": "Renāte",
+              "births": 25,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 34,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 24,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 10,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 22,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 22,
+              "share": 0.1
+            }
+          ]
+        },
         {
           "origin": "Arabic",
           "births": 20,
@@ -317,18 +500,42 @@
               "share": 0.0
             }
           ]
+        },
+        {
+          "origin": "Italian",
+          "births": 11,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 11,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 5,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Olga",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
         }
       ]
     },
     {
       "period": "2015",
       "births": 20009,
-      "traditional": 67.0,
-      "modern": 12.2,
+      "traditional": 83.4,
+      "modern": 15.7,
       "regional": 0.0,
-      "foreign": 0.1,
+      "foreign": 0.9,
       "invented": 0.0,
-      "unclassified": 20.7,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -367,36 +574,76 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 22,
-            "share": 0.1
-          },
-          {
-            "name": "Amina",
-            "births": 8,
-            "share": 0.0
-          }
-        ],
-        "invented": [],
-        "unclassified": [
-          {
-            "name": "Gļebs",
-            "births": 38,
-            "share": 0.2
-          },
-          {
-            "name": "Vadims",
-            "births": 35,
-            "share": 0.2
-          },
-          {
             "name": "Nils",
             "births": 34,
             "share": 0.2
+          },
+          {
+            "name": "Renāte",
+            "births": 25,
+            "share": 0.1
+          },
+          {
+            "name": "Annika",
+            "births": 23,
+            "share": 0.1
           }
-        ]
+        ],
+        "invented": [],
+        "unclassified": []
       },
       "origins": [
+        {
+          "origin": "German",
+          "births": 60,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Renāte",
+              "births": 25,
+              "share": 0.1
+            },
+            {
+              "name": "Annika",
+              "births": 23,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 12,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 34,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 34,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 34,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 23,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 11,
+              "share": 0.1
+            }
+          ]
+        },
         {
           "origin": "Arabic",
           "births": 30,
@@ -413,18 +660,47 @@
               "share": 0.0
             }
           ]
+        },
+        {
+          "origin": "Russian",
+          "births": 17,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Tatjana",
+              "births": 9,
+              "share": 0.0
+            },
+            {
+              "name": "Olga",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 11,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 11,
+              "share": 0.1
+            }
+          ]
         }
       ]
     },
     {
       "period": "2016",
       "births": 20148,
-      "traditional": 66.6,
-      "modern": 13.1,
+      "traditional": 82.6,
+      "modern": 16.5,
       "regional": 0.0,
-      "foreign": 0.1,
+      "foreign": 0.9,
       "invented": 0.0,
-      "unclassified": 20.2,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -463,40 +739,73 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Amina",
-            "births": 21,
-            "share": 0.1
-          },
-          {
-            "name": "Leila",
-            "births": 9,
-            "share": 0.0
-          }
-        ],
-        "invented": [],
-        "unclassified": [
-          {
             "name": "Annika",
             "births": 35,
             "share": 0.2
           },
           {
-            "name": "Jaroslavs",
-            "births": 34,
-            "share": 0.2
+            "name": "Nika",
+            "births": 25,
+            "share": 0.1
           },
           {
-            "name": "Gļebs",
-            "births": 33,
-            "share": 0.2
+            "name": "Amina",
+            "births": 21,
+            "share": 0.1
           }
-        ]
+        ],
+        "invented": [],
+        "unclassified": []
       },
       "origins": [
         {
+          "origin": "German",
+          "births": 61,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 35,
+              "share": 0.2
+            },
+            {
+              "name": "Renāte",
+              "births": 20,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 41,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 25,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 11,
+              "share": 0.1
+            },
+            {
+              "name": "Ņika",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
           "origin": "Arabic",
-          "births": 30,
-          "share": 0.1,
+          "births": 35,
+          "share": 0.2,
           "leaders": [
             {
               "name": "Amina",
@@ -507,6 +816,52 @@
               "name": "Leila",
               "births": 9,
               "share": 0.0
+            },
+            {
+              "name": "Amira",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 19,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 19,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 15,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Olga",
+              "births": 9,
+              "share": 0.0
+            },
+            {
+              "name": "Tatjana",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 7,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 7,
+              "share": 0.0
             }
           ]
         }
@@ -515,12 +870,12 @@
     {
       "period": "2017",
       "births": 19998,
-      "traditional": 66.3,
-      "modern": 13.7,
+      "traditional": 82.0,
+      "modern": 17.3,
       "regional": 0.0,
-      "foreign": 0.1,
+      "foreign": 0.7,
       "invented": 0.0,
-      "unclassified": 19.9,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -559,40 +914,68 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Amina",
-            "births": 14,
+            "name": "Nils",
+            "births": 26,
             "share": 0.1
           },
           {
-            "name": "Leila",
-            "births": 11,
+            "name": "Nika",
+            "births": 21,
+            "share": 0.1
+          },
+          {
+            "name": "Elija",
+            "births": 18,
             "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Māra",
-            "births": 39,
-            "share": 0.2
-          },
-          {
-            "name": "Krista",
-            "births": 38,
-            "share": 0.2
-          },
-          {
-            "name": "Gļebs",
-            "births": 32,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
         {
+          "origin": "German",
+          "births": 42,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Renāte",
+              "births": 17,
+              "share": 0.1
+            },
+            {
+              "name": "Annika",
+              "births": 16,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 39,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 21,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 18,
+              "share": 0.1
+            }
+          ]
+        },
+        {
           "origin": "Arabic",
-          "births": 25,
-          "share": 0.1,
+          "births": 30,
+          "share": 0.2,
           "leaders": [
             {
               "name": "Amina",
@@ -603,6 +986,47 @@
               "name": "Leila",
               "births": 11,
               "share": 0.1
+            },
+            {
+              "name": "Amira",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 26,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 26,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 5,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 5,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Svetlana",
+              "births": 5,
+              "share": 0.0
             }
           ]
         }
@@ -611,12 +1035,12 @@
     {
       "period": "2018",
       "births": 18896,
-      "traditional": 64.2,
-      "modern": 15.1,
+      "traditional": 80.1,
+      "modern": 19.0,
       "regional": 0.0,
-      "foreign": 0.2,
+      "foreign": 0.9,
       "invented": 0.0,
-      "unclassified": 20.5,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -655,39 +1079,72 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 19,
+            "name": "Annika",
+            "births": 22,
             "share": 0.1
           },
           {
-            "name": "Amina",
-            "births": 18,
+            "name": "Nika",
+            "births": 22,
+            "share": 0.1
+          },
+          {
+            "name": "Renāte",
+            "births": 21,
             "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Lote",
-            "births": 37,
-            "share": 0.2
-          },
-          {
-            "name": "Marats",
-            "births": 35,
-            "share": 0.2
-          },
-          {
-            "name": "Māra",
-            "births": 35,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
         {
+          "origin": "German",
+          "births": 49,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 22,
+              "share": 0.1
+            },
+            {
+              "name": "Renāte",
+              "births": 21,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 44,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 22,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 17,
+              "share": 0.1
+            },
+            {
+              "name": "Ņika",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
           "origin": "Arabic",
-          "births": 37,
+          "births": 42,
           "share": 0.2,
           "leaders": [
             {
@@ -699,6 +1156,47 @@
               "name": "Amina",
               "births": 18,
               "share": 0.1
+            },
+            {
+              "name": "Amira",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 16,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 16,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 15,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 15,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 8,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Olga",
+              "births": 8,
+              "share": 0.0
             }
           ]
         }
@@ -707,12 +1205,12 @@
     {
       "period": "2019",
       "births": 17435,
-      "traditional": 63.3,
-      "modern": 16.4,
+      "traditional": 77.9,
+      "modern": 21.2,
       "regional": 0.0,
-      "foreign": 0.2,
+      "foreign": 0.9,
       "invented": 0.0,
-      "unclassified": 20.1,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -751,40 +1249,29 @@
         "regional": [],
         "foreign": [
           {
+            "name": "Annika",
+            "births": 26,
+            "share": 0.1
+          },
+          {
             "name": "Amina",
             "births": 22,
             "share": 0.1
           },
           {
-            "name": "Leila",
-            "births": 17,
+            "name": "Arianna",
+            "births": 22,
             "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Darina",
-            "births": 38,
-            "share": 0.2
-          },
-          {
-            "name": "Lote",
-            "births": 34,
-            "share": 0.2
-          },
-          {
-            "name": "Mairis",
-            "births": 32,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
         {
           "origin": "Arabic",
-          "births": 39,
-          "share": 0.2,
+          "births": 47,
+          "share": 0.3,
           "leaders": [
             {
               "name": "Amina",
@@ -795,6 +1282,86 @@
               "name": "Leila",
               "births": 17,
               "share": 0.1
+            },
+            {
+              "name": "Amira",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 40,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 21,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 15,
+              "share": 0.1
+            },
+            {
+              "name": "Ņika",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 33,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 26,
+              "share": 0.1
+            },
+            {
+              "name": "Renāte",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 22,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 22,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 17,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 17,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 5,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Olga",
+              "births": 5,
+              "share": 0.0
             }
           ]
         }
@@ -803,12 +1370,12 @@
     {
       "period": "2020",
       "births": 16952,
-      "traditional": 60.5,
-      "modern": 18.2,
+      "traditional": 75.4,
+      "modern": 23.7,
       "regional": 0.0,
-      "foreign": 0.2,
+      "foreign": 0.9,
       "invented": 0.0,
-      "unclassified": 21.1,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -847,36 +1414,47 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Amina",
-            "births": 19,
+            "name": "Renāte",
+            "births": 26,
+            "share": 0.2
+          },
+          {
+            "name": "Annika",
+            "births": 20,
             "share": 0.1
           },
           {
-            "name": "Leila",
-            "births": 17,
+            "name": "Amina",
+            "births": 19,
             "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Ketija",
-            "births": 35,
-            "share": 0.2
-          },
-          {
-            "name": "Māra",
-            "births": 33,
-            "share": 0.2
-          },
-          {
-            "name": "Darina",
-            "births": 30,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
+        {
+          "origin": "German",
+          "births": 53,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Renāte",
+              "births": 26,
+              "share": 0.2
+            },
+            {
+              "name": "Annika",
+              "births": 20,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
         {
           "origin": "Arabic",
           "births": 36,
@@ -893,18 +1471,76 @@
               "share": 0.1
             }
           ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 30,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Nika",
+              "births": 17,
+              "share": 0.1
+            },
+            {
+              "name": "Elija",
+              "births": 13,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 10,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Olga",
+              "births": 5,
+              "share": 0.0
+            },
+            {
+              "name": "Svetlana",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 10,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 10,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 7,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
         }
       ]
     },
     {
       "period": "2021",
       "births": 15743,
-      "traditional": 59.3,
-      "modern": 18.5,
+      "traditional": 74.6,
+      "modern": 24.5,
       "regional": 0.0,
-      "foreign": 0.2,
+      "foreign": 0.9,
       "invented": 0.0,
-      "unclassified": 22.0,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -948,34 +1584,23 @@
             "share": 0.1
           },
           {
-            "name": "Amina",
-            "births": 15,
+            "name": "Annika",
+            "births": 18,
+            "share": 0.1
+          },
+          {
+            "name": "Elija",
+            "births": 18,
             "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Marats",
-            "births": 35,
-            "share": 0.2
-          },
-          {
-            "name": "Māra",
-            "births": 33,
-            "share": 0.2
-          },
-          {
-            "name": "Uļjana",
-            "births": 33,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
         {
           "origin": "Arabic",
-          "births": 36,
+          "births": 46,
           "share": 0.2,
           "leaders": [
             {
@@ -987,6 +1612,74 @@
               "name": "Amina",
               "births": 15,
               "share": 0.1
+            },
+            {
+              "name": "Amira",
+              "births": 10,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 42,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 18,
+              "share": 0.1
+            },
+            {
+              "name": "Renāte",
+              "births": 12,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 33,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Elija",
+              "births": 18,
+              "share": 0.1
+            },
+            {
+              "name": "Nika",
+              "births": 15,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 15,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 15,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 13,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 13,
+              "share": 0.1
             }
           ]
         }
@@ -995,12 +1688,12 @@
     {
       "period": "2022",
       "births": 15575,
-      "traditional": 57.2,
-      "modern": 20.3,
+      "traditional": 72.4,
+      "modern": 26.6,
       "regional": 0.0,
-      "foreign": 0.3,
+      "foreign": 1.0,
       "invented": 0.0,
-      "unclassified": 22.2,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -1039,6 +1732,11 @@
         "regional": [],
         "foreign": [
           {
+            "name": "Elija",
+            "births": 24,
+            "share": 0.2
+          },
+          {
             "name": "Amina",
             "births": 23,
             "share": 0.1
@@ -1056,29 +1754,13 @@
             "share": 0.0
           }
         ],
-        "unclassified": [
-          {
-            "name": "Māra",
-            "births": 36,
-            "share": 0.2
-          },
-          {
-            "name": "Mija",
-            "births": 33,
-            "share": 0.2
-          },
-          {
-            "name": "Leons",
-            "births": 29,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
         {
           "origin": "Arabic",
-          "births": 44,
-          "share": 0.3,
+          "births": 49,
+          "share": 0.4,
           "leaders": [
             {
               "name": "Amina",
@@ -1089,6 +1771,98 @@
               "name": "Leila",
               "births": 21,
               "share": 0.1
+            },
+            {
+              "name": "Amira",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 38,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 17,
+              "share": 0.1
+            },
+            {
+              "name": "Renāte",
+              "births": 13,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 8,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 37,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Elija",
+              "births": 24,
+              "share": 0.2
+            },
+            {
+              "name": "Nika",
+              "births": 13,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 9,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 9,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 9,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 9,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 6,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Liams",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 4,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Olga",
+              "births": 4,
+              "share": 0.0
             }
           ]
         }
@@ -1097,12 +1871,12 @@
     {
       "period": "2023",
       "births": 13980,
-      "traditional": 55.7,
-      "modern": 22.2,
+      "traditional": 70.6,
+      "modern": 28.5,
       "regional": 0.0,
-      "foreign": 0.2,
+      "foreign": 0.9,
       "invented": 0.0,
-      "unclassified": 21.9,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -1141,36 +1915,47 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 18,
-            "share": 0.1
+            "name": "Annika",
+            "births": 25,
+            "share": 0.2
           },
           {
-            "name": "Amina",
-            "births": 16,
+            "name": "Elija",
+            "births": 23,
+            "share": 0.2
+          },
+          {
+            "name": "Leila",
+            "births": 18,
             "share": 0.1
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Mija",
-            "births": 38,
-            "share": 0.3
-          },
-          {
-            "name": "Leons",
-            "births": 37,
-            "share": 0.3
-          },
-          {
-            "name": "Māra",
-            "births": 33,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
+        {
+          "origin": "German",
+          "births": 44,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 25,
+              "share": 0.2
+            },
+            {
+              "name": "Arno",
+              "births": 10,
+              "share": 0.1
+            },
+            {
+              "name": "Renāte",
+              "births": 9,
+              "share": 0.1
+            }
+          ]
+        },
         {
           "origin": "Arabic",
           "births": 34,
@@ -1187,18 +1972,71 @@
               "share": 0.1
             }
           ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 32,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Elija",
+              "births": 23,
+              "share": 0.2
+            },
+            {
+              "name": "Nika",
+              "births": 9,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 11,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Liams",
+              "births": 11,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 7,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Freja",
+              "births": 7,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 4,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
         }
       ]
     },
     {
       "period": "2024",
       "births": 12698,
-      "traditional": 54.3,
-      "modern": 23.1,
+      "traditional": 68.5,
+      "modern": 30.2,
       "regional": 0.0,
-      "foreign": 0.3,
+      "foreign": 1.3,
       "invented": 0.0,
-      "unclassified": 22.3,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -1237,39 +2075,45 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 20,
-            "share": 0.2
-          },
-          {
-            "name": "Amina",
-            "births": 17,
-            "share": 0.1
-          }
-        ],
-        "invented": [],
-        "unclassified": [
-          {
             "name": "Elija",
             "births": 37,
             "share": 0.3
           },
           {
-            "name": "Mija",
-            "births": 32,
-            "share": 0.3
+            "name": "Leila",
+            "births": 20,
+            "share": 0.2
           },
           {
-            "name": "Stefans",
-            "births": 32,
-            "share": 0.3
+            "name": "Renāte",
+            "births": 19,
+            "share": 0.1
           }
-        ]
+        ],
+        "invented": [],
+        "unclassified": []
       },
       "origins": [
         {
+          "origin": "Slavic",
+          "births": 47,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Elija",
+              "births": 37,
+              "share": 0.3
+            },
+            {
+              "name": "Nika",
+              "births": 10,
+              "share": 0.1
+            }
+          ]
+        },
+        {
           "origin": "Arabic",
-          "births": 37,
+          "births": 42,
           "share": 0.3,
           "leaders": [
             {
@@ -1281,6 +2125,74 @@
               "name": "Amina",
               "births": 17,
               "share": 0.1
+            },
+            {
+              "name": "Amira",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 39,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Renāte",
+              "births": 19,
+              "share": 0.1
+            },
+            {
+              "name": "Annika",
+              "births": 12,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 8,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 14,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Liams",
+              "births": 14,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 13,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Arianna",
+              "births": 13,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 13,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 8,
+              "share": 0.1
+            },
+            {
+              "name": "Freja",
+              "births": 5,
+              "share": 0.0
             }
           ]
         }
@@ -1289,12 +2201,12 @@
     {
       "period": "2025",
       "births": 11139,
-      "traditional": 51.8,
-      "modern": 24.6,
+      "traditional": 66.2,
+      "modern": 32.7,
       "regional": 0.0,
-      "foreign": 0.3,
+      "foreign": 1.1,
       "invented": 0.0,
-      "unclassified": 23.3,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -1333,6 +2245,11 @@
         "regional": [],
         "foreign": [
           {
+            "name": "Elija",
+            "births": 24,
+            "share": 0.2
+          },
+          {
             "name": "Leila",
             "births": 18,
             "share": 0.2
@@ -1344,28 +2261,12 @@
           }
         ],
         "invented": [],
-        "unclassified": [
-          {
-            "name": "Mija",
-            "births": 39,
-            "share": 0.4
-          },
-          {
-            "name": "Marats",
-            "births": 26,
-            "share": 0.2
-          },
-          {
-            "name": "Māra",
-            "births": 26,
-            "share": 0.2
-          }
-        ]
+        "unclassified": []
       },
       "origins": [
         {
           "origin": "Arabic",
-          "births": 35,
+          "births": 42,
           "share": 0.3,
           "leaders": [
             {
@@ -1377,6 +2278,79 @@
               "name": "Amina",
               "births": 17,
               "share": 0.2
+            },
+            {
+              "name": "Amira",
+              "births": 7,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 32,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Elija",
+              "births": 24,
+              "share": 0.2
+            },
+            {
+              "name": "Nika",
+              "births": 8,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 31,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Annika",
+              "births": 15,
+              "share": 0.1
+            },
+            {
+              "name": "Renāte",
+              "births": 11,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 10,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Liams",
+              "births": 10,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 10,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 6,
+              "share": 0.1
+            },
+            {
+              "name": "Freja",
+              "births": 4,
+              "share": 0.0
             }
           ]
         }
@@ -1385,12 +2359,12 @@
     {
       "period": "2026",
       "births": 10218,
-      "traditional": 49.7,
-      "modern": 26.0,
+      "traditional": 64.3,
+      "modern": 34.2,
       "regional": 0.0,
-      "foreign": 0.4,
+      "foreign": 1.5,
       "invented": 0.0,
-      "unclassified": 23.9,
+      "unclassified": 0.0,
       "leaders": {
         "traditional": [
           {
@@ -1429,45 +2403,29 @@
         "regional": [],
         "foreign": [
           {
-            "name": "Leila",
-            "births": 21,
-            "share": 0.2
-          },
-          {
-            "name": "Amina",
-            "births": 16,
-            "share": 0.2
-          },
-          {
-            "name": "Amīna",
-            "births": 4,
-            "share": 0.0
-          }
-        ],
-        "invented": [],
-        "unclassified": [
-          {
-            "name": "Eimija",
-            "births": 33,
-            "share": 0.3
-          },
-          {
             "name": "Elija",
             "births": 32,
             "share": 0.3
           },
           {
-            "name": "Leons",
-            "births": 28,
-            "share": 0.3
+            "name": "Leila",
+            "births": 21,
+            "share": 0.2
+          },
+          {
+            "name": "Liams",
+            "births": 20,
+            "share": 0.2
           }
-        ]
+        ],
+        "invented": [],
+        "unclassified": []
       },
       "origins": [
         {
           "origin": "Arabic",
-          "births": 41,
-          "share": 0.4,
+          "births": 49,
+          "share": 0.5,
           "leaders": [
             {
               "name": "Leila",
@@ -1480,9 +2438,72 @@
               "share": 0.2
             },
             {
-              "name": "Amīna",
-              "births": 4,
-              "share": 0.0
+              "name": "Amira",
+              "births": 8,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 45,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Elija",
+              "births": 32,
+              "share": 0.3
+            },
+            {
+              "name": "Nika",
+              "births": 13,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 28,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Renāte",
+              "births": 10,
+              "share": 0.1
+            },
+            {
+              "name": "Annika",
+              "births": 9,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 9,
+              "share": 0.1
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 20,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Liams",
+              "births": 20,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 10,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Nils",
+              "births": 10,
+              "share": 0.1
             }
           ]
         }
@@ -1494,12 +2515,12 @@
       {
         "period": "2012",
         "births": 8168,
-        "traditional": 70.6,
+        "traditional": 89.8,
         "modern": 9.2,
         "regional": 0.0,
-        "foreign": 0.1,
+        "foreign": 1.0,
         "invented": 0.0,
-        "unclassified": 20.1,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -1538,31 +2559,81 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Leila",
-              "births": 11,
+              "name": "Renāte",
+              "births": 17,
+              "share": 0.2
+            },
+            {
+              "name": "Nika",
+              "births": 15,
+              "share": 0.2
+            },
+            {
+              "name": "Annika",
+              "births": 12,
               "share": 0.1
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Monta",
-              "births": 28,
-              "share": 0.3
-            },
-            {
-              "name": "Sanija",
-              "births": 28,
-              "share": 0.3
-            },
-            {
-              "name": "Sintija",
-              "births": 27,
-              "share": 0.3
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
+          {
+            "origin": "German",
+            "births": 29,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Renāte",
+                "births": 17,
+                "share": 0.2
+              },
+              {
+                "name": "Annika",
+                "births": 12,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 22,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 15,
+                "share": 0.2
+              },
+              {
+                "name": "Elija",
+                "births": 7,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 17,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Svetlana",
+                "births": 7,
+                "share": 0.1
+              },
+              {
+                "name": "Tatjana",
+                "births": 6,
+                "share": 0.1
+              },
+              {
+                "name": "Olga",
+                "births": 4,
+                "share": 0.0
+              }
+            ]
+          },
           {
             "origin": "Arabic",
             "births": 11,
@@ -1574,18 +2645,30 @@
                 "share": 0.1
               }
             ]
+          },
+          {
+            "origin": "Italian",
+            "births": 5,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
           }
         ]
       },
       {
         "period": "2013",
         "births": 8619,
-        "traditional": 68.2,
-        "modern": 10.7,
+        "traditional": 84.9,
+        "modern": 13.9,
         "regional": 0.0,
-        "foreign": 0.1,
+        "foreign": 1.2,
         "invented": 0.0,
-        "unclassified": 21.0,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -1624,36 +2707,76 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Leila",
-              "births": 8,
-              "share": 0.1
+              "name": "Annika",
+              "births": 26,
+              "share": 0.3
             },
             {
-              "name": "Amina",
-              "births": 4,
-              "share": 0.0
+              "name": "Nika",
+              "births": 19,
+              "share": 0.2
+            },
+            {
+              "name": "Renāte",
+              "births": 13,
+              "share": 0.2
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Līga",
-              "births": 33,
-              "share": 0.4
-            },
-            {
-              "name": "Zane",
-              "births": 32,
-              "share": 0.4
-            },
-            {
-              "name": "Evija",
-              "births": 29,
-              "share": 0.3
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
+          {
+            "origin": "German",
+            "births": 39,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 26,
+                "share": 0.3
+              },
+              {
+                "name": "Renāte",
+                "births": 13,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 27,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 19,
+                "share": 0.2
+              },
+              {
+                "name": "Elija",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 18,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Tatjana",
+                "births": 10,
+                "share": 0.1
+              },
+              {
+                "name": "Olga",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          },
           {
             "origin": "Arabic",
             "births": 12,
@@ -1670,18 +2793,30 @@
                 "share": 0.0
               }
             ]
+          },
+          {
+            "origin": "Italian",
+            "births": 10,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 10,
+                "share": 0.1
+              }
+            ]
           }
         ]
       },
       {
         "period": "2014",
         "births": 9118,
-        "traditional": 67.6,
-        "modern": 11.5,
+        "traditional": 84.2,
+        "modern": 14.4,
         "regional": 0.0,
-        "foreign": 0.2,
+        "foreign": 1.4,
         "invented": 0.0,
-        "unclassified": 20.7,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -1720,36 +2855,59 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Leila",
-              "births": 13,
-              "share": 0.1
+              "name": "Annika",
+              "births": 30,
+              "share": 0.3
             },
             {
-              "name": "Amina",
-              "births": 7,
-              "share": 0.1
+              "name": "Renāte",
+              "births": 25,
+              "share": 0.3
+            },
+            {
+              "name": "Nika",
+              "births": 24,
+              "share": 0.3
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Jūlija",
-              "births": 35,
-              "share": 0.4
-            },
-            {
-              "name": "Lote",
-              "births": 35,
-              "share": 0.4
-            },
-            {
-              "name": "Zane",
-              "births": 34,
-              "share": 0.4
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
+          {
+            "origin": "German",
+            "births": 55,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 30,
+                "share": 0.3
+              },
+              {
+                "name": "Renāte",
+                "births": 25,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 34,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 24,
+                "share": 0.3
+              },
+              {
+                "name": "Elija",
+                "births": 10,
+                "share": 0.1
+              }
+            ]
+          },
           {
             "origin": "Arabic",
             "births": 20,
@@ -1766,18 +2924,42 @@
                 "share": 0.1
               }
             ]
+          },
+          {
+            "origin": "Italian",
+            "births": 11,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 11,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 5,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Olga",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
           }
         ]
       },
       {
         "period": "2015",
         "births": 9589,
-        "traditional": 66.4,
-        "modern": 12.0,
+        "traditional": 82.7,
+        "modern": 15.8,
         "regional": 0.0,
-        "foreign": 0.3,
+        "foreign": 1.5,
         "invented": 0.0,
-        "unclassified": 21.3,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -1816,36 +2998,59 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Leila",
-              "births": 22,
+              "name": "Renāte",
+              "births": 25,
+              "share": 0.3
+            },
+            {
+              "name": "Annika",
+              "births": 23,
               "share": 0.2
             },
             {
-              "name": "Amina",
-              "births": 8,
-              "share": 0.1
+              "name": "Nika",
+              "births": 23,
+              "share": 0.2
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Lote",
-              "births": 33,
-              "share": 0.3
-            },
-            {
-              "name": "Līga",
-              "births": 31,
-              "share": 0.3
-            },
-            {
-              "name": "Jūlija",
-              "births": 30,
-              "share": 0.3
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
+          {
+            "origin": "German",
+            "births": 48,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Renāte",
+                "births": 25,
+                "share": 0.3
+              },
+              {
+                "name": "Annika",
+                "births": 23,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 34,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 23,
+                "share": 0.2
+              },
+              {
+                "name": "Elija",
+                "births": 11,
+                "share": 0.1
+              }
+            ]
+          },
           {
             "origin": "Arabic",
             "births": 30,
@@ -1862,18 +3067,47 @@
                 "share": 0.1
               }
             ]
+          },
+          {
+            "origin": "Russian",
+            "births": 17,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Tatjana",
+                "births": 9,
+                "share": 0.1
+              },
+              {
+                "name": "Olga",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 11,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 11,
+                "share": 0.1
+              }
+            ]
           }
         ]
       },
       {
         "period": "2016",
         "births": 9578,
-        "traditional": 67.4,
-        "modern": 12.5,
+        "traditional": 82.5,
+        "modern": 15.9,
         "regional": 0.0,
-        "foreign": 0.3,
+        "foreign": 1.6,
         "invented": 0.0,
-        "unclassified": 19.8,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -1912,40 +3146,68 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Amina",
-              "births": 21,
-              "share": 0.2
-            },
-            {
-              "name": "Leila",
-              "births": 9,
-              "share": 0.1
-            }
-          ],
-          "invented": [],
-          "unclassified": [
-            {
               "name": "Annika",
               "births": 35,
               "share": 0.4
             },
             {
-              "name": "Lote",
-              "births": 32,
+              "name": "Nika",
+              "births": 25,
               "share": 0.3
             },
             {
-              "name": "Līga",
-              "births": 31,
-              "share": 0.3
+              "name": "Amina",
+              "births": 21,
+              "share": 0.2
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
         "origins": [
           {
+            "origin": "German",
+            "births": 55,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 35,
+                "share": 0.4
+              },
+              {
+                "name": "Renāte",
+                "births": 20,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 41,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 25,
+                "share": 0.3
+              },
+              {
+                "name": "Elija",
+                "births": 11,
+                "share": 0.1
+              },
+              {
+                "name": "Ņika",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
             "origin": "Arabic",
-            "births": 30,
-            "share": 0.3,
+            "births": 35,
+            "share": 0.4,
             "leaders": [
               {
                 "name": "Amina",
@@ -1956,6 +3218,40 @@
                 "name": "Leila",
                 "births": 9,
                 "share": 0.1
+              },
+              {
+                "name": "Amira",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 15,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Olga",
+                "births": 9,
+                "share": 0.1
+              },
+              {
+                "name": "Tatjana",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 7,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 7,
+                "share": 0.1
               }
             ]
           }
@@ -1964,12 +3260,12 @@
       {
         "period": "2017",
         "births": 9492,
-        "traditional": 65.7,
-        "modern": 13.8,
+        "traditional": 80.9,
+        "modern": 17.9,
         "regional": 0.0,
-        "foreign": 0.3,
+        "foreign": 1.2,
         "invented": 0.0,
-        "unclassified": 20.2,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2008,39 +3304,62 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Amina",
-              "births": 14,
-              "share": 0.1
+              "name": "Nika",
+              "births": 21,
+              "share": 0.2
             },
             {
-              "name": "Leila",
-              "births": 11,
-              "share": 0.1
+              "name": "Elija",
+              "births": 18,
+              "share": 0.2
+            },
+            {
+              "name": "Renāte",
+              "births": 17,
+              "share": 0.2
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Māra",
-              "births": 39,
-              "share": 0.4
-            },
-            {
-              "name": "Krista",
-              "births": 38,
-              "share": 0.4
-            },
-            {
-              "name": "Lote",
-              "births": 31,
-              "share": 0.3
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
+            "origin": "Slavic",
+            "births": 39,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 21,
+                "share": 0.2
+              },
+              {
+                "name": "Elija",
+                "births": 18,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 33,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Renāte",
+                "births": 17,
+                "share": 0.2
+              },
+              {
+                "name": "Annika",
+                "births": 16,
+                "share": 0.2
+              }
+            ]
+          },
+          {
             "origin": "Arabic",
-            "births": 25,
+            "births": 30,
             "share": 0.3,
             "leaders": [
               {
@@ -2052,6 +3371,35 @@
                 "name": "Leila",
                 "births": 11,
                 "share": 0.1
+              },
+              {
+                "name": "Amira",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 5,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 5,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Svetlana",
+                "births": 5,
+                "share": 0.1
               }
             ]
           }
@@ -2060,12 +3408,12 @@
       {
         "period": "2018",
         "births": 8997,
-        "traditional": 63.1,
-        "modern": 15.4,
+        "traditional": 78.8,
+        "modern": 19.5,
         "regional": 0.0,
-        "foreign": 0.4,
+        "foreign": 1.7,
         "invented": 0.0,
-        "unclassified": 21.1,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2104,40 +3452,68 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Leila",
-              "births": 19,
+              "name": "Annika",
+              "births": 22,
               "share": 0.2
             },
             {
-              "name": "Amina",
-              "births": 18,
+              "name": "Nika",
+              "births": 22,
+              "share": 0.2
+            },
+            {
+              "name": "Renāte",
+              "births": 21,
               "share": 0.2
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Lote",
-              "births": 37,
-              "share": 0.4
-            },
-            {
-              "name": "Māra",
-              "births": 35,
-              "share": 0.4
-            },
-            {
-              "name": "Darina",
-              "births": 32,
-              "share": 0.4
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
-            "origin": "Arabic",
-            "births": 37,
+            "origin": "Slavic",
+            "births": 44,
             "share": 0.4,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 22,
+                "share": 0.2
+              },
+              {
+                "name": "Elija",
+                "births": 17,
+                "share": 0.2
+              },
+              {
+                "name": "Ņika",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 43,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 22,
+                "share": 0.2
+              },
+              {
+                "name": "Renāte",
+                "births": 21,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Arabic",
+            "births": 42,
+            "share": 0.5,
             "leaders": [
               {
                 "name": "Leila",
@@ -2148,6 +3524,35 @@
                 "name": "Amina",
                 "births": 18,
                 "share": 0.2
+              },
+              {
+                "name": "Amira",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 16,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 16,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 8,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Olga",
+                "births": 8,
+                "share": 0.1
               }
             ]
           }
@@ -2156,12 +3561,12 @@
       {
         "period": "2019",
         "births": 8299,
-        "traditional": 61.5,
-        "modern": 17.3,
+        "traditional": 75.8,
+        "modern": 22.4,
         "regional": 0.0,
-        "foreign": 0.5,
+        "foreign": 1.8,
         "invented": 0.0,
-        "unclassified": 20.7,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2200,39 +3605,28 @@
           "regional": [],
           "foreign": [
             {
+              "name": "Annika",
+              "births": 26,
+              "share": 0.3
+            },
+            {
               "name": "Amina",
               "births": 22,
               "share": 0.3
             },
             {
-              "name": "Leila",
-              "births": 17,
-              "share": 0.2
+              "name": "Arianna",
+              "births": 22,
+              "share": 0.3
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Darina",
-              "births": 38,
-              "share": 0.5
-            },
-            {
-              "name": "Lote",
-              "births": 34,
-              "share": 0.4
-            },
-            {
-              "name": "Varvara",
-              "births": 29,
-              "share": 0.3
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
             "origin": "Arabic",
-            "births": 39,
+            "births": 47,
             "share": 0.5,
             "leaders": [
               {
@@ -2244,6 +3638,74 @@
                 "name": "Leila",
                 "births": 17,
                 "share": 0.2
+              },
+              {
+                "name": "Amira",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 40,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 21,
+                "share": 0.3
+              },
+              {
+                "name": "Elija",
+                "births": 15,
+                "share": 0.2
+              },
+              {
+                "name": "Ņika",
+                "births": 4,
+                "share": 0.0
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 33,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 26,
+                "share": 0.3
+              },
+              {
+                "name": "Renāte",
+                "births": 7,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 22,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 22,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 5,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Olga",
+                "births": 5,
+                "share": 0.1
               }
             ]
           }
@@ -2252,12 +3714,12 @@
       {
         "period": "2020",
         "births": 8157,
-        "traditional": 59.3,
-        "modern": 19.4,
+        "traditional": 73.2,
+        "modern": 25.2,
         "regional": 0.0,
-        "foreign": 0.4,
+        "foreign": 1.6,
         "invented": 0.0,
-        "unclassified": 20.9,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2296,36 +3758,42 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Amina",
-              "births": 19,
+              "name": "Renāte",
+              "births": 26,
+              "share": 0.3
+            },
+            {
+              "name": "Annika",
+              "births": 20,
               "share": 0.2
             },
             {
-              "name": "Leila",
-              "births": 17,
+              "name": "Amina",
+              "births": 19,
               "share": 0.2
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Ketija",
-              "births": 35,
-              "share": 0.4
-            },
-            {
-              "name": "Māra",
-              "births": 33,
-              "share": 0.4
-            },
-            {
-              "name": "Darina",
-              "births": 30,
-              "share": 0.4
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
+          {
+            "origin": "German",
+            "births": 46,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Renāte",
+                "births": 26,
+                "share": 0.3
+              },
+              {
+                "name": "Annika",
+                "births": 20,
+                "share": 0.2
+              }
+            ]
+          },
           {
             "origin": "Arabic",
             "births": 36,
@@ -2342,18 +3810,64 @@
                 "share": 0.2
               }
             ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 30,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Nika",
+                "births": 17,
+                "share": 0.2
+              },
+              {
+                "name": "Elija",
+                "births": 13,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 10,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Olga",
+                "births": 5,
+                "share": 0.1
+              },
+              {
+                "name": "Svetlana",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 7,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 7,
+                "share": 0.1
+              }
+            ]
           }
         ]
       },
       {
         "period": "2021",
         "births": 7546,
-        "traditional": 57.6,
-        "modern": 19.3,
+        "traditional": 72.7,
+        "modern": 25.6,
         "regional": 0.0,
-        "foreign": 0.5,
+        "foreign": 1.7,
         "invented": 0.0,
-        "unclassified": 22.6,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2397,35 +3911,24 @@
               "share": 0.3
             },
             {
-              "name": "Amina",
-              "births": 15,
+              "name": "Annika",
+              "births": 18,
+              "share": 0.2
+            },
+            {
+              "name": "Elija",
+              "births": 18,
               "share": 0.2
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Māra",
-              "births": 33,
-              "share": 0.4
-            },
-            {
-              "name": "Uļjana",
-              "births": 33,
-              "share": 0.4
-            },
-            {
-              "name": "Aurēlija",
-              "births": 28,
-              "share": 0.4
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
             "origin": "Arabic",
-            "births": 36,
-            "share": 0.5,
+            "births": 46,
+            "share": 0.6,
             "leaders": [
               {
                 "name": "Leila",
@@ -2436,6 +3939,62 @@
                 "name": "Amina",
                 "births": 15,
                 "share": 0.2
+              },
+              {
+                "name": "Amira",
+                "births": 10,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 36,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 18,
+                "share": 0.2
+              },
+              {
+                "name": "Renāte",
+                "births": 12,
+                "share": 0.2
+              },
+              {
+                "name": "Helga",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 33,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Elija",
+                "births": 18,
+                "share": 0.2
+              },
+              {
+                "name": "Nika",
+                "births": 15,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 13,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 13,
+                "share": 0.2
               }
             ]
           }
@@ -2444,12 +4003,12 @@
       {
         "period": "2022",
         "births": 7462,
-        "traditional": 55.6,
-        "modern": 21.5,
+        "traditional": 70.2,
+        "modern": 28.1,
         "regional": 0.0,
-        "foreign": 0.6,
+        "foreign": 1.7,
         "invented": 0.0,
-        "unclassified": 22.3,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2488,6 +4047,11 @@
           "regional": [],
           "foreign": [
             {
+              "name": "Elija",
+              "births": 24,
+              "share": 0.3
+            },
+            {
               "name": "Amina",
               "births": 23,
               "share": 0.3
@@ -2499,28 +4063,12 @@
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Māra",
-              "births": 36,
-              "share": 0.5
-            },
-            {
-              "name": "Mija",
-              "births": 33,
-              "share": 0.4
-            },
-            {
-              "name": "Kerija",
-              "births": 28,
-              "share": 0.4
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
             "origin": "Arabic",
-            "births": 44,
+            "births": 49,
             "share": 0.6,
             "leaders": [
               {
@@ -2532,6 +4080,69 @@
                 "name": "Leila",
                 "births": 21,
                 "share": 0.3
+              },
+              {
+                "name": "Amira",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 37,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Elija",
+                "births": 24,
+                "share": 0.3
+              },
+              {
+                "name": "Nika",
+                "births": 13,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 30,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 17,
+                "share": 0.2
+              },
+              {
+                "name": "Renāte",
+                "births": 13,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 9,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 9,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Russian",
+            "births": 4,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Olga",
+                "births": 4,
+                "share": 0.1
               }
             ]
           }
@@ -2540,12 +4151,12 @@
       {
         "period": "2023",
         "births": 6779,
-        "traditional": 53.4,
-        "modern": 23.6,
+        "traditional": 68.1,
+        "modern": 30.3,
         "regional": 0.0,
-        "foreign": 0.5,
+        "foreign": 1.6,
         "invented": 0.0,
-        "unclassified": 22.5,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2584,40 +4195,29 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Leila",
-              "births": 18,
+              "name": "Annika",
+              "births": 25,
+              "share": 0.4
+            },
+            {
+              "name": "Elija",
+              "births": 23,
               "share": 0.3
             },
             {
-              "name": "Amina",
-              "births": 16,
-              "share": 0.2
+              "name": "Leila",
+              "births": 18,
+              "share": 0.3
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Mija",
-              "births": 38,
-              "share": 0.6
-            },
-            {
-              "name": "Māra",
-              "births": 33,
-              "share": 0.5
-            },
-            {
-              "name": "Lote",
-              "births": 29,
-              "share": 0.4
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
             "origin": "Arabic",
             "births": 34,
-            "share": 0.5,
+            "share": 0.4,
             "leaders": [
               {
                 "name": "Leila",
@@ -2630,18 +4230,76 @@
                 "share": 0.2
               }
             ]
+          },
+          {
+            "origin": "German",
+            "births": 34,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 25,
+                "share": 0.4
+              },
+              {
+                "name": "Renāte",
+                "births": 9,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 32,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Elija",
+                "births": 23,
+                "share": 0.3
+              },
+              {
+                "name": "Nika",
+                "births": 9,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Scandinavian",
+            "births": 7,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Freja",
+                "births": 7,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 4,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 4,
+                "share": 0.1
+              }
+            ]
           }
         ]
       },
       {
         "period": "2024",
         "births": 6130,
-        "traditional": 52.9,
-        "modern": 23.9,
+        "traditional": 66.1,
+        "modern": 31.6,
         "regional": 0.0,
-        "foreign": 0.6,
+        "foreign": 2.3,
         "invented": 0.0,
-        "unclassified": 22.6,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2680,40 +4338,46 @@
           "regional": [],
           "foreign": [
             {
-              "name": "Leila",
-              "births": 20,
-              "share": 0.3
-            },
-            {
-              "name": "Amina",
-              "births": 17,
-              "share": 0.3
-            }
-          ],
-          "invented": [],
-          "unclassified": [
-            {
               "name": "Elija",
               "births": 37,
               "share": 0.6
             },
             {
-              "name": "Mija",
-              "births": 32,
-              "share": 0.5
+              "name": "Leila",
+              "births": 20,
+              "share": 0.3
             },
             {
-              "name": "Lote",
-              "births": 31,
-              "share": 0.5
+              "name": "Renāte",
+              "births": 19,
+              "share": 0.3
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
         "origins": [
           {
+            "origin": "Slavic",
+            "births": 47,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "Elija",
+                "births": 37,
+                "share": 0.6
+              },
+              {
+                "name": "Nika",
+                "births": 10,
+                "share": 0.2
+              }
+            ]
+          },
+          {
             "origin": "Arabic",
-            "births": 37,
-            "share": 0.6,
+            "births": 42,
+            "share": 0.7,
             "leaders": [
               {
                 "name": "Leila",
@@ -2724,6 +4388,52 @@
                 "name": "Amina",
                 "births": 17,
                 "share": 0.3
+              },
+              {
+                "name": "Amira",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 31,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Renāte",
+                "births": 19,
+                "share": 0.3
+              },
+              {
+                "name": "Annika",
+                "births": 12,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 13,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Arianna",
+                "births": 13,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Scandinavian",
+            "births": 5,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Freja",
+                "births": 5,
+                "share": 0.1
               }
             ]
           }
@@ -2732,12 +4442,12 @@
       {
         "period": "2025",
         "births": 5399,
-        "traditional": 50.0,
-        "modern": 25.2,
+        "traditional": 64.0,
+        "modern": 34.1,
         "regional": 0.0,
-        "foreign": 0.6,
+        "foreign": 1.9,
         "invented": 0.0,
-        "unclassified": 24.2,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2776,6 +4486,11 @@
           "regional": [],
           "foreign": [
             {
+              "name": "Elija",
+              "births": 24,
+              "share": 0.4
+            },
+            {
               "name": "Leila",
               "births": 18,
               "share": 0.3
@@ -2787,29 +4502,13 @@
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Mija",
-              "births": 39,
-              "share": 0.7
-            },
-            {
-              "name": "Māra",
-              "births": 26,
-              "share": 0.5
-            },
-            {
-              "name": "Agata",
-              "births": 25,
-              "share": 0.5
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
             "origin": "Arabic",
-            "births": 35,
-            "share": 0.6,
+            "births": 42,
+            "share": 0.7,
             "leaders": [
               {
                 "name": "Leila",
@@ -2820,6 +4519,57 @@
                 "name": "Amina",
                 "births": 17,
                 "share": 0.3
+              },
+              {
+                "name": "Amira",
+                "births": 7,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 32,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Elija",
+                "births": 24,
+                "share": 0.4
+              },
+              {
+                "name": "Nika",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 26,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Annika",
+                "births": 15,
+                "share": 0.3
+              },
+              {
+                "name": "Renāte",
+                "births": 11,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Scandinavian",
+            "births": 4,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Freja",
+                "births": 4,
+                "share": 0.1
               }
             ]
           }
@@ -2828,12 +4578,12 @@
       {
         "period": "2026",
         "births": 4800,
-        "traditional": 47.0,
-        "modern": 27.0,
+        "traditional": 61.0,
+        "modern": 36.6,
         "regional": 0.0,
-        "foreign": 0.9,
+        "foreign": 2.4,
         "invented": 0.0,
-        "unclassified": 25.1,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2872,6 +4622,11 @@
           "regional": [],
           "foreign": [
             {
+              "name": "Elija",
+              "births": 32,
+              "share": 0.7
+            },
+            {
               "name": "Leila",
               "births": 21,
               "share": 0.4
@@ -2880,37 +4635,16 @@
               "name": "Amina",
               "births": 16,
               "share": 0.3
-            },
-            {
-              "name": "Amīna",
-              "births": 4,
-              "share": 0.1
             }
           ],
           "invented": [],
-          "unclassified": [
-            {
-              "name": "Eimija",
-              "births": 33,
-              "share": 0.7
-            },
-            {
-              "name": "Elija",
-              "births": 32,
-              "share": 0.7
-            },
-            {
-              "name": "Agata",
-              "births": 25,
-              "share": 0.5
-            }
-          ]
+          "unclassified": []
         },
         "origins": [
           {
             "origin": "Arabic",
-            "births": 41,
-            "share": 0.9,
+            "births": 49,
+            "share": 1.1,
             "leaders": [
               {
                 "name": "Leila",
@@ -2923,9 +4657,43 @@
                 "share": 0.3
               },
               {
-                "name": "Amīna",
-                "births": 4,
-                "share": 0.1
+                "name": "Amira",
+                "births": 8,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Slavic",
+            "births": 45,
+            "share": 0.9,
+            "leaders": [
+              {
+                "name": "Elija",
+                "births": 32,
+                "share": 0.7
+              },
+              {
+                "name": "Nika",
+                "births": 13,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 19,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Renāte",
+                "births": 10,
+                "share": 0.2
+              },
+              {
+                "name": "Annika",
+                "births": 9,
+                "share": 0.2
               }
             ]
           }
@@ -2936,12 +4704,12 @@
       {
         "period": "2012",
         "births": 8825,
-        "traditional": 69.0,
+        "traditional": 90.4,
         "modern": 9.2,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.4,
         "invented": 0.0,
-        "unclassified": 21.8,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -2978,37 +4746,40 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
-            {
-              "name": "Aleksis",
-              "births": 38,
-              "share": 0.4
-            },
+          "foreign": [
             {
               "name": "Nils",
               "births": 36,
               "share": 0.4
-            },
-            {
-              "name": "Rainers",
-              "births": 34,
-              "share": 0.4
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 36,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 36,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2013",
         "births": 9464,
-        "traditional": 68.1,
-        "modern": 10.5,
+        "traditional": 86.6,
+        "modern": 13.0,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.4,
         "invented": 0.0,
-        "unclassified": 21.4,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3045,37 +4816,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Vadims",
-              "births": 38,
-              "share": 0.4
+              "name": "Nils",
+              "births": 32,
+              "share": 0.3
             },
             {
-              "name": "Māris",
-              "births": 37,
-              "share": 0.4
-            },
-            {
-              "name": "Rolands",
-              "births": 35,
-              "share": 0.4
+              "name": "Arno",
+              "births": 8,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 32,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 32,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 8,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2014",
         "births": 9651,
-        "traditional": 67.6,
-        "modern": 10.6,
+        "traditional": 86.5,
+        "modern": 13.2,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.3,
         "invented": 0.0,
-        "unclassified": 21.8,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3112,37 +4903,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Linards",
-              "births": 39,
-              "share": 0.4
+              "name": "Nils",
+              "births": 22,
+              "share": 0.2
             },
             {
-              "name": "Rolands",
-              "births": 33,
-              "share": 0.3
-            },
-            {
-              "name": "Kaspars",
-              "births": 32,
-              "share": 0.3
+              "name": "Arno",
+              "births": 6,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 22,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 22,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 6,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2015",
         "births": 10420,
-        "traditional": 67.7,
-        "modern": 12.3,
+        "traditional": 84.1,
+        "modern": 15.5,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.4,
         "invented": 0.0,
-        "unclassified": 20.0,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3179,37 +4990,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
-            {
-              "name": "Gļebs",
-              "births": 38,
-              "share": 0.4
-            },
-            {
-              "name": "Vadims",
-              "births": 35,
-              "share": 0.3
-            },
+          "foreign": [
             {
               "name": "Nils",
               "births": 34,
               "share": 0.3
+            },
+            {
+              "name": "Arno",
+              "births": 12,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 34,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 34,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 12,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 12,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2016",
         "births": 10570,
-        "traditional": 65.7,
-        "modern": 13.7,
+        "traditional": 82.7,
+        "modern": 17.1,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.2,
         "invented": 0.0,
-        "unclassified": 20.6,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3246,37 +5077,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Jaroslavs",
-              "births": 34,
-              "share": 0.3
+              "name": "Nils",
+              "births": 19,
+              "share": 0.2
             },
             {
-              "name": "Gļebs",
-              "births": 33,
-              "share": 0.3
-            },
-            {
-              "name": "Māris",
-              "births": 32,
-              "share": 0.3
+              "name": "Arno",
+              "births": 6,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 19,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 19,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 6,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2017",
         "births": 10506,
-        "traditional": 66.9,
-        "modern": 13.5,
+        "traditional": 82.9,
+        "modern": 16.8,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.3,
         "invented": 0.0,
-        "unclassified": 19.6,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3313,37 +5164,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Gļebs",
-              "births": 32,
-              "share": 0.3
+              "name": "Nils",
+              "births": 26,
+              "share": 0.2
             },
             {
-              "name": "Marats",
-              "births": 31,
-              "share": 0.3
-            },
-            {
-              "name": "Jaroslavs",
-              "births": 27,
-              "share": 0.3
+              "name": "Arno",
+              "births": 9,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 26,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 26,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 9,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 9,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2018",
         "births": 9899,
-        "traditional": 65.3,
-        "modern": 14.8,
+        "traditional": 81.3,
+        "modern": 18.5,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.2,
         "invented": 0.0,
-        "unclassified": 19.9,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3380,37 +5251,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Marats",
-              "births": 35,
-              "share": 0.4
+              "name": "Nils",
+              "births": 15,
+              "share": 0.2
             },
             {
-              "name": "Mairis",
-              "births": 34,
-              "share": 0.3
-            },
-            {
-              "name": "Kaspars",
-              "births": 33,
-              "share": 0.3
+              "name": "Arno",
+              "births": 6,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 15,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 15,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 6,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2019",
         "births": 9136,
-        "traditional": 64.9,
-        "modern": 15.5,
+        "traditional": 79.8,
+        "modern": 20.0,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.2,
         "invented": 0.0,
-        "unclassified": 19.6,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3447,37 +5338,40 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Mairis",
-              "births": 32,
-              "share": 0.4
-            },
-            {
-              "name": "Marats",
-              "births": 27,
-              "share": 0.3
-            },
-            {
-              "name": "Raimonds",
-              "births": 24,
-              "share": 0.3
+              "name": "Nils",
+              "births": 17,
+              "share": 0.2
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 17,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 17,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2020",
         "births": 8795,
-        "traditional": 61.6,
-        "modern": 17.1,
+        "traditional": 77.5,
+        "modern": 22.3,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.2,
         "invented": 0.0,
-        "unclassified": 21.3,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3514,37 +5408,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Marats",
-              "births": 30,
-              "share": 0.3
+              "name": "Nils",
+              "births": 10,
+              "share": 0.1
             },
             {
-              "name": "Harijs",
-              "births": 28,
-              "share": 0.3
-            },
-            {
-              "name": "Stefans",
-              "births": 27,
-              "share": 0.3
+              "name": "Arno",
+              "births": 7,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 10,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 10,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 7,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 7,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2021",
         "births": 8197,
-        "traditional": 60.8,
-        "modern": 17.7,
+        "traditional": 76.2,
+        "modern": 23.5,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.3,
         "invented": 0.0,
-        "unclassified": 21.5,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3581,37 +5495,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Marats",
-              "births": 35,
-              "share": 0.4
+              "name": "Nils",
+              "births": 15,
+              "share": 0.2
             },
             {
-              "name": "Leons",
-              "births": 29,
-              "share": 0.4
-            },
-            {
-              "name": "Stefans",
-              "births": 29,
-              "share": 0.4
+              "name": "Arno",
+              "births": 6,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 15,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 15,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 6,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2022",
         "births": 8113,
-        "traditional": 58.7,
-        "modern": 19.2,
+        "traditional": 74.5,
+        "modern": 25.2,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.3,
         "invented": 0.0,
-        "unclassified": 22.1,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3648,7 +5582,23 @@
             }
           ],
           "regional": [],
-          "foreign": [],
+          "foreign": [
+            {
+              "name": "Nils",
+              "births": 9,
+              "share": 0.1
+            },
+            {
+              "name": "Arno",
+              "births": 8,
+              "share": 0.1
+            },
+            {
+              "name": "Liams",
+              "births": 6,
+              "share": 0.1
+            }
+          ],
           "invented": [
             {
               "name": "Aidens",
@@ -3656,35 +5606,56 @@
               "share": 0.0
             }
           ],
-          "unclassified": [
-            {
-              "name": "Leons",
-              "births": 29,
-              "share": 0.4
-            },
-            {
-              "name": "Harijs",
-              "births": 27,
-              "share": 0.3
-            },
-            {
-              "name": "Maikls",
-              "births": 24,
-              "share": 0.3
-            }
-          ]
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Scandinavian",
+            "births": 9,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 9,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 8,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Irish",
+            "births": 6,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Liams",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2023",
         "births": 7201,
-        "traditional": 58.0,
-        "modern": 20.8,
+        "traditional": 72.9,
+        "modern": 26.8,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.3,
         "invented": 0.0,
-        "unclassified": 21.2,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3721,37 +5692,57 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Leons",
-              "births": 37,
-              "share": 0.5
+              "name": "Liams",
+              "births": 11,
+              "share": 0.2
             },
             {
-              "name": "Stefans",
-              "births": 24,
-              "share": 0.3
-            },
-            {
-              "name": "Aksels",
-              "births": 23,
-              "share": 0.3
+              "name": "Arno",
+              "births": 10,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Irish",
+            "births": 11,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Liams",
+                "births": 11,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 10,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 10,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2024",
         "births": 6568,
-        "traditional": 55.6,
-        "modern": 22.3,
+        "traditional": 70.5,
+        "modern": 29.0,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.5,
         "invented": 0.0,
-        "unclassified": 22.1,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3788,37 +5779,74 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Stefans",
-              "births": 32,
-              "share": 0.5
+              "name": "Liams",
+              "births": 14,
+              "share": 0.2
             },
             {
-              "name": "Kristens",
-              "births": 26,
-              "share": 0.4
+              "name": "Arno",
+              "births": 8,
+              "share": 0.1
             },
             {
-              "name": "Harijs",
-              "births": 24,
-              "share": 0.4
+              "name": "Nils",
+              "births": 8,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Irish",
+            "births": 14,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Liams",
+                "births": 14,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 8,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "Scandinavian",
+            "births": 8,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2025",
         "births": 5740,
-        "traditional": 53.4,
-        "modern": 24.1,
+        "traditional": 68.2,
+        "modern": 31.4,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.4,
         "invented": 0.0,
-        "unclassified": 22.5,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3855,37 +5883,74 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Marats",
-              "births": 26,
-              "share": 0.5
+              "name": "Liams",
+              "births": 10,
+              "share": 0.2
             },
             {
-              "name": "Leons",
-              "births": 24,
-              "share": 0.4
+              "name": "Nils",
+              "births": 6,
+              "share": 0.1
             },
             {
-              "name": "Eliots",
-              "births": 23,
-              "share": 0.4
+              "name": "Arno",
+              "births": 5,
+              "share": 0.1
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Irish",
+            "births": 10,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Liams",
+                "births": 10,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "Scandinavian",
+            "births": 6,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 6,
+                "share": 0.1
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 5,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 5,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2026",
         "births": 5418,
-        "traditional": 52.1,
-        "modern": 25.1,
+        "traditional": 67.3,
+        "modern": 32.0,
         "regional": 0.0,
-        "foreign": 0.0,
+        "foreign": 0.7,
         "invented": 0.0,
-        "unclassified": 22.8,
+        "unclassified": 0.0,
         "leaders": {
           "traditional": [
             {
@@ -3922,27 +5987,64 @@
             }
           ],
           "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": [
+          "foreign": [
             {
-              "name": "Leons",
-              "births": 28,
-              "share": 0.5
-            },
-            {
-              "name": "Mateo",
-              "births": 27,
-              "share": 0.5
-            },
-            {
-              "name": "Braiens",
-              "births": 22,
+              "name": "Liams",
+              "births": 20,
               "share": 0.4
+            },
+            {
+              "name": "Nils",
+              "births": 10,
+              "share": 0.2
+            },
+            {
+              "name": "Arno",
+              "births": 9,
+              "share": 0.2
             }
-          ]
+          ],
+          "invented": [],
+          "unclassified": []
         },
-        "origins": []
+        "origins": [
+          {
+            "origin": "Irish",
+            "births": 20,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Liams",
+                "births": 20,
+                "share": 0.4
+              }
+            ]
+          },
+          {
+            "origin": "Scandinavian",
+            "births": 10,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Nils",
+                "births": 10,
+                "share": 0.2
+              }
+            ]
+          },
+          {
+            "origin": "German",
+            "births": 9,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Arno",
+                "births": 9,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -3954,13 +6056,13 @@
     ],
     "opening": {
       "period": "2012",
-      "share": 78.9
+      "share": 99.3
     },
     "latest": {
       "period": "2026",
-      "share": 75.7
+      "share": 98.5
     },
-    "shift": -3.2
+    "shift": -0.8
   },
-  "origin_note": "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin."
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
 }
