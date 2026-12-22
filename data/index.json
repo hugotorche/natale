@@ -3,6 +3,7 @@
   "ruleset": "v1",
   "updated": "2026-12-22",
   "sample": true,
+  "grain_rule": "A quarter is kept only when the register publishes all three months. These registers publish a year, so the grain stays the year. No quarter was estimated.",
   "countries": [
     {
       "iso2": "FR",
@@ -13,11 +14,35 @@
       "to": "2025"
     },
     {
+      "iso2": "AT",
+      "name": "Austria",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "2010",
+      "to": "2025"
+    },
+    {
       "iso2": "EW",
       "name": "England and Wales",
       "confidence": "A",
       "granularity": "year",
       "from": "1996",
+      "to": "2025"
+    },
+    {
+      "iso2": "SE",
+      "name": "Sweden",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1998",
+      "to": "2022"
+    },
+    {
+      "iso2": "CH",
+      "name": "Switzerland",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "2000",
       "to": "2025"
     }
   ]

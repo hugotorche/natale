@@ -15,7 +15,7 @@
   </header>
   <main class="screen">
     <p class="lead">How the names given at birth shift, one country at a time.</p>
-    <p class="sample" id="sample">A sample of official registers. The chart uses the years they publish, and leaves a missing year blank.</p>
+    <p class="sample" id="sample">A quarter is kept only when the register publishes all three months. A year is not split into quarters.</p>
     <label class="label" for="filter">Find a country</label>
     <input id="filter" type="search" autocomplete="off" enterkeyhint="search" placeholder="France">
     <div class="countries" id="countries"></div>
@@ -28,16 +28,19 @@
           <span class="pill grain" id="grain"></span>
         </div>
         <p class="grain-note" id="grain-note"></p>
+        <p class="grain-note" id="vintage"></p>
       </div>
       <div class="chart-card">
         <p class="kicker" id="chart-kicker">Share of published births</p>
+        <div class="sexes" id="sexes"></div>
+        <p class="story" id="story"></p>
         <svg id="chart" role="img" aria-labelledby="chart-kicker"></svg>
       </div>
       <div class="legend" id="legend"></div>
       <section class="readout" id="readout" aria-live="off"></section>
       <button type="button" class="btn" id="copy">Copy link</button>
       <details class="numbers">
-        <summary>Show every year</summary>
+        <summary>Show every period</summary>
         <div class="table-wrap" id="table"></div>
       </details>
       <section class="sources">

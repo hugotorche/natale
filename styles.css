@@ -190,6 +190,32 @@ h2 {
 
 .grain-note { margin-top: 10px; }
 
+.sexes {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.sexes button {
+  flex: 1;
+  min-height: 48px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sexes button[aria-pressed="true"] {
+  background: var(--pine);
+  color: var(--paper);
+}
+
+.story {
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
 .btn {
   width: 100%;
   min-height: 58px;

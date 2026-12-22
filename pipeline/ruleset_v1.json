@@ -119,6 +119,57 @@
         {"name": "JADEN", "note": "Modern phonetic coinage"},
         {"name": "KAYDEN", "note": "Modern phonetic coinage"}
       ]
+    },
+    "AT": {
+      "foreign": [
+        {"name": "MOHAMMED", "note": "Arabic form"},
+        {"name": "MOHAMED", "note": "Arabic form"},
+        {"name": "MUHAMMAD", "note": "Arabic form"},
+        {"name": "IBRAHIM", "note": "Arabic form"}
+      ],
+      "regional": [],
+      "invented": [
+        {"name": "AYDEN", "note": "Modern phonetic coinage"},
+        {"name": "AIDEN", "note": "Modern phonetic coinage"},
+        {"name": "JAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JADEN", "note": "Modern phonetic coinage"},
+        {"name": "KAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "NEVAEH", "note": "Heaven spelled backwards"}
+      ]
+    },
+    "SE": {
+      "foreign": [
+        {"name": "MOHAMMED", "note": "Arabic form"},
+        {"name": "MOHAMED", "note": "Arabic form"},
+        {"name": "MUHAMMAD", "note": "Arabic form"},
+        {"name": "IBRAHIM", "note": "Arabic form"}
+      ],
+      "regional": [],
+      "invented": [
+        {"name": "AYDEN", "note": "Modern phonetic coinage"},
+        {"name": "AIDEN", "note": "Modern phonetic coinage"},
+        {"name": "JAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JADEN", "note": "Modern phonetic coinage"},
+        {"name": "KAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "NEVAEH", "note": "Heaven spelled backwards"}
+      ]
+    },
+    "CH": {
+      "foreign": [
+        {"name": "MOHAMMED", "note": "Arabic form"},
+        {"name": "MOHAMED", "note": "Arabic form"},
+        {"name": "MUHAMMAD", "note": "Arabic form"},
+        {"name": "IBRAHIM", "note": "Arabic form"}
+      ],
+      "regional": [],
+      "invented": [
+        {"name": "AYDEN", "note": "Modern phonetic coinage"},
+        {"name": "AIDEN", "note": "Modern phonetic coinage"},
+        {"name": "JAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JADEN", "note": "Modern phonetic coinage"},
+        {"name": "KAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "NEVAEH", "note": "Heaven spelled backwards"}
+      ]
     }
   }
 }
