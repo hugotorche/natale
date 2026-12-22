@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### The guard
+
+- **Date:** 2026-12-22
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** A register download must be https, and an HTML page is refused instead of saved. Source links open with `noopener`. The year table says Foreign, and it leaves out Unclassified when that share is zero. The INSEE source label, the Swiss note on Hans and Peter, and the Slovenian note on Noah are in English and match the reading.
+- **Limits:** the categories and the shares are unchanged. England and Wales still has its own traditional test, the historical top 100, so that loop is not the shared one.
+
 ### The reading
 
 - **Date:** 2026-12-22

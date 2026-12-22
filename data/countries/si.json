@@ -5,7 +5,7 @@
   "confidence": "A",
   "confidence_note": "Official live-birth names, Statistical Office of the Republic of Slovenia. The categories are ruleset v1, not a SURS classification.",
   "grain_note": "Annual register, 1992 to 2025. SURS publishes a year. No quarter was added.",
-  "vintage_note": "Traditional means at least 40 children in 1992, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Luka had 310 children in 1992 and Ana had 250, so both are traditional. Nik had 36 and Zala had 37, under the bar, so both are modern once they clear it. Liam is absent in 1992 and is modern. Noah stays under the bar.",
+  "vintage_note": "Traditional means at least 40 children in 1992, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Luka had 310 children in 1992 and Ana had 250, so both are traditional. Nik had 36 and Zala had 37, under the bar, so both are modern once they clear it. Liam is absent in 1992 and is modern. Noah stays under the bar and is Hebrew, so he is foreign.",
   "denominator": "Published counts of the legal first name, both sexes. A cell printed as - is under 5 or absent, and is left out. It is not treated as zero.",
   "sources": [
     {

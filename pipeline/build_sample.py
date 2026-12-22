@@ -278,6 +278,38 @@ def classify(
     return cat_of
 
 
+def fill_gaps(window: dict, cat_of: dict[str, str], country: str, origin_of: dict[str, str]) -> None:
+    """Classify a spelling that reached the chart without a category.
+
+    The history passed to the reader is empty, so a local spelling is modern.
+    A residual bucket stays unclassified.
+    """
+    for year_rows in window.values():
+        for name in year_rows:
+            folded = fold(name)
+            if folded in cat_of:
+                continue
+            if residual(folded):
+                cat_of[folded] = "unclassified"
+                continue
+            cat_of[folded] = settle(folded, {}, 0, country, origin_of)
+
+
+def read_https(url: str, timeout: int, headers: dict[str, str], data: bytes | None = None) -> bytes:
+    if not url.startswith("https://"):
+        raise SystemExit(f"refusing a download that is not https: {url}")
+    import urllib.request
+
+    request = urllib.request.Request(url, data=data, headers=headers)
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        body = response.read()
+    head = body[3:] if body.startswith(b"\xef\xbb\xbf") else body
+    head = head.lstrip()[:64].lower()
+    if not body or head.startswith((b"<", b"<!doctype")):
+        raise SystemExit(f"download is empty or an HTML page, not the register: {url}")
+    return body
+
+
 def assert_sex(all_rows: list[dict], girl_rows: list[dict], boy_rows: list[dict], label: str) -> None:
     periods = [row["period"] for row in all_rows]
     if periods != [row["period"] for row in girl_rows] or periods != [row["period"] for row in boy_rows]:
@@ -366,13 +398,10 @@ def assert_span(rows: list[dict], start: int, end: int, label: str) -> None:
 def download(url: str, dest: Path) -> None:
     if dest.exists() and dest.stat().st_size > 0:
         return
-    import urllib.request
-
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers={"User-Agent": "natale-sample/0.1"})
     print(f"downloading {dest.name}")
-    with urllib.request.urlopen(req, timeout=120) as response, dest.open("wb") as handle:
-        handle.write(response.read())
+    body = read_https(url, 120, {"User-Agent": "natale-sample/0.1"})
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(body)
 
 
 def build_france(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
@@ -432,25 +461,8 @@ def build_france(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
     bar = common_bar(baseline_births)
     if bar != 100:
         raise SystemExit(f"FR commonness bar should stay 100, got {bar}")
-    cat_of = {}
-    for folded, years in folded_year.items():
-        if folded in lookup:
-            cat_of[folded] = lookup[folded]
-            continue
-        if baseline[folded] >= bar:
-            cat_of[folded] = "traditional"
-            continue
-        if any(year > 1950 and count >= bar for year, count in years.items()):
-            cat_of[folded] = "modern"
-            continue
-        cat_of[folded] = settle(folded, years, 1950, "FR", origin_of)
-
-    for year_rows in window.values():
-        for name in year_rows:
-            folded = fold(name)
-            if folded in cat_of:
-                continue
-            cat_of[folded] = "unclassified" if residual(folded) else settle(folded, {}, 1950, "FR", origin_of)
+    cat_of = classify(folded_year, lookup, 1950, bar, "FR", origin_of)
+    fill_gaps(window, cat_of, "FR", origin_of)
 
     rows = series_from(window, cat_of, origin_of)
     girl_rows = series_from(girls, cat_of, origin_of)
@@ -490,7 +502,7 @@ def build_france(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
         "denominator": "Published national counts for that year, both sexes. INSEE rounds each cell to the nearest 5.",
         "sources": [
             {
-                "label": "INSEE, Fichier des prénoms, national file, 1900–2025 edition",
+                "label": "INSEE, national first-name file, 1900–2025 edition",
                 "url": "https://www.insee.fr/fr/statistiques/8595130?sommaire=8595113",
             },
             {"label": "Ruleset v1", "url": GITHUB_RULES},
@@ -597,14 +609,7 @@ def build_england(lookup: dict[str, str], historical: set[str], origin_of: dict[
             cat_of[folded] = "modern"
             continue
         cat_of[folded] = settle(folded, years, 1996, "EW", origin_of, historical=True)
-    for year_rows in window.values():
-        for name in year_rows:
-            folded = fold(name)
-            if folded in cat_of:
-                continue
-            cat_of[folded] = (
-                "unclassified" if residual(folded) else settle(folded, {}, 1996, "EW", origin_of, historical=True)
-            )
+    fill_gaps(window, cat_of, "EW", origin_of)
 
     rows = series_from(window, cat_of, origin_of)
     girl_rows = series_from(girls, cat_of, origin_of)
@@ -682,15 +687,7 @@ def finish_register(
     high: int,
     origin_of: dict[str, str],
 ) -> tuple[list[dict], list[dict], list[dict]]:
-    for year_rows in window.values():
-        for name in year_rows:
-            folded = fold(name)
-            if folded in cat_of:
-                continue
-            if residual(folded):
-                cat_of[folded] = "unclassified"
-                continue
-            cat_of[folded] = settle(folded, {}, end, label, origin_of)
+    fill_gaps(window, cat_of, label, origin_of)
     rows = series_from(window, cat_of, origin_of)
     girl_rows = series_from(girls, cat_of, origin_of)
     boy_rows = series_from(boys, cat_of, origin_of)
@@ -740,31 +737,25 @@ CH_BOYS_URL = (
 def download_labeled(url: str, dest: Path) -> None:
     if dest.exists() and dest.stat().st_size > 100_000:
         return
-    import urllib.request
-
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(
+    print(f"downloading {dest.name}")
+    body = read_https(
         url,
-        headers={
+        180,
+        {
             "User-Agent": "natale-sample/0.2",
             "Accept": "application/vnd.sdmx.data+csv;labels=both",
         },
     )
-    print(f"downloading {dest.name}")
-    with urllib.request.urlopen(req, timeout=180) as response, dest.open("wb") as handle:
-        handle.write(response.read())
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(body)
 
 
 def ensure_sweden() -> None:
     parts = sorted(SE_DIR.glob("part*.csv"))
     if parts and sum(path.stat().st_size for path in parts) > 1_000_000:
         return
-    import urllib.request
-
     print("downloading Sweden metadata")
-    req = urllib.request.Request(SE_URL, headers={"User-Agent": "natale-sample/0.2"})
-    with urllib.request.urlopen(req, timeout=60) as response:
-        meta = json.loads(response.read().decode("utf-8"))
+    meta = json.loads(read_https(SE_URL, 60, {"User-Agent": "natale-sample/0.2"}).decode("utf-8"))
     names = next(item["values"] for item in meta["variables"] if item["code"] == "Tilltalsnamn")
     SE_DIR.mkdir(parents=True, exist_ok=True)
     for index in range(0, len(names), 2000):
@@ -779,14 +770,13 @@ def ensure_sweden() -> None:
             ],
             "response": {"format": "csv"},
         }
-        post = urllib.request.Request(
-            SE_URL,
-            data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json", "User-Agent": "natale-sample/0.2"},
-        )
         print(f"downloading {dest.name}")
-        with urllib.request.urlopen(post, timeout=180) as response:
-            dest.write_bytes(response.read())
+        dest.write_bytes(read_https(
+            SE_URL,
+            180,
+            {"Content-Type": "application/json", "User-Agent": "natale-sample/0.2"},
+            json.dumps(body).encode(),
+        ))
 
 
 def build_austria(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
@@ -1026,7 +1016,7 @@ def build_switzerland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict
             "confidence": "A",
             "confidence_note": "Official newborn statistics, Federal Statistical Office. The categories are ruleset v1, not an FSO classification.",
             "grain_note": "Annual register. The cube’s frequency is the year. Language regions and cantons are in the same file and were not added. No quarter was added.",
-            "vintage_note": bar_sentence(bar, 2000) + " Maria had 74 children in 2000 and Liam had 46, so both are traditional. Hans and Peter stayed under the bar and are German spellings, so both are traditional.",
+            "vintage_note": bar_sentence(bar, 2000) + " Maria had 74 children in 2000 and Liam had 46, so both are traditional. Hans and Peter stayed under the bar and are spellings of the country, so both are traditional.",
             "denominator": "Published positive counts for Switzerland, both sexes. A count of zero is not added. Cantons are not added on top of the national row.",
             "sources": [
                 {
@@ -1544,7 +1534,6 @@ LV_URL = "https://stat.gov.lv/system/files/other_format/2026-09/dzimuso_vardi_ve
 
 def ensure_slovenia() -> None:
     SI_DIR.mkdir(parents=True, exist_ok=True)
-    import urllib.request
 
     tables = (("boys", SI_BOYS), ("girls", SI_GIRLS))
     for label, table in tables:
@@ -1553,9 +1542,7 @@ def ensure_slovenia() -> None:
         base = f"https://pxweb.stat.si/SiStatData/api/v1/en/Data/{table}.px"
         if not meta_path.exists() or meta_path.stat().st_size < 1_000:
             print(f"downloading Slovenia {label} metadata")
-            req = urllib.request.Request(base, headers={"User-Agent": "natale-sample/0.5"})
-            with urllib.request.urlopen(req, timeout=120) as response:
-                meta_path.write_bytes(response.read())
+            meta_path.write_bytes(read_https(base, 120, {"User-Agent": "natale-sample/0.5"}))
         if data_path.exists() and data_path.stat().st_size > 100_000:
             continue
         body = {
@@ -1566,14 +1553,13 @@ def ensure_slovenia() -> None:
             ],
             "response": {"format": "json"},
         }
-        post = urllib.request.Request(
-            base,
-            data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json", "User-Agent": "natale-sample/0.5"},
-        )
         print(f"downloading Slovenia {label}")
-        with urllib.request.urlopen(post, timeout=180) as response:
-            data_path.write_bytes(response.read())
+        data_path.write_bytes(read_https(
+            base,
+            180,
+            {"Content-Type": "application/json", "User-Agent": "natale-sample/0.5"},
+            json.dumps(body).encode(),
+        ))
 
 
 def read_slovenia(label: str) -> dict[int, dict[str, int]]:
@@ -1656,7 +1642,7 @@ def build_slovenia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
                 bar_sentence(bar, 1992)
                 + " Luka had 310 children in 1992 and Ana had 250, so both are traditional. "
                 "Nik had 36 and Zala had 37, under the bar, so both are modern once they clear it. "
-                "Liam is absent in 1992 and is modern. Noah stays under the bar."
+                "Liam is absent in 1992 and is modern. Noah stays under the bar and is Hebrew, so he is foreign."
             ),
             "denominator": "Published counts of the legal first name, both sexes. A cell printed as - is under 5 or absent, and is left out. It is not treated as zero.",
             "sources": [
@@ -1689,13 +1675,9 @@ def build_slovenia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
 def ensure_latvia() -> None:
     if LV_CSV.exists() and LV_CSV.stat().st_size > 100_000:
         return
-    import urllib.request
-
     LV_CSV.parent.mkdir(parents=True, exist_ok=True)
     print("downloading Latvia")
-    req = urllib.request.Request(LV_URL, headers={"User-Agent": "natale-sample/0.5"})
-    with urllib.request.urlopen(req, timeout=180) as response:
-        LV_CSV.write_bytes(response.read())
+    LV_CSV.write_bytes(read_https(LV_URL, 180, {"User-Agent": "natale-sample/0.5"}))
 
 
 def build_latvia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:

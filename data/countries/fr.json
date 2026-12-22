@@ -8,7 +8,7 @@
   "denominator": "Published national counts for that year, both sexes. INSEE rounds each cell to the nearest 5.",
   "sources": [
     {
-      "label": "INSEE, Fichier des prénoms, national file, 1900–2025 edition",
+      "label": "INSEE, national first-name file, 1900–2025 edition",
       "url": "https://www.insee.fr/fr/statistiques/8595130?sommaire=8595113"
     },
     {

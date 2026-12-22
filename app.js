@@ -2,7 +2,7 @@ const LABELS = {
   traditional: "Traditional local",
   modern: "Modern local",
   regional: "Regional",
-  foreign: "Global / foreign",
+  foreign: "Foreign",
   invented: "Invented",
   unclassified: "Unclassified",
 };
@@ -108,6 +108,15 @@ function whoFor(sex) {
   if (sex === "girls") return "girls";
   if (sex === "boys") return "boys";
   return "births";
+}
+
+function safeSourceUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.href : "";
+  } catch {
+    return "";
+  }
 }
 
 function formatInt(value) {
@@ -700,11 +709,13 @@ function renderLegend() {
 
 function renderTable() {
   const table = document.createElement("table");
+  const series = activeSeries();
+  const keys = ORDER.filter((key) => key !== "unclassified" || series.some((row) => Number(row[key]) > 0));
   const head = document.createElement("tr");
   const yearTh = document.createElement("th");
   yearTh.textContent = "Period";
   head.append(yearTh);
-  for (const key of ORDER) {
+  for (const key of keys) {
     const th = document.createElement("th");
     th.textContent = LABELS[key];
     head.append(th);
@@ -712,17 +723,14 @@ function renderTable() {
   const thead = document.createElement("thead");
   thead.append(head);
   const body = document.createElement("tbody");
-  for (const row of activeSeries()) {
+  for (const row of series) {
     const tr = document.createElement("tr");
     const year = document.createElement("td");
     year.textContent = formatPeriod(row.period);
     tr.append(year);
-    for (const key of ORDER) {
+    for (const key of keys) {
       const td = document.createElement("td");
-      const births = key === "foreign"
-        ? (row.origins || []).reduce((total, item) => total + Number(item.births || 0), 0)
-        : 0;
-      td.textContent = births > 0 && Number(row[key]) < 0.1 ? "<0.1%" : formatPct(row[key]);
+      td.textContent = formatLineShare(row[key]);
       tr.append(td);
     }
     body.append(tr);
@@ -762,10 +770,13 @@ function renderSources(country) {
   for (const source of country.sources) {
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = source.url;
     link.textContent = source.label;
-    link.rel = "noreferrer";
-    link.target = "_blank";
+    const href = safeSourceUrl(source.url);
+    if (href) {
+      link.href = href;
+      link.rel = "noopener noreferrer";
+      link.target = "_blank";
+    }
     item.append(link);
     list.append(item);
   }

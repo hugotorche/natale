@@ -5,7 +5,7 @@
   "confidence": "A",
   "confidence_note": "Official newborn statistics, Federal Statistical Office. The categories are ruleset v1, not an FSO classification.",
   "grain_note": "Annual register. The cube’s frequency is the year. Language regions and cantons are in the same file and were not added. No quarter was added.",
-  "vintage_note": "Traditional means at least 40 children in 2000, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Maria had 74 children in 2000 and Liam had 46, so both are traditional. Hans and Peter stayed under the bar and are German spellings, so both are traditional.",
+  "vintage_note": "Traditional means at least 40 children in 2000, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Maria had 74 children in 2000 and Liam had 46, so both are traditional. Hans and Peter stayed under the bar and are spellings of the country, so both are traditional.",
   "denominator": "Published positive counts for Switzerland, both sexes. A count of zero is not added. Cantons are not added on top of the national row.",
   "sources": [
     {

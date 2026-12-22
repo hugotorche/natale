@@ -18,6 +18,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-22: a download that comes back as HTML is refused, and the remaining French source label is in English. See `FEATURES.md`.
 - 2026-12-22: the tail is read, Norway is on the chart with its limit, and the question sits beside the wordmark. See `FEATURES.md`.
 - 2026-12-22: the map fills a square, the chart fills the width, and the ranking is numbered. See `FEATURES.md`.
 - 2026-12-22: Slovenia and Latvia, the chart view fitted to a desktop window, and the country chosen from the map. See `FEATURES.md`.
