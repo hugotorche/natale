@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-22
 - **Status:** shipped
-- **Commit:** recorded after this commit
+- **Commit:** `cc0f1cd`
 - **Shipped:** Austria (2010–2025), Sweden (1998–2022), and Switzerland (2000–2025) beside France and England and Wales. All five are annual official registers, confidence A. The page says the grain is the year. Girls and boys use the same categories, and the shared link stays the country. Each country states its own traditional test. An empty regional list stays at zero and is described as an empty list.
 - **Limits:** not fifty countries. No quarter was published, because none of these files has months. Quarters are drawn only when all three months exist. Belgium’s workbook, the SSA file, and the New Zealand file did not download. Norway’s table is not every birth, so it is not on the page. Categories remain ruleset v1.
 
