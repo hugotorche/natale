@@ -250,7 +250,11 @@ async function loadJson(path) {
 function renderRank() {
   const host = $("sorts");
   host.replaceChildren();
-  for (const [value, label] of [["local", "Local"], ["shift", "Shift"], ["traditional", "Traditional"]]) {
+  const order = document.createElement("span");
+  order.className = "order-by";
+  order.textContent = "Order by";
+  host.append(order);
+  for (const [value, label] of [["local", "Local"], ["shift", "Shift"], ["traditional", "Traditional"], ["foreign", "Foreign"]]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
@@ -264,6 +268,7 @@ function renderRank() {
   const rows = state.index.countries.slice();
   if (state.rank === "shift") rows.sort((a, b) => a.shift - b.shift || a.name.localeCompare(b.name));
   else if (state.rank === "traditional") rows.sort((a, b) => b.traditional - a.traditional || a.name.localeCompare(b.name));
+  else if (state.rank === "foreign") rows.sort((a, b) => b.foreign - a.foreign || a.name.localeCompare(b.name));
   else rows.sort((a, b) => b.continuity - a.continuity || a.name.localeCompare(b.name));
   const table = document.createElement("table");
   table.className = "rank-table";

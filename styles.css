@@ -153,6 +153,7 @@ body {
 }
 
 .sorts button, .swatch-btn, .country { min-height: 36px; padding: 0 12px; }
+.sorts .order-by { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .sexes button, .btn { min-height: 44px; padding: 0 16px; }
 
 .sorts button[aria-pressed="true"], .sexes button[aria-pressed="true"] {

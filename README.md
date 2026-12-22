@@ -27,7 +27,7 @@ These registers publish a year. A quarter is not added. A missing period stays b
 
 The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. Common means the share of 100 children in France in 1950, scaled to that register, and never fewer than 40 children. A name under that bar is still read. A language of the country stays local. Another language is foreign, and that language is its origin. An unknown spelling takes the country’s own languages. Unclassified is off this cut. An empty regional list leaves that band at zero. Each foreign origin is its own line when it reaches 0.2. An origin is not a religion and not a race.
 
-Continuity is the share in traditional, modern local, and regional. The ranking places that share next to the foreign share. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict. The tooltip and the year card list the largest share first.
+Continuity is the share in traditional, modern local, and regional. The ranking says Order by, and it sorts by that local share, the shift, traditional, or foreign. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict. The tooltip and the year card list the largest share first.
 
 The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the question stays on the wordmark’s line. The Europe card is wider than before, the ranking beside it is numbered, and the chart fills the width under them.
 

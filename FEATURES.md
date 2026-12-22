@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Order by Foreign
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** The ranking says Order by, and the buttons are Local, Shift, Traditional, and Foreign. Foreign puts the largest foreign share first.
+- **Limits:** the default order stays Local. The registers and the shares are unchanged.
+
 ### Country column
 
 - **Date:** 2026-12-23

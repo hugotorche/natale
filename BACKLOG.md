@@ -18,6 +18,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-23: the ranking says Order by, and Foreign is one of the sort buttons. See `FEATURES.md`.
 - 2026-12-23: the ranking column is named Country. See `FEATURES.md`.
 - 2026-12-23: Germany and Denmark are on the chart. Germany is the GfdS first-name top 10, marked `top 10`, confidence B. Denmark is the official top list, marked `top 50`, confidence A. See `FEATURES.md`.
 - 2026-12-22: a download that comes back as HTML is refused, and the remaining French source label is in English. See `FEATURES.md`.
