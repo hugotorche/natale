@@ -760,6 +760,57 @@
           "note": "Heaven spelled backwards"
         }
       ]
+    },
+    "SC": {
+      "foreign": [
+        {"name": "MUHAMMAD", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MOHAMMED", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MOHAMMAD", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MOHAMED", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "IBRAHIM", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "YUSUF", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MUSA", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "ALI", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "OMAR", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "HASSAN", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "HUSSAIN", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "AYAAN", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "LUCA", "origin": "Italian", "note": "Italian form"},
+        {"name": "MATTEO", "origin": "Italian", "note": "Italian form"},
+        {"name": "ENZO", "origin": "Italian", "note": "Italian form"},
+        {"name": "GIOVANNI", "origin": "Italian", "note": "Italian form"},
+        {"name": "SOFIA", "origin": "International", "note": "International spelling, beside Sophia"}
+      ],
+      "regional": [],
+      "invented": [
+        {"name": "AYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JADEN", "note": "Modern phonetic coinage"},
+        {"name": "KAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "NEVAEH", "note": "Heaven spelled backwards"}
+      ]
+    },
+    "NI": {
+      "foreign": [
+        {"name": "MUHAMMAD", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MOHAMMED", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MOHAMMAD", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MOHAMED", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "IBRAHIM", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "YUSUF", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "AYAAN", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "LUCA", "origin": "Italian", "note": "Italian form"},
+        {"name": "MATTEO", "origin": "Italian", "note": "Italian form"},
+        {"name": "ENZO", "origin": "Italian", "note": "Italian form"}
+      ],
+      "regional": [],
+      "invented": [
+        {"name": "AYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JADEN", "note": "Modern phonetic coinage"},
+        {"name": "KAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "NEVAEH", "note": "Heaven spelled backwards"}
+      ]
     }
   }
 }

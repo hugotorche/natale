@@ -25,6 +25,18 @@ const COLORS = {
   unclassified: "#7d756c",
 };
 
+const ORIGIN_COLORS = {
+  Arabic: "#e0a15a",
+  Italian: "#7eb0d4",
+  Hebrew: "#c9a6e0",
+  English: "#8fbfa8",
+  Irish: "#5eae8a",
+  International: "#e4d39a",
+  Latin: "#b7c4d4",
+  Portuguese: "#e09a78",
+  "Greek or Arabic": "#d2b48c",
+};
+
 const BADGE = {
   A: "A · Official registry",
   B: "B · Regional or press",
@@ -42,17 +54,23 @@ const state = {
   yearIndex: null,
   sex: "all",
   rank: "local",
+  view: "chart",
 };
 
 const $ = (id) => document.getElementById(id);
 
+function routeHash(iso, view) {
+  return "#/" + iso + (view === "sources" ? "/sources" : "");
+}
+
 function escapeHash(iso) {
-  return "#/" + iso;
+  return routeHash(iso, state.view);
 }
 
 function readHash() {
-  const match = location.hash.match(/^#\/([A-Za-z0-9-]{2,12})$/);
-  return match ? match[1].toUpperCase() : null;
+  const match = location.hash.match(/^#\/([A-Za-z0-9-]{2,12})(?:\/(sources))?$/i);
+  if (!match) return null;
+  return { iso: match[1].toUpperCase(), view: match[2] ? "sources" : "chart" };
 }
 
 function readQuery() {
@@ -94,7 +112,7 @@ function whoFor(sex) {
 
 function countryUrl(iso) {
   const url = new URL(location.href);
-  url.hash = escapeHash(iso);
+  url.hash = routeHash(iso, state.view);
   url.search = "";
   return url.toString();
 }
@@ -116,6 +134,12 @@ function formatLeader(item) {
   return formatShare(item.births, item.share);
 }
 
+function formatLineShare(value) {
+  const number = Number(value);
+  if (number > 0 && number < 0.1) return "<0.1%";
+  return formatPct(number);
+}
+
 function formatShift(value) {
   const number = Number(value);
   const sign = number > 0 ? "+" : "";
@@ -125,6 +149,62 @@ function formatShift(value) {
 function localShare(row) {
   const sum = LOCAL.reduce((total, key) => total + Number(row[key] || 0), 0);
   return Math.round(sum * 10) / 10;
+}
+
+function chartLines(series) {
+  const lines = [];
+  function add(id, label, color, values, kind) {
+    lines.push({ id, label, color, values, kind });
+  }
+  for (const key of ["traditional", "modern", "regional", "invented"]) {
+    const values = series.map((row) => Number(row[key] || 0));
+    if (values.some((value) => value > 0)) add(key, LABELS[key], COLORS[key], values, "band");
+  }
+  const names = [];
+  const seen = new Set();
+  for (const row of series) {
+    for (const item of row.origins || []) {
+      if (!seen.has(item.origin)) {
+        seen.add(item.origin);
+        names.push(item.origin);
+      }
+    }
+  }
+  const originValues = {};
+  for (const name of names) {
+    originValues[name] = series.map((row) => {
+      const item = (row.origins || []).find((origin) => origin.origin === name);
+      return item ? Number(item.share) : 0;
+    });
+  }
+  const shown = names.filter((name) => Math.max(...originValues[name]) >= 0.2);
+  const hidden = names.filter((name) => !shown.includes(name));
+  shown.sort((a, b) => originValues[b][originValues[b].length - 1] - originValues[a][originValues[a].length - 1]);
+  shown.forEach((name) => {
+    add("origin:" + name, name, ORIGIN_COLORS[name] || "#8eb7d6", originValues[name], "origin");
+  });
+  if (hidden.length) {
+    const values = series.map((_, index) => {
+      const sum = hidden.reduce((total, name) => total + originValues[name][index], 0);
+      return Math.round(sum * 10) / 10;
+    });
+    if (values.some((value) => value >= 0.1)) {
+      add("origin:other", "Other foreign", "#9aa7b2", values, "origin");
+    }
+  }
+  add("unclassified", LABELS.unclassified, COLORS.unclassified, series.map((row) => Number(row.unclassified || 0)), "tail");
+  return lines;
+}
+
+function lineLeaders(row, line) {
+  if (line.kind === "band" || line.id === "unclassified") {
+    const key = line.id === "unclassified" ? "unclassified" : line.id;
+    return (row.leaders && row.leaders[key]) || [];
+  }
+  if (!line.id.startsWith("origin:") || line.id === "origin:other") return [];
+  const name = line.id.slice("origin:".length);
+  const item = (row.origins || []).find((origin) => origin.origin === name);
+  return (item && item.leaders) || [];
 }
 
 function registerForShape(shapeId) {
@@ -163,7 +243,6 @@ function renderSelector() {
     host.append(link);
   }
   $("empty").hidden = shown !== 0;
-  $("sample").textContent = state.index.grain_rule || "";
 }
 
 function renderRank() {
@@ -222,9 +301,6 @@ function renderRank() {
   }
   table.append(thead, body);
   $("rank").replaceChildren(table);
-  $("rank-note").textContent =
-    (state.index.continuity_rule || "") +
-    " A low local stock is often the unclassified tail, not the foreign list. Read those two columns beside the score.";
 }
 
 function renderMap() {
@@ -262,13 +338,7 @@ function setBadge(country) {
   badge.textContent = BADGE[country.confidence] || country.confidence;
   badge.className = "pill " + country.confidence.toLowerCase();
   const grain = country.granularity === "quarter" ? "Quarter" : "Year";
-  $("grain").textContent = grain;
-  let note = country.grain_note || "";
-  if (country.gaps && country.gaps.length) {
-    note += " Missing, and not estimated: " + country.gaps.join(", ") + ".";
-  }
-  $("grain-note").textContent = note;
-  $("vintage").textContent = country.vintage_note || "";
+  $("grain").textContent = country.series[0].period + "–" + country.series[country.series.length - 1].period + " · " + grain;
 }
 
 function chartSegments(series) {
@@ -285,8 +355,17 @@ function chartSegments(series) {
   return segments;
 }
 
-function yearTicks(count) {
-  return [0, Math.floor((count - 1) / 2), count - 1];
+function yearTicks(series) {
+  const years = series.map((row) => Number(row.period));
+  const span = years[years.length - 1] - years[0];
+  const step = span > 80 ? 20 : span > 40 ? 10 : span > 16 ? 5 : 1;
+  const last = years[years.length - 1];
+  const ticks = [];
+  for (let i = 0; i < series.length; i += 1) {
+    const tooClose = i !== series.length - 1 && last - years[i] < step * 0.75;
+    if (i === 0 || i === series.length - 1 || (years[i] % step === 0 && !tooClose)) ticks.push(i);
+  }
+  return ticks;
 }
 
 function quarterTicks(series) {
@@ -305,15 +384,16 @@ function quarterTicks(series) {
 
 function drawChart() {
   const series = activeSeries();
+  const lines = chartLines(series);
   const svg = $("chart");
-  const width = 720;
-  const height = 360;
-  const pad = { l: 44, r: 16, t: 16, b: 36 };
+  const width = 760;
+  const height = 420;
+  const pad = { l: 46, r: 18, t: 14, b: 32 };
   const innerW = width - pad.l - pad.r;
   const innerH = height - pad.t - pad.b;
   const n = series.length;
   const xAt = (i) => pad.l + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW);
-  const yAt = (share) => pad.t + (1 - share / 100) * innerH;
+  const yAt = (share) => pad.t + (1 - Math.max(0, Math.min(100, share)) / 100) * innerH;
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", "0 0 " + width + " " + height);
   svg.replaceChildren();
@@ -324,13 +404,20 @@ function drawChart() {
     return node;
   }
 
+  function points(values, a, b) {
+    const out = [];
+    for (let i = a; i < b; i += 1) out.push([xAt(i), yAt(values[i])]);
+    return out;
+  }
+
   svg.append(el("rect", { x: "0", y: "0", width: String(width), height: String(height), fill: "transparent" }));
 
-  for (const mark of [0, 25, 50, 75, 100]) {
+  for (const mark of [0, 20, 40, 60, 80, 100]) {
     const y = yAt(mark);
     svg.append(el("line", {
       x1: pad.l, x2: width - pad.r, y1: y, y2: y,
-      stroke: "#d4af5a", "stroke-opacity": mark === 0 ? "0.7" : "0.18", "stroke-width": "1",
+      stroke: "#d4af5a", "stroke-opacity": mark === 0 ? "0.55" : "0.22", "stroke-width": "1",
+      "stroke-dasharray": mark === 0 ? "none" : "2 5",
     }));
     const label = el("text", {
       x: pad.l - 8, y: y + 4, "text-anchor": "end",
@@ -341,51 +428,56 @@ function drawChart() {
   }
 
   const segments = chartSegments(series);
-  for (let ki = 0; ki < ORDER.length; ki += 1) {
-    const key = ORDER[ki];
-    const group = el("g", { "data-cat": key });
-    if (state.highlight && state.highlight !== key) group.setAttribute("opacity", "0.16");
+  const active = state.yearIndex == null ? n - 1 : Math.max(0, Math.min(n - 1, state.yearIndex));
+  for (const line of lines) {
+    const group = el("g", { "data-line": line.id });
+    group.setAttribute("data-values", line.values.map((value) => Number(value).toFixed(2)).join(","));
+    if (state.highlight && state.highlight !== line.id) group.setAttribute("opacity", "0.14");
+    const tail = line.kind === "tail";
     for (const [a, b] of segments) {
-      if (b - a === 1) {
-        const i = a;
-        let below = 0;
-        for (let k = 0; k < ki; k += 1) below += Number(series[i][ORDER[k]] || 0);
-        const value = Number(series[i][key] || 0);
-        const y = yAt(below + value);
-        group.append(el("rect", {
-          x: (xAt(i) - 4).toFixed(1),
-          y: y.toFixed(1),
-          width: "8",
-          height: Math.max(0, yAt(below) - y).toFixed(1),
-          fill: COLORS[key],
-        }));
+      if (b - a < 2) {
+        if (b - a === 1 && !tail) {
+          const y = yAt(line.values[a]);
+          group.append(el("circle", {
+            cx: xAt(a).toFixed(1), cy: y.toFixed(1), r: "3.5", fill: line.color,
+          }));
+        }
         continue;
       }
-      if (b - a < 2) continue;
-      const top = [];
-      const bottom = [];
-      for (let i = a; i < b; i += 1) {
-        let below = 0;
-        for (let k = 0; k < ki; k += 1) below += Number(series[i][ORDER[k]] || 0);
-        const value = Number(series[i][key] || 0);
-        top.push([xAt(i), yAt(below + value)]);
-        bottom.push([xAt(i), yAt(below)]);
-      }
-      const forward = top.map((point, index) => (index === 0 ? "M" : "L") + point[0].toFixed(1) + " " + point[1].toFixed(1)).join(" ");
-      const back = bottom.reverse().map((point) => "L" + point[0].toFixed(1) + " " + point[1].toFixed(1)).join(" ");
-      group.append(el("path", { d: forward + " " + back + " Z", fill: COLORS[key] }));
+      const top = points(line.values, a, b);
+      const linePath = top.map((point, index) => (index === 0 ? "M" : "L") + point[0].toFixed(1) + " " + point[1].toFixed(1)).join(" ");
+      group.append(el("path", {
+        d: linePath,
+        fill: "none",
+        stroke: line.color,
+        "stroke-width": tail ? "1.15" : line.kind === "origin" ? "1.7" : "2.7",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round",
+        "stroke-dasharray": tail ? "3 4" : "none",
+      }));
+    }
+    if (n > 0) {
+      group.append(el("circle", {
+        class: "year-dot",
+        cx: xAt(active).toFixed(1),
+        cy: yAt(line.values[active]).toFixed(1),
+        r: tail ? "3" : "4.5",
+        fill: line.color,
+        stroke: "#0c100e",
+        "stroke-width": "1.5",
+      }));
     }
     svg.append(group);
   }
 
   const quarterly = series.some((row) => row.period.indexOf("-Q") !== -1);
-  const ticks = quarterly ? quarterTicks(series) : yearTicks(n);
+  const ticks = quarterly ? quarterTicks(series) : yearTicks(series);
   const seen = new Set();
   for (const index of ticks) {
     if (seen.has(index)) continue;
     seen.add(index);
     const label = el("text", {
-      x: xAt(index), y: height - 10,
+      x: xAt(index), y: height - 8,
       "text-anchor": index === 0 ? "start" : index === n - 1 ? "end" : "middle",
       "font-size": "13", "font-family": "ui-monospace, monospace", fill: "#c8bfae",
     });
@@ -393,16 +485,44 @@ function drawChart() {
     svg.append(label);
   }
 
-  const active = state.yearIndex == null ? n - 1 : state.yearIndex;
   svg.append(el("line", {
     id: "cursor",
     x1: xAt(active), x2: xAt(active), y1: pad.t, y2: pad.t + innerH,
-    stroke: "#d4af5a", "stroke-width": "1.25",
+    stroke: "#ebe4d6",
+    "stroke-width": "1",
+    "stroke-dasharray": "3 4",
+    "stroke-opacity": "0.85",
   }));
 
   svg.dataset.padLeft = String(pad.l);
+  svg.dataset.padTop = String(pad.t);
   svg.dataset.innerW = String(innerW);
+  svg.dataset.innerH = String(innerH);
   svg.dataset.count = String(n);
+}
+
+function moveCursor(index) {
+  const svg = $("chart");
+  const count = Number(svg.dataset.count);
+  if (!count) return;
+  const padLeft = Number(svg.dataset.padLeft);
+  const padTop = Number(svg.dataset.padTop);
+  const innerW = Number(svg.dataset.innerW);
+  const innerH = Number(svg.dataset.innerH);
+  const x = padLeft + (count === 1 ? innerW / 2 : (index / (count - 1)) * innerW);
+  const cursor = svg.querySelector("#cursor");
+  if (cursor) {
+    cursor.setAttribute("x1", x);
+    cursor.setAttribute("x2", x);
+  }
+  for (const group of svg.querySelectorAll("[data-values]")) {
+    const share = Math.max(0, Math.min(100, Number(group.dataset.values.split(",")[index] || 0)));
+    const y = padTop + (1 - share / 100) * innerH;
+    const dot = group.querySelector(".year-dot");
+    if (!dot) continue;
+    dot.setAttribute("cx", x.toFixed(1));
+    dot.setAttribute("cy", y.toFixed(1));
+  }
 }
 
 function yearFromEvent(event) {
@@ -420,61 +540,77 @@ function yearFromEvent(event) {
 }
 
 function renderReadout(index) {
-  const row = activeSeries()[index];
+  const series = activeSeries();
+  const row = series[index];
   state.yearIndex = index;
-  const cursor = $("chart").querySelector("#cursor");
-  if (cursor && $("chart").dataset.count) {
-    const count = Number($("chart").dataset.count);
-    const padLeft = Number($("chart").dataset.padLeft);
-    const innerW = Number($("chart").dataset.innerW);
-    const x = padLeft + (count === 1 ? innerW / 2 : (index / (count - 1)) * innerW);
-    cursor.setAttribute("x1", x);
-    cursor.setAttribute("x2", x);
-  }
+  moveCursor(index);
   const host = $("readout");
   host.replaceChildren();
   const title = document.createElement("h2");
   title.textContent = formatPeriod(row.period);
   host.append(title);
-  for (const key of ORDER) {
-    const line = document.createElement("div");
-    line.className = "row";
-    if (state.highlight && state.highlight !== key) line.style.opacity = "0.35";
+  for (const line of chartLines(series)) {
+    const item = document.createElement("div");
+    item.className = "row";
+    if (state.highlight && state.highlight !== line.id) item.style.opacity = "0.35";
     const swatch = document.createElement("i");
-    swatch.className = "swatch " + key;
+    swatch.className = "swatch";
+    swatch.style.background = line.color;
     const name = document.createElement("span");
     name.className = "name";
-    name.textContent = LABELS[key];
+    name.textContent = line.label;
     const pct = document.createElement("span");
     pct.className = "pct";
-    pct.textContent = formatPct(row[key]);
-    line.append(swatch, name, pct);
-    const who = document.createElement("p");
-    who.className = "who";
-    const leaders = (row.leaders && row.leaders[key]) || [];
-    who.textContent = leaders.length
-      ? leaders.map((item) => item.name + " " + formatLeader(item)).join(" · ")
-      : "No name in this band.";
-    line.append(who);
-    host.append(line);
+    pct.textContent = formatLineShare(line.values[index]);
+    item.append(swatch, name, pct);
+    const leaders = lineLeaders(row, line).slice(0, 3);
+    if (leaders.length) {
+      const who = document.createElement("p");
+      who.className = "who";
+      who.textContent = leaders.map((leader) => leader.name + " " + formatLeader(leader)).join(" · ");
+      item.append(who);
+    }
+    host.append(item);
   }
+  const missed = missedOrigins(row, chartLines(series));
+  if (missed.length) host.append(missedRow(missed));
   const births = document.createElement("p");
   births.className = "births";
   births.textContent = formatInt(row.births) + " published " + whoFor(state.sex);
   host.append(births);
   renderScore();
-  renderOrigins(row);
 }
 
-function renderTip(index, event) {
-  const row = activeSeries()[index];
-  const tip = $("tip");
-  const lines = [formatPeriod(row.period)];
-  for (const key of ORDER) lines.push(LABELS[key] + "  " + formatPct(row[key]));
-  lines.push(formatInt(row.births) + " published");
-  tip.textContent = lines.join("\n");
-  tip.style.whiteSpace = "pre";
-  tip.hidden = false;
+function missedOrigins(row, lines) {
+  if (lines.some((line) => line.id === "origin:other")) return [];
+  const shown = new Set(
+    lines.filter((line) => line.id.startsWith("origin:")).map((line) => line.id.slice("origin:".length))
+  );
+  return (row.origins || []).filter((item) => item.births > 0 && !shown.has(item.origin));
+}
+
+function missedRow(missed) {
+  const item = document.createElement("div");
+  item.className = "row";
+  const swatch = document.createElement("i");
+  swatch.className = "swatch";
+  swatch.style.background = "#9aa7b2";
+  const name = document.createElement("span");
+  name.textContent = "Foreign";
+  const pct = document.createElement("span");
+  pct.className = "pct";
+  pct.textContent = "<0.1%";
+  const who = document.createElement("p");
+  who.className = "who";
+  who.textContent = missed.map((item) => {
+    const leaders = (item.leaders || []).slice(0, 2).map((leader) => leader.name).join(", ");
+    return leaders ? item.origin + " " + leaders : item.origin;
+  }).join(" · ");
+  item.append(swatch, name, pct, who);
+  return item;
+}
+
+function placeTip(tip, event) {
   const pad = 16;
   const box = tip.getBoundingClientRect();
   let x = event.clientX + pad;
@@ -483,6 +619,36 @@ function renderTip(index, event) {
   if (y + box.height > window.innerHeight - 8) y = event.clientY - box.height - pad;
   tip.style.left = Math.max(8, x) + "px";
   tip.style.top = Math.max(8, y) + "px";
+}
+
+function renderTip(index, event) {
+  const series = activeSeries();
+  const row = series[index];
+  const tip = $("tip");
+  tip.replaceChildren();
+  const year = document.createElement("p");
+  year.className = "tip-year";
+  year.textContent = formatPeriod(row.period);
+  tip.append(year);
+  for (const line of chartLines(series)) {
+    const item = document.createElement("div");
+    item.className = "tip-row";
+    if (state.highlight && state.highlight !== line.id) item.style.opacity = "0.4";
+    const swatch = document.createElement("i");
+    swatch.style.background = line.color;
+    const name = document.createElement("span");
+    name.textContent = line.label;
+    const pct = document.createElement("b");
+    pct.textContent = formatLineShare(line.values[index]);
+    item.append(swatch, name, pct);
+    tip.append(item);
+  }
+  const births = document.createElement("p");
+  births.className = "tip-births";
+  births.textContent = formatInt(row.births) + " published";
+  tip.append(births);
+  tip.hidden = false;
+  placeTip(tip, event);
 }
 
 function renderScore() {
@@ -500,76 +666,31 @@ function renderScore() {
   const meta = document.createElement("p");
   meta.className = "score-meta";
   meta.textContent =
-    "Local stock in " + formatPeriod(series[series.length - 1].period) +
-    ", " + whoFor(state.sex) + ". Opened at " + formatPct(opening) +
-    " in " + formatPeriod(series[0].period) + ". Shift " + formatShift(shift) + ".";
-  const note = document.createElement("p");
-  note.className = "origin-note";
-  note.textContent = "Traditional, modern local, and regional. Not ancestry, and not a verdict.";
-  host.append(title, num, meta, note);
-}
-
-function renderOrigins(row) {
-  const host = $("origins");
-  host.replaceChildren();
-  const title = document.createElement("h2");
-  title.textContent = "Foreign by origin";
-  host.append(title);
-  const origins = (row.origins || []).filter((item) => item.births > 0);
-  if (!origins.length) {
-    const empty = document.createElement("p");
-    empty.className = "origin-note";
-    empty.textContent = "No published name on the foreign list in this period.";
-    host.append(empty);
-  } else {
-    const max = Math.max(...origins.map((item) => item.births));
-    for (const item of origins) {
-      const line = document.createElement("div");
-      line.className = "origin-row";
-      const swatch = document.createElement("i");
-      swatch.className = "swatch foreign";
-      const name = document.createElement("span");
-      name.textContent = item.origin;
-      const pct = document.createElement("span");
-      pct.className = "pct";
-      pct.textContent = formatShare(item.births, item.share);
-      const bar = document.createElement("span");
-      bar.className = "bar";
-      const fill = document.createElement("i");
-      fill.style.width = Math.max(4, Math.round(item.births / max * 100)) + "%";
-      bar.append(fill);
-      const who = document.createElement("p");
-      who.className = "origin-who";
-      const leaders = item.leaders || [];
-      who.textContent = leaders.length
-        ? leaders.map((leader) => leader.name + " " + formatLeader(leader)).join(" · ")
-        : "";
-      line.append(swatch, name, pct, bar, who);
-      host.append(line);
-    }
-  }
-  const note = document.createElement("p");
-  note.className = "origin-note";
-  note.textContent = state.country.origin_note || state.index.origin_rule || "";
-  host.append(note);
+    formatPeriod(series[series.length - 1].period) +
+    " · opened " + formatPct(opening) +
+    " in " + formatPeriod(series[0].period) +
+    " · " + formatShift(shift);
+  host.append(title, num, meta);
 }
 
 function renderLegend() {
   const host = $("legend");
   host.replaceChildren();
-  for (const key of ORDER) {
+  const series = activeSeries();
+  for (const line of chartLines(series)) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "swatch-btn";
-    button.setAttribute("aria-pressed", state.highlight === key ? "true" : "false");
+    button.setAttribute("aria-pressed", state.highlight === line.id ? "true" : "false");
     const swatch = document.createElement("i");
-    swatch.className = "swatch " + key;
-    button.append(swatch, document.createTextNode(LABELS[key]));
+    swatch.className = "swatch";
+    swatch.style.background = line.color;
+    button.append(swatch, document.createTextNode(line.label));
     button.addEventListener("click", () => {
-      state.highlight = state.highlight === key ? null : key;
+      state.highlight = state.highlight === line.id ? null : line.id;
       drawChart();
       renderLegend();
-      renderReadout(state.yearIndex == null ? activeSeries().length - 1 : state.yearIndex);
+      renderReadout(state.yearIndex == null ? series.length - 1 : state.yearIndex);
     });
     host.append(button);
   }
@@ -596,7 +717,10 @@ function renderTable() {
     tr.append(year);
     for (const key of ORDER) {
       const td = document.createElement("td");
-      td.textContent = formatPct(row[key]);
+      const births = key === "foreign"
+        ? (row.origins || []).reduce((total, item) => total + Number(item.births || 0), 0)
+        : 0;
+      td.textContent = births > 0 && Number(row[key]) < 0.1 ? "<0.1%" : formatPct(row[key]);
       tr.append(td);
     }
     body.append(tr);
@@ -605,7 +729,46 @@ function renderTable() {
   $("table").replaceChildren(table);
 }
 
+function renderSourceCountries() {
+  const host = $("source-countries");
+  host.replaceChildren();
+  for (const country of state.index.countries) {
+    const link = document.createElement("a");
+    link.className = "country";
+    link.href = escapeHash(country.iso2);
+    if (country.iso2 === state.iso) link.setAttribute("aria-current", "true");
+    link.textContent = country.name;
+    host.append(link);
+  }
+}
+
 function renderSources(country) {
+  $("source-name").textContent = country.name;
+  const grain = country.granularity === "quarter" ? "Quarter" : "Year";
+  $("source-kicker").textContent =
+    (BADGE[country.confidence] || country.confidence) + " · " +
+    country.series[0].period + "–" + country.series[country.series.length - 1].period +
+    " · " + grain;
+  $("source-vintage").textContent = country.vintage_note || "";
+  renderSourceCountries();
+  const method = $("method");
+  method.className = "method";
+  method.replaceChildren();
+  for (const paragraph of country.methodology) {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    method.append(p);
+  }
+  const rules = [state.index.bar_rule, country.confidence_note];
+  if (country.gaps && country.gaps.length) {
+    rules.unshift("Missing, and not estimated: " + country.gaps.join(", ") + ".");
+  }
+  for (const text of rules) {
+    if (!text) continue;
+    const p = document.createElement("p");
+    p.textContent = text;
+    method.append(p);
+  }
   const list = $("sources");
   list.replaceChildren();
   for (const source of country.sources) {
@@ -618,33 +781,7 @@ function renderSources(country) {
     item.append(link);
     list.append(item);
   }
-  const method = $("method");
-  method.className = "method";
-  method.replaceChildren();
-  for (const paragraph of country.methodology) {
-    const p = document.createElement("p");
-    p.textContent = paragraph;
-    method.append(p);
-  }
-  const denom = document.createElement("p");
-  denom.textContent = country.denominator;
-  method.append(denom);
-  const note = document.createElement("p");
-  note.textContent = country.confidence_note;
-  method.append(note);
-}
-
-function renderStory() {
-  const series = activeSeries();
-  const first = series[0];
-  const last = series[series.length - 1];
-  const who = whoFor(state.sex);
-  $("story").textContent =
-    "From " + formatPeriod(first.period) + " to " + formatPeriod(last.period) +
-    ", the local stock went from " + formatPct(localShare(first)) +
-    " to " + formatPct(localShare(last)) + " of published " + who +
-    ". Traditional local names went from " + formatPct(first.traditional) +
-    " to " + formatPct(last.traditional) + ".";
+  renderTable();
 }
 
 function renderSex() {
@@ -669,17 +806,27 @@ function renderSex() {
       const next = activeSeries();
       const kept = next.findIndex((row) => row.period === current.period);
       state.yearIndex = kept >= 0 ? kept : next.length - 1;
-      $("chart-kicker").textContent = kickerFor(state.sex);
       $("tip").hidden = true;
       drawChart();
       renderSex();
       renderLegend();
       renderReadout(state.yearIndex);
-      renderStory();
       renderTable();
     });
     host.append(button);
   }
+}
+
+function applyView() {
+  const sources = state.view === "sources" && !!state.country;
+  $("chart-view").hidden = sources;
+  $("sources-view").hidden = !sources;
+  const iso = state.iso || (state.index && state.index.featured) || "FR";
+  $("tab-chart").href = "#/" + iso;
+  $("tab-sources").href = "#/" + iso + "/sources";
+  $("tab-chart").setAttribute("aria-current", sources ? "false" : "true");
+  $("tab-sources").setAttribute("aria-current", sources ? "true" : "false");
+  $("copy").hidden = !state.country;
 }
 
 function renderCountry() {
@@ -693,29 +840,41 @@ function renderCountry() {
   state.sex = "all";
   state.yearIndex = country.series.length - 1;
   $("tip").hidden = true;
-  $("chart-kicker").textContent = kickerFor("all");
   renderSex();
   drawChart();
   renderLegend();
   renderReadout(state.yearIndex);
-  renderStory();
-  renderTable();
   renderSources(country);
   renderSelector();
   renderMap();
   renderRank();
+  applyView();
 }
 
 async function show(iso) {
   const known = state.index.countries.some((country) => country.iso2 === iso);
-  renderMap();
-  renderRank();
   if (!known) {
     state.iso = null;
+    state.country = null;
     $("view").hidden = true;
+    $("sources-view").hidden = true;
+    $("chart-view").hidden = false;
     document.title = "Natale";
     $("status").textContent = iso + " is not in this sample.";
+    $("copy").hidden = true;
     renderSelector();
+    renderMap();
+    renderRank();
+    applyView();
+    return;
+  }
+  if (state.country && state.iso === iso) {
+    $("status").textContent = "";
+    applyView();
+    renderSelector();
+    renderMap();
+    renderRank();
+    renderSourceCountries();
     return;
   }
   state.iso = iso;
@@ -723,8 +882,10 @@ async function show(iso) {
   try {
     state.country = await loadJson("data/countries/" + iso.toLowerCase() + ".json");
   } catch (error) {
+    state.country = null;
     $("view").hidden = true;
     $("status").textContent = "The figures did not load.";
+    applyView();
     return;
   }
   renderCountry();
@@ -791,12 +952,24 @@ async function main() {
   } catch (error) {
     state.europe = null;
   }
-  const requested = readHash() || readQuery();
-  await show(requested || state.index.featured);
+  const route = readHash();
+  const query = readQuery();
+  if (route) {
+    state.view = route.view;
+    await show(route.iso);
+  } else {
+    state.view = "chart";
+    await show(query || state.index.featured);
+  }
   window.addEventListener("hashchange", () => {
     const next = readHash();
-    if (next) show(next);
-    else show(state.index.featured);
+    if (!next) {
+      state.view = "chart";
+      show(state.index.featured);
+      return;
+    }
+    state.view = next.view;
+    show(next.iso);
   });
 }
 

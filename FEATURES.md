@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### The long line
+
+- **Date:** 2026-12-22
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** The lead is "You are alive, what is your name?" Sources and the method sit on a header tab. The chart draws each band, and each foreign origin that reaches 0.2, as its own line. Unclassified is a thin dashed line. France runs 1900–2025. Scotland (NRS, 1974–2024) and Northern Ireland (NISRA, 1997–2025) are their own registers. England and Wales is not renamed: Wales is not published apart from England, and the United Kingdom shape still opens that one file. Common is the share of 100 children in France in 1950, scaled to the register, and never under 40.
+- **Limits:** not fifty countries. No quarter was published. The continuity figure is the ruleset’s name stock. It is not ancestry and not a verdict. The tail that remains is every name that never reached the bar. Aiden is not on the Irish, Scottish, or Northern Irish coinage lists. Norway, Belgium, the SSA file, and New Zealand stay off. Italy, Spain, Denmark, the Netherlands, Finland, Germany, and Portugal did not yield a clean national birth series.
+
 ### Seven registers
 
 - **Date:** 2026-12-22

@@ -5,7 +5,7 @@
   "confidence": "A",
   "confidence_note": "Official birth register, Statistik Austria. The categories are ruleset v1, not an official classification.",
   "grain_note": "Annual register. The file has a year and a district, not a month. No quarter was added.",
-  "vintage_note": "Traditional means at least 100 children in 2010, both sexes together. It is not the French test of 100 children in 1950.",
+  "vintage_note": "Traditional means at least 40 children in 2010, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name that never reaches it stays unclassified. Liam had 63 children in 2010, so Liam is traditional.",
   "denominator": "Published counts for babies in Austria, both sexes. District rows and the GEH bucket are added once. A name under the disclosure rule is absent.",
   "sources": [
     {
@@ -21,8 +21,8 @@
     "The counts are Statistik Austria’s open file of first names given to newborns. Each row is a year, a district, a sex, a normalized spelling, and a count. This chart adds every district, and the GEH bucket, once. GEH holds counts the office does not show on a district. It is not a second copy of the national total.",
     "From 1984 to 2009 the file counts Austrian citizens. From 2010 it counts every baby in Austria. The chart starts in 2010. The earlier years are a different population, so they are not spliced on.",
     "The office publishes a year, not a month or a quarter. The grain is the year. No year from 2010 to 2025 is missing, and none was filled in.",
-    "The spelling is the normalized form the office publishes. Noah and a different spelling stay apart. The 100-child test adds both sexes, and spellings that fold to the same letters, before the chart splits them again.",
-    "The bands are ruleset v1. Invented, regional, and foreign lists win first. The regional list for Austria is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least 100 children in 2010 is traditional, including one that already looked international by then. A name that reaches 100 children in a later year is modern. The rest is unclassified.",
+    "The spelling is the normalized form the office publishes. Noah and a different spelling stay apart. The commonness test adds both sexes, and spellings that fold to the same letters, before the chart splits them again.",
+    "The bands are ruleset v1. Invented, regional, and foreign lists win first. The regional list for Austria is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least 40 children in 2010 is traditional, including one that already looked international by then. Liam had 63 children in 2010, so Liam is traditional. A name that reaches 40 children in a later year is modern. The rest is unclassified. The old absolute bar of 100 made this tail look larger than the same rarity in France, and it had left Liam modern until 2012.",
     "Girls and boys use those same categories. Sex 1 in the file is boys and sex 2 is girls.",
     "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin.",
     "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
@@ -40,12 +40,12 @@
     {
       "period": "2010",
       "births": 77126,
-      "traditional": 57.7,
-      "modern": 6.0,
+      "traditional": 71.1,
+      "modern": 5.0,
       "regional": 0.0,
       "foreign": 0.1,
       "invented": 0.0,
-      "unclassified": 36.2,
+      "unclassified": 23.8,
       "leaders": {
         "traditional": [
           {
@@ -66,18 +66,18 @@
         ],
         "modern": [
           {
-            "name": "Linda",
-            "births": 99,
+            "name": "Esma",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Pascal",
-            "births": 99,
+            "name": "Iris",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Ali",
-            "births": 97,
+            "name": "Isabell",
+            "births": 39,
             "share": 0.1
           }
         ],
@@ -118,19 +118,19 @@
         ],
         "unclassified": [
           {
-            "name": "Carina",
-            "births": 99,
+            "name": "Michaela",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Natalie",
-            "births": 91,
-            "share": 0.1
+            "name": "Colin",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Robin",
-            "births": 91,
-            "share": 0.1
+            "name": "Nadja",
+            "births": 38,
+            "share": 0.0
           }
         ]
       },
@@ -162,12 +162,12 @@
     {
       "period": "2011",
       "births": 76541,
-      "traditional": 57.4,
-      "modern": 6.6,
+      "traditional": 70.8,
+      "modern": 5.6,
       "regional": 0.0,
       "foreign": 0.1,
       "invented": 0.0,
-      "unclassified": 35.9,
+      "unclassified": 23.5,
       "leaders": {
         "traditional": [
           {
@@ -188,19 +188,19 @@
         ],
         "modern": [
           {
-            "name": "Antonia",
-            "births": 121,
-            "share": 0.2
+            "name": "Emelie",
+            "births": 54,
+            "share": 0.1
           },
           {
-            "name": "Livia",
-            "births": 118,
-            "share": 0.2
+            "name": "Rosalie",
+            "births": 52,
+            "share": 0.1
           },
           {
-            "name": "Finn",
-            "births": 115,
-            "share": 0.2
+            "name": "Aras",
+            "births": 51,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -240,19 +240,19 @@
         ],
         "unclassified": [
           {
-            "name": "Azra",
-            "births": 95,
+            "name": "Colin",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Marko",
-            "births": 95,
-            "share": 0.1
+            "name": "Sofie",
+            "births": 37,
+            "share": 0.0
           },
           {
-            "name": "Carina",
-            "births": 91,
-            "share": 0.1
+            "name": "Mikail",
+            "births": 36,
+            "share": 0.0
           }
         ]
       },
@@ -284,12 +284,12 @@
     {
       "period": "2012",
       "births": 77376,
-      "traditional": 56.9,
-      "modern": 7.6,
+      "traditional": 70.5,
+      "modern": 6.2,
       "regional": 0.0,
       "foreign": 0.1,
       "invented": 0.0,
-      "unclassified": 35.4,
+      "unclassified": 23.2,
       "leaders": {
         "traditional": [
           {
@@ -310,19 +310,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 141,
-            "share": 0.2
+            "name": "Berat",
+            "births": 113,
+            "share": 0.1
           },
           {
-            "name": "Antonia",
-            "births": 140,
-            "share": 0.2
+            "name": "Rosalie",
+            "births": 67,
+            "share": 0.1
           },
           {
-            "name": "Emir",
-            "births": 124,
-            "share": 0.2
+            "name": "Emelie",
+            "births": 58,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -362,19 +362,19 @@
         ],
         "unclassified": [
           {
-            "name": "Helene",
-            "births": 94,
-            "share": 0.1
+            "name": "Sofie",
+            "births": 37,
+            "share": 0.0
           },
           {
-            "name": "Annalena",
-            "births": 93,
-            "share": 0.1
+            "name": "Ayleen",
+            "births": 36,
+            "share": 0.0
           },
           {
-            "name": "Marko",
-            "births": 90,
-            "share": 0.1
+            "name": "Emin",
+            "births": 36,
+            "share": 0.0
           }
         ]
       },
@@ -406,12 +406,12 @@
     {
       "period": "2013",
       "births": 77751,
-      "traditional": 56.0,
-      "modern": 8.2,
+      "traditional": 69.6,
+      "modern": 6.7,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 35.6,
+      "unclassified": 23.5,
       "leaders": {
         "traditional": [
           {
@@ -432,19 +432,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 170,
-            "share": 0.2
+            "name": "Emelie",
+            "births": 86,
+            "share": 0.1
           },
           {
-            "name": "Finn",
-            "births": 152,
-            "share": 0.2
+            "name": "Alma",
+            "births": 82,
+            "share": 0.1
           },
           {
-            "name": "Liam",
-            "births": 147,
-            "share": 0.2
+            "name": "Berat",
+            "births": 78,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -484,19 +484,19 @@
         ],
         "unclassified": [
           {
-            "name": "Helene",
-            "births": 91,
-            "share": 0.1
+            "name": "Edin",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Annalena",
-            "births": 90,
-            "share": 0.1
+            "name": "Emin",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Emelie",
-            "births": 86,
-            "share": 0.1
+            "name": "Niclas",
+            "births": 38,
+            "share": 0.0
           }
         ]
       },
@@ -528,12 +528,12 @@
     {
       "period": "2014",
       "births": 79959,
-      "traditional": 55.0,
-      "modern": 8.7,
+      "traditional": 68.8,
+      "modern": 7.5,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 36.1,
+      "unclassified": 23.5,
       "leaders": {
         "traditional": [
           {
@@ -554,19 +554,19 @@
         ],
         "modern": [
           {
-            "name": "Finn",
-            "births": 191,
-            "share": 0.2
+            "name": "Rosalie",
+            "births": 100,
+            "share": 0.1
           },
           {
-            "name": "Theodor",
-            "births": 176,
-            "share": 0.2
+            "name": "Zoey",
+            "births": 86,
+            "share": 0.1
           },
           {
-            "name": "Anton",
-            "births": 171,
-            "share": 0.2
+            "name": "Hira",
+            "births": 82,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -606,19 +606,19 @@
         ],
         "unclassified": [
           {
-            "name": "Robin",
-            "births": 99,
-            "share": 0.1
+            "name": "Ayse",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Helene",
-            "births": 98,
-            "share": 0.1
+            "name": "Nikolina",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Amina",
-            "births": 89,
-            "share": 0.1
+            "name": "Bilal",
+            "births": 36,
+            "share": 0.0
           }
         ]
       },
@@ -650,12 +650,12 @@
     {
       "period": "2015",
       "births": 82461,
-      "traditional": 54.0,
-      "modern": 9.2,
+      "traditional": 67.7,
+      "modern": 7.9,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 36.6,
+      "unclassified": 24.2,
       "leaders": {
         "traditional": [
           {
@@ -676,19 +676,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 198,
+            "name": "Mila",
+            "births": 125,
             "share": 0.2
           },
           {
-            "name": "Finn",
-            "births": 179,
-            "share": 0.2
+            "name": "Rosalie",
+            "births": 106,
+            "share": 0.1
           },
           {
-            "name": "Liam",
-            "births": 175,
-            "share": 0.2
+            "name": "Emelie",
+            "births": 89,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -728,19 +728,19 @@
         ],
         "unclassified": [
           {
-            "name": "Amina",
-            "births": 93,
-            "share": 0.1
+            "name": "Sofie",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Emelie",
-            "births": 89,
-            "share": 0.1
+            "name": "Vinzent",
+            "births": 37,
+            "share": 0.0
           },
           {
-            "name": "Hira",
-            "births": 87,
-            "share": 0.1
+            "name": "Michaela",
+            "births": 36,
+            "share": 0.0
           }
         ]
       },
@@ -772,12 +772,12 @@
     {
       "period": "2016",
       "births": 85410,
-      "traditional": 52.4,
-      "modern": 9.9,
+      "traditional": 66.4,
+      "modern": 8.5,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 37.5,
+      "unclassified": 24.9,
       "leaders": {
         "traditional": [
           {
@@ -798,19 +798,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 252,
-            "share": 0.3
-          },
-          {
-            "name": "Liam",
-            "births": 230,
-            "share": 0.3
-          },
-          {
-            "name": "Sofia",
-            "births": 213,
+            "name": "Mila",
+            "births": 140,
             "share": 0.2
+          },
+          {
+            "name": "Rosalie",
+            "births": 118,
+            "share": 0.1
+          },
+          {
+            "name": "Hamza",
+            "births": 97,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -850,19 +850,19 @@
         ],
         "unclassified": [
           {
-            "name": "Robin",
-            "births": 91,
-            "share": 0.1
+            "name": "Emin",
+            "births": 39,
+            "share": 0.0
           },
           {
-            "name": "Carolina",
-            "births": 90,
-            "share": 0.1
+            "name": "Tina",
+            "births": 39,
+            "share": 0.0
           },
           {
-            "name": "Amina",
-            "births": 88,
-            "share": 0.1
+            "name": "Eduard",
+            "births": 38,
+            "share": 0.0
           }
         ]
       },
@@ -894,12 +894,12 @@
     {
       "period": "2017",
       "births": 85478,
-      "traditional": 51.7,
-      "modern": 10.6,
+      "traditional": 66.0,
+      "modern": 8.8,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.1,
-      "unclassified": 37.4,
+      "unclassified": 24.9,
       "leaders": {
         "traditional": [
           {
@@ -920,19 +920,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 296,
-            "share": 0.3
+            "name": "Mila",
+            "births": 179,
+            "share": 0.2
           },
           {
-            "name": "Liam",
-            "births": 230,
-            "share": 0.3
+            "name": "Rosalie",
+            "births": 153,
+            "share": 0.2
           },
           {
-            "name": "Finn",
-            "births": 228,
-            "share": 0.3
+            "name": "Aurelia",
+            "births": 111,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -972,19 +972,19 @@
         ],
         "unclassified": [
           {
-            "name": "Julius",
-            "births": 86,
-            "share": 0.1
+            "name": "Martha",
+            "births": 37,
+            "share": 0.0
           },
           {
-            "name": "Louisa",
-            "births": 86,
-            "share": 0.1
+            "name": "Yunus",
+            "births": 37,
+            "share": 0.0
           },
           {
-            "name": "Robin",
-            "births": 85,
-            "share": 0.1
+            "name": "Tina",
+            "births": 36,
+            "share": 0.0
           }
         ]
       },
@@ -1016,12 +1016,12 @@
     {
       "period": "2018",
       "births": 83424,
-      "traditional": 50.7,
-      "modern": 11.4,
+      "traditional": 65.1,
+      "modern": 9.5,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 37.7,
+      "unclassified": 25.2,
       "leaders": {
         "traditional": [
           {
@@ -1042,19 +1042,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 311,
-            "share": 0.4
-          },
-          {
-            "name": "Liam",
-            "births": 270,
+            "name": "Mila",
+            "births": 222,
             "share": 0.3
           },
           {
-            "name": "Theo",
-            "births": 262,
-            "share": 0.3
+            "name": "Rosalie",
+            "births": 151,
+            "share": 0.2
+          },
+          {
+            "name": "Frida",
+            "births": 108,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -1094,19 +1094,19 @@
         ],
         "unclassified": [
           {
-            "name": "Amina",
-            "births": 91,
-            "share": 0.1
+            "name": "Ina",
+            "births": 39,
+            "share": 0.0
           },
           {
-            "name": "Robin",
-            "births": 88,
-            "share": 0.1
+            "name": "Victor",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Julius",
-            "births": 80,
-            "share": 0.1
+            "name": "Kaan",
+            "births": 37,
+            "share": 0.0
           }
         ]
       },
@@ -1138,12 +1138,12 @@
     {
       "period": "2019",
       "births": 82860,
-      "traditional": 50.1,
-      "modern": 12.0,
+      "traditional": 64.9,
+      "modern": 10.0,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 37.7,
+      "unclassified": 24.9,
       "leaders": {
         "traditional": [
           {
@@ -1164,19 +1164,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 367,
-            "share": 0.4
+            "name": "Mila",
+            "births": 218,
+            "share": 0.3
           },
           {
-            "name": "Liam",
-            "births": 314,
-            "share": 0.4
+            "name": "Rosalie",
+            "births": 168,
+            "share": 0.2
           },
           {
-            "name": "Theo",
-            "births": 299,
-            "share": 0.4
+            "name": "Matheo",
+            "births": 112,
+            "share": 0.1
           }
         ],
         "regional": [],
@@ -1216,19 +1216,19 @@
         ],
         "unclassified": [
           {
-            "name": "Robin",
-            "births": 85,
-            "share": 0.1
+            "name": "Martha",
+            "births": 36,
+            "share": 0.0
           },
           {
-            "name": "Ela",
-            "births": 83,
-            "share": 0.1
+            "name": "Albert",
+            "births": 35,
+            "share": 0.0
           },
           {
-            "name": "Louisa",
-            "births": 82,
-            "share": 0.1
+            "name": "Natalia",
+            "births": 35,
+            "share": 0.0
           }
         ]
       },
@@ -1260,12 +1260,12 @@
     {
       "period": "2020",
       "births": 81498,
-      "traditional": 49.4,
-      "modern": 12.3,
+      "traditional": 64.1,
+      "modern": 10.8,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 38.1,
+      "unclassified": 24.9,
       "leaders": {
         "traditional": [
           {
@@ -1286,19 +1286,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 337,
-            "share": 0.4
+            "name": "Mila",
+            "births": 247,
+            "share": 0.3
           },
           {
-            "name": "Theo",
-            "births": 328,
-            "share": 0.4
+            "name": "Matheo",
+            "births": 165,
+            "share": 0.2
           },
           {
-            "name": "Liam",
-            "births": 307,
-            "share": 0.4
+            "name": "Rosalie",
+            "births": 161,
+            "share": 0.2
           }
         ],
         "regional": [],
@@ -1338,19 +1338,19 @@
         ],
         "unclassified": [
           {
-            "name": "Julius",
-            "births": 91,
-            "share": 0.1
+            "name": "Mavie",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Johann",
-            "births": 87,
-            "share": 0.1
+            "name": "Noemi",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Louisa",
-            "births": 86,
-            "share": 0.1
+            "name": "Kaan",
+            "births": 35,
+            "share": 0.0
           }
         ]
       },
@@ -1382,12 +1382,12 @@
     {
       "period": "2021",
       "births": 83941,
-      "traditional": 48.2,
-      "modern": 13.2,
+      "traditional": 63.2,
+      "modern": 11.3,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 38.4,
+      "unclassified": 25.3,
       "leaders": {
         "traditional": [
           {
@@ -1408,19 +1408,19 @@
         ],
         "modern": [
           {
-            "name": "Anton",
-            "births": 376,
-            "share": 0.4
+            "name": "Mila",
+            "births": 274,
+            "share": 0.3
           },
           {
-            "name": "Theo",
-            "births": 371,
-            "share": 0.4
+            "name": "Rosalie",
+            "births": 186,
+            "share": 0.2
           },
           {
-            "name": "Olivia",
-            "births": 323,
-            "share": 0.4
+            "name": "Matheo",
+            "births": 182,
+            "share": 0.2
           }
         ],
         "regional": [],
@@ -1460,19 +1460,19 @@
         ],
         "unclassified": [
           {
-            "name": "Laurin",
-            "births": 95,
-            "share": 0.1
+            "name": "Martha",
+            "births": 39,
+            "share": 0.0
           },
           {
-            "name": "Johann",
-            "births": 91,
-            "share": 0.1
+            "name": "Victor",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Louisa",
-            "births": 85,
-            "share": 0.1
+            "name": "Nathan",
+            "births": 37,
+            "share": 0.0
           }
         ]
       },
@@ -1504,12 +1504,12 @@
     {
       "period": "2022",
       "births": 80398,
-      "traditional": 46.2,
-      "modern": 13.8,
+      "traditional": 61.5,
+      "modern": 12.1,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.0,
-      "unclassified": 39.8,
+      "unclassified": 26.2,
       "leaders": {
         "traditional": [
           {
@@ -1530,19 +1530,19 @@
         ],
         "modern": [
           {
-            "name": "Theo",
-            "births": 399,
-            "share": 0.5
-          },
-          {
-            "name": "Anton",
-            "births": 379,
-            "share": 0.5
-          },
-          {
-            "name": "Liam",
-            "births": 352,
+            "name": "Mila",
+            "births": 287,
             "share": 0.4
+          },
+          {
+            "name": "Matheo",
+            "births": 208,
+            "share": 0.3
+          },
+          {
+            "name": "Emilio",
+            "births": 160,
+            "share": 0.2
           }
         ],
         "regional": [],
@@ -1582,19 +1582,19 @@
         ],
         "unclassified": [
           {
-            "name": "Emilian",
-            "births": 94,
-            "share": 0.1
+            "name": "Kaan",
+            "births": 39,
+            "share": 0.0
           },
           {
-            "name": "Jonah",
-            "births": 90,
-            "share": 0.1
+            "name": "Iva",
+            "births": 38,
+            "share": 0.0
           },
           {
-            "name": "Laurin",
-            "births": 90,
-            "share": 0.1
+            "name": "Yara",
+            "births": 38,
+            "share": 0.0
           }
         ]
       },
@@ -1626,12 +1626,12 @@
     {
       "period": "2023",
       "births": 75431,
-      "traditional": 44.0,
-      "modern": 14.5,
+      "traditional": 59.7,
+      "modern": 12.7,
       "regional": 0.0,
       "foreign": 0.2,
       "invented": 0.1,
-      "unclassified": 41.2,
+      "unclassified": 27.3,
       "leaders": {
         "traditional": [
           {
@@ -1652,19 +1652,19 @@
         ],
         "modern": [
           {
-            "name": "Theo",
-            "births": 397,
-            "share": 0.5
+            "name": "Mila",
+            "births": 264,
+            "share": 0.3
           },
           {
-            "name": "Anton",
-            "births": 389,
-            "share": 0.5
+            "name": "Emilio",
+            "births": 207,
+            "share": 0.3
           },
           {
-            "name": "Liam",
-            "births": 374,
-            "share": 0.5
+            "name": "Lio",
+            "births": 169,
+            "share": 0.2
           }
         ],
         "regional": [],
@@ -1704,18 +1704,18 @@
         ],
         "unclassified": [
           {
-            "name": "Mathea",
-            "births": 97,
+            "name": "Carlo",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Johann",
-            "births": 94,
+            "name": "Konrad",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Arian",
-            "births": 92,
+            "name": "Aren",
+            "births": 38,
             "share": 0.1
           }
         ]
@@ -1748,12 +1748,12 @@
     {
       "period": "2024",
       "births": 75014,
-      "traditional": 42.2,
-      "modern": 14.7,
+      "traditional": 57.6,
+      "modern": 13.4,
       "regional": 0.0,
       "foreign": 0.3,
       "invented": 0.1,
-      "unclassified": 42.7,
+      "unclassified": 28.6,
       "leaders": {
         "traditional": [
           {
@@ -1774,19 +1774,19 @@
         ],
         "modern": [
           {
-            "name": "Theo",
-            "births": 366,
-            "share": 0.5
+            "name": "Mila",
+            "births": 257,
+            "share": 0.3
           },
           {
-            "name": "Anton",
-            "births": 363,
-            "share": 0.5
+            "name": "Emilio",
+            "births": 247,
+            "share": 0.3
           },
           {
-            "name": "Liam",
-            "births": 332,
-            "share": 0.4
+            "name": "Aurelia",
+            "births": 170,
+            "share": 0.2
           }
         ],
         "regional": [],
@@ -1826,19 +1826,19 @@
         ],
         "unclassified": [
           {
-            "name": "Milan",
-            "births": 96,
+            "name": "Yaman",
+            "births": 38,
             "share": 0.1
           },
           {
-            "name": "Toni",
-            "births": 96,
-            "share": 0.1
+            "name": "Aisha",
+            "births": 36,
+            "share": 0.0
           },
           {
-            "name": "Johann",
-            "births": 94,
-            "share": 0.1
+            "name": "Carlotta",
+            "births": 36,
+            "share": 0.0
           }
         ]
       },
@@ -1870,12 +1870,12 @@
     {
       "period": "2025",
       "births": 73789,
-      "traditional": 40.8,
-      "modern": 15.2,
+      "traditional": 56.6,
+      "modern": 13.6,
       "regional": 0.0,
       "foreign": 0.3,
       "invented": 0.0,
-      "unclassified": 43.7,
+      "unclassified": 29.5,
       "leaders": {
         "traditional": [
           {
@@ -1896,19 +1896,19 @@
         ],
         "modern": [
           {
-            "name": "Theo",
-            "births": 358,
-            "share": 0.5
+            "name": "Mila",
+            "births": 250,
+            "share": 0.3
           },
           {
-            "name": "Anton",
-            "births": 345,
-            "share": 0.5
+            "name": "Emilio",
+            "births": 238,
+            "share": 0.3
           },
           {
-            "name": "Liam",
-            "births": 340,
-            "share": 0.5
+            "name": "Rosalie",
+            "births": 168,
+            "share": 0.2
           }
         ],
         "regional": [],
@@ -1948,18 +1948,18 @@
         ],
         "unclassified": [
           {
-            "name": "Johann",
-            "births": 99,
+            "name": "Carlotta",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Amir",
-            "births": 96,
+            "name": "Yaman",
+            "births": 39,
             "share": 0.1
           },
           {
-            "name": "Liana",
-            "births": 93,
+            "name": "Defne",
+            "births": 38,
             "share": 0.1
           }
         ]
@@ -1995,12 +1995,12 @@
       {
         "period": "2010",
         "births": 37611,
-        "traditional": 53.6,
-        "modern": 5.4,
+        "traditional": 68.5,
+        "modern": 4.8,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 41.0,
+        "unclassified": 26.7,
         "leaders": {
           "traditional": [
             {
@@ -2021,19 +2021,19 @@
           ],
           "modern": [
             {
-              "name": "Linda",
-              "births": 99,
-              "share": 0.3
+              "name": "Esma",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Olivia",
-              "births": 97,
-              "share": 0.3
+              "name": "Iris",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Antonia",
-              "births": 96,
-              "share": 0.3
+              "name": "Isabell",
+              "births": 39,
+              "share": 0.1
             }
           ],
           "regional": [],
@@ -2041,19 +2041,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Carina",
-              "births": 99,
-              "share": 0.3
+              "name": "Michaela",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Natalie",
-              "births": 91,
-              "share": 0.2
+              "name": "Nadja",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Helene",
-              "births": 88,
-              "share": 0.2
+              "name": "Irem",
+              "births": 37,
+              "share": 0.1
             }
           ]
         },
@@ -2062,12 +2062,12 @@
       {
         "period": "2011",
         "births": 36899,
-        "traditional": 53.4,
-        "modern": 6.1,
+        "traditional": 68.1,
+        "modern": 5.4,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 40.5,
+        "unclassified": 26.5,
         "leaders": {
           "traditional": [
             {
@@ -2088,19 +2088,19 @@
           ],
           "modern": [
             {
-              "name": "Antonia",
-              "births": 121,
-              "share": 0.3
+              "name": "Emelie",
+              "births": 54,
+              "share": 0.1
             },
             {
-              "name": "Livia",
-              "births": 118,
-              "share": 0.3
+              "name": "Rosalie",
+              "births": 52,
+              "share": 0.1
             },
             {
-              "name": "Linda",
-              "births": 114,
-              "share": 0.3
+              "name": "Isabell",
+              "births": 50,
+              "share": 0.1
             }
           ],
           "regional": [],
@@ -2108,19 +2108,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Azra",
-              "births": 95,
-              "share": 0.3
+              "name": "Sofie",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Carina",
-              "births": 91,
-              "share": 0.2
+              "name": "Patricia",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Helene",
-              "births": 91,
-              "share": 0.2
+              "name": "Nadja",
+              "births": 34,
+              "share": 0.1
             }
           ]
         },
@@ -2129,12 +2129,12 @@
       {
         "period": "2012",
         "births": 37300,
-        "traditional": 53.3,
-        "modern": 7.0,
+        "traditional": 68.2,
+        "modern": 5.8,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 39.7,
+        "unclassified": 26.0,
         "leaders": {
           "traditional": [
             {
@@ -2155,19 +2155,19 @@
           ],
           "modern": [
             {
-              "name": "Antonia",
-              "births": 140,
-              "share": 0.4
+              "name": "Rosalie",
+              "births": 67,
+              "share": 0.2
             },
             {
-              "name": "Livia",
-              "births": 124,
-              "share": 0.3
+              "name": "Emelie",
+              "births": 58,
+              "share": 0.2
             },
             {
-              "name": "Fabienne",
-              "births": 117,
-              "share": 0.3
+              "name": "Aurelia",
+              "births": 55,
+              "share": 0.1
             }
           ],
           "regional": [],
@@ -2175,19 +2175,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Helene",
-              "births": 94,
-              "share": 0.3
+              "name": "Sofie",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Annalena",
-              "births": 93,
-              "share": 0.2
+              "name": "Ayleen",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Natalie",
-              "births": 82,
-              "share": 0.2
+              "name": "Noemi",
+              "births": 35,
+              "share": 0.1
             }
           ]
         },
@@ -2196,12 +2196,12 @@
       {
         "period": "2013",
         "births": 37583,
-        "traditional": 52.8,
-        "modern": 7.5,
+        "traditional": 67.3,
+        "modern": 6.8,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 39.7,
+        "unclassified": 25.9,
         "leaders": {
           "traditional": [
             {
@@ -2222,19 +2222,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 145,
-              "share": 0.4
+              "name": "Emelie",
+              "births": 86,
+              "share": 0.2
             },
             {
-              "name": "Antonia",
-              "births": 143,
-              "share": 0.4
+              "name": "Alma",
+              "births": 82,
+              "share": 0.2
             },
             {
-              "name": "Sofia",
-              "births": 132,
-              "share": 0.4
+              "name": "Rosalie",
+              "births": 64,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -2242,19 +2242,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Helene",
-              "births": 91,
-              "share": 0.2
+              "name": "Tina",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Annalena",
-              "births": 90,
-              "share": 0.2
+              "name": "Adriana",
+              "births": 32,
+              "share": 0.1
             },
             {
-              "name": "Emelie",
-              "births": 86,
-              "share": 0.2
+              "name": "Andrea",
+              "births": 32,
+              "share": 0.1
             }
           ]
         },
@@ -2263,12 +2263,12 @@
       {
         "period": "2014",
         "births": 38650,
-        "traditional": 52.5,
-        "modern": 7.8,
+        "traditional": 66.7,
+        "modern": 7.5,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 39.7,
+        "unclassified": 25.8,
         "leaders": {
           "traditional": [
             {
@@ -2289,19 +2289,19 @@
           ],
           "modern": [
             {
-              "name": "Sofia",
-              "births": 160,
-              "share": 0.4
-            },
-            {
-              "name": "Elif",
-              "births": 136,
-              "share": 0.4
-            },
-            {
-              "name": "Olivia",
-              "births": 125,
+              "name": "Rosalie",
+              "births": 100,
               "share": 0.3
+            },
+            {
+              "name": "Zoey",
+              "births": 86,
+              "share": 0.2
+            },
+            {
+              "name": "Hira",
+              "births": 81,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -2309,19 +2309,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Helene",
-              "births": 98,
-              "share": 0.3
+              "name": "Ayse",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Amina",
-              "births": 89,
-              "share": 0.2
+              "name": "Nikolina",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Zoey",
-              "births": 86,
-              "share": 0.2
+              "name": "Anisa",
+              "births": 33,
+              "share": 0.1
             }
           ]
         },
@@ -2330,12 +2330,12 @@
       {
         "period": "2015",
         "births": 39800,
-        "traditional": 51.3,
-        "modern": 8.5,
+        "traditional": 65.5,
+        "modern": 7.9,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 40.2,
+        "unclassified": 26.6,
         "leaders": {
           "traditional": [
             {
@@ -2356,19 +2356,19 @@
           ],
           "modern": [
             {
-              "name": "Sofia",
-              "births": 170,
-              "share": 0.4
+              "name": "Mila",
+              "births": 125,
+              "share": 0.3
             },
             {
-              "name": "Olivia",
-              "births": 157,
-              "share": 0.4
+              "name": "Rosalie",
+              "births": 106,
+              "share": 0.3
             },
             {
-              "name": "Elif",
-              "births": 156,
-              "share": 0.4
+              "name": "Emelie",
+              "births": 89,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -2376,19 +2376,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Amina",
-              "births": 93,
-              "share": 0.2
+              "name": "Sofie",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Emelie",
-              "births": 89,
-              "share": 0.2
+              "name": "Michaela",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Hira",
-              "births": 87,
-              "share": 0.2
+              "name": "Noemi",
+              "births": 36,
+              "share": 0.1
             }
           ]
         },
@@ -2397,12 +2397,12 @@
       {
         "period": "2016",
         "births": 41441,
-        "traditional": 50.3,
-        "modern": 9.1,
+        "traditional": 64.6,
+        "modern": 8.6,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 40.6,
+        "unclassified": 26.8,
         "leaders": {
           "traditional": [
             {
@@ -2423,19 +2423,19 @@
           ],
           "modern": [
             {
-              "name": "Sofia",
-              "births": 213,
-              "share": 0.5
+              "name": "Mila",
+              "births": 140,
+              "share": 0.3
             },
             {
-              "name": "Charlotte",
-              "births": 175,
-              "share": 0.4
+              "name": "Rosalie",
+              "births": 118,
+              "share": 0.3
             },
             {
-              "name": "Olivia",
-              "births": 174,
-              "share": 0.4
+              "name": "Frida",
+              "births": 85,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -2443,19 +2443,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Carolina",
-              "births": 90,
-              "share": 0.2
+              "name": "Tina",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Amina",
-              "births": 88,
-              "share": 0.2
+              "name": "Juliane",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Louisa",
-              "births": 83,
-              "share": 0.2
+              "name": "Annabell",
+              "births": 35,
+              "share": 0.1
             }
           ]
         },
@@ -2464,12 +2464,12 @@
       {
         "period": "2017",
         "births": 41239,
-        "traditional": 49.8,
-        "modern": 9.7,
+        "traditional": 64.0,
+        "modern": 9.2,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 40.5,
+        "unclassified": 26.8,
         "leaders": {
           "traditional": [
             {
@@ -2490,19 +2490,19 @@
           ],
           "modern": [
             {
-              "name": "Sofia",
-              "births": 208,
-              "share": 0.5
+              "name": "Mila",
+              "births": 179,
+              "share": 0.4
             },
             {
-              "name": "Olivia",
-              "births": 205,
-              "share": 0.5
+              "name": "Rosalie",
+              "births": 153,
+              "share": 0.4
             },
             {
-              "name": "Rosa",
-              "births": 201,
-              "share": 0.5
+              "name": "Aurelia",
+              "births": 111,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -2510,19 +2510,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Louisa",
-              "births": 86,
-              "share": 0.2
+              "name": "Martha",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Marina",
-              "births": 83,
-              "share": 0.2
+              "name": "Tina",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Alessia",
-              "births": 82,
-              "share": 0.2
+              "name": "Annabell",
+              "births": 35,
+              "share": 0.1
             }
           ]
         },
@@ -2531,12 +2531,12 @@
       {
         "period": "2018",
         "births": 40631,
-        "traditional": 48.7,
-        "modern": 10.7,
+        "traditional": 63.1,
+        "modern": 10.0,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 40.6,
+        "unclassified": 26.9,
         "leaders": {
           "traditional": [
             {
@@ -2557,19 +2557,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 225,
-              "share": 0.6
-            },
-            {
               "name": "Mila",
               "births": 222,
               "share": 0.5
             },
             {
-              "name": "Sofia",
-              "births": 207,
-              "share": 0.5
+              "name": "Rosalie",
+              "births": 151,
+              "share": 0.4
+            },
+            {
+              "name": "Frida",
+              "births": 108,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -2577,19 +2577,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Amina",
-              "births": 91,
-              "share": 0.2
+              "name": "Ina",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Helene",
-              "births": 78,
-              "share": 0.2
+              "name": "Sena",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Anastasia",
-              "births": 77,
-              "share": 0.2
+              "name": "Defne",
+              "births": 36,
+              "share": 0.1
             }
           ]
         },
@@ -2598,12 +2598,12 @@
       {
         "period": "2019",
         "births": 40313,
-        "traditional": 48.2,
-        "modern": 11.3,
+        "traditional": 63.0,
+        "modern": 10.4,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 40.5,
+        "unclassified": 26.6,
         "leaders": {
           "traditional": [
             {
@@ -2624,19 +2624,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 239,
-              "share": 0.6
-            },
-            {
               "name": "Mila",
               "births": 218,
               "share": 0.5
             },
             {
-              "name": "Sofia",
-              "births": 213,
-              "share": 0.5
+              "name": "Rosalie",
+              "births": 168,
+              "share": 0.4
+            },
+            {
+              "name": "Frida",
+              "births": 107,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -2644,19 +2644,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Ela",
-              "births": 83,
-              "share": 0.2
+              "name": "Martha",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Louisa",
-              "births": 82,
-              "share": 0.2
+              "name": "Natalia",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Amina",
-              "births": 77,
-              "share": 0.2
+              "name": "Adriana",
+              "births": 33,
+              "share": 0.1
             }
           ]
         },
@@ -2665,12 +2665,12 @@
       {
         "period": "2020",
         "births": 39585,
-        "traditional": 47.7,
-        "modern": 11.7,
+        "traditional": 62.4,
+        "modern": 11.3,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 40.6,
+        "unclassified": 26.3,
         "leaders": {
           "traditional": [
             {
@@ -2691,19 +2691,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 266,
-              "share": 0.7
-            },
-            {
               "name": "Mila",
               "births": 247,
               "share": 0.6
             },
             {
-              "name": "Antonia",
-              "births": 226,
-              "share": 0.6
+              "name": "Rosalie",
+              "births": 161,
+              "share": 0.4
+            },
+            {
+              "name": "Aurelia",
+              "births": 116,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -2711,19 +2711,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Louisa",
-              "births": 86,
-              "share": 0.2
+              "name": "Mavie",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Mina",
-              "births": 75,
-              "share": 0.2
+              "name": "Noemi",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Ela",
-              "births": 73,
-              "share": 0.2
+              "name": "Martha",
+              "births": 35,
+              "share": 0.1
             }
           ]
         },
@@ -2732,12 +2732,12 @@
       {
         "period": "2021",
         "births": 40746,
-        "traditional": 46.6,
-        "modern": 12.4,
+        "traditional": 61.6,
+        "modern": 11.7,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 41.0,
+        "unclassified": 26.7,
         "leaders": {
           "traditional": [
             {
@@ -2758,19 +2758,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 323,
-              "share": 0.8
-            },
-            {
               "name": "Mila",
               "births": 274,
               "share": 0.7
             },
             {
-              "name": "Antonia",
-              "births": 241,
-              "share": 0.6
+              "name": "Rosalie",
+              "births": 186,
+              "share": 0.5
+            },
+            {
+              "name": "Aurelia",
+              "births": 156,
+              "share": 0.4
             }
           ],
           "regional": [],
@@ -2778,19 +2778,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Louisa",
-              "births": 85,
-              "share": 0.2
+              "name": "Martha",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Helene",
-              "births": 83,
-              "share": 0.2
+              "name": "Adriana",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Leyla",
-              "births": 74,
-              "share": 0.2
+              "name": "Karla",
+              "births": 35,
+              "share": 0.1
             }
           ]
         },
@@ -2799,12 +2799,12 @@
       {
         "period": "2022",
         "births": 38947,
-        "traditional": 44.8,
-        "modern": 12.8,
+        "traditional": 60.1,
+        "modern": 12.2,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 42.4,
+        "unclassified": 27.7,
         "leaders": {
           "traditional": [
             {
@@ -2825,19 +2825,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 310,
-              "share": 0.8
-            },
-            {
               "name": "Mila",
               "births": 287,
               "share": 0.7
             },
             {
-              "name": "Antonia",
-              "births": 240,
-              "share": 0.6
+              "name": "Rosalie",
+              "births": 158,
+              "share": 0.4
+            },
+            {
+              "name": "Aurelia",
+              "births": 157,
+              "share": 0.4
             }
           ],
           "regional": [],
@@ -2845,19 +2845,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Louisa",
-              "births": 88,
-              "share": 0.2
+              "name": "Iva",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Romy",
-              "births": 81,
-              "share": 0.2
+              "name": "Yara",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Helene",
-              "births": 79,
-              "share": 0.2
+              "name": "Adriana",
+              "births": 37,
+              "share": 0.1
             }
           ]
         },
@@ -2866,12 +2866,12 @@
       {
         "period": "2023",
         "births": 36507,
-        "traditional": 42.4,
-        "modern": 13.7,
+        "traditional": 58.2,
+        "modern": 12.9,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 43.9,
+        "unclassified": 28.9,
         "leaders": {
           "traditional": [
             {
@@ -2892,19 +2892,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 334,
-              "share": 0.9
-            },
-            {
               "name": "Mila",
               "births": 264,
               "share": 0.7
             },
             {
-              "name": "Antonia",
-              "births": 262,
-              "share": 0.7
+              "name": "Rosalie",
+              "births": 162,
+              "share": 0.4
+            },
+            {
+              "name": "Aurelia",
+              "births": 137,
+              "share": 0.4
             }
           ],
           "regional": [],
@@ -2912,19 +2912,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Mathea",
-              "births": 97,
-              "share": 0.3
+              "name": "Mihra",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Romy",
-              "births": 80,
-              "share": 0.2
+              "name": "Adriana",
+              "births": 34,
+              "share": 0.1
             },
             {
-              "name": "Liana",
-              "births": 75,
-              "share": 0.2
+              "name": "Madeleine",
+              "births": 33,
+              "share": 0.1
             }
           ]
         },
@@ -2933,12 +2933,12 @@
       {
         "period": "2024",
         "births": 36341,
-        "traditional": 40.7,
-        "modern": 14.1,
+        "traditional": 56.4,
+        "modern": 13.5,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 45.2,
+        "unclassified": 30.1,
         "leaders": {
           "traditional": [
             {
@@ -2959,19 +2959,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 325,
-              "share": 0.9
-            },
-            {
               "name": "Mila",
               "births": 257,
               "share": 0.7
             },
             {
-              "name": "Antonia",
-              "births": 256,
-              "share": 0.7
+              "name": "Aurelia",
+              "births": 170,
+              "share": 0.5
+            },
+            {
+              "name": "Rosalie",
+              "births": 150,
+              "share": 0.4
             }
           ],
           "regional": [],
@@ -2979,19 +2979,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Lotta",
-              "births": 91,
-              "share": 0.3
+              "name": "Aisha",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Leona",
-              "births": 89,
-              "share": 0.2
+              "name": "Carlotta",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Malia",
-              "births": 85,
-              "share": 0.2
+              "name": "Aliya",
+              "births": 35,
+              "share": 0.1
             }
           ]
         },
@@ -3000,12 +3000,12 @@
       {
         "period": "2025",
         "births": 35722,
-        "traditional": 38.9,
-        "modern": 15.2,
+        "traditional": 55.3,
+        "modern": 13.9,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
-        "unclassified": 45.9,
+        "unclassified": 30.8,
         "leaders": {
           "traditional": [
             {
@@ -3026,19 +3026,19 @@
           ],
           "modern": [
             {
-              "name": "Olivia",
-              "births": 339,
-              "share": 0.9
-            },
-            {
-              "name": "Antonia",
-              "births": 285,
-              "share": 0.8
-            },
-            {
               "name": "Mila",
               "births": 250,
               "share": 0.7
+            },
+            {
+              "name": "Rosalie",
+              "births": 168,
+              "share": 0.5
+            },
+            {
+              "name": "Aurelia",
+              "births": 166,
+              "share": 0.5
             }
           ],
           "regional": [],
@@ -3046,19 +3046,19 @@
           "invented": [],
           "unclassified": [
             {
-              "name": "Liana",
-              "births": 93,
-              "share": 0.3
+              "name": "Carlotta",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Romy",
-              "births": 93,
-              "share": 0.3
+              "name": "Defne",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Lotta",
-              "births": 83,
-              "share": 0.2
+              "name": "Cleo",
+              "births": 37,
+              "share": 0.1
             }
           ]
         },
@@ -3069,12 +3069,12 @@
       {
         "period": "2010",
         "births": 39515,
-        "traditional": 61.4,
-        "modern": 6.5,
+        "traditional": 73.4,
+        "modern": 5.2,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 31.7,
+        "unclassified": 21.0,
         "leaders": {
           "traditional": [
             {
@@ -3095,19 +3095,19 @@
           ],
           "modern": [
             {
-              "name": "Pascal",
-              "births": 99,
-              "share": 0.3
+              "name": "Raffael",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Filip",
-              "births": 97,
-              "share": 0.2
+              "name": "Mark",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Ali",
-              "births": 96,
-              "share": 0.2
+              "name": "Nino",
+              "births": 38,
+              "share": 0.1
             }
           ],
           "regional": [],
@@ -3147,19 +3147,19 @@
           ],
           "unclassified": [
             {
-              "name": "Robin",
-              "births": 90,
-              "share": 0.2
+              "name": "Colin",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Marko",
-              "births": 87,
-              "share": 0.2
+              "name": "Niclas",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Laurin",
-              "births": 86,
-              "share": 0.2
+              "name": "Diego",
+              "births": 36,
+              "share": 0.1
             }
           ]
         },
@@ -3191,12 +3191,12 @@
       {
         "period": "2011",
         "births": 39642,
-        "traditional": 61.2,
-        "modern": 7.0,
+        "traditional": 73.1,
+        "modern": 5.9,
         "regional": 0.0,
         "foreign": 0.2,
         "invented": 0.0,
-        "unclassified": 31.6,
+        "unclassified": 20.8,
         "leaders": {
           "traditional": [
             {
@@ -3217,19 +3217,19 @@
           ],
           "modern": [
             {
-              "name": "Finn",
-              "births": 115,
-              "share": 0.3
+              "name": "Aras",
+              "births": 51,
+              "share": 0.1
             },
             {
-              "name": "Anton",
-              "births": 113,
-              "share": 0.3
+              "name": "Emilio",
+              "births": 48,
+              "share": 0.1
             },
             {
-              "name": "Pascal",
-              "births": 110,
-              "share": 0.3
+              "name": "Leandro",
+              "births": 46,
+              "share": 0.1
             }
           ],
           "regional": [],
@@ -3269,19 +3269,19 @@
           ],
           "unclassified": [
             {
-              "name": "Marko",
-              "births": 95,
-              "share": 0.2
+              "name": "Colin",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Sandro",
-              "births": 81,
-              "share": 0.2
+              "name": "Mikail",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Robin",
-              "births": 78,
-              "share": 0.2
+              "name": "Nick",
+              "births": 35,
+              "share": 0.1
             }
           ]
         },
@@ -3313,12 +3313,12 @@
       {
         "period": "2012",
         "births": 40076,
-        "traditional": 60.3,
-        "modern": 8.0,
+        "traditional": 72.5,
+        "modern": 6.5,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 31.3,
+        "unclassified": 20.6,
         "leaders": {
           "traditional": [
             {
@@ -3339,19 +3339,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 141,
-              "share": 0.4
-            },
-            {
-              "name": "Emir",
-              "births": 124,
+              "name": "Berat",
+              "births": 113,
               "share": 0.3
             },
             {
-              "name": "Finn",
-              "births": 114,
-              "share": 0.3
+              "name": "Lionel",
+              "births": 51,
+              "share": 0.1
+            },
+            {
+              "name": "Severin",
+              "births": 49,
+              "share": 0.1
             }
           ],
           "regional": [],
@@ -3391,19 +3391,19 @@
           ],
           "unclassified": [
             {
-              "name": "Marko",
-              "births": 90,
-              "share": 0.2
+              "name": "Emin",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Robin",
-              "births": 78,
-              "share": 0.2
+              "name": "Kaan",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Julius",
-              "births": 73,
-              "share": 0.2
+              "name": "Niclas",
+              "births": 34,
+              "share": 0.1
             }
           ]
         },
@@ -3435,12 +3435,12 @@
       {
         "period": "2013",
         "births": 40168,
-        "traditional": 59.0,
-        "modern": 8.8,
+        "traditional": 71.6,
+        "modern": 6.7,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 31.8,
+        "unclassified": 21.3,
         "leaders": {
           "traditional": [
             {
@@ -3461,19 +3461,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 170,
-              "share": 0.4
+              "name": "Berat",
+              "births": 78,
+              "share": 0.2
             },
             {
-              "name": "Finn",
-              "births": 152,
-              "share": 0.4
+              "name": "Matheo",
+              "births": 71,
+              "share": 0.2
             },
             {
-              "name": "Liam",
-              "births": 147,
-              "share": 0.4
+              "name": "Hamza",
+              "births": 65,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -3513,19 +3513,19 @@
           ],
           "unclassified": [
             {
-              "name": "Laurin",
-              "births": 79,
-              "share": 0.2
+              "name": "Edin",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Nils",
-              "births": 79,
-              "share": 0.2
+              "name": "Emin",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Armin",
-              "births": 72,
-              "share": 0.2
+              "name": "Niclas",
+              "births": 38,
+              "share": 0.1
             }
           ]
         },
@@ -3557,12 +3557,12 @@
       {
         "period": "2014",
         "births": 41309,
-        "traditional": 57.5,
-        "modern": 9.5,
+        "traditional": 70.8,
+        "modern": 7.4,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 32.6,
+        "unclassified": 21.4,
         "leaders": {
           "traditional": [
             {
@@ -3583,19 +3583,19 @@
           ],
           "modern": [
             {
-              "name": "Finn",
-              "births": 191,
-              "share": 0.5
+              "name": "Berat",
+              "births": 72,
+              "share": 0.2
             },
             {
-              "name": "Theodor",
-              "births": 176,
-              "share": 0.4
+              "name": "Emilio",
+              "births": 66,
+              "share": 0.2
             },
             {
-              "name": "Anton",
-              "births": 171,
-              "share": 0.4
+              "name": "Matheo",
+              "births": 64,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -3635,19 +3635,19 @@
           ],
           "unclassified": [
             {
-              "name": "Robin",
-              "births": 97,
-              "share": 0.2
+              "name": "Bilal",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Marko",
-              "births": 83,
-              "share": 0.2
+              "name": "Umut",
+              "births": 34,
+              "share": 0.1
             },
             {
-              "name": "Julius",
-              "births": 76,
-              "share": 0.2
+              "name": "Victor",
+              "births": 32,
+              "share": 0.1
             }
           ]
         },
@@ -3679,12 +3679,12 @@
       {
         "period": "2015",
         "births": 42661,
-        "traditional": 56.5,
-        "modern": 9.8,
+        "traditional": 69.8,
+        "modern": 7.8,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 33.3,
+        "unclassified": 22.0,
         "leaders": {
           "traditional": [
             {
@@ -3705,19 +3705,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 198,
-              "share": 0.5
+              "name": "Hamza",
+              "births": 77,
+              "share": 0.2
             },
             {
-              "name": "Finn",
-              "births": 179,
-              "share": 0.4
+              "name": "Emilio",
+              "births": 61,
+              "share": 0.1
             },
             {
-              "name": "Liam",
-              "births": 175,
-              "share": 0.4
+              "name": "Matheo",
+              "births": 61,
+              "share": 0.1
             }
           ],
           "regional": [],
@@ -3757,19 +3757,19 @@
           ],
           "unclassified": [
             {
-              "name": "Robin",
-              "births": 84,
-              "share": 0.2
+              "name": "Vinzent",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Julius",
-              "births": 79,
-              "share": 0.2
+              "name": "Maxim",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Marko",
-              "births": 78,
-              "share": 0.2
+              "name": "Konrad",
+              "births": 31,
+              "share": 0.1
             }
           ]
         },
@@ -3801,12 +3801,12 @@
       {
         "period": "2016",
         "births": 43969,
-        "traditional": 54.6,
-        "modern": 10.5,
+        "traditional": 68.0,
+        "modern": 8.4,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 34.5,
+        "unclassified": 23.2,
         "leaders": {
           "traditional": [
             {
@@ -3827,19 +3827,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 252,
-              "share": 0.6
+              "name": "Hamza",
+              "births": 97,
+              "share": 0.2
             },
             {
-              "name": "Liam",
-              "births": 230,
-              "share": 0.5
+              "name": "Amir",
+              "births": 79,
+              "share": 0.2
             },
             {
-              "name": "Theodor",
-              "births": 211,
-              "share": 0.5
+              "name": "Matheo",
+              "births": 79,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -3879,19 +3879,19 @@
           ],
           "unclassified": [
             {
-              "name": "Robin",
-              "births": 87,
-              "share": 0.2
+              "name": "Emin",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Julius",
-              "births": 84,
-              "share": 0.2
+              "name": "Eduard",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Amir",
-              "births": 79,
-              "share": 0.2
+              "name": "Bilal",
+              "births": 34,
+              "share": 0.1
             }
           ]
         },
@@ -3923,12 +3923,12 @@
       {
         "period": "2017",
         "births": 44239,
-        "traditional": 53.7,
-        "modern": 11.3,
+        "traditional": 68.0,
+        "modern": 8.5,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 34.6,
+        "unclassified": 23.1,
         "leaders": {
           "traditional": [
             {
@@ -3949,19 +3949,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 296,
-              "share": 0.7
+              "name": "Matheo",
+              "births": 100,
+              "share": 0.2
             },
             {
-              "name": "Liam",
-              "births": 230,
-              "share": 0.5
+              "name": "Hamza",
+              "births": 92,
+              "share": 0.2
             },
             {
-              "name": "Finn",
-              "births": 228,
-              "share": 0.5
+              "name": "Alessio",
+              "births": 82,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -4001,19 +4001,19 @@
           ],
           "unclassified": [
             {
-              "name": "Julius",
-              "births": 86,
-              "share": 0.2
+              "name": "Yunus",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Alessio",
-              "births": 82,
-              "share": 0.2
+              "name": "Konrad",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Robin",
-              "births": 81,
-              "share": 0.2
+              "name": "Davud",
+              "births": 34,
+              "share": 0.1
             }
           ]
         },
@@ -4045,12 +4045,12 @@
       {
         "period": "2018",
         "births": 42793,
-        "traditional": 52.5,
-        "modern": 12.1,
+        "traditional": 66.9,
+        "modern": 9.0,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 35.0,
+        "unclassified": 23.7,
         "leaders": {
           "traditional": [
             {
@@ -4071,19 +4071,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 311,
-              "share": 0.7
+              "name": "Matheo",
+              "births": 92,
+              "share": 0.2
             },
             {
-              "name": "Liam",
-              "births": 270,
-              "share": 0.6
+              "name": "Hamza",
+              "births": 87,
+              "share": 0.2
             },
             {
-              "name": "Theo",
-              "births": 262,
-              "share": 0.6
+              "name": "Omar",
+              "births": 75,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -4123,19 +4123,19 @@
           ],
           "unclassified": [
             {
-              "name": "Robin",
-              "births": 88,
-              "share": 0.2
+              "name": "Victor",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Julius",
-              "births": 80,
-              "share": 0.2
+              "name": "Kaan",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Johann",
-              "births": 72,
-              "share": 0.2
+              "name": "Emin",
+              "births": 36,
+              "share": 0.1
             }
           ]
         },
@@ -4167,12 +4167,12 @@
       {
         "period": "2019",
         "births": 42547,
-        "traditional": 51.8,
-        "modern": 12.8,
+        "traditional": 66.7,
+        "modern": 9.7,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 35.0,
+        "unclassified": 23.2,
         "leaders": {
           "traditional": [
             {
@@ -4193,19 +4193,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 367,
-              "share": 0.9
+              "name": "Matheo",
+              "births": 112,
+              "share": 0.3
             },
             {
-              "name": "Liam",
-              "births": 314,
-              "share": 0.7
+              "name": "Henry",
+              "births": 105,
+              "share": 0.2
             },
             {
-              "name": "Theo",
-              "births": 299,
-              "share": 0.7
+              "name": "Emilio",
+              "births": 92,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -4245,19 +4245,19 @@
           ],
           "unclassified": [
             {
-              "name": "Robin",
-              "births": 84,
-              "share": 0.2
+              "name": "Albert",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Andrej",
-              "births": 80,
-              "share": 0.2
+              "name": "Emin",
+              "births": 34,
+              "share": 0.1
             },
             {
-              "name": "Johann",
-              "births": 76,
-              "share": 0.2
+              "name": "Davud",
+              "births": 33,
+              "share": 0.1
             }
           ]
         },
@@ -4289,12 +4289,12 @@
       {
         "period": "2020",
         "births": 41913,
-        "traditional": 51.0,
-        "modern": 12.9,
+        "traditional": 65.8,
+        "modern": 10.3,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 35.7,
+        "unclassified": 23.5,
         "leaders": {
           "traditional": [
             {
@@ -4315,19 +4315,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 337,
-              "share": 0.8
+              "name": "Matheo",
+              "births": 165,
+              "share": 0.4
             },
             {
-              "name": "Theo",
-              "births": 328,
-              "share": 0.8
+              "name": "Lio",
+              "births": 103,
+              "share": 0.2
             },
             {
-              "name": "Liam",
-              "births": 307,
-              "share": 0.7
+              "name": "Henry",
+              "births": 92,
+              "share": 0.2
             }
           ],
           "regional": [],
@@ -4367,19 +4367,19 @@
           ],
           "unclassified": [
             {
-              "name": "Julius",
-              "births": 91,
-              "share": 0.2
+              "name": "Kaan",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Johann",
-              "births": 87,
-              "share": 0.2
+              "name": "Nathan",
+              "births": 35,
+              "share": 0.1
             },
             {
-              "name": "Andrej",
-              "births": 85,
-              "share": 0.2
+              "name": "Davud",
+              "births": 34,
+              "share": 0.1
             }
           ]
         },
@@ -4411,12 +4411,12 @@
       {
         "period": "2021",
         "births": 43195,
-        "traditional": 49.7,
-        "modern": 13.9,
+        "traditional": 64.6,
+        "modern": 10.9,
         "regional": 0.0,
         "foreign": 0.4,
         "invented": 0.1,
-        "unclassified": 35.9,
+        "unclassified": 24.0,
         "leaders": {
           "traditional": [
             {
@@ -4437,19 +4437,19 @@
           ],
           "modern": [
             {
-              "name": "Anton",
-              "births": 376,
-              "share": 0.9
+              "name": "Matheo",
+              "births": 182,
+              "share": 0.4
             },
             {
-              "name": "Theo",
-              "births": 371,
-              "share": 0.9
+              "name": "Lio",
+              "births": 152,
+              "share": 0.4
             },
             {
-              "name": "Theodor",
-              "births": 300,
-              "share": 0.7
+              "name": "Emilio",
+              "births": 144,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -4489,19 +4489,19 @@
           ],
           "unclassified": [
             {
-              "name": "Laurin",
-              "births": 95,
-              "share": 0.2
+              "name": "Victor",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Johann",
-              "births": 91,
-              "share": 0.2
+              "name": "Nathan",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Robin",
-              "births": 82,
-              "share": 0.2
+              "name": "Magnus",
+              "births": 36,
+              "share": 0.1
             }
           ]
         },
@@ -4533,12 +4533,12 @@
       {
         "period": "2022",
         "births": 41451,
-        "traditional": 47.5,
-        "modern": 14.7,
+        "traditional": 63.0,
+        "modern": 11.9,
         "regional": 0.0,
         "foreign": 0.3,
         "invented": 0.1,
-        "unclassified": 37.4,
+        "unclassified": 24.7,
         "leaders": {
           "traditional": [
             {
@@ -4559,19 +4559,19 @@
           ],
           "modern": [
             {
-              "name": "Theo",
-              "births": 399,
-              "share": 1.0
+              "name": "Matheo",
+              "births": 208,
+              "share": 0.5
             },
             {
-              "name": "Anton",
-              "births": 379,
-              "share": 0.9
+              "name": "Emilio",
+              "births": 160,
+              "share": 0.4
             },
             {
-              "name": "Liam",
-              "births": 352,
-              "share": 0.8
+              "name": "Lio",
+              "births": 138,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -4611,19 +4611,19 @@
           ],
           "unclassified": [
             {
-              "name": "Emilian",
-              "births": 94,
-              "share": 0.2
+              "name": "Kaan",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Jonah",
-              "births": 90,
-              "share": 0.2
+              "name": "Maxim",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Laurin",
-              "births": 90,
-              "share": 0.2
+              "name": "Magnus",
+              "births": 36,
+              "share": 0.1
             }
           ]
         },
@@ -4655,12 +4655,12 @@
       {
         "period": "2023",
         "births": 38924,
-        "traditional": 45.6,
-        "modern": 15.2,
+        "traditional": 61.2,
+        "modern": 12.5,
         "regional": 0.0,
         "foreign": 0.5,
         "invented": 0.1,
-        "unclassified": 38.6,
+        "unclassified": 25.7,
         "leaders": {
           "traditional": [
             {
@@ -4681,19 +4681,19 @@
           ],
           "modern": [
             {
-              "name": "Theo",
-              "births": 397,
-              "share": 1.0
+              "name": "Emilio",
+              "births": 207,
+              "share": 0.5
             },
             {
-              "name": "Anton",
-              "births": 389,
-              "share": 1.0
+              "name": "Lio",
+              "births": 169,
+              "share": 0.4
             },
             {
-              "name": "Liam",
-              "births": 374,
-              "share": 1.0
+              "name": "Matheo",
+              "births": 156,
+              "share": 0.4
             }
           ],
           "regional": [],
@@ -4733,19 +4733,19 @@
           ],
           "unclassified": [
             {
-              "name": "Johann",
-              "births": 94,
-              "share": 0.2
+              "name": "Carlo",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Arian",
-              "births": 92,
-              "share": 0.2
+              "name": "Konrad",
+              "births": 39,
+              "share": 0.1
             },
             {
-              "name": "Milan",
-              "births": 85,
-              "share": 0.2
+              "name": "Aren",
+              "births": 38,
+              "share": 0.1
             }
           ]
         },
@@ -4777,12 +4777,12 @@
       {
         "period": "2024",
         "births": 38673,
-        "traditional": 43.7,
-        "modern": 15.2,
+        "traditional": 59.0,
+        "modern": 13.2,
         "regional": 0.0,
         "foreign": 0.5,
         "invented": 0.1,
-        "unclassified": 40.5,
+        "unclassified": 27.2,
         "leaders": {
           "traditional": [
             {
@@ -4803,19 +4803,19 @@
           ],
           "modern": [
             {
-              "name": "Theo",
-              "births": 366,
-              "share": 0.9
+              "name": "Emilio",
+              "births": 247,
+              "share": 0.6
             },
             {
-              "name": "Anton",
-              "births": 363,
-              "share": 0.9
+              "name": "Matheo",
+              "births": 161,
+              "share": 0.4
             },
             {
-              "name": "Liam",
-              "births": 332,
-              "share": 0.9
+              "name": "Lio",
+              "births": 131,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -4855,19 +4855,19 @@
           ],
           "unclassified": [
             {
-              "name": "Milan",
-              "births": 96,
-              "share": 0.2
+              "name": "Yaman",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Johann",
-              "births": 94,
-              "share": 0.2
+              "name": "Kaan",
+              "births": 36,
+              "share": 0.1
             },
             {
-              "name": "Toni",
-              "births": 94,
-              "share": 0.2
+              "name": "Zeyd",
+              "births": 36,
+              "share": 0.1
             }
           ]
         },
@@ -4899,12 +4899,12 @@
       {
         "period": "2025",
         "births": 38067,
-        "traditional": 42.7,
-        "modern": 15.2,
+        "traditional": 57.8,
+        "modern": 13.3,
         "regional": 0.0,
         "foreign": 0.5,
         "invented": 0.1,
-        "unclassified": 41.5,
+        "unclassified": 28.3,
         "leaders": {
           "traditional": [
             {
@@ -4925,19 +4925,19 @@
           ],
           "modern": [
             {
-              "name": "Theo",
-              "births": 358,
-              "share": 0.9
+              "name": "Emilio",
+              "births": 238,
+              "share": 0.6
             },
             {
-              "name": "Anton",
-              "births": 345,
-              "share": 0.9
+              "name": "Malik",
+              "births": 137,
+              "share": 0.4
             },
             {
-              "name": "Liam",
-              "births": 340,
-              "share": 0.9
+              "name": "Henry",
+              "births": 131,
+              "share": 0.3
             }
           ],
           "regional": [],
@@ -4977,19 +4977,19 @@
           ],
           "unclassified": [
             {
-              "name": "Johann",
-              "births": 99,
-              "share": 0.3
+              "name": "Yaman",
+              "births": 38,
+              "share": 0.1
             },
             {
-              "name": "Amir",
-              "births": 96,
-              "share": 0.3
+              "name": "Idris",
+              "births": 37,
+              "share": 0.1
             },
             {
-              "name": "Milan",
-              "births": 90,
-              "share": 0.2
+              "name": "Kaan",
+              "births": 37,
+              "share": 0.1
             }
           ]
         },
@@ -5028,13 +5028,13 @@
     ],
     "opening": {
       "period": "2010",
-      "share": 63.7
+      "share": 76.1
     },
     "latest": {
       "period": "2025",
-      "share": 56.0
+      "share": 70.2
     },
-    "shift": -7.7
+    "shift": -5.9
   },
   "origin_note": "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin."
 }

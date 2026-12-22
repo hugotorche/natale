@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natale</title>
-  <meta name="description" content="How the names given at birth shift, one European register at a time.">
+  <meta name="description" content="You are alive, what is your name?">
   <meta name="theme-color" content="#0c100e">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -12,68 +12,69 @@
 <body>
   <header class="top">
     <a class="mark" href="./"><span class="star" aria-hidden="true">✶</span>Natale</a>
-    <p class="dossier">Dossier · name stock</p>
+    <nav class="tabs" aria-label="Sections">
+      <a id="tab-chart" href="#/FR">Chart</a>
+      <a id="tab-sources" href="#/FR/sources">Sources</a>
+    </nav>
   </header>
   <main class="screen">
-    <p class="lead">How the names given at birth shift, one register at a time.</p>
-    <p class="sample" id="sample"></p>
-    <section class="board" aria-label="Europe and the ranking">
-      <div class="map-card">
-        <p class="kicker">Europe</p>
-        <svg id="map" role="img" aria-label="Europe. Choose a register."></svg>
-        <p class="map-note" id="map-note"></p>
-      </div>
-      <div class="rank-card">
-        <div class="rank-head">
-          <p class="kicker">Name-stock continuity</p>
-          <div class="sorts" id="sorts"></div>
+    <p class="lead">You are alive, what is your name?</p>
+    <div id="chart-view">
+      <section class="board" aria-label="Europe and the ranking">
+        <div class="map-card">
+          <p class="kicker">Europe</p>
+          <svg id="map" role="img" aria-label="Europe. Choose a register."></svg>
+          <p class="map-note" id="map-note"></p>
         </div>
-        <p class="rank-note" id="rank-note"></p>
-        <div id="rank"></div>
-      </div>
-    </section>
-    <label class="label" for="filter">Find a country</label>
-    <input id="filter" type="search" autocomplete="off" enterkeyhint="search" placeholder="France">
-    <div class="countries" id="countries"></div>
-    <p class="empty" id="empty" hidden>Nothing in this sample matches.</p>
-    <article id="view" hidden>
-      <div class="country-head">
-        <h1 id="cname"></h1>
-        <div class="pills">
-          <span class="pill" id="badge"></span>
-          <span class="pill grain" id="grain"></span>
-        </div>
-        <p class="grain-note" id="grain-note"></p>
-        <p class="grain-note" id="vintage"></p>
-      </div>
-      <div class="stage">
-        <div class="chart-card">
-          <p class="kicker" id="chart-kicker">Share of published births</p>
-          <div class="sexes" id="sexes"></div>
-          <p class="story" id="story"></p>
-          <div class="plot">
-            <svg id="chart" role="img" aria-labelledby="chart-kicker"></svg>
-            <div id="tip" class="tip" hidden></div>
+        <div class="rank-card">
+          <div class="rank-head">
+            <p class="kicker">Name stock</p>
+            <div class="sorts" id="sorts"></div>
           </div>
-          <div class="legend" id="legend"></div>
+          <div id="rank"></div>
         </div>
-        <aside class="rail" id="rail">
-          <section class="readout" id="readout" aria-live="off"></section>
-          <section id="score"></section>
-          <section id="origins"></section>
-        </aside>
-      </div>
-      <button type="button" class="btn" id="copy">Copy link</button>
+      </section>
+      <label class="label" for="filter">Find a country</label>
+      <input id="filter" type="search" autocomplete="off" enterkeyhint="search" placeholder="France">
+      <div class="countries" id="countries"></div>
+      <p class="empty" id="empty" hidden>Nothing in this sample matches.</p>
+      <article id="view" hidden>
+        <div class="country-head">
+          <h1 id="cname"></h1>
+          <div class="pills">
+            <span class="pill" id="badge"></span>
+            <span class="pill grain" id="grain"></span>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="chart-card">
+            <div class="sexes" id="sexes"></div>
+            <div class="legend" id="legend"></div>
+            <div class="plot">
+              <svg id="chart" role="img" aria-label="Share of published births"></svg>
+              <div id="tip" class="tip" hidden></div>
+            </div>
+          </div>
+          <aside class="rail" id="rail">
+            <section class="readout" id="readout" aria-live="off"></section>
+            <section id="score"></section>
+          </aside>
+        </div>
+      </article>
+    </div>
+    <article id="sources-view" hidden>
+      <h1 id="source-name"></h1>
+      <div class="countries" id="source-countries"></div>
+      <p class="source-kicker" id="source-kicker"></p>
+      <p id="source-vintage"></p>
+      <div id="method"></div>
+      <ul id="sources"></ul>
       <details class="numbers">
-        <summary>Show every period</summary>
+        <summary>Every year</summary>
         <div class="table-wrap" id="table"></div>
       </details>
-      <section class="sources">
-        <h2>Sources and methodology</h2>
-        <ul id="sources"></ul>
-        <div id="method"></div>
-      </section>
     </article>
+    <button type="button" class="btn" id="copy" hidden>Copy link</button>
     <p class="status" id="status"></p>
   </main>
   <noscript><p class="screen">Natale needs JavaScript to draw the chart. The figures are the JSON files next to this page.</p></noscript>

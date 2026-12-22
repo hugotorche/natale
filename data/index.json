@@ -6,17 +6,18 @@
   "grain_rule": "A quarter is kept only when the register publishes all three months. These registers publish a year, so the grain stays the year. No quarter was estimated.",
   "continuity_rule": "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country.",
   "origin_rule": "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin.",
+  "bar_rule": "Common means the share of 100 children in France in 1950, scaled to that register's baseline year, and never fewer than 40 children. A name under the bar stays unclassified. The tail is those names. It is not a missing label, and it is not the foreign list.",
   "countries": [
     {
       "iso2": "FR",
       "name": "France",
       "confidence": "A",
       "granularity": "year",
-      "from": "1970",
+      "from": "1900",
       "to": "2025",
       "continuity": 73.9,
-      "opening": 96.0,
-      "shift": -22.1,
+      "opening": 94.5,
+      "shift": -20.6,
       "traditional": 12.7,
       "foreign": 5.8,
       "unclassified": 19.7
@@ -28,12 +29,12 @@
       "granularity": "year",
       "from": "1964",
       "to": "2025",
-      "continuity": 59.3,
-      "opening": 89.4,
-      "shift": -30.1,
-      "traditional": 9.3,
+      "continuity": 75.1,
+      "opening": 95.9,
+      "shift": -20.8,
+      "traditional": 14.2,
       "foreign": 1.3,
-      "unclassified": 39.1
+      "unclassified": 23.3
     },
     {
       "iso2": "EW",
@@ -42,12 +43,40 @@
       "granularity": "year",
       "from": "1996",
       "to": "2025",
-      "continuity": 72.5,
-      "opening": 88.9,
-      "shift": -16.4,
+      "continuity": 76.3,
+      "opening": 90.4,
+      "shift": -14.1,
       "traditional": 19.9,
       "foreign": 3.5,
-      "unclassified": 23.8
+      "unclassified": 20.0
+    },
+    {
+      "iso2": "SC",
+      "name": "Scotland",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1974",
+      "to": "2024",
+      "continuity": 72.0,
+      "opening": 93.7,
+      "shift": -21.7,
+      "traditional": 9.2,
+      "foreign": 2.5,
+      "unclassified": 25.3
+    },
+    {
+      "iso2": "NI",
+      "name": "Northern Ireland",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1997",
+      "to": "2025",
+      "continuity": 62.0,
+      "opening": 79.4,
+      "shift": -17.4,
+      "traditional": 19.3,
+      "foreign": 1.0,
+      "unclassified": 36.8
     },
     {
       "iso2": "AT",
@@ -56,12 +85,12 @@
       "granularity": "year",
       "from": "2010",
       "to": "2025",
-      "continuity": 56.0,
-      "opening": 63.7,
-      "shift": -7.7,
-      "traditional": 40.8,
+      "continuity": 70.2,
+      "opening": 76.1,
+      "shift": -5.9,
+      "traditional": 56.6,
       "foreign": 0.3,
-      "unclassified": 43.7
+      "unclassified": 29.5
     },
     {
       "iso2": "CH",
@@ -70,12 +99,12 @@
       "granularity": "year",
       "from": "2000",
       "to": "2025",
-      "continuity": 43.4,
-      "opening": 58.4,
-      "shift": -15.0,
-      "traditional": 18.7,
+      "continuity": 64.9,
+      "opening": 80.4,
+      "shift": -15.5,
+      "traditional": 32.3,
       "foreign": 0.1,
-      "unclassified": 56.3
+      "unclassified": 34.8
     },
     {
       "iso2": "PL",
@@ -84,12 +113,12 @@
       "granularity": "year",
       "from": "2000",
       "to": "2025",
-      "continuity": 94.6,
-      "opening": 98.3,
-      "shift": -3.7,
-      "traditional": 70.6,
+      "continuity": 96.8,
+      "opening": 99.1,
+      "shift": -2.3,
+      "traditional": 80.5,
       "foreign": 0.0,
-      "unclassified": 5.4
+      "unclassified": 3.2
     },
     {
       "iso2": "SE",
@@ -98,12 +127,12 @@
       "granularity": "year",
       "from": "1998",
       "to": "2022",
-      "continuity": 65.6,
-      "opening": 89.0,
-      "shift": -23.4,
-      "traditional": 26.8,
+      "continuity": 77.9,
+      "opening": 95.5,
+      "shift": -17.6,
+      "traditional": 39.1,
       "foreign": 0.3,
-      "unclassified": 34.0
+      "unclassified": 21.7
     }
   ]
 }
