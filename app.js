@@ -220,31 +220,6 @@ async function loadJson(path) {
   return response.json();
 }
 
-function renderSelector() {
-  const query = $("filter").value.trim().toLowerCase();
-  const host = $("countries");
-  host.replaceChildren();
-  let shown = 0;
-  for (const country of state.index.countries) {
-    if (query && !country.name.toLowerCase().includes(query)) continue;
-    shown += 1;
-    const link = document.createElement("a");
-    link.className = "country";
-    link.href = escapeHash(country.iso2);
-    if (country.iso2 === state.iso) link.setAttribute("aria-current", "true");
-    const name = document.createElement("span");
-    name.className = "country-name";
-    name.textContent = country.name;
-    const meta = document.createElement("span");
-    meta.className = "country-meta";
-    const grain = country.granularity === "quarter" ? "Quarter" : "Year";
-    meta.textContent = country.confidence + " · " + country.from + "–" + country.to + " · " + grain;
-    link.append(name, meta);
-    host.append(link);
-  }
-  $("empty").hidden = shown !== 0;
-}
-
 function renderRank() {
   const host = $("sorts");
   host.replaceChildren();
@@ -307,11 +282,12 @@ function renderMap() {
   const svg = $("map");
   const note = $("map-note");
   if (!state.europe) {
-    note.textContent = "The map did not load. The list below still opens a register.";
+    note.textContent = "The map did not load. The ranking still opens a register.";
     return;
   }
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", state.europe.viewBox);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.replaceChildren();
   for (const shape of state.europe.shapes) {
     const iso = registerForShape(shape.id);
@@ -729,19 +705,6 @@ function renderTable() {
   $("table").replaceChildren(table);
 }
 
-function renderSourceCountries() {
-  const host = $("source-countries");
-  host.replaceChildren();
-  for (const country of state.index.countries) {
-    const link = document.createElement("a");
-    link.className = "country";
-    link.href = escapeHash(country.iso2);
-    if (country.iso2 === state.iso) link.setAttribute("aria-current", "true");
-    link.textContent = country.name;
-    host.append(link);
-  }
-}
-
 function renderSources(country) {
   $("source-name").textContent = country.name;
   const grain = country.granularity === "quarter" ? "Quarter" : "Year";
@@ -750,7 +713,6 @@ function renderSources(country) {
     country.series[0].period + "–" + country.series[country.series.length - 1].period +
     " · " + grain;
   $("source-vintage").textContent = country.vintage_note || "";
-  renderSourceCountries();
   const method = $("method");
   method.className = "method";
   method.replaceChildren();
@@ -845,7 +807,6 @@ function renderCountry() {
   renderLegend();
   renderReadout(state.yearIndex);
   renderSources(country);
-  renderSelector();
   renderMap();
   renderRank();
   applyView();
@@ -862,7 +823,6 @@ async function show(iso) {
     document.title = "Natale";
     $("status").textContent = iso + " is not in this sample.";
     $("copy").hidden = true;
-    renderSelector();
     renderMap();
     renderRank();
     applyView();
@@ -871,10 +831,8 @@ async function show(iso) {
   if (state.country && state.iso === iso) {
     $("status").textContent = "";
     applyView();
-    renderSelector();
     renderMap();
     renderRank();
-    renderSourceCountries();
     return;
   }
   state.iso = iso;
@@ -939,7 +897,6 @@ async function copyLink() {
 
 async function main() {
   bindChart();
-  $("filter").addEventListener("input", renderSelector);
   $("copy").addEventListener("click", copyLink);
   try {
     state.index = await loadJson("data/index.json");

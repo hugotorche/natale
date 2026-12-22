@@ -1,0 +1,3966 @@
+{
+  "iso2": "LV",
+  "name": "Latvia",
+  "granularity": "year",
+  "confidence": "A",
+  "confidence_note": "Official resident-infant names, Central Statistical Bureau of Latvia. The categories are ruleset v1, not a CSP classification.",
+  "grain_note": "One row per 1 January, 2012 to 2026. CSP does not publish a month or a quarter. No quarter was added.",
+  "vintage_note": "Traditional means at least 40 children in 2012, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name that never reaches it stays unclassified. In this file, 2012 means children under one year old on 1 January 2012. Jānis had 140, Anna had 196, and Olivers had 49, so they are traditional. Teodors had 17 and is modern. Liams reaches 20 and stays unclassified.",
+  "denominator": "Published counts for Latvia, code LV, first name only, children under one on 1 January. Historical lands are not added. A name CSP does not print is left out, not set to zero.",
+  "sources": [
+    {
+      "label": "CSP, newborn names by historical land, Latvia row, 2012–2026",
+      "url": "https://stat.gov.lv/lv/statistikas-temas/iedzivotaji/vardi-uzvardi/cits/21452-jaundzimuso-vardi"
+    },
+    {
+      "label": "CSP, metadata for the name statistics",
+      "url": "https://stat.gov.lv/lv/metadati/22266-vardi"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are CSP table CIJV01. A row is a child who, on 1 January of the labelled year, was under one year old and in the permanent resident population. The year on the chart is that 1 January. It is not the calendar year of the birth registration. The 2026 point is the snapshot of 1 January 2026.",
+    "Only the Latvia row is used, code LV. The same file has Riga, Vidzeme, Kurzeme, Zemgale, Latgale, and Sēlija. Those rows do not add up to the Latvia total, and adding them would count a child twice, so they are left out.",
+    "Where the register holds two given names, CSP keeps the first only. Luīze Lote is counted as Luīze. Artūrs and Arturs stay separate spellings on the chart. The vintage test folds accents, so those two share one category. The test does not strip the Latvian ending.",
+    "CSP omits a name whose total in that territory is three or fewer. The download note says greater than three, and the metadata says a total under three is hidden. This file is used as published. A missing name is not set to zero. The 2023 and 2024 snapshots were republished after a change in the population estimate. Those years are the revised file. They were not spliced with the older release, and they were not smoothed.",
+    "The file has a year, not a month or a quarter. No 1 January from 2012 to 2026 is missing, and none was filled in.",
+    "The bands are ruleset v1. Invented and foreign lists win first. The regional list for Latvia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least 40 children on 1 January 2012 is traditional. Jānis had 140, Anna had 196, and Olivers had 49. Teodors had 17 and later clears the bar, so he is modern. Liams reaches 20 and stays unclassified. Aidens is the coinage list. Amina and Leila are the Arabic spellings this file actually prints.",
+    "Girls and boys use those same categories. The commonness test is run on both sexes together.",
+    "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2012",
+      "births": 16993,
+      "traditional": 69.7,
+      "modern": 9.2,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 21.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Roberts",
+            "births": 252,
+            "share": 1.5
+          },
+          {
+            "name": "Markuss",
+            "births": 240,
+            "share": 1.4
+          },
+          {
+            "name": "Gustavs",
+            "births": 233,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Anete",
+            "births": 39,
+            "share": 0.2
+          },
+          {
+            "name": "Jana",
+            "births": 39,
+            "share": 0.2
+          },
+          {
+            "name": "Mareks",
+            "births": 39,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 11,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Aleksis",
+            "births": 38,
+            "share": 0.2
+          },
+          {
+            "name": "Nils",
+            "births": 36,
+            "share": 0.2
+          },
+          {
+            "name": "Rainers",
+            "births": 34,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 11,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 11,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2013",
+      "births": 18083,
+      "traditional": 68.1,
+      "modern": 10.6,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 21.2,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Roberts",
+            "births": 270,
+            "share": 1.5
+          },
+          {
+            "name": "Gustavs",
+            "births": 246,
+            "share": 1.4
+          },
+          {
+            "name": "Sofija",
+            "births": 246,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Anete",
+            "births": 65,
+            "share": 0.4
+          },
+          {
+            "name": "Rodrigo",
+            "births": 61,
+            "share": 0.3
+          },
+          {
+            "name": "Miķelis",
+            "births": 54,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 8,
+            "share": 0.0
+          },
+          {
+            "name": "Amina",
+            "births": 4,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Vadims",
+            "births": 38,
+            "share": 0.2
+          },
+          {
+            "name": "Māris",
+            "births": 37,
+            "share": 0.2
+          },
+          {
+            "name": "Rolands",
+            "births": 35,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 12,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 8,
+              "share": 0.0
+            },
+            {
+              "name": "Amina",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2014",
+      "births": 18769,
+      "traditional": 67.5,
+      "modern": 11.1,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 21.3,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Roberts",
+            "births": 281,
+            "share": 1.5
+          },
+          {
+            "name": "Sofija",
+            "births": 266,
+            "share": 1.4
+          },
+          {
+            "name": "Marta",
+            "births": 258,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Anete",
+            "births": 66,
+            "share": 0.4
+          },
+          {
+            "name": "Rūta",
+            "births": 63,
+            "share": 0.3
+          },
+          {
+            "name": "Miks",
+            "births": 56,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 13,
+            "share": 0.1
+          },
+          {
+            "name": "Amina",
+            "births": 7,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Linards",
+            "births": 39,
+            "share": 0.2
+          },
+          {
+            "name": "Jūlija",
+            "births": 35,
+            "share": 0.2
+          },
+          {
+            "name": "Lote",
+            "births": 35,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 20,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 13,
+              "share": 0.1
+            },
+            {
+              "name": "Amina",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2015",
+      "births": 20009,
+      "traditional": 67.0,
+      "modern": 12.2,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 20.7,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Roberts",
+            "births": 309,
+            "share": 1.5
+          },
+          {
+            "name": "Sofija",
+            "births": 295,
+            "share": 1.5
+          },
+          {
+            "name": "Emīlija",
+            "births": 276,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Haralds",
+            "births": 65,
+            "share": 0.3
+          },
+          {
+            "name": "Ivans",
+            "births": 61,
+            "share": 0.3
+          },
+          {
+            "name": "Rodrigo",
+            "births": 59,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 22,
+            "share": 0.1
+          },
+          {
+            "name": "Amina",
+            "births": 8,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Gļebs",
+            "births": 38,
+            "share": 0.2
+          },
+          {
+            "name": "Vadims",
+            "births": 35,
+            "share": 0.2
+          },
+          {
+            "name": "Nils",
+            "births": 34,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 30,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 22,
+              "share": 0.1
+            },
+            {
+              "name": "Amina",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2016",
+      "births": 20148,
+      "traditional": 66.6,
+      "modern": 13.1,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 20.2,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Sofija",
+            "births": 322,
+            "share": 1.6
+          },
+          {
+            "name": "Marta",
+            "births": 292,
+            "share": 1.4
+          },
+          {
+            "name": "Alise",
+            "births": 290,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Rodrigo",
+            "births": 74,
+            "share": 0.4
+          },
+          {
+            "name": "Miķelis",
+            "births": 73,
+            "share": 0.4
+          },
+          {
+            "name": "Miks",
+            "births": 68,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Amina",
+            "births": 21,
+            "share": 0.1
+          },
+          {
+            "name": "Leila",
+            "births": 9,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Annika",
+            "births": 35,
+            "share": 0.2
+          },
+          {
+            "name": "Jaroslavs",
+            "births": 34,
+            "share": 0.2
+          },
+          {
+            "name": "Gļebs",
+            "births": 33,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 30,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Amina",
+              "births": 21,
+              "share": 0.1
+            },
+            {
+              "name": "Leila",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2017",
+      "births": 19998,
+      "traditional": 66.3,
+      "modern": 13.7,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 19.9,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Sofija",
+            "births": 327,
+            "share": 1.6
+          },
+          {
+            "name": "Roberts",
+            "births": 296,
+            "share": 1.5
+          },
+          {
+            "name": "Emīlija",
+            "births": 286,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Rodrigo",
+            "births": 68,
+            "share": 0.3
+          },
+          {
+            "name": "Ivans",
+            "births": 65,
+            "share": 0.3
+          },
+          {
+            "name": "Miķelis",
+            "births": 65,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Amina",
+            "births": 14,
+            "share": 0.1
+          },
+          {
+            "name": "Leila",
+            "births": 11,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Māra",
+            "births": 39,
+            "share": 0.2
+          },
+          {
+            "name": "Krista",
+            "births": 38,
+            "share": 0.2
+          },
+          {
+            "name": "Gļebs",
+            "births": 32,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 25,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Amina",
+              "births": 14,
+              "share": 0.1
+            },
+            {
+              "name": "Leila",
+              "births": 11,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2018",
+      "births": 18896,
+      "traditional": 64.2,
+      "modern": 15.1,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 20.5,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Sofija",
+            "births": 308,
+            "share": 1.6
+          },
+          {
+            "name": "Alise",
+            "births": 262,
+            "share": 1.4
+          },
+          {
+            "name": "Emīlija",
+            "births": 258,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 80,
+            "share": 0.4
+          },
+          {
+            "name": "Alberts",
+            "births": 69,
+            "share": 0.4
+          },
+          {
+            "name": "Grēta",
+            "births": 67,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 19,
+            "share": 0.1
+          },
+          {
+            "name": "Amina",
+            "births": 18,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Lote",
+            "births": 37,
+            "share": 0.2
+          },
+          {
+            "name": "Marats",
+            "births": 35,
+            "share": 0.2
+          },
+          {
+            "name": "Māra",
+            "births": 35,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 37,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 19,
+              "share": 0.1
+            },
+            {
+              "name": "Amina",
+              "births": 18,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2019",
+      "births": 17435,
+      "traditional": 63.3,
+      "modern": 16.4,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 20.1,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Sofija",
+            "births": 281,
+            "share": 1.6
+          },
+          {
+            "name": "Emīlija",
+            "births": 241,
+            "share": 1.4
+          },
+          {
+            "name": "Roberts",
+            "births": 239,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 85,
+            "share": 0.5
+          },
+          {
+            "name": "Mia",
+            "births": 75,
+            "share": 0.4
+          },
+          {
+            "name": "Lūkass",
+            "births": 72,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Amina",
+            "births": 22,
+            "share": 0.1
+          },
+          {
+            "name": "Leila",
+            "births": 17,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Darina",
+            "births": 38,
+            "share": 0.2
+          },
+          {
+            "name": "Lote",
+            "births": 34,
+            "share": 0.2
+          },
+          {
+            "name": "Mairis",
+            "births": 32,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 39,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Amina",
+              "births": 22,
+              "share": 0.1
+            },
+            {
+              "name": "Leila",
+              "births": 17,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2020",
+      "births": 16952,
+      "traditional": 60.5,
+      "modern": 18.2,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 21.1,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Alise",
+            "births": 244,
+            "share": 1.4
+          },
+          {
+            "name": "Emīlija",
+            "births": 240,
+            "share": 1.4
+          },
+          {
+            "name": "Sofija",
+            "births": 238,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 113,
+            "share": 0.7
+          },
+          {
+            "name": "Teodors",
+            "births": 95,
+            "share": 0.6
+          },
+          {
+            "name": "Lūkass",
+            "births": 87,
+            "share": 0.5
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Amina",
+            "births": 19,
+            "share": 0.1
+          },
+          {
+            "name": "Leila",
+            "births": 17,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Ketija",
+            "births": 35,
+            "share": 0.2
+          },
+          {
+            "name": "Māra",
+            "births": 33,
+            "share": 0.2
+          },
+          {
+            "name": "Darina",
+            "births": 30,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 36,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Amina",
+              "births": 19,
+              "share": 0.1
+            },
+            {
+              "name": "Leila",
+              "births": 17,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2021",
+      "births": 15743,
+      "traditional": 59.3,
+      "modern": 18.5,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 22.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Emīlija",
+            "births": 264,
+            "share": 1.7
+          },
+          {
+            "name": "Sofija",
+            "births": 240,
+            "share": 1.5
+          },
+          {
+            "name": "Alise",
+            "births": 233,
+            "share": 1.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 119,
+            "share": 0.8
+          },
+          {
+            "name": "Teodors",
+            "births": 98,
+            "share": 0.6
+          },
+          {
+            "name": "Odrija",
+            "births": 89,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 21,
+            "share": 0.1
+          },
+          {
+            "name": "Amina",
+            "births": 15,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Marats",
+            "births": 35,
+            "share": 0.2
+          },
+          {
+            "name": "Māra",
+            "births": 33,
+            "share": 0.2
+          },
+          {
+            "name": "Uļjana",
+            "births": 33,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 36,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 21,
+              "share": 0.1
+            },
+            {
+              "name": "Amina",
+              "births": 15,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2022",
+      "births": 15575,
+      "traditional": 57.2,
+      "modern": 20.3,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 22.2,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Emīlija",
+            "births": 254,
+            "share": 1.6
+          },
+          {
+            "name": "Sofija",
+            "births": 225,
+            "share": 1.4
+          },
+          {
+            "name": "Alise",
+            "births": 214,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 134,
+            "share": 0.9
+          },
+          {
+            "name": "Teodors",
+            "births": 123,
+            "share": 0.8
+          },
+          {
+            "name": "Lūkass",
+            "births": 96,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Amina",
+            "births": 23,
+            "share": 0.1
+          },
+          {
+            "name": "Leila",
+            "births": 21,
+            "share": 0.1
+          }
+        ],
+        "invented": [
+          {
+            "name": "Aidens",
+            "births": 4,
+            "share": 0.0
+          }
+        ],
+        "unclassified": [
+          {
+            "name": "Māra",
+            "births": 36,
+            "share": 0.2
+          },
+          {
+            "name": "Mija",
+            "births": 33,
+            "share": 0.2
+          },
+          {
+            "name": "Leons",
+            "births": 29,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 44,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Amina",
+              "births": 23,
+              "share": 0.1
+            },
+            {
+              "name": "Leila",
+              "births": 21,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2023",
+      "births": 13980,
+      "traditional": 55.7,
+      "modern": 22.2,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 21.9,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Emīlija",
+            "births": 218,
+            "share": 1.6
+          },
+          {
+            "name": "Sofija",
+            "births": 198,
+            "share": 1.4
+          },
+          {
+            "name": "Alise",
+            "births": 182,
+            "share": 1.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 136,
+            "share": 1.0
+          },
+          {
+            "name": "Teodors",
+            "births": 119,
+            "share": 0.9
+          },
+          {
+            "name": "Odrija",
+            "births": 108,
+            "share": 0.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 18,
+            "share": 0.1
+          },
+          {
+            "name": "Amina",
+            "births": 16,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Mija",
+            "births": 38,
+            "share": 0.3
+          },
+          {
+            "name": "Leons",
+            "births": 37,
+            "share": 0.3
+          },
+          {
+            "name": "Māra",
+            "births": 33,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 34,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 18,
+              "share": 0.1
+            },
+            {
+              "name": "Amina",
+              "births": 16,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2024",
+      "births": 12698,
+      "traditional": 54.3,
+      "modern": 23.1,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 22.3,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Emīlija",
+            "births": 199,
+            "share": 1.6
+          },
+          {
+            "name": "Sofija",
+            "births": 183,
+            "share": 1.4
+          },
+          {
+            "name": "Amēlija",
+            "births": 182,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 143,
+            "share": 1.1
+          },
+          {
+            "name": "Teodors",
+            "births": 102,
+            "share": 0.8
+          },
+          {
+            "name": "Lūkass",
+            "births": 94,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 20,
+            "share": 0.2
+          },
+          {
+            "name": "Amina",
+            "births": 17,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Elija",
+            "births": 37,
+            "share": 0.3
+          },
+          {
+            "name": "Mija",
+            "births": 32,
+            "share": 0.3
+          },
+          {
+            "name": "Stefans",
+            "births": 32,
+            "share": 0.3
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 37,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 20,
+              "share": 0.2
+            },
+            {
+              "name": "Amina",
+              "births": 17,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2025",
+      "births": 11139,
+      "traditional": 51.8,
+      "modern": 24.6,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 23.3,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Emīlija",
+            "births": 189,
+            "share": 1.7
+          },
+          {
+            "name": "Sofija",
+            "births": 155,
+            "share": 1.4
+          },
+          {
+            "name": "Amēlija",
+            "births": 144,
+            "share": 1.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 138,
+            "share": 1.2
+          },
+          {
+            "name": "Teodors",
+            "births": 120,
+            "share": 1.1
+          },
+          {
+            "name": "Nora",
+            "births": 100,
+            "share": 0.9
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 18,
+            "share": 0.2
+          },
+          {
+            "name": "Amina",
+            "births": 17,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Mija",
+            "births": 39,
+            "share": 0.4
+          },
+          {
+            "name": "Marats",
+            "births": 26,
+            "share": 0.2
+          },
+          {
+            "name": "Māra",
+            "births": 26,
+            "share": 0.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 35,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 18,
+              "share": 0.2
+            },
+            {
+              "name": "Amina",
+              "births": 17,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2026",
+      "births": 10218,
+      "traditional": 49.7,
+      "modern": 26.0,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 23.9,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Emīlija",
+            "births": 144,
+            "share": 1.4
+          },
+          {
+            "name": "Marks",
+            "births": 133,
+            "share": 1.3
+          },
+          {
+            "name": "Amēlija",
+            "births": 129,
+            "share": 1.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Teodors",
+            "births": 137,
+            "share": 1.3
+          },
+          {
+            "name": "Emma",
+            "births": 119,
+            "share": 1.2
+          },
+          {
+            "name": "Nora",
+            "births": 94,
+            "share": 0.9
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Leila",
+            "births": 21,
+            "share": 0.2
+          },
+          {
+            "name": "Amina",
+            "births": 16,
+            "share": 0.2
+          },
+          {
+            "name": "Amīna",
+            "births": 4,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Eimija",
+            "births": 33,
+            "share": 0.3
+          },
+          {
+            "name": "Elija",
+            "births": 32,
+            "share": 0.3
+          },
+          {
+            "name": "Leons",
+            "births": 28,
+            "share": 0.3
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 41,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Leila",
+              "births": 21,
+              "share": 0.2
+            },
+            {
+              "name": "Amina",
+              "births": 16,
+              "share": 0.2
+            },
+            {
+              "name": "Amīna",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2012",
+        "births": 8168,
+        "traditional": 70.6,
+        "modern": 9.2,
+        "regional": 0.0,
+        "foreign": 0.1,
+        "invented": 0.0,
+        "unclassified": 20.1,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 213,
+              "share": 2.6
+            },
+            {
+              "name": "Alise",
+              "births": 210,
+              "share": 2.6
+            },
+            {
+              "name": "Anna",
+              "births": 196,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Anete",
+              "births": 39,
+              "share": 0.5
+            },
+            {
+              "name": "Jana",
+              "births": 39,
+              "share": 0.5
+            },
+            {
+              "name": "Loreta",
+              "births": 36,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 11,
+              "share": 0.1
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Monta",
+              "births": 28,
+              "share": 0.3
+            },
+            {
+              "name": "Sanija",
+              "births": 28,
+              "share": 0.3
+            },
+            {
+              "name": "Sintija",
+              "births": 27,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 11,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 11,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2013",
+        "births": 8619,
+        "traditional": 68.2,
+        "modern": 10.7,
+        "regional": 0.0,
+        "foreign": 0.1,
+        "invented": 0.0,
+        "unclassified": 21.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 246,
+              "share": 2.9
+            },
+            {
+              "name": "Emīlija",
+              "births": 218,
+              "share": 2.5
+            },
+            {
+              "name": "Anna",
+              "births": 213,
+              "share": 2.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Anete",
+              "births": 65,
+              "share": 0.8
+            },
+            {
+              "name": "Loreta",
+              "births": 49,
+              "share": 0.6
+            },
+            {
+              "name": "Rūta",
+              "births": 46,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 8,
+              "share": 0.1
+            },
+            {
+              "name": "Amina",
+              "births": 4,
+              "share": 0.0
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Līga",
+              "births": 33,
+              "share": 0.4
+            },
+            {
+              "name": "Zane",
+              "births": 32,
+              "share": 0.4
+            },
+            {
+              "name": "Evija",
+              "births": 29,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 12,
+            "share": 0.1,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 8,
+                "share": 0.1
+              },
+              {
+                "name": "Amina",
+                "births": 4,
+                "share": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2014",
+        "births": 9118,
+        "traditional": 67.6,
+        "modern": 11.5,
+        "regional": 0.0,
+        "foreign": 0.2,
+        "invented": 0.0,
+        "unclassified": 20.7,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 266,
+              "share": 2.9
+            },
+            {
+              "name": "Marta",
+              "births": 258,
+              "share": 2.8
+            },
+            {
+              "name": "Emīlija",
+              "births": 248,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Anete",
+              "births": 66,
+              "share": 0.7
+            },
+            {
+              "name": "Rūta",
+              "births": 63,
+              "share": 0.7
+            },
+            {
+              "name": "Loreta",
+              "births": 52,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 13,
+              "share": 0.1
+            },
+            {
+              "name": "Amina",
+              "births": 7,
+              "share": 0.1
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Jūlija",
+              "births": 35,
+              "share": 0.4
+            },
+            {
+              "name": "Lote",
+              "births": 35,
+              "share": 0.4
+            },
+            {
+              "name": "Zane",
+              "births": 34,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 20,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 13,
+                "share": 0.1
+              },
+              {
+                "name": "Amina",
+                "births": 7,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2015",
+        "births": 9589,
+        "traditional": 66.4,
+        "modern": 12.0,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 21.3,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 295,
+              "share": 3.1
+            },
+            {
+              "name": "Emīlija",
+              "births": 276,
+              "share": 2.9
+            },
+            {
+              "name": "Anna",
+              "births": 232,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Odrija",
+              "births": 53,
+              "share": 0.6
+            },
+            {
+              "name": "Lauma",
+              "births": 51,
+              "share": 0.5
+            },
+            {
+              "name": "Beāte",
+              "births": 47,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 22,
+              "share": 0.2
+            },
+            {
+              "name": "Amina",
+              "births": 8,
+              "share": 0.1
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Lote",
+              "births": 33,
+              "share": 0.3
+            },
+            {
+              "name": "Līga",
+              "births": 31,
+              "share": 0.3
+            },
+            {
+              "name": "Jūlija",
+              "births": 30,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 30,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 22,
+                "share": 0.2
+              },
+              {
+                "name": "Amina",
+                "births": 8,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2016",
+        "births": 9578,
+        "traditional": 67.4,
+        "modern": 12.5,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 19.8,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 322,
+              "share": 3.4
+            },
+            {
+              "name": "Marta",
+              "births": 292,
+              "share": 3.0
+            },
+            {
+              "name": "Alise",
+              "births": 290,
+              "share": 3.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Odrija",
+              "births": 58,
+              "share": 0.6
+            },
+            {
+              "name": "Rūta",
+              "births": 55,
+              "share": 0.6
+            },
+            {
+              "name": "Šarlote",
+              "births": 50,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Amina",
+              "births": 21,
+              "share": 0.2
+            },
+            {
+              "name": "Leila",
+              "births": 9,
+              "share": 0.1
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Annika",
+              "births": 35,
+              "share": 0.4
+            },
+            {
+              "name": "Lote",
+              "births": 32,
+              "share": 0.3
+            },
+            {
+              "name": "Līga",
+              "births": 31,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 30,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Amina",
+                "births": 21,
+                "share": 0.2
+              },
+              {
+                "name": "Leila",
+                "births": 9,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2017",
+        "births": 9492,
+        "traditional": 65.7,
+        "modern": 13.8,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 20.2,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 327,
+              "share": 3.4
+            },
+            {
+              "name": "Emīlija",
+              "births": 286,
+              "share": 3.0
+            },
+            {
+              "name": "Alise",
+              "births": 264,
+              "share": 2.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Odrija",
+              "births": 61,
+              "share": 0.6
+            },
+            {
+              "name": "Beāte",
+              "births": 59,
+              "share": 0.6
+            },
+            {
+              "name": "Maija",
+              "births": 59,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Amina",
+              "births": 14,
+              "share": 0.1
+            },
+            {
+              "name": "Leila",
+              "births": 11,
+              "share": 0.1
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Māra",
+              "births": 39,
+              "share": 0.4
+            },
+            {
+              "name": "Krista",
+              "births": 38,
+              "share": 0.4
+            },
+            {
+              "name": "Lote",
+              "births": 31,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 25,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Amina",
+                "births": 14,
+                "share": 0.1
+              },
+              {
+                "name": "Leila",
+                "births": 11,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2018",
+        "births": 8997,
+        "traditional": 63.1,
+        "modern": 15.4,
+        "regional": 0.0,
+        "foreign": 0.4,
+        "invented": 0.0,
+        "unclassified": 21.1,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 308,
+              "share": 3.4
+            },
+            {
+              "name": "Alise",
+              "births": 262,
+              "share": 2.9
+            },
+            {
+              "name": "Emīlija",
+              "births": 258,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 80,
+              "share": 0.9
+            },
+            {
+              "name": "Grēta",
+              "births": 67,
+              "share": 0.7
+            },
+            {
+              "name": "Maija",
+              "births": 67,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 19,
+              "share": 0.2
+            },
+            {
+              "name": "Amina",
+              "births": 18,
+              "share": 0.2
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Lote",
+              "births": 37,
+              "share": 0.4
+            },
+            {
+              "name": "Māra",
+              "births": 35,
+              "share": 0.4
+            },
+            {
+              "name": "Darina",
+              "births": 32,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 37,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 19,
+                "share": 0.2
+              },
+              {
+                "name": "Amina",
+                "births": 18,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2019",
+        "births": 8299,
+        "traditional": 61.5,
+        "modern": 17.3,
+        "regional": 0.0,
+        "foreign": 0.5,
+        "invented": 0.0,
+        "unclassified": 20.7,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sofija",
+              "births": 281,
+              "share": 3.4
+            },
+            {
+              "name": "Emīlija",
+              "births": 241,
+              "share": 2.9
+            },
+            {
+              "name": "Alise",
+              "births": 226,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 85,
+              "share": 1.0
+            },
+            {
+              "name": "Mia",
+              "births": 75,
+              "share": 0.9
+            },
+            {
+              "name": "Odrija",
+              "births": 72,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Amina",
+              "births": 22,
+              "share": 0.3
+            },
+            {
+              "name": "Leila",
+              "births": 17,
+              "share": 0.2
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Darina",
+              "births": 38,
+              "share": 0.5
+            },
+            {
+              "name": "Lote",
+              "births": 34,
+              "share": 0.4
+            },
+            {
+              "name": "Varvara",
+              "births": 29,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 39,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Amina",
+                "births": 22,
+                "share": 0.3
+              },
+              {
+                "name": "Leila",
+                "births": 17,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2020",
+        "births": 8157,
+        "traditional": 59.3,
+        "modern": 19.4,
+        "regional": 0.0,
+        "foreign": 0.4,
+        "invented": 0.0,
+        "unclassified": 20.9,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Alise",
+              "births": 244,
+              "share": 3.0
+            },
+            {
+              "name": "Emīlija",
+              "births": 240,
+              "share": 2.9
+            },
+            {
+              "name": "Sofija",
+              "births": 238,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 113,
+              "share": 1.4
+            },
+            {
+              "name": "Nora",
+              "births": 86,
+              "share": 1.1
+            },
+            {
+              "name": "Odrija",
+              "births": 76,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Amina",
+              "births": 19,
+              "share": 0.2
+            },
+            {
+              "name": "Leila",
+              "births": 17,
+              "share": 0.2
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Ketija",
+              "births": 35,
+              "share": 0.4
+            },
+            {
+              "name": "Māra",
+              "births": 33,
+              "share": 0.4
+            },
+            {
+              "name": "Darina",
+              "births": 30,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 36,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Amina",
+                "births": 19,
+                "share": 0.2
+              },
+              {
+                "name": "Leila",
+                "births": 17,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2021",
+        "births": 7546,
+        "traditional": 57.6,
+        "modern": 19.3,
+        "regional": 0.0,
+        "foreign": 0.5,
+        "invented": 0.0,
+        "unclassified": 22.6,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emīlija",
+              "births": 264,
+              "share": 3.5
+            },
+            {
+              "name": "Sofija",
+              "births": 240,
+              "share": 3.2
+            },
+            {
+              "name": "Alise",
+              "births": 233,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 119,
+              "share": 1.6
+            },
+            {
+              "name": "Odrija",
+              "births": 89,
+              "share": 1.2
+            },
+            {
+              "name": "Hanna",
+              "births": 81,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 21,
+              "share": 0.3
+            },
+            {
+              "name": "Amina",
+              "births": 15,
+              "share": 0.2
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Māra",
+              "births": 33,
+              "share": 0.4
+            },
+            {
+              "name": "Uļjana",
+              "births": 33,
+              "share": 0.4
+            },
+            {
+              "name": "Aurēlija",
+              "births": 28,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 36,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 21,
+                "share": 0.3
+              },
+              {
+                "name": "Amina",
+                "births": 15,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2022",
+        "births": 7462,
+        "traditional": 55.6,
+        "modern": 21.5,
+        "regional": 0.0,
+        "foreign": 0.6,
+        "invented": 0.0,
+        "unclassified": 22.3,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emīlija",
+              "births": 254,
+              "share": 3.4
+            },
+            {
+              "name": "Sofija",
+              "births": 225,
+              "share": 3.0
+            },
+            {
+              "name": "Alise",
+              "births": 214,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 134,
+              "share": 1.8
+            },
+            {
+              "name": "Odrija",
+              "births": 90,
+              "share": 1.2
+            },
+            {
+              "name": "Nora",
+              "births": 89,
+              "share": 1.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Amina",
+              "births": 23,
+              "share": 0.3
+            },
+            {
+              "name": "Leila",
+              "births": 21,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Māra",
+              "births": 36,
+              "share": 0.5
+            },
+            {
+              "name": "Mija",
+              "births": 33,
+              "share": 0.4
+            },
+            {
+              "name": "Kerija",
+              "births": 28,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 44,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Amina",
+                "births": 23,
+                "share": 0.3
+              },
+              {
+                "name": "Leila",
+                "births": 21,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2023",
+        "births": 6779,
+        "traditional": 53.4,
+        "modern": 23.6,
+        "regional": 0.0,
+        "foreign": 0.5,
+        "invented": 0.0,
+        "unclassified": 22.5,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emīlija",
+              "births": 218,
+              "share": 3.2
+            },
+            {
+              "name": "Sofija",
+              "births": 198,
+              "share": 2.9
+            },
+            {
+              "name": "Alise",
+              "births": 182,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 136,
+              "share": 2.0
+            },
+            {
+              "name": "Odrija",
+              "births": 108,
+              "share": 1.6
+            },
+            {
+              "name": "Adelīna",
+              "births": 85,
+              "share": 1.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 18,
+              "share": 0.3
+            },
+            {
+              "name": "Amina",
+              "births": 16,
+              "share": 0.2
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Mija",
+              "births": 38,
+              "share": 0.6
+            },
+            {
+              "name": "Māra",
+              "births": 33,
+              "share": 0.5
+            },
+            {
+              "name": "Lote",
+              "births": 29,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 34,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 18,
+                "share": 0.3
+              },
+              {
+                "name": "Amina",
+                "births": 16,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2024",
+        "births": 6130,
+        "traditional": 52.9,
+        "modern": 23.9,
+        "regional": 0.0,
+        "foreign": 0.6,
+        "invented": 0.0,
+        "unclassified": 22.6,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emīlija",
+              "births": 199,
+              "share": 3.2
+            },
+            {
+              "name": "Sofija",
+              "births": 183,
+              "share": 3.0
+            },
+            {
+              "name": "Amēlija",
+              "births": 182,
+              "share": 3.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 143,
+              "share": 2.3
+            },
+            {
+              "name": "Nora",
+              "births": 82,
+              "share": 1.3
+            },
+            {
+              "name": "Odrija",
+              "births": 77,
+              "share": 1.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 20,
+              "share": 0.3
+            },
+            {
+              "name": "Amina",
+              "births": 17,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Elija",
+              "births": 37,
+              "share": 0.6
+            },
+            {
+              "name": "Mija",
+              "births": 32,
+              "share": 0.5
+            },
+            {
+              "name": "Lote",
+              "births": 31,
+              "share": 0.5
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 37,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 20,
+                "share": 0.3
+              },
+              {
+                "name": "Amina",
+                "births": 17,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2025",
+        "births": 5399,
+        "traditional": 50.0,
+        "modern": 25.2,
+        "regional": 0.0,
+        "foreign": 0.6,
+        "invented": 0.0,
+        "unclassified": 24.2,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emīlija",
+              "births": 189,
+              "share": 3.5
+            },
+            {
+              "name": "Sofija",
+              "births": 155,
+              "share": 2.9
+            },
+            {
+              "name": "Amēlija",
+              "births": 144,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 138,
+              "share": 2.6
+            },
+            {
+              "name": "Nora",
+              "births": 100,
+              "share": 1.9
+            },
+            {
+              "name": "Odrija",
+              "births": 81,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 18,
+              "share": 0.3
+            },
+            {
+              "name": "Amina",
+              "births": 17,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Mija",
+              "births": 39,
+              "share": 0.7
+            },
+            {
+              "name": "Māra",
+              "births": 26,
+              "share": 0.5
+            },
+            {
+              "name": "Agata",
+              "births": 25,
+              "share": 0.5
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 35,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 18,
+                "share": 0.3
+              },
+              {
+                "name": "Amina",
+                "births": 17,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2026",
+        "births": 4800,
+        "traditional": 47.0,
+        "modern": 27.0,
+        "regional": 0.0,
+        "foreign": 0.9,
+        "invented": 0.0,
+        "unclassified": 25.1,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emīlija",
+              "births": 144,
+              "share": 3.0
+            },
+            {
+              "name": "Amēlija",
+              "births": 129,
+              "share": 2.7
+            },
+            {
+              "name": "Sofija",
+              "births": 121,
+              "share": 2.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 119,
+              "share": 2.5
+            },
+            {
+              "name": "Nora",
+              "births": 94,
+              "share": 2.0
+            },
+            {
+              "name": "Olīvija",
+              "births": 88,
+              "share": 1.8
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Leila",
+              "births": 21,
+              "share": 0.4
+            },
+            {
+              "name": "Amina",
+              "births": 16,
+              "share": 0.3
+            },
+            {
+              "name": "Amīna",
+              "births": 4,
+              "share": 0.1
+            }
+          ],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Eimija",
+              "births": 33,
+              "share": 0.7
+            },
+            {
+              "name": "Elija",
+              "births": 32,
+              "share": 0.7
+            },
+            {
+              "name": "Agata",
+              "births": 25,
+              "share": 0.5
+            }
+          ]
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 41,
+            "share": 0.9,
+            "leaders": [
+              {
+                "name": "Leila",
+                "births": 21,
+                "share": 0.4
+              },
+              {
+                "name": "Amina",
+                "births": 16,
+                "share": 0.3
+              },
+              {
+                "name": "Amīna",
+                "births": 4,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "boys": [
+      {
+        "period": "2012",
+        "births": 8825,
+        "traditional": 69.0,
+        "modern": 9.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 21.8,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 252,
+              "share": 2.9
+            },
+            {
+              "name": "Markuss",
+              "births": 240,
+              "share": 2.7
+            },
+            {
+              "name": "Gustavs",
+              "births": 233,
+              "share": 2.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mareks",
+              "births": 39,
+              "share": 0.4
+            },
+            {
+              "name": "Miķelis",
+              "births": 38,
+              "share": 0.4
+            },
+            {
+              "name": "Bruno",
+              "births": 36,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Aleksis",
+              "births": 38,
+              "share": 0.4
+            },
+            {
+              "name": "Nils",
+              "births": 36,
+              "share": 0.4
+            },
+            {
+              "name": "Rainers",
+              "births": 34,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 9464,
+        "traditional": 68.1,
+        "modern": 10.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 21.4,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 270,
+              "share": 2.9
+            },
+            {
+              "name": "Gustavs",
+              "births": 246,
+              "share": 2.6
+            },
+            {
+              "name": "Markuss",
+              "births": 212,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Rodrigo",
+              "births": 61,
+              "share": 0.6
+            },
+            {
+              "name": "Miķelis",
+              "births": 54,
+              "share": 0.6
+            },
+            {
+              "name": "Ivans",
+              "births": 44,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Vadims",
+              "births": 38,
+              "share": 0.4
+            },
+            {
+              "name": "Māris",
+              "births": 37,
+              "share": 0.4
+            },
+            {
+              "name": "Rolands",
+              "births": 35,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 9651,
+        "traditional": 67.6,
+        "modern": 10.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 21.8,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 281,
+              "share": 2.9
+            },
+            {
+              "name": "Markuss",
+              "births": 236,
+              "share": 2.4
+            },
+            {
+              "name": "Gustavs",
+              "births": 223,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Miks",
+              "births": 56,
+              "share": 0.6
+            },
+            {
+              "name": "Haralds",
+              "births": 53,
+              "share": 0.5
+            },
+            {
+              "name": "Rodrigo",
+              "births": 48,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Linards",
+              "births": 39,
+              "share": 0.4
+            },
+            {
+              "name": "Rolands",
+              "births": 33,
+              "share": 0.3
+            },
+            {
+              "name": "Kaspars",
+              "births": 32,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 10420,
+        "traditional": 67.7,
+        "modern": 12.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 20.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 309,
+              "share": 3.0
+            },
+            {
+              "name": "Ralfs",
+              "births": 217,
+              "share": 2.1
+            },
+            {
+              "name": "Gustavs",
+              "births": 213,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Haralds",
+              "births": 65,
+              "share": 0.6
+            },
+            {
+              "name": "Ivans",
+              "births": 61,
+              "share": 0.6
+            },
+            {
+              "name": "Rodrigo",
+              "births": 59,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Gļebs",
+              "births": 38,
+              "share": 0.4
+            },
+            {
+              "name": "Vadims",
+              "births": 35,
+              "share": 0.3
+            },
+            {
+              "name": "Nils",
+              "births": 34,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 10570,
+        "traditional": 65.7,
+        "modern": 13.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 20.6,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 278,
+              "share": 2.6
+            },
+            {
+              "name": "Gustavs",
+              "births": 211,
+              "share": 2.0
+            },
+            {
+              "name": "Aleksandrs",
+              "births": 208,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Rodrigo",
+              "births": 74,
+              "share": 0.7
+            },
+            {
+              "name": "Miķelis",
+              "births": 73,
+              "share": 0.7
+            },
+            {
+              "name": "Miks",
+              "births": 68,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Jaroslavs",
+              "births": 34,
+              "share": 0.3
+            },
+            {
+              "name": "Gļebs",
+              "births": 33,
+              "share": 0.3
+            },
+            {
+              "name": "Māris",
+              "births": 32,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 10506,
+        "traditional": 66.9,
+        "modern": 13.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 19.6,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 296,
+              "share": 2.8
+            },
+            {
+              "name": "Gustavs",
+              "births": 239,
+              "share": 2.3
+            },
+            {
+              "name": "Olivers",
+              "births": 201,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Rodrigo",
+              "births": 68,
+              "share": 0.6
+            },
+            {
+              "name": "Ivans",
+              "births": 65,
+              "share": 0.6
+            },
+            {
+              "name": "Miķelis",
+              "births": 65,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Gļebs",
+              "births": 32,
+              "share": 0.3
+            },
+            {
+              "name": "Marats",
+              "births": 31,
+              "share": 0.3
+            },
+            {
+              "name": "Jaroslavs",
+              "births": 27,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 9899,
+        "traditional": 65.3,
+        "modern": 14.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 19.9,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 228,
+              "share": 2.3
+            },
+            {
+              "name": "Gustavs",
+              "births": 198,
+              "share": 2.0
+            },
+            {
+              "name": "Kārlis",
+              "births": 198,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Alberts",
+              "births": 69,
+              "share": 0.7
+            },
+            {
+              "name": "Miķelis",
+              "births": 62,
+              "share": 0.6
+            },
+            {
+              "name": "Pauls",
+              "births": 62,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Marats",
+              "births": 35,
+              "share": 0.4
+            },
+            {
+              "name": "Mairis",
+              "births": 34,
+              "share": 0.3
+            },
+            {
+              "name": "Kaspars",
+              "births": 33,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 9136,
+        "traditional": 64.9,
+        "modern": 15.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 19.6,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 239,
+              "share": 2.6
+            },
+            {
+              "name": "Olivers",
+              "births": 204,
+              "share": 2.2
+            },
+            {
+              "name": "Kārlis",
+              "births": 183,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lūkass",
+              "births": 72,
+              "share": 0.8
+            },
+            {
+              "name": "Rodrigo",
+              "births": 69,
+              "share": 0.8
+            },
+            {
+              "name": "Everts",
+              "births": 67,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Mairis",
+              "births": 32,
+              "share": 0.4
+            },
+            {
+              "name": "Marats",
+              "births": 27,
+              "share": 0.3
+            },
+            {
+              "name": "Raimonds",
+              "births": 24,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 8795,
+        "traditional": 61.6,
+        "modern": 17.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 21.3,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Roberts",
+              "births": 209,
+              "share": 2.4
+            },
+            {
+              "name": "Emīls",
+              "births": 185,
+              "share": 2.1
+            },
+            {
+              "name": "Olivers",
+              "births": 183,
+              "share": 2.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Teodors",
+              "births": 95,
+              "share": 1.1
+            },
+            {
+              "name": "Lūkass",
+              "births": 87,
+              "share": 1.0
+            },
+            {
+              "name": "Everts",
+              "births": 82,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Marats",
+              "births": 30,
+              "share": 0.3
+            },
+            {
+              "name": "Harijs",
+              "births": 28,
+              "share": 0.3
+            },
+            {
+              "name": "Stefans",
+              "births": 27,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 8197,
+        "traditional": 60.8,
+        "modern": 17.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 21.5,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marks",
+              "births": 172,
+              "share": 2.1
+            },
+            {
+              "name": "Olivers",
+              "births": 171,
+              "share": 2.1
+            },
+            {
+              "name": "Roberts",
+              "births": 168,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Teodors",
+              "births": 98,
+              "share": 1.2
+            },
+            {
+              "name": "Hugo",
+              "births": 76,
+              "share": 0.9
+            },
+            {
+              "name": "Everts",
+              "births": 73,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Marats",
+              "births": 35,
+              "share": 0.4
+            },
+            {
+              "name": "Leons",
+              "births": 29,
+              "share": 0.4
+            },
+            {
+              "name": "Stefans",
+              "births": 29,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 8113,
+        "traditional": 58.7,
+        "modern": 19.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 22.1,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Olivers",
+              "births": 185,
+              "share": 2.3
+            },
+            {
+              "name": "Marks",
+              "births": 168,
+              "share": 2.1
+            },
+            {
+              "name": "Roberts",
+              "births": 167,
+              "share": 2.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Teodors",
+              "births": 123,
+              "share": 1.5
+            },
+            {
+              "name": "Lūkass",
+              "births": 96,
+              "share": 1.2
+            },
+            {
+              "name": "Everts",
+              "births": 89,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [
+            {
+              "name": "Aidens",
+              "births": 4,
+              "share": 0.0
+            }
+          ],
+          "unclassified": [
+            {
+              "name": "Leons",
+              "births": 29,
+              "share": 0.4
+            },
+            {
+              "name": "Harijs",
+              "births": 27,
+              "share": 0.3
+            },
+            {
+              "name": "Maikls",
+              "births": 24,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 7201,
+        "traditional": 58.0,
+        "modern": 20.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 21.2,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marks",
+              "births": 174,
+              "share": 2.4
+            },
+            {
+              "name": "Roberts",
+              "births": 160,
+              "share": 2.2
+            },
+            {
+              "name": "Gustavs",
+              "births": 136,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Teodors",
+              "births": 119,
+              "share": 1.7
+            },
+            {
+              "name": "Lūkass",
+              "births": 90,
+              "share": 1.2
+            },
+            {
+              "name": "Everts",
+              "births": 75,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Leons",
+              "births": 37,
+              "share": 0.5
+            },
+            {
+              "name": "Stefans",
+              "births": 24,
+              "share": 0.3
+            },
+            {
+              "name": "Aksels",
+              "births": 23,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 6568,
+        "traditional": 55.6,
+        "modern": 22.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 22.1,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Olivers",
+              "births": 161,
+              "share": 2.5
+            },
+            {
+              "name": "Marks",
+              "births": 159,
+              "share": 2.4
+            },
+            {
+              "name": "Roberts",
+              "births": 131,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Teodors",
+              "births": 102,
+              "share": 1.6
+            },
+            {
+              "name": "Lūkass",
+              "births": 94,
+              "share": 1.4
+            },
+            {
+              "name": "Hugo",
+              "births": 70,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Stefans",
+              "births": 32,
+              "share": 0.5
+            },
+            {
+              "name": "Kristens",
+              "births": 26,
+              "share": 0.4
+            },
+            {
+              "name": "Harijs",
+              "births": 24,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 5740,
+        "traditional": 53.4,
+        "modern": 24.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 22.5,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marks",
+              "births": 129,
+              "share": 2.2
+            },
+            {
+              "name": "Olivers",
+              "births": 122,
+              "share": 2.1
+            },
+            {
+              "name": "Roberts",
+              "births": 107,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Teodors",
+              "births": 120,
+              "share": 2.1
+            },
+            {
+              "name": "Lūkass",
+              "births": 89,
+              "share": 1.6
+            },
+            {
+              "name": "Everts",
+              "births": 84,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Marats",
+              "births": 26,
+              "share": 0.5
+            },
+            {
+              "name": "Leons",
+              "births": 24,
+              "share": 0.4
+            },
+            {
+              "name": "Eliots",
+              "births": 23,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": []
+      },
+      {
+        "period": "2026",
+        "births": 5418,
+        "traditional": 52.1,
+        "modern": 25.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 22.8,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marks",
+              "births": 133,
+              "share": 2.5
+            },
+            {
+              "name": "Olivers",
+              "births": 124,
+              "share": 2.3
+            },
+            {
+              "name": "Kārlis",
+              "births": 97,
+              "share": 1.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Teodors",
+              "births": 137,
+              "share": 2.5
+            },
+            {
+              "name": "Everts",
+              "births": 84,
+              "share": 1.6
+            },
+            {
+              "name": "Augusts",
+              "births": 75,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Leons",
+              "births": 28,
+              "share": 0.5
+            },
+            {
+              "name": "Mateo",
+              "births": 27,
+              "share": 0.5
+            },
+            {
+              "name": "Braiens",
+              "births": 22,
+              "share": 0.4
+            }
+          ]
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2012",
+      "share": 78.9
+    },
+    "latest": {
+      "period": "2026",
+      "share": 75.7
+    },
+    "shift": -3.2
+  },
+  "origin_note": "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin."
+}

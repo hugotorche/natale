@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### One page
+
+- **Date:** 2026-12-22
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** Slovenia (SURS live births, 1992–2025) and Latvia (CSP resident infants on 1 January, 2012–2026) beside the nine annual registers. The lead stays on one line on a wide screen. The map and the ranking are the same size, and a country is chosen there. The finder under the chart is gone. On a desktop the chart view fills the window. The continuity number stays in view, and the year list scrolls beside the chart. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England.
+- **Limits:** not fifty countries. No quarter was published. The commonness floor stays at 40. The continuity figure is the ruleset’s name stock. It is not ancestry and not a verdict. Latvia’s year is the 1 January snapshot, and the historical lands are not added to the national row. Belgium’s workbook was still an HTML wall. The SSA file stayed at 403. Denmark, Czechia, Spain, the Netherlands, Estonia, Italy, Iceland, Finland, Germany, Hungary, Lithuania, Croatia, and Portugal did not yield a clean national birth series.
+
 ### The long line
 
 - **Date:** 2026-12-22

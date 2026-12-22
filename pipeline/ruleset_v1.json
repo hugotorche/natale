@@ -811,6 +811,41 @@
         {"name": "KAYDEN", "note": "Modern phonetic coinage"},
         {"name": "NEVAEH", "note": "Heaven spelled backwards"}
       ]
+    },
+    "SI": {
+      "foreign": [
+        {"name": "MUHAMED", "origin": "Arabic", "note": "Arabic form, the spelling in this file"},
+        {"name": "HAMZA", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "JUSUF", "origin": "Arabic", "note": "Arabic form of Yusuf"},
+        {"name": "OMAR", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "ALI", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "MALIK", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "AMAR", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "AYAN", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "RAYAN", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "AISHA", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "INAYA", "origin": "Arabic", "note": "Arabic form"},
+        {"name": "LEILA", "origin": "Arabic", "note": "Arabic form"}
+      ],
+      "regional": [],
+      "invented": [
+        {"name": "AYDEN", "note": "Modern phonetic coinage"},
+        {"name": "AIDEN", "note": "Modern phonetic coinage"},
+        {"name": "JAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "JADEN", "note": "Modern phonetic coinage"},
+        {"name": "KAYDEN", "note": "Modern phonetic coinage"},
+        {"name": "NEVAEH", "note": "Heaven spelled backwards"}
+      ]
+    },
+    "LV": {
+      "foreign": [
+        {"name": "AMINA", "origin": "Arabic", "note": "Arabic form, the spelling in this file"},
+        {"name": "LEILA", "origin": "Arabic", "note": "Arabic form, the spelling in this file"}
+      ],
+      "regional": [],
+      "invented": [
+        {"name": "AIDENS", "note": "Latvian spelling of the Aiden coinage"}
+      ]
     }
   }
 }

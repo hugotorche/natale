@@ -133,6 +133,34 @@
       "traditional": 39.1,
       "foreign": 0.3,
       "unclassified": 21.7
+    },
+    {
+      "iso2": "SI",
+      "name": "Slovenia",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1992",
+      "to": "2025",
+      "continuity": 71.0,
+      "opening": 86.6,
+      "shift": -15.6,
+      "traditional": 20.0,
+      "foreign": 1.2,
+      "unclassified": 27.8
+    },
+    {
+      "iso2": "LV",
+      "name": "Latvia",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "2012",
+      "to": "2026",
+      "continuity": 75.7,
+      "opening": 78.9,
+      "shift": -3.2,
+      "traditional": 49.7,
+      "foreign": 0.4,
+      "unclassified": 23.9
     }
   ]
 }

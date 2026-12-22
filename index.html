@@ -13,31 +13,28 @@
   <header class="top">
     <a class="mark" href="./"><span class="star" aria-hidden="true">✶</span>Natale</a>
     <nav class="tabs" aria-label="Sections">
+      <button type="button" class="btn" id="copy" hidden>Copy link</button>
       <a id="tab-chart" href="#/FR">Chart</a>
       <a id="tab-sources" href="#/FR/sources">Sources</a>
     </nav>
   </header>
   <main class="screen">
     <p class="lead">You are alive, what is your name?</p>
+    <section class="board" aria-label="Europe and the ranking">
+      <div class="map-card">
+        <p class="kicker">Europe</p>
+        <svg id="map" role="img" aria-label="Europe. Choose a register."></svg>
+      </div>
+      <div class="rank-card">
+        <div class="rank-head">
+          <p class="kicker">Name stock</p>
+          <div class="sorts" id="sorts"></div>
+        </div>
+        <div id="rank"></div>
+      </div>
+    </section>
+    <p class="status" id="status"></p>
     <div id="chart-view">
-      <section class="board" aria-label="Europe and the ranking">
-        <div class="map-card">
-          <p class="kicker">Europe</p>
-          <svg id="map" role="img" aria-label="Europe. Choose a register."></svg>
-          <p class="map-note" id="map-note"></p>
-        </div>
-        <div class="rank-card">
-          <div class="rank-head">
-            <p class="kicker">Name stock</p>
-            <div class="sorts" id="sorts"></div>
-          </div>
-          <div id="rank"></div>
-        </div>
-      </section>
-      <label class="label" for="filter">Find a country</label>
-      <input id="filter" type="search" autocomplete="off" enterkeyhint="search" placeholder="France">
-      <div class="countries" id="countries"></div>
-      <p class="empty" id="empty" hidden>Nothing in this sample matches.</p>
       <article id="view" hidden>
         <div class="country-head">
           <h1 id="cname"></h1>
@@ -56,15 +53,15 @@
             </div>
           </div>
           <aside class="rail" id="rail">
-            <section class="readout" id="readout" aria-live="off"></section>
             <section id="score"></section>
+            <section class="readout" id="readout" aria-live="off"></section>
           </aside>
         </div>
       </article>
     </div>
     <article id="sources-view" hidden>
       <h1 id="source-name"></h1>
-      <div class="countries" id="source-countries"></div>
+      <p class="map-note" id="map-note"></p>
       <p class="source-kicker" id="source-kicker"></p>
       <p id="source-vintage"></p>
       <div id="method"></div>
@@ -74,8 +71,6 @@
         <div class="table-wrap" id="table"></div>
       </details>
     </article>
-    <button type="button" class="btn" id="copy" hidden>Copy link</button>
-    <p class="status" id="status"></p>
   </main>
   <noscript><p class="screen">Natale needs JavaScript to draw the chart. The figures are the JSON files next to this page.</p></noscript>
   <script src="app.js"></script>

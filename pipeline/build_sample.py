@@ -9,6 +9,8 @@ Sweden: SCB table of newborns, 1998–2022. Later Skatteverket years are not joi
 Switzerland: BFS newborn cube, Switzerland only, from 2000.
 Ireland: CSO VSA50 and VSA60, names given to at least three children, 1964–2025.
 Poland: Ministry of Digital Affairs, first names, 2000–2025.
+Slovenia: SURS live-birth names, 1992–2025. A dash is under 5 and is left out.
+Latvia: CSP residents under one year old on 1 January, 2012–2026. The Latvia row only.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -1511,6 +1513,268 @@ def write_country(payload: dict) -> None:
     print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size} bytes)")
 
 
+SI_DIR = RAW / "slovenia"
+SI_BOYS = "05X2001S"
+SI_GIRLS = "05X2002S"
+LV_CSV = RAW / "latvia" / "names.csv"
+LV_URL = "https://stat.gov.lv/system/files/other_format/2026-09/dzimuso_vardi_vest_zemes_2012-2026.csv"
+
+
+def ensure_slovenia() -> None:
+    SI_DIR.mkdir(parents=True, exist_ok=True)
+    import urllib.request
+
+    tables = (("boys", SI_BOYS), ("girls", SI_GIRLS))
+    for label, table in tables:
+        data_path = SI_DIR / f"{label}.json"
+        meta_path = SI_DIR / f"{label}-meta.json"
+        base = f"https://pxweb.stat.si/SiStatData/api/v1/en/Data/{table}.px"
+        if not meta_path.exists() or meta_path.stat().st_size < 1_000:
+            print(f"downloading Slovenia {label} metadata")
+            req = urllib.request.Request(base, headers={"User-Agent": "natale-sample/0.5"})
+            with urllib.request.urlopen(req, timeout=120) as response:
+                meta_path.write_bytes(response.read())
+        if data_path.exists() and data_path.stat().st_size > 100_000:
+            continue
+        body = {
+            "query": [
+                {"code": "IME", "selection": {"filter": "all", "values": ["*"]}},
+                {"code": "MERITVE", "selection": {"filter": "item", "values": ["1"]}},
+                {"code": "LETO", "selection": {"filter": "all", "values": ["*"]}},
+            ],
+            "response": {"format": "json"},
+        }
+        post = urllib.request.Request(
+            base,
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json", "User-Agent": "natale-sample/0.5"},
+        )
+        print(f"downloading Slovenia {label}")
+        with urllib.request.urlopen(post, timeout=180) as response:
+            data_path.write_bytes(response.read())
+
+
+def read_slovenia(label: str) -> dict[int, dict[str, int]]:
+    meta = json.loads((SI_DIR / f"{label}-meta.json").read_text(encoding="utf-8"))
+    data = json.loads((SI_DIR / f"{label}.json").read_text(encoding="utf-8"))
+    codes = None
+    years = None
+    for var in meta["variables"]:
+        if var["code"] == "IME":
+            codes = dict(zip(var["values"], var["valueTexts"]))
+        elif var["code"] == "LETO":
+            years = [int(value) for value in var["values"]]
+    if codes is None or years != list(range(1992, 2026)):
+        raise SystemExit(f"SI {label} metadata is not 1992–2025")
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for row in data["data"]:
+        code, measure, year_text = row["key"]
+        if measure != "1":
+            raise SystemExit(f"SI {label} measure is not the count: {measure}")
+        raw = (row["values"][0] or "").strip()
+        if raw in {"", "-", ".", ".."}:
+            continue
+        try:
+            count = int(raw)
+            year = int(year_text)
+        except ValueError:
+            raise SystemExit(f"SI bad cell {raw!r} for {code} {year_text}")
+        if count <= 0:
+            continue
+        if year not in years:
+            raise SystemExit(f"SI year outside the cube: {year}")
+        shown = show_name(codes[code])
+        if not shown:
+            raise SystemExit(f"SI blank name {code}")
+        window[year][shown] += count
+    return window
+
+
+def build_slovenia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
+    ensure_slovenia()
+    boys = read_slovenia("boys")
+    girls = read_slovenia("girls")
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    folded_year: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    for year in range(1992, 2026):
+        if year not in boys or year not in girls:
+            raise SystemExit(f"SI {year} is missing a sex")
+        for name, count in boys[year].items():
+            window[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in girls[year].items():
+            window[year][name] += count
+            folded_year[fold(name)][year] += count
+    bar = common_bar(sum(window[1992].values()))
+    cat_of = classify(folded_year, lookup, 1992, bar)
+    rows, girl_rows, boy_rows = finish_register(
+        "SI", window, girls, boys, cat_of, 1992, 2025,
+        {
+            "LUKA": "traditional",
+            "ANA": "traditional",
+            "NIK": "modern",
+            "ZALA": "modern",
+            "LIAM": "modern",
+            "ADAM": "modern",
+            "MUHAMED": "foreign",
+        },
+        11_000, 25_000, origin_of,
+    )
+    print("SI unmatched list names:", ", ".join(sorted(name for name in lookup if name not in folded_year)) or "none")
+    print_snapshot("SI", rows, (1992, 1999, 2025))
+    return with_sex(
+        {
+            "iso2": "SI",
+            "name": "Slovenia",
+            "granularity": "year",
+            "confidence": "A",
+            "confidence_note": "Official live-birth names, Statistical Office of the Republic of Slovenia. The categories are ruleset v1, not a SURS classification.",
+            "grain_note": "Annual register, 1992 to 2025. SURS publishes a year. No quarter was added.",
+            "vintage_note": (
+                bar_sentence(bar, 1992)
+                + " Luka had 310 children in 1992 and Ana had 250, so both are traditional. "
+                "Nik had 36 and Zala had 37, under the bar, so both are modern once they clear it. "
+                "Liam is absent in 1992 and is modern. Noah stays under the bar."
+            ),
+            "denominator": "Published counts of the legal first name, both sexes. A cell printed as - is under 5 or absent, and is left out. It is not treated as zero.",
+            "sources": [
+                {
+                    "label": "SURS, baby boys' first names, 1992–2025",
+                    "url": "https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/05X2001S.px",
+                },
+                {
+                    "label": "SURS, baby girls' first names, 1992–2025",
+                    "url": "https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/05X2002S.px",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are SURS cubes 05X2001S (boys) and 05X2002S (girls): the legal first name of a live birth, as written in the Central Population Register. A compound such as Žan Luka is one name. The rank measure in the same cube is not used.",
+                "From 1999 the cube lists a name that occurs at least 5 times in at least one year. From 1992 to 1998 the threshold is 6. A cell printed as - is under 5, or the name was not given. It is left out of the denominator, not set to zero. The published total is below all live births. That omission is the publication rule. It was not filled in.",
+                "The cubes run from 1992 to 2025. No year in that span is missing, and none was estimated. The file has a year, not a month or a quarter. The grain is the year.",
+                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Slovenia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children in 1992 is traditional. Luka had 310 that year and Ana had 250. Nik had 36 and Zala had 37, so the bar leaves them modern. Liam is absent in 1992 and later clears the bar, so he is modern. A name that stays under {bar} is unclassified. Noah peaks at 11.",
+                "Muhamed is the Arabic spelling in this file. Mohammed and Muhammad are not separate rows. Girls and boys use the same categories. The commonness test is run on both sexes together.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+def ensure_latvia() -> None:
+    if LV_CSV.exists() and LV_CSV.stat().st_size > 100_000:
+        return
+    import urllib.request
+
+    LV_CSV.parent.mkdir(parents=True, exist_ok=True)
+    print("downloading Latvia")
+    req = urllib.request.Request(LV_URL, headers={"User-Agent": "natale-sample/0.5"})
+    with urllib.request.urlopen(req, timeout=180) as response:
+        LV_CSV.write_bytes(response.read())
+
+
+def build_latvia(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
+    ensure_latvia()
+    text = LV_CSV.read_bytes().decode("utf-8-sig")
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    girls: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    boys: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    folded_year: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    seen = set()
+    kept = 0
+    for row in csv.DictReader(text.splitlines(), delimiter=";"):
+        if row["Code"] != "LV" or row["Hist_region_EN"] != "Latvia":
+            continue
+        sex = row["Sex"].strip()
+        if sex not in {"F", "M"}:
+            raise SystemExit(f"LV unexpected sex {sex!r}")
+        try:
+            year = int(row["Year"])
+            count = int(row["Numb"])
+        except ValueError:
+            raise SystemExit(f"LV bad row {row}")
+        if count <= 0:
+            continue
+        shown = " ".join(show_name(part) for part in row["Name"].split())
+        key = (year, sex, shown)
+        if key in seen:
+            raise SystemExit(f"LV duplicate row {key}")
+        seen.add(key)
+        bucket = girls if sex == "F" else boys
+        window[year][shown] += count
+        bucket[year][shown] += count
+        folded_year[fold(shown)][year] += count
+        kept += 1
+    if kept < 1000:
+        raise SystemExit("LV national rows did not load")
+    years = sorted(window)
+    if years != list(range(2012, 2027)):
+        raise SystemExit(f"LV years are not 2012–2026: {years[0]}–{years[-1]} ({len(years)})")
+    bar = common_bar(sum(window[2012].values()))
+    cat_of = classify(folded_year, lookup, 2012, bar)
+    rows, girl_rows, boy_rows = finish_register(
+        "LV", window, girls, boys, cat_of, 2012, 2026,
+        {
+            "JANIS": "traditional",
+            "ANNA": "traditional",
+            "EMILIJA": "traditional",
+            "OLIVERS": "traditional",
+            "TEODORS": "modern",
+            "AMINA": "foreign",
+            "LEILA": "foreign",
+            "AIDENS": "invented",
+        },
+        8_000, 26_000, origin_of,
+    )
+    print("LV unmatched list names:", ", ".join(sorted(name for name in lookup if name not in folded_year)) or "none")
+    print_snapshot("LV", rows, (2012, 2024, 2026))
+    return with_sex(
+        {
+            "iso2": "LV",
+            "name": "Latvia",
+            "granularity": "year",
+            "confidence": "A",
+            "confidence_note": "Official resident-infant names, Central Statistical Bureau of Latvia. The categories are ruleset v1, not a CSP classification.",
+            "grain_note": "One row per 1 January, 2012 to 2026. CSP does not publish a month or a quarter. No quarter was added.",
+            "vintage_note": (
+                bar_sentence(bar, 2012)
+                + " In this file, 2012 means children under one year old on 1 January 2012. "
+                "Jānis had 140, Anna had 196, and Olivers had 49, so they are traditional. "
+                "Teodors had 17 and is modern. Liams reaches 20 and stays unclassified."
+            ),
+            "denominator": "Published counts for Latvia, code LV, first name only, children under one on 1 January. Historical lands are not added. A name CSP does not print is left out, not set to zero.",
+            "sources": [
+                {
+                    "label": "CSP, newborn names by historical land, Latvia row, 2012–2026",
+                    "url": "https://stat.gov.lv/lv/statistikas-temas/iedzivotaji/vardi-uzvardi/cits/21452-jaundzimuso-vardi",
+                },
+                {
+                    "label": "CSP, metadata for the name statistics",
+                    "url": "https://stat.gov.lv/lv/metadati/22266-vardi",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are CSP table CIJV01. A row is a child who, on 1 January of the labelled year, was under one year old and in the permanent resident population. The year on the chart is that 1 January. It is not the calendar year of the birth registration. The 2026 point is the snapshot of 1 January 2026.",
+                "Only the Latvia row is used, code LV. The same file has Riga, Vidzeme, Kurzeme, Zemgale, Latgale, and Sēlija. Those rows do not add up to the Latvia total, and adding them would count a child twice, so they are left out.",
+                "Where the register holds two given names, CSP keeps the first only. Luīze Lote is counted as Luīze. Artūrs and Arturs stay separate spellings on the chart. The vintage test folds accents, so those two share one category. The test does not strip the Latvian ending.",
+                "CSP omits a name whose total in that territory is three or fewer. The download note says greater than three, and the metadata says a total under three is hidden. This file is used as published. A missing name is not set to zero. The 2023 and 2024 snapshots were republished after a change in the population estimate. Those years are the revised file. They were not spliced with the older release, and they were not smoothed.",
+                "The file has a year, not a month or a quarter. No 1 January from 2012 to 2026 is missing, and none was filled in.",
+                f"The bands are ruleset v1. Invented and foreign lists win first. The regional list for Latvia is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least {bar} children on 1 January 2012 is traditional. Jānis had 140, Anna had 196, and Olivers had 49. Teodors had 17 and later clears the bar, so he is modern. Liams reaches 20 and stays unclassified. Aidens is the coinage list. Amina and Leila are the Arabic spellings this file actually prints.",
+                "Girls and boys use those same categories. The commonness test is run on both sexes together.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -1526,9 +1790,11 @@ def main() -> None:
     scotland = build_scotland(rules["lookup"]["SC"], rules["origins"]["SC"])
     northern_ireland = build_northern_ireland(rules["lookup"]["NI"], rules["origins"]["NI"])
     poland = build_poland(rules["lookup"]["PL"], rules["origins"]["PL"])
+    slovenia = build_slovenia(rules["lookup"]["SI"], rules["origins"]["SI"])
+    latvia = build_latvia(rules["lookup"]["LV"], rules["origins"]["LV"])
     payloads = (
         france, ireland, england, scotland, northern_ireland,
-        austria, switzerland, poland, sweden,
+        austria, switzerland, poland, sweden, slovenia, latvia,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

@@ -15,16 +15,18 @@ This cut is a sample. It is not the 50-country panel. The page is static and is 
 - **Switzerland.** Federal Statistical Office, newborns, 2000–2025. Annual. Confidence A. The national row only.
 - **Poland.** Ministry of Digital Affairs, first names, 2000–2025. Annual. Confidence A. National files only.
 - **Sweden.** Statistics Sweden, newborns, 1998–2022. Annual. Confidence A. Later years are a different publication and are not joined on.
+- **Slovenia.** SURS, live births, 1992–2025. Annual. Confidence A. A count under 5 is left out. The commonness bar is 40.
+- **Latvia.** CSP, children under one year old in the resident population on 1 January, 2012–2026. Annual. Confidence A. The national row only. The year on the chart is that 1 January.
 
-All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart.
+All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart. The map and the ranking open a register. There is no second finder.
 
-A quarter is kept only when a register publishes all three months of that quarter. These nine do not, so the grain stays the year. A missing period stays blank.
+A quarter is kept only when a register publishes all three months of that quarter. These eleven do not, so the grain stays the year. A missing period stays blank.
 
 The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. Common means the share of 100 children in France in 1950, scaled to that register, and never fewer than 40 children. Names under that bar stay in Unclassified. An empty regional list leaves that band at zero. Each foreign name has one origin, and that origin is its own line when it reaches 0.2. An origin is not a religion and not a race.
 
 Continuity is the share in traditional, modern local, and regional. The ranking places that share next to the foreign share and the unclassified share. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict.
 
-The Europe drawing selects a register. A country with no file stays dim. The United Kingdom shape opens England and Wales. Scotland and Northern Ireland are in the list.
+The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the sentence stays on one line, the map and the ranking are the same size, and the chart view fills the window.
 
 ## Run it
 

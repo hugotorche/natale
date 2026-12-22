@@ -28,7 +28,7 @@ body {
 }
 
 .top, .screen {
-  width: min(1120px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 28px));
   margin: 0 auto;
 }
 
@@ -37,7 +37,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-top: 22px;
+  padding-top: 12px;
 }
 
 .tabs { display: flex; gap: 6px; }
@@ -85,16 +85,16 @@ body {
 
 .dossier { color: var(--muted); }
 
-.screen { padding: 8px 0 72px; }
+.screen { padding: 2px 0 20px; }
 
 .lead {
-  max-width: 18ch;
-  margin: 28px 0 4px;
+  margin: 6px 0 0;
   font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
-  font-size: clamp(40px, 5.4vw, 58px);
+  font-size: clamp(26px, 2.55vw, 38px);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  white-space: nowrap;
 }
 
 .sample, .map-note, .rank-note, .grain-note, .origin-note, .method p {
@@ -103,13 +103,13 @@ body {
   line-height: 1.5;
 }
 
-.board, .stage { display: grid; gap: 16px; margin-top: 18px; }
+.board, .stage { display: grid; gap: 12px; margin-top: 10px; }
 
 .map-card, .rank-card, .chart-card, .rail, .sources, .numbers {
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--card);
-  padding: 16px 16px 14px;
+  padding: 12px 14px 10px;
 }
 
 #map { display: block; width: 100%; height: auto; }
@@ -120,8 +120,8 @@ body {
   stroke-width: 0.8;
 }
 
-#map path.live { fill: #17382c; stroke: #8d7840; cursor: pointer; }
-#map path.on { fill: #1f6b45; stroke: #d4af5a; stroke-width: 1.6; cursor: pointer; }
+#map path.live { fill: #1b4a36; stroke: #c6a35a; stroke-width: 1.5; cursor: pointer; }
+#map path.on { fill: #1f6b45; stroke: #f0d48a; stroke-width: 2.2; cursor: pointer; }
 #map path.live:hover, #map path.on:hover { fill: #2a7a52; }
 #map path.off { pointer-events: none; }
 
@@ -200,10 +200,18 @@ input[type="search"] {
 .country-meta { color: var(--muted); font-family: ui-monospace, monospace; font-size: 12px; }
 
 h1 {
-  margin: 18px 0 8px;
+  margin: 8px 0 0;
   font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
-  font-size: 44px;
+  font-size: 32px;
   font-weight: 500;
+}
+
+.country-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .pill {
@@ -309,7 +317,7 @@ h1 {
   margin: 0;
   color: var(--gold);
   font-family: ui-monospace, monospace;
-  font-size: 48px;
+  font-size: 36px;
   line-height: 1;
 }
 
@@ -335,7 +343,9 @@ h1 {
 .bar i { display: block; height: 100%; background: var(--gold); }
 
 #sources-view { max-width: 68ch; }
-#sources-view h1 { margin-top: 12px; }
+#sources-view h1 { margin-top: 8px; font-size: 36px; }
+.status { margin: 6px 0 0; font-size: 13px; }
+.status:empty { display: none; }
 .source-kicker {
   margin: 0 0 12px;
   color: var(--gold);
@@ -346,7 +356,13 @@ h1 {
 }
 #source-vintage { margin-top: 0; }
 #sources-view .countries { margin: 8px 0 16px; }
-#copy { margin-top: 18px; }
+#copy {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 
 #sources a, .sources a { color: var(--gold); }
 .numbers { margin-top: 18px; padding: 12px 14px; }
@@ -362,16 +378,98 @@ summary { cursor: pointer; }
 .empty, .status { color: var(--muted); }
 
 @media (min-width: 980px) {
-  .board { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
-  .stage { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
-  .rail { position: sticky; top: 12px; }
+  .board {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    height: clamp(268px, 34vh, 332px);
+  }
+  .map-card, .rank-card {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 10px 12px 8px;
+  }
+  #map { flex: 1; width: 100%; height: 100%; min-height: 0; }
+  #rank { flex: 1; min-height: 0; overflow: auto; }
+  .rank-head { margin-bottom: 0; }
+  .sorts button { min-height: 26px; padding: 0 10px; font-size: 12px; }
+  .rank-table th, .rank-table td { padding: 0 4px; line-height: 1.35; }
+  .rank-table th { font-size: 10px; }
+  .rank-table td { font-size: 12px; }
+  .rank-table .local { font-size: 13px; }
+  .sorts button, .swatch-btn { min-height: 28px; }
+  .sexes button { min-height: 30px; padding: 0 12px; }
+  .stage { grid-template-columns: minmax(0, 1fr) 280px; align-items: stretch; }
+  .row, .origin-row { margin: 3px 0; }
+  .legend { margin: 0; }
+}
+
+@media (min-width: 980px) and (min-height: 700px) {
+  body:has(#chart-view:not([hidden])) {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(#chart-view:not([hidden])) .screen {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 10px;
+  }
+  body:has(#chart-view:not([hidden])) #chart-view,
+  body:has(#chart-view:not([hidden])) #view:not([hidden]) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(#chart-view:not([hidden])) .stage {
+    flex: 1;
+    min-height: 0;
+  }
+  body:has(#chart-view:not([hidden])) .chart-card {
+    min-height: 0;
+    overflow: auto;
+  }
+  body:has(#chart-view:not([hidden])) .rail {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body:has(#chart-view:not([hidden])) #score {
+    flex: 0 0 auto;
+  }
+  body:has(#chart-view:not([hidden])) #readout {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  body:has(#chart-view:not([hidden])) .chart-card {
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(#chart-view:not([hidden])) .plot {
+    flex: 1;
+    min-height: 120px;
+  }
+  body:has(#chart-view:not([hidden])) #chart {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 @media (max-width: 700px) {
   .top, .rank-head { flex-direction: column; align-items: flex-start; }
   .tabs { align-self: flex-end; }
-  .lead { font-size: 36px; }
-  h1 { font-size: 34px; }
+  .lead { font-size: 32px; white-space: normal; }
+  h1 { font-size: 32px; }
   .rank-table .quiet { display: none; }
   .sorts { width: 100%; }
+  .country-head { align-items: flex-start; }
 }
