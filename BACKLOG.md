@@ -7,7 +7,7 @@ Each new register still needs Hugo’s go-ahead before it is added.
 ## Next
 
 1. **A real quarter.** Keep one only when a register publishes all three months. The builder already drops an incomplete quarter. Do not split a year into four points.
-2. **Belgium.** The Statbel national workbook is the right file. This machine got an HTML wall instead of the xlsx, again on 2026-12-22. Do not sum the municipality files in its place.
+2. **Belgium.** The Statbel national workbook is the right file. The municipal open-data files are reachable and are counts by commune, from 5 occurrences. Do not sum them.
 3. **United States.** The SSA national file (`names.zip`) returned 403 from this machine on 2026-12-22. Use the official file when it can be downloaded. Do not swap in a mirror unless Hugo asks.
 4. **The panel.** Freeze the 50 countries only when each one has a source, a grain, and a badge. A country with no file does not appear.
 
@@ -16,10 +16,11 @@ Each new register still needs Hugo’s go-ahead before it is added.
 - **Norway as a full birth series.** SSB table 10467 lists names already used by at least 200 people, hides counts under 4, and changes definition in 2021 (year of birth, then year of naming). It can be added only with that limit on the page, not spliced into one curve.
 - **A name search.** The country view comes first.
 - **A map, accounts, mail, or payment.**
-- **Files that are not a national birth series.** Checked on 2026-12-22 and left out: Denmark’s StatBank barometer is a top list with spellings grouped. Czechia published ranks, and the 2025 counts are a press release. Spain’s INE files are resident stock or natural movement without names. The Netherlands publishes birth totals, and the name pages are top lists. Estonia’s name pages are the resident stock. Italy’s ISTAT file is a top list. Do not use municipal open-data hits in its place. Iceland is a top 10. Finland’s open file is the stock of living citizens. Germany’s GfdS lists are press tops. Hungary is a top 50 or top 100. Lithuania is a top 20 of newborns. Croatia’s hits were census stock. Portugal’s IRN list is a legal name list. Latvia’s other product, the 100-year top 100, was not used. Do not present any of these as the full published births.
+- **Files that are not a national birth series.** Checked again for the V6 pass and left out. Spain’s INE publishes the 100 most frequent newborn names, plus a resident-name stock. Portugal’s IRN publishes a top 10 or top 20, and a legal list of allowed names. Italy’s ISTAT publishes a top 50 and does not release the full list. Germany has no national birth-name cube. Denmark’s StatBank barometer is a top 50 with spellings grouped. Luxembourg publishes the top names in a brochure. Czechia publishes ranks. The Netherlands, Estonia, Iceland, Finland, Hungary, Lithuania, and Croatia are still top lists or resident stock. Do not present any of these as the full published births. None of them is a quarter.
 
 ## Shipped
 
+- 2026-12-22: the map fills a square, the chart fills the width, and the ranking is numbered. See `FEATURES.md`.
 - 2026-12-22: Slovenia and Latvia, the chart view fitted to a desktop window, and the country chosen from the map. See `FEATURES.md`.
 - 2026-12-22: France from 1900, Scotland and Northern Ireland as their own registers, a scaled commonness bar, and the chart as independent lines. Sources sit on their own tab. See `FEATURES.md`.
 - 2026-12-22: Ireland and Poland, foreign names split by origin, a name-stock continuity ranking, a Europe selector, and the briefing-room page. See `FEATURES.md`.

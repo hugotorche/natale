@@ -26,7 +26,7 @@ The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an of
 
 Continuity is the share in traditional, modern local, and regional. The ranking places that share next to the foreign share and the unclassified share. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict.
 
-The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the sentence stays on one line, the map and the ranking are the same size, and the chart view fills the window.
+The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the sentence stays on one line. The map fills a square, the ranking beside it is numbered, and the chart fills the width under them.
 
 ## Run it
 

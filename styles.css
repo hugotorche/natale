@@ -28,7 +28,7 @@ body {
 }
 
 .top, .screen {
-  width: min(1180px, calc(100% - 28px));
+  width: min(1760px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -168,9 +168,11 @@ body {
   font-size: 13px;
   text-align: right;
 }
-.rank-table th:first-child, .rank-table td:first-child { text-align: left; }
+.rank-table .place { width: 2.4em; color: var(--gold); text-align: right; }
+.rank-table th:nth-child(2), .rank-table td:nth-child(2) { text-align: left; }
 .rank-table a { color: var(--ink); text-decoration: none; }
-.rank-table tr[aria-current="true"] td { background: rgba(212, 175, 90, 0.08); }
+.rank-table tr[aria-current="true"] td { background: rgba(212, 175, 90, 0.12); }
+.rank-table tr[aria-current="true"] .place { color: var(--gold); }
 .rank-table .local { color: var(--gold); font-size: 15px; }
 
 label {
@@ -208,8 +210,16 @@ h1 {
 
 .country-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.country-title {
+  display: flex;
+  align-items: baseline;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -234,8 +244,12 @@ h1 {
 .swatch-btn { font-size: 13px; }
 .swatch-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 
-.plot { position: relative; }
-#chart { display: block; width: 100%; height: auto; }
+.plot {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+}
+#chart { display: block; width: 100%; height: 100%; }
 
 .tip {
   position: fixed;
@@ -356,13 +370,6 @@ h1 {
 }
 #source-vintage { margin-top: 0; }
 #sources-view .countries { margin: 8px 0 16px; }
-#copy {
-  min-height: 32px;
-  padding: 0 12px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 #sources a, .sources a { color: var(--gold); }
 .numbers { margin-top: 18px; padding: 12px 14px; }
@@ -379,9 +386,9 @@ summary { cursor: pointer; }
 
 @media (min-width: 980px) {
   .board {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: min(480px, 40vh) minmax(0, 1fr);
+    grid-template-rows: min(480px, 40vh);
     align-items: stretch;
-    height: clamp(268px, 34vh, 332px);
   }
   .map-card, .rank-card {
     height: 100%;
@@ -389,24 +396,30 @@ summary { cursor: pointer; }
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    padding: 10px 12px 8px;
   }
   #map { flex: 1; width: 100%; height: 100%; min-height: 0; }
   #rank { flex: 1; min-height: 0; overflow: auto; }
-  .rank-head { margin-bottom: 0; }
-  .sorts button { min-height: 26px; padding: 0 10px; font-size: 12px; }
-  .rank-table th, .rank-table td { padding: 0 4px; line-height: 1.35; }
-  .rank-table th { font-size: 10px; }
-  .rank-table td { font-size: 12px; }
-  .rank-table .local { font-size: 13px; }
-  .sorts button, .swatch-btn { min-height: 28px; }
-  .sexes button { min-height: 30px; padding: 0 12px; }
-  .stage { grid-template-columns: minmax(0, 1fr) 280px; align-items: stretch; }
-  .row, .origin-row { margin: 3px 0; }
-  .legend { margin: 0; }
+  .rank-head { margin-bottom: 2px; }
+  .sorts button { min-height: 26px; padding: 0 10px; }
+  .rank-table td:nth-child(2) { width: 34%; }
+  .rank-table th, .rank-table td { padding: 0 8px; line-height: 1.35; }
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: stretch;
+  }
+  .chart-card { display: flex; flex-direction: column; min-height: 0; }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #score { flex: 0 0 auto; }
+  #readout { flex: 1; min-height: 0; overflow: auto; }
+  .legend { margin: 0 0 6px; gap: 6px; }
 }
 
-@media (min-width: 980px) and (min-height: 700px) {
+@media (min-width: 980px) and (min-height: 740px) {
   body:has(#chart-view:not([hidden])) {
     height: 100vh;
     overflow: hidden;
@@ -419,7 +432,7 @@ summary { cursor: pointer; }
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    padding-bottom: 10px;
+    padding-bottom: 12px;
   }
   body:has(#chart-view:not([hidden])) #chart-view,
   body:has(#chart-view:not([hidden])) #view:not([hidden]) {
@@ -433,34 +446,18 @@ summary { cursor: pointer; }
     min-height: 0;
   }
   body:has(#chart-view:not([hidden])) .chart-card {
-    min-height: 0;
-    overflow: auto;
-  }
-  body:has(#chart-view:not([hidden])) .rail {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    overflow: hidden;
-  }
-  body:has(#chart-view:not([hidden])) #score {
-    flex: 0 0 auto;
-  }
-  body:has(#chart-view:not([hidden])) #readout {
     flex: 1;
     min-height: 0;
-    overflow: auto;
-  }
-  body:has(#chart-view:not([hidden])) .chart-card {
-    display: flex;
-    flex-direction: column;
+    height: auto;
   }
   body:has(#chart-view:not([hidden])) .plot {
     flex: 1;
-    min-height: 120px;
+    min-height: 0;
   }
-  body:has(#chart-view:not([hidden])) #chart {
-    width: 100%;
-    height: 100%;
+  body:has(#chart-view:not([hidden])) .rail {
+    max-height: none;
+    height: auto;
+    min-height: 0;
   }
 }
 

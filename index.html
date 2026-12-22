@@ -13,7 +13,6 @@
   <header class="top">
     <a class="mark" href="./"><span class="star" aria-hidden="true">✶</span>Natale</a>
     <nav class="tabs" aria-label="Sections">
-      <button type="button" class="btn" id="copy" hidden>Copy link</button>
       <a id="tab-chart" href="#/FR">Chart</a>
       <a id="tab-sources" href="#/FR/sources">Sources</a>
     </nav>
@@ -37,15 +36,17 @@
     <div id="chart-view">
       <article id="view" hidden>
         <div class="country-head">
-          <h1 id="cname"></h1>
-          <div class="pills">
-            <span class="pill" id="badge"></span>
-            <span class="pill grain" id="grain"></span>
+          <div class="country-title">
+            <h1 id="cname"></h1>
+            <div class="pills">
+              <span class="pill" id="badge"></span>
+              <span class="pill grain" id="grain"></span>
+            </div>
           </div>
+          <div class="sexes" id="sexes"></div>
         </div>
         <div class="stage">
           <div class="chart-card">
-            <div class="sexes" id="sexes"></div>
             <div class="legend" id="legend"></div>
             <div class="plot">
               <svg id="chart" role="img" aria-label="Share of published births"></svg>

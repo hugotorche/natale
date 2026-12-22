@@ -110,13 +110,6 @@ function whoFor(sex) {
   return "births";
 }
 
-function countryUrl(iso) {
-  const url = new URL(location.href);
-  url.hash = routeHash(iso, state.view);
-  url.search = "";
-  return url.toString();
-}
-
 function formatInt(value) {
   return Number(value).toLocaleString("en-GB");
 }
@@ -241,18 +234,23 @@ function renderRank() {
   const table = document.createElement("table");
   table.className = "rank-table";
   const head = document.createElement("tr");
-  for (const [text, quiet] of [["Register", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true], ["Unclassified", true]]) {
+  for (const [text, quiet] of [["#", false], ["Register", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true], ["Unclassified", true]]) {
     const th = document.createElement("th");
     th.textContent = text;
-    if (quiet) th.className = "quiet";
+    if (text === "#") th.className = "place";
+    else if (quiet) th.className = "quiet";
     head.append(th);
   }
   const thead = document.createElement("thead");
   thead.append(head);
   const body = document.createElement("tbody");
-  for (const country of rows) {
+  rows.forEach((country, index) => {
     const tr = document.createElement("tr");
     if (country.iso2 === state.iso) tr.setAttribute("aria-current", "true");
+    const place = document.createElement("td");
+    place.className = "place";
+    place.textContent = String(index + 1);
+    tr.append(place);
     const name = document.createElement("td");
     const link = document.createElement("a");
     link.href = escapeHash(country.iso2);
@@ -273,7 +271,7 @@ function renderRank() {
       tr.append(td);
     }
     body.append(tr);
-  }
+  });
   table.append(thead, body);
   $("rank").replaceChildren(table);
 }
@@ -362,8 +360,9 @@ function drawChart() {
   const series = activeSeries();
   const lines = chartLines(series);
   const svg = $("chart");
-  const width = 760;
-  const height = 420;
+  const plot = svg.parentElement;
+  const width = Math.max(640, Math.round(plot.clientWidth || 760));
+  const height = Math.max(260, Math.round(plot.clientHeight || 420));
   const pad = { l: 46, r: 18, t: 14, b: 32 };
   const innerW = width - pad.l - pad.r;
   const innerH = height - pad.t - pad.b;
@@ -372,6 +371,7 @@ function drawChart() {
   const yAt = (share) => pad.t + (1 - Math.max(0, Math.min(100, share)) / 100) * innerH;
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.replaceChildren();
 
   function el(name, attrs) {
@@ -788,7 +788,6 @@ function applyView() {
   $("tab-sources").href = "#/" + iso + "/sources";
   $("tab-chart").setAttribute("aria-current", sources ? "false" : "true");
   $("tab-sources").setAttribute("aria-current", sources ? "true" : "false");
-  $("copy").hidden = !state.country;
 }
 
 function renderCountry() {
@@ -822,7 +821,6 @@ async function show(iso) {
     $("chart-view").hidden = false;
     document.title = "Natale";
     $("status").textContent = iso + " is not in this sample.";
-    $("copy").hidden = true;
     renderMap();
     renderRank();
     applyView();
@@ -852,6 +850,16 @@ async function show(iso) {
 function bindChart() {
   const svg = $("chart");
   svg.tabIndex = 0;
+  const plot = svg.parentElement;
+  if (plot && typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(() => {
+      const key = plot.clientWidth + "x" + plot.clientHeight;
+      if (!plot.clientWidth || !plot.clientHeight || key === plot.dataset.drawn) return;
+      plot.dataset.drawn = key;
+      if (state.country && !$("chart-view").hidden) drawChart();
+    });
+    observer.observe(plot);
+  }
   const move = (event) => {
     if (!state.country) return;
     const index = yearFromEvent(event);
@@ -877,27 +885,8 @@ function bindChart() {
   });
 }
 
-async function copyLink() {
-  const iso = state.iso || state.index.featured;
-  const url = countryUrl(iso);
-  const button = $("copy");
-  try {
-    await navigator.clipboard.writeText(url);
-  } catch (error) {
-    const area = document.createElement("textarea");
-    area.value = url;
-    document.body.append(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-  }
-  button.textContent = "Copied";
-  setTimeout(() => { button.textContent = "Copy link"; }, 1600);
-}
-
 async function main() {
   bindChart();
-  $("copy").addEventListener("click", copyLink);
   try {
     state.index = await loadJson("data/index.json");
   } catch (error) {
