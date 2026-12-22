@@ -11,12 +11,18 @@ This cut is a sample. It is not the 50-country panel. The page is static and is 
 - **England and Wales.** ONS birth registration, 1996–2025. Annual. Confidence A. `EW` is the code used on the page. It is not an ISO country code.
 - **Sweden.** Statistics Sweden, newborns, 1998–2022. Annual. Confidence A. Later years are a different publication and are not joined on.
 - **Switzerland.** Federal Statistical Office, newborns, 2000–2025. Annual. Confidence A. The national row only.
+- **Ireland.** Central Statistics Office, names given to three or more children, 1964–2025. Annual. Confidence A.
+- **Poland.** Ministry of Digital Affairs, first names, 2000–2025. Annual. Confidence A. National files only.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `?country=FR`.
 
-A quarter is kept only when a register publishes all three months of that quarter. These five do not, so the grain stays the year. A missing period stays blank.
+A quarter is kept only when a register publishes all three months of that quarter. These seven do not, so the grain stays the year. A missing period stays blank.
 
-The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. The traditional test is written on each country, because 1950 in France is not 2010 in Austria. Names the ruleset does not claim stay in Unclassified. An empty regional list leaves that band at zero.
+The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. The traditional test is written on each country, because 1950 in France is not 2010 in Austria. Names the ruleset does not claim stay in Unclassified. An empty regional list leaves that band at zero. Each foreign name has one origin, and that origin splits only the foreign band.
+
+Continuity is the share in traditional, modern local, and regional. The ranking places that share next to the foreign share and the unclassified share. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict.
+
+The Europe drawing selects a register. A country with no file stays dim. The United Kingdom shape opens England and Wales.
 
 ## Run it
 

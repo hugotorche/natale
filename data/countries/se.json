@@ -23,7 +23,9 @@
     "The table stops in 2022. Skatteverket publishes later years for tilltalsnamn on a different basis. Those years are not added.",
     "The file has a year, not a month or a quarter. The grain is the year. No year from 1998 to 2022 is missing, and none was filled in.",
     "The bands are ruleset v1. Invented and foreign lists win first. The regional list for Sweden is empty, so that band is zero. That is an empty list, not a finding that no regional name was given. Otherwise a name given to at least 100 children in 1998 is traditional. A name that reaches 100 in a later year is modern. A name that was already uncommon in 1998, and stays under 100, is unclassified even if it was common before this file begins. Lars is in that last group.",
-    "Girls and boys use those same categories. The 100-child test is run on both sexes together."
+    "Girls and boys use those same categories. The 100-child test is run on both sexes together.",
+    "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
   ],
   "categories": [
     "traditional",
@@ -115,7 +117,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 145,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Ibrahim",
+              "births": 54,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 47,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 44,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "1999",
@@ -197,7 +223,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 132,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 53,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 50,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 29,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2000",
@@ -279,7 +329,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 141,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 56,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 47,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 38,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2001",
@@ -361,7 +435,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 113,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 41,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 37,
+              "share": 0.0
+            },
+            {
+              "name": "Ibrahim",
+              "births": 35,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2002",
@@ -443,7 +541,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 133,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 67,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 34,
+              "share": 0.0
+            },
+            {
+              "name": "Mohamed",
+              "births": 32,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2003",
@@ -525,7 +647,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 110,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 44,
+              "share": 0.0
+            },
+            {
+              "name": "Mohamed",
+              "births": 34,
+              "share": 0.0
+            },
+            {
+              "name": "Ibrahim",
+              "births": 32,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2004",
@@ -613,7 +759,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 155,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 58,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 55,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 40,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2005",
@@ -701,7 +871,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 153,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 60,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 46,
+              "share": 0.0
+            },
+            {
+              "name": "Mohamed",
+              "births": 42,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2006",
@@ -789,7 +983,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 171,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 56,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 51,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 48,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2007",
@@ -882,7 +1100,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 175,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 63,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 53,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 46,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2008",
@@ -980,7 +1222,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 202,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 69,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 67,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 62,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2009",
@@ -1068,7 +1334,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 217,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 87,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 69,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 48,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2010",
@@ -1166,7 +1456,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 237,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 83,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 69,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 67,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2011",
@@ -1264,7 +1578,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 229,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "Ibrahim",
+              "births": 72,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 72,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 70,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2012",
@@ -1362,7 +1700,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 314,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 106,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 97,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 91,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2013",
@@ -1460,7 +1822,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 318,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 125,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 85,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 76,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2014",
@@ -1558,7 +1944,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 338,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 122,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 96,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 89,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2015",
@@ -1656,7 +2066,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 357,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 111,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 104,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 89,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2016",
@@ -1754,7 +2188,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 343,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 111,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 108,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 84,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2017",
@@ -1852,7 +2310,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 409,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 131,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 124,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 107,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2018",
@@ -1950,7 +2432,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 354,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Ibrahim",
+              "births": 126,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 102,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 88,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2019",
@@ -2048,7 +2554,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 424,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Ibrahim",
+              "births": 138,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 113,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 111,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2020",
@@ -2146,7 +2676,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 364,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Ibrahim",
+              "births": 122,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 95,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 85,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2021",
@@ -2244,7 +2798,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 326,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Mohammed",
+              "births": 97,
+              "share": 0.1
+            },
+            {
+              "name": "Ibrahim",
+              "births": 94,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 70,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     },
     {
       "period": "2022",
@@ -2342,7 +2920,31 @@
             "share": 0.1
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 294,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Ibrahim",
+              "births": 92,
+              "share": 0.1
+            },
+            {
+              "name": "Mohammed",
+              "births": 79,
+              "share": 0.1
+            },
+            {
+              "name": "Mohamed",
+              "births": 74,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
     }
   ],
   "by_sex": {
@@ -2411,7 +3013,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "1999",
@@ -2477,7 +3080,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2000",
@@ -2543,7 +3147,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2001",
@@ -2609,7 +3214,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2002",
@@ -2675,7 +3281,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2003",
@@ -2741,7 +3348,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2004",
@@ -2807,7 +3415,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2005",
@@ -2873,7 +3482,8 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2006",
@@ -2939,7 +3549,8 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2007",
@@ -3005,7 +3616,8 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2008",
@@ -3071,7 +3683,8 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2009",
@@ -3143,7 +3756,21 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 3,
+            "share": 0.0,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 3,
+                "share": 0.0
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2010",
@@ -3209,7 +3836,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2011",
@@ -3275,7 +3903,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2012",
@@ -3341,7 +3970,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2013",
@@ -3407,7 +4037,8 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2014",
@@ -3473,7 +4104,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2015",
@@ -3539,7 +4171,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2016",
@@ -3605,7 +4238,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2017",
@@ -3671,7 +4305,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2018",
@@ -3737,7 +4372,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2019",
@@ -3803,7 +4439,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2020",
@@ -3869,7 +4506,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2021",
@@ -3935,7 +4573,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       },
       {
         "period": "2022",
@@ -4001,7 +4640,8 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": []
       }
     ],
     "boys": [
@@ -4085,7 +4725,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 145,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Ibrahim",
+                "births": 54,
+                "share": 0.1
+              },
+              {
+                "name": "Mohammed",
+                "births": 47,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 44,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "1999",
@@ -4167,7 +4831,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 132,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 53,
+                "share": 0.1
+              },
+              {
+                "name": "Mohammed",
+                "births": 50,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 29,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2000",
@@ -4249,7 +4937,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 141,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 56,
+                "share": 0.1
+              },
+              {
+                "name": "Mohammed",
+                "births": 47,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 38,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2001",
@@ -4331,7 +5043,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 113,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 41,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 37,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 35,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2002",
@@ -4413,7 +5149,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 133,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 67,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 34,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 32,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2003",
@@ -4495,7 +5255,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 110,
+            "share": 0.2,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 44,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 34,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 32,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2004",
@@ -4583,7 +5367,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 155,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 58,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 55,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 40,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2005",
@@ -4671,7 +5479,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 153,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 60,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 46,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 42,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2006",
@@ -4759,7 +5591,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 171,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 56,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 51,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 48,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2007",
@@ -4852,7 +5708,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 175,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 63,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 53,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 46,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2008",
@@ -4950,7 +5830,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 202,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 69,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 67,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 62,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2009",
@@ -5038,7 +5942,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 214,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 87,
+                "share": 0.2
+              },
+              {
+                "name": "Mohamed",
+                "births": 66,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 48,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2010",
@@ -5136,7 +6064,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 237,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 83,
+                "share": 0.1
+              },
+              {
+                "name": "Ibrahim",
+                "births": 69,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 67,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2011",
@@ -5234,7 +6186,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 229,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "Ibrahim",
+                "births": 72,
+                "share": 0.1
+              },
+              {
+                "name": "Mohamed",
+                "births": 72,
+                "share": 0.1
+              },
+              {
+                "name": "Mohammed",
+                "births": 70,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2012",
@@ -5332,7 +6308,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 314,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 106,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 97,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 91,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2013",
@@ -5430,7 +6430,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 318,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 125,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 85,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 76,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2014",
@@ -5528,7 +6552,31 @@
               "share": 0.1
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 338,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 122,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 96,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 89,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2015",
@@ -5626,7 +6674,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 357,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 111,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 104,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 89,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2016",
@@ -5724,7 +6796,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 343,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 111,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 108,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 84,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2017",
@@ -5822,7 +6918,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 409,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 131,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 124,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 107,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2018",
@@ -5920,7 +7040,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 354,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Ibrahim",
+                "births": 126,
+                "share": 0.2
+              },
+              {
+                "name": "Mohamed",
+                "births": 102,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 88,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2019",
@@ -6018,7 +7162,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 424,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "Ibrahim",
+                "births": 138,
+                "share": 0.3
+              },
+              {
+                "name": "Mohammed",
+                "births": 113,
+                "share": 0.2
+              },
+              {
+                "name": "Mohamed",
+                "births": 111,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2020",
@@ -6116,7 +7284,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 364,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "Ibrahim",
+                "births": 122,
+                "share": 0.2
+              },
+              {
+                "name": "Mohamed",
+                "births": 95,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 85,
+                "share": 0.2
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2021",
@@ -6214,7 +7406,31 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 326,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Mohammed",
+                "births": 97,
+                "share": 0.2
+              },
+              {
+                "name": "Ibrahim",
+                "births": 94,
+                "share": 0.2
+              },
+              {
+                "name": "Mohamed",
+                "births": 70,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       },
       {
         "period": "2022",
@@ -6312,8 +7528,49 @@
               "share": 0.2
             }
           ]
-        }
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 294,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Ibrahim",
+                "births": 92,
+                "share": 0.2
+              },
+              {
+                "name": "Mohammed",
+                "births": 79,
+                "share": 0.2
+              },
+              {
+                "name": "Mohamed",
+                "births": 74,
+                "share": 0.1
+              }
+            ]
+          }
+        ]
       }
     ]
-  }
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "1998",
+      "share": 89.0
+    },
+    "latest": {
+      "period": "2022",
+      "share": 65.6
+    },
+    "shift": -23.4
+  },
+  "origin_note": "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin."
 }

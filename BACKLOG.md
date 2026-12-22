@@ -1,6 +1,6 @@
 # natale — backlog
 
-Dated 2026-12-22. The page is five official annual registers: France, Austria, England and Wales, Sweden, Switzerland. Ruleset v1. The chart can draw a quarter. None of these files has one.
+Dated 2026-12-22. The page is seven official annual registers: France, Ireland, England and Wales, Austria, Switzerland, Poland, Sweden. Ruleset v1. The chart can draw a quarter. None of these files has one. The Europe drawing selects a register. It is not a score map.
 
 Each new register still needs Hugo’s go-ahead before it is added.
 
@@ -19,5 +19,6 @@ Each new register still needs Hugo’s go-ahead before it is added.
 
 ## Shipped
 
+- 2026-12-22: Ireland and Poland, foreign names split by origin, a name-stock continuity ranking, a Europe selector, and the briefing-room page. See `FEATURES.md`.
 - 2026-12-22: five official registers, a girls and boys split, and a quarter rule that stays empty. See `FEATURES.md`.
 - 2026-12-22: sample page for France (INSEE, 1970–2025) and England and Wales (ONS, 1996–2025).

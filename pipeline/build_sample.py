@@ -6,6 +6,8 @@ England and Wales: ONS 1996–2025, plus the historical top 100 through 1984.
 Austria: Statistik Austria, chart years 2010–2025. District rows are summed.
 Sweden: SCB table of newborns, 1998–2022. Later Skatteverket years are not joined.
 Switzerland: BFS newborn cube, Switzerland only, from 2000.
+Ireland: CSO VSA50 and VSA60, names given to at least three children, 1964–2025.
+Poland: Ministry of Digital Affairs, first names, 2000–2025.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -81,11 +83,26 @@ def prettify_upper(name: str) -> str:
     return "-".join(parts)
 
 
+ORIGINS = {
+    "Arabic",
+    "English",
+    "Greek or Arabic",
+    "Hebrew",
+    "International",
+    "Irish",
+    "Italian",
+    "Latin",
+    "Portuguese",
+}
+
+
 def load_rules() -> dict:
     rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
     lists = {}
+    origins = {}
     for iso, block in rules["countries"].items():
         lookup = {}
+        origin_of = {}
         for cat in ("invented", "regional", "foreign"):
             for item in block[cat]:
                 key = fold(item["name"])
@@ -94,8 +111,14 @@ def load_rules() -> dict:
                 if key in lookup:
                     raise SystemExit(f"{iso} duplicate list name: {key}")
                 lookup[key] = cat
+                if cat == "foreign":
+                    origin = item.get("origin")
+                    if origin not in ORIGINS:
+                        raise SystemExit(f"{iso} {key} has no usable origin: {origin!r}")
+                    origin_of[key] = origin
         lists[iso] = lookup
-    return {"raw": rules, "lookup": lists}
+        origins[iso] = origin_of
+    return {"raw": rules, "lookup": lists, "origins": origins}
 
 
 def tenths(counts: dict[str, int]) -> dict[str, float]:
@@ -122,18 +145,65 @@ def leaders_for(pairs: list[tuple[int, str]], births: int) -> list[dict]:
     return out
 
 
-def series_from(window: dict[int, dict[str, int]], cat_of: dict[str, str]) -> list[dict]:
+def origins_for(
+    counts: dict[str, int],
+    name_lists: dict[str, list[tuple[int, str]]],
+    births: int,
+    foreign_share: float,
+) -> list[dict]:
+    items = []
+    for origin, count in counts.items():
+        if count <= 0:
+            continue
+        share = round(count * 1000 / births) / 10 if births else 0.0
+        items.append(
+            {
+                "origin": origin,
+                "births": count,
+                "share": share,
+                "leaders": leaders_for(list(name_lists[origin]), births),
+            }
+        )
+    items.sort(key=lambda item: (-item["births"], item["origin"]))
+    if not items or foreign_share <= 0:
+        return items
+    target = int(round(foreign_share * 10))
+    got = int(round(sum(item["share"] for item in items) * 10))
+    drift = target - got
+    adjusted = round(items[0]["share"] * 10 + drift) / 10
+    if drift and adjusted >= 0:
+        items[0]["share"] = adjusted
+    return items
+
+
+def series_from(
+    window: dict[int, dict[str, int]],
+    cat_of: dict[str, str],
+    origin_of: dict[str, str],
+) -> list[dict]:
     rows = []
     for year in sorted(window):
         counts = {cat: 0 for cat in CATS}
         names: dict[str, list[tuple[int, str]]] = {cat: [] for cat in CATS}
+        origin_counts: dict[str, int] = defaultdict(int)
+        origin_names: dict[str, list[tuple[int, str]]] = defaultdict(list)
         for name, count in window[year].items():
-            cat = cat_of[fold(name)]
+            folded = fold(name)
+            cat = cat_of[folded]
             counts[cat] += count
             names[cat].append((count, name))
+            if cat != "foreign":
+                continue
+            origin = origin_of.get(folded)
+            if not origin:
+                raise SystemExit(f"foreign name has no origin: {name}")
+            origin_counts[origin] += count
+            origin_names[origin].append((count, name))
         births = sum(counts.values())
         if births <= 0:
             continue
+        if sum(origin_counts.values()) != counts["foreign"]:
+            raise SystemExit(f"{year} foreign origins do not add up")
         shares = tenths(counts)
         rows.append(
             {
@@ -143,6 +213,7 @@ def series_from(window: dict[int, dict[str, int]], cat_of: dict[str, str]) -> li
                 "leaders": {
                     cat: leaders_for(names[cat], births) for cat in CATS
                 },
+                "origins": origins_for(origin_counts, origin_names, births, shares["foreign"]),
             }
         )
     return rows
@@ -272,7 +343,7 @@ def download(url: str, dest: Path) -> None:
         handle.write(response.read())
 
 
-def build_france(lookup: dict[str, str]) -> dict:
+def build_france(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
     download(FR_URL, FR_ZIP)
     with zipfile.ZipFile(FR_ZIP) as archive:
         names = [name for name in archive.namelist() if name.endswith(".csv")]
@@ -341,9 +412,9 @@ def build_france(lookup: dict[str, str]) -> dict:
         for name in year_rows:
             cat_of.setdefault(fold(name), "unclassified")
 
-    rows = series_from(window, cat_of)
-    girl_rows = series_from(girls, cat_of)
-    boy_rows = series_from(boys, cat_of)
+    rows = series_from(window, cat_of, origin_of)
+    girl_rows = series_from(girls, cat_of, origin_of)
+    boy_rows = series_from(boys, cat_of, origin_of)
     assert_span(rows, 1970, 2025, "FR")
     assert_sex(rows, girl_rows, boy_rows, "FR")
     births_2025 = next(row["births"] for row in rows if row["period"] == "2025")
@@ -426,7 +497,7 @@ def read_historical(path: Path) -> set[str]:
     return found
 
 
-def build_england(lookup: dict[str, str], historical: set[str]) -> dict:
+def build_england(lookup: dict[str, str], historical: set[str], origin_of: dict[str, str]) -> dict:
     import openpyxl
 
     download(ONS_URL, ONS_XLSX)
@@ -489,9 +560,9 @@ def build_england(lookup: dict[str, str], historical: set[str]) -> dict:
         for name in year_rows:
             cat_of.setdefault(fold(name), "unclassified")
 
-    rows = series_from(window, cat_of)
-    girl_rows = series_from(girls, cat_of)
-    boy_rows = series_from(boys, cat_of)
+    rows = series_from(window, cat_of, origin_of)
+    girl_rows = series_from(girls, cat_of, origin_of)
+    boy_rows = series_from(boys, cat_of, origin_of)
     assert_span(rows, 1996, 2025, "EW")
     assert_sex(rows, girl_rows, boy_rows, "EW")
     births_2025 = next(row["births"] for row in rows if row["period"] == "2025")
@@ -563,13 +634,14 @@ def finish_register(
     expect: dict[str, str],
     low: int,
     high: int,
+    origin_of: dict[str, str],
 ) -> tuple[list[dict], list[dict], list[dict]]:
     for year_rows in window.values():
         for name in year_rows:
             cat_of.setdefault(fold(name), "unclassified")
-    rows = series_from(window, cat_of)
-    girl_rows = series_from(girls, cat_of)
-    boy_rows = series_from(boys, cat_of)
+    rows = series_from(window, cat_of, origin_of)
+    girl_rows = series_from(girls, cat_of, origin_of)
+    boy_rows = series_from(boys, cat_of, origin_of)
     assert_span(rows, start, end, label)
     assert_sex(rows, girl_rows, boy_rows, label)
     assert_births(rows, low, high, label)
@@ -665,7 +737,7 @@ def ensure_sweden() -> None:
             dest.write_bytes(response.read())
 
 
-def build_austria(lookup: dict[str, str]) -> dict:
+def build_austria(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
     download(AT_URL, AT_CSV)
     window = defaultdict(lambda: defaultdict(int))
     girls = defaultdict(lambda: defaultdict(int))
@@ -699,7 +771,7 @@ def build_austria(lookup: dict[str, str]) -> dict:
             "JAYDEN": "invented",
             "MOHAMMED": "foreign",
         },
-        65_000, 100_000,
+        65_000, 100_000, origin_of,
     )
     print("AT unmatched list names:", ", ".join(sorted(name for name in lookup if name not in folded_year)) or "none")
     print_snapshot("AT", rows, (2010, 2024, 2025))
@@ -737,7 +809,7 @@ def build_austria(lookup: dict[str, str]) -> dict:
     )
 
 
-def build_sweden(lookup: dict[str, str]) -> dict:
+def build_sweden(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
     ensure_sweden()
     window = defaultdict(lambda: defaultdict(int))
     girls = defaultdict(lambda: defaultdict(int))
@@ -783,7 +855,7 @@ def build_sweden(lookup: dict[str, str]) -> dict:
             "MOHAMMED": "foreign",
             "JAYDEN": "invented",
         },
-        70_000, 130_000,
+        70_000, 130_000, origin_of,
     )
     print("SE unmatched list names:", ", ".join(sorted(name for name in lookup if name not in folded_year)) or "none")
     print_snapshot("SE", rows, (1998, 2004, 2022))
@@ -836,7 +908,7 @@ def field(row: dict, prefix: str) -> str:
     raise SystemExit(f"CH column {prefix} is missing")
 
 
-def build_switzerland(lookup: dict[str, str]) -> dict:
+def build_switzerland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
     download_labeled(CH_GIRLS_URL, CH_GIRLS)
     download_labeled(CH_BOYS_URL, CH_BOYS)
     window = defaultdict(lambda: defaultdict(int))
@@ -887,7 +959,7 @@ def build_switzerland(lookup: dict[str, str]) -> dict:
             "MOHAMMED": "foreign",
             "JAYDEN": "invented",
         },
-        55_000, 95_000,
+        55_000, 95_000, origin_of,
     )
     print("CH unmatched list names:", ", ".join(sorted(name for name in lookup if name not in folded_year)) or "none")
     print_snapshot("CH", rows, (2000, 2015, years[-1]))
@@ -929,6 +1001,278 @@ def build_switzerland(lookup: dict[str, str]) -> dict:
     )
 
 
+LOCAL_BANDS = ("traditional", "modern", "regional")
+CONTINUITY_NOTE = (
+    "Continuity is the share of published births in traditional, modern local, and regional. "
+    "The shift is that share in the last year minus the same share in the first year of this file. "
+    "It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+)
+ORIGIN_NOTE = (
+    "Foreign origins split only the names on the foreign list. "
+    "Each of those names has one origin in the ruleset. "
+    "A name in another band is not given an origin."
+)
+
+
+def local_share(row: dict) -> float:
+    return round(sum(row[band] for band in LOCAL_BANDS), 1)
+
+
+def attach_reading(payload: dict) -> dict:
+    rows = payload["series"]
+    opening = local_share(rows[0])
+    latest = local_share(rows[-1])
+    payload["continuity"] = {
+        "bands": list(LOCAL_BANDS),
+        "opening": {"period": rows[0]["period"], "share": opening},
+        "latest": {"period": rows[-1]["period"], "share": latest},
+        "shift": round(latest - opening, 1),
+    }
+    payload["origin_note"] = ORIGIN_NOTE
+    method = payload.setdefault("methodology", [])
+    for sentence in (ORIGIN_NOTE, CONTINUITY_NOTE):
+        if sentence not in method:
+            method.append(sentence)
+    return payload
+
+
+IE_BOYS = RAW / "ireland" / "VSA50.json"
+IE_GIRLS = RAW / "ireland" / "VSA60.json"
+IE_BOYS_URL = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/VSA50/JSON-stat/2.0/en"
+IE_GIRLS_URL = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/VSA60/JSON-stat/2.0/en"
+PL_DIR = RAW / "poland"
+PL_HIST = PL_DIR / "2000-2019.csv"
+PL_HIST_URL = "https://api.dane.gov.pl/media/resources/20200129/Imiona_nadane_wPolsce_w_latach_2000-2019.csv"
+
+
+def read_jsonstat_counts(path: Path, stat_code: str) -> dict[int, dict[str, int]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    dims = data["dimension"]
+
+    def codes(dim: str) -> list[str]:
+        index = dims[dim]["category"]["index"]
+        if isinstance(index, list):
+            return list(index)
+        return [code for code, _ in sorted(index.items(), key=lambda item: item[1])]
+
+    stats, years, names = (codes(dim) for dim in data["id"])
+    labels = dims[data["id"][2]]["category"]["label"]
+    stat_index = stats.index(stat_code)
+    n_names = len(names)
+    n_years = len(years)
+    values = data["value"]
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for year_index, year_code in enumerate(years):
+        year = int(year_code)
+        base = stat_index * n_years * n_names + year_index * n_names
+        for name_index, code in enumerate(names):
+            value = values[base + name_index]
+            if not value:
+                continue
+            count = int(value)
+            if count <= 0:
+                continue
+            shown = show_name(labels[code])
+            if shown:
+                window[year][shown] += count
+    return window
+
+
+def build_ireland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
+    download(IE_BOYS_URL, IE_BOYS)
+    download(IE_GIRLS_URL, IE_GIRLS)
+    boys = read_jsonstat_counts(IE_BOYS, "VSA50C01")
+    girls = read_jsonstat_counts(IE_GIRLS, "VSA60C01")
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    folded_year: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    for source in (boys, girls):
+        for year, names in source.items():
+            for name, count in names.items():
+                window[year][name] += count
+                folded_year[fold(name)][year] += count
+    cat_of = classify(folded_year, lookup, 1964, 100)
+    rows, girl_rows, boy_rows = finish_register(
+        "IE", window, girls, boys, cat_of, 1964, 2025,
+        {
+            "JOHN": "traditional",
+            "MARY": "traditional",
+            "JAMES": "traditional",
+            "LIAM": "traditional",
+            "JACK": "modern",
+            "OISIN": "modern",
+            "MUHAMMAD": "foreign",
+            "LUCA": "foreign",
+            "JAYDEN": "invented",
+        },
+        35_000, 80_000, origin_of,
+    )
+    print("IE unmatched list names:", ", ".join(sorted(name for name in lookup if name not in folded_year)) or "none")
+    print_snapshot("IE", rows, (1964, 1995, 2025))
+    return with_sex(
+        {
+            "iso2": "IE",
+            "name": "Ireland",
+            "confidence": "A",
+            "granularity": "year",
+            "grain_note": "The CSO publishes a year. Names given to fewer than three children are omitted, not set to zero. No quarter was estimated.",
+            "vintage_note": "Traditional means at least 100 children in 1964, both sexes together. Liam is traditional here because Ireland already had 111 children of that name in 1964.",
+            "confidence_note": "Badge A is the Central Statistics Office register. The categories are ruleset v1, not a CSO classification.",
+            "denominator": "The denominator is the sum of names the CSO publishes for that year. A name given once or twice is absent. The share is not a share of every live birth.",
+            "sources": [
+                {
+                    "label": "CSO, boys' names with 3 or more occurrences, 1964–2025 (VSA50)",
+                    "url": "https://data.cso.ie/table/VSA50",
+                },
+                {
+                    "label": "CSO, girls' names with 3 or more occurrences, 1964–2025 (VSA60)",
+                    "url": "https://data.cso.ie/table/VSA60",
+                },
+            ],
+            "methodology": [
+                "Counts are CSO VSA50 (boys) and VSA60 (girls). A name given to fewer than three children in a year is not published. Those children are left out of the denominator. They are not treated as zero, and the missing tail is not filled.",
+                "The chart runs from 1964 to 2025 because that is the span of these two tables. No year in that span is missing.",
+                "The bands are ruleset v1. Invented and foreign lists win first. The regional list for Ireland is empty, so that band is zero. That is an empty list, not a finding that Irish-language names are absent. Those names stay in the vintage test.",
+                "Otherwise a name given to at least 100 children in 1964 is traditional. Liam is in that group. A name that reaches 100 in a later year is modern, including Jack and Oisín. Muhammad is on the foreign list, so it stays foreign even after it passes 100. Luca is on the Italian list. Jayden is on the invented list. Aiden is not: in this register it is an Irish name, so it takes the vintage test instead of the coinage list.",
+                "Girls and boys use those same categories. The 100-child test is run on both sexes together.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+def ensure_poland() -> None:
+    download(PL_HIST_URL, PL_HIST)
+    # The annual workbooks for 2020–2025 are saved by hand from dane.gov.pl when the
+    # historical CSV stops. The builder does not guess a new URL. A missing file stops the build.
+    missing = [f"{year}-{sex}.xlsx" for year in range(2020, 2026) for sex in ("K", "M") if not (PL_DIR / f"{year}-{sex}.xlsx").exists()]
+    if missing:
+        raise SystemExit(f"Poland annual files missing: {', '.join(missing)}")
+
+
+def read_poland_sheet(path: Path) -> list[tuple[str, str, int]]:
+    import openpyxl
+
+    book = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    sheet = book.active
+    rows = sheet.iter_rows(values_only=True)
+    header = [str(cell).strip().upper().replace(" ", "_") if cell is not None else "" for cell in next(rows)]
+    name_at = next(index for index, cell in enumerate(header) if "IMI" in cell)
+    count_at = next(index for index, cell in enumerate(header) if "LICZBA" in cell)
+    sex_at = next(index for index, cell in enumerate(header) if cell.startswith("P"))
+    parsed = []
+    for row in rows:
+        if not row or row[name_at] is None:
+            continue
+        try:
+            count = int(row[count_at])
+        except (TypeError, ValueError):
+            continue
+        if count <= 0:
+            continue
+        sex = str(row[sex_at]).strip().upper()
+        if sex in {"K", "KOBIETA"}:
+            sex = "K"
+        elif sex in {"M", "MĘŻCZYZNA", "MEZCZYZNA"}:
+            sex = "M"
+        else:
+            book.close()
+            raise SystemExit(f"{path.name} unexpected sex {sex!r}")
+        shown = show_name(str(row[name_at]))
+        if shown:
+            parsed.append((shown, sex, count))
+    book.close()
+    return parsed
+
+
+def build_poland(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
+    ensure_poland()
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    girls: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    boys: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    folded_year: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+
+    def add(year: int, shown: str, sex: str, count: int) -> None:
+        window[year][shown] += count
+        (boys if sex == "M" else girls)[year][shown] += count
+        folded_year[fold(shown)][year] += count
+
+    for row in read_text_csv(PL_HIST):
+        try:
+            year = int(row["Rok"])
+            count = int(row["Liczba"])
+        except (TypeError, ValueError, KeyError):
+            continue
+        if year < 2000 or year > 2019 or count <= 0:
+            continue
+        sex = (row.get("Płeć") or "").strip().upper()
+        if sex not in {"M", "K"}:
+            raise SystemExit(f"PL unexpected sex {sex!r}")
+        shown = show_name(row["Imię"])
+        if shown:
+            add(year, shown, sex, count)
+    for year in range(2020, 2026):
+        for sex_file, expect in (("K", "K"), ("M", "M")):
+            for shown, sex, count in read_poland_sheet(PL_DIR / f"{year}-{sex_file}.xlsx"):
+                if sex != expect:
+                    raise SystemExit(f"PL {year}-{sex_file} contains {sex}")
+                add(year, shown, sex, count)
+    cat_of = classify(folded_year, lookup, 2000, 100)
+    rows, girl_rows, boy_rows = finish_register(
+        "PL", window, girls, boys, cat_of, 2000, 2025,
+        {
+            "JAKUB": "traditional",
+            "ANNA": "traditional",
+            "JAN": "traditional",
+            "LEON": "modern",
+            "LIAM": "modern",
+            "NOAH": "unclassified",
+            "MUHAMMAD": "foreign",
+            "JAYDEN": "invented",
+        },
+        200_000, 500_000, origin_of,
+    )
+    print("PL unmatched list names:", ", ".join(sorted(name for name in lookup if name not in folded_year)) or "none")
+    print_snapshot("PL", rows, (2000, 2013, 2025))
+    return with_sex(
+        {
+            "iso2": "PL",
+            "name": "Poland",
+            "confidence": "A",
+            "granularity": "year",
+            "grain_note": "The ministry publishes a year. Half-year files are not used. No quarter was estimated.",
+            "vintage_note": "Traditional means at least 100 children in 2000, both sexes together. Leon is modern: 32 children in 2000, then well above 100. Noah stays unclassified because it never reaches 100.",
+            "confidence_note": "Badge A is the Ministry of Digital Affairs name register, from the PESEL file published on dane.gov.pl. The categories are ruleset v1, not a ministry classification.",
+            "denominator": "The denominator is the sum of published first-name counts. From 2013 the file prints names given twice or more; before that the smallest printed counts are higher. The missing tail is not filled.",
+            "sources": [
+                {
+                    "label": "Ministry of Digital Affairs, first names given in Poland, 2000–2019",
+                    "url": "https://dane.gov.pl/pl/dataset/219,imiona-nadawane-dzieciom-w-polsce",
+                },
+                {
+                    "label": "Same register, national first-name workbooks, 2020–2025",
+                    "url": "https://dane.gov.pl/pl/dataset/219,imiona-nadawane-dzieciom-w-polsce",
+                },
+            ],
+            "methodology": [
+                "Counts are the first given name only. Second names are not added. Voivodeship files are not added on top of the national file. Half-year releases are left out once the full year exists.",
+                "The 2000–2019 CSV is one file. Each later year is the national girls' workbook plus the national boys' workbook. The published total falls from about 450,000 to about 246,000. That fall is in the file. It is not smoothed.",
+                "In 2013 the number of distinct printed names jumps, while the published total of children does not. Smaller counts start to be printed. The step is left as it is.",
+                "The bands are ruleset v1. Invented and foreign lists win first. The regional list for Poland is empty, so that band is zero. That is an empty list, not a finding about regional names. Otherwise a name given to at least 100 children in 2000 is traditional. A name that reaches 100 later is modern. Liam does that, so Liam is modern, not foreign. Noah never reaches 100, so Noah stays unclassified.",
+                "Girls and boys use those same categories. The 100-child test is run on both sexes together. The grain is the year.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def print_snapshot(label: str, rows: list[dict], years: tuple[int, ...]) -> None:
     wanted = {str(year) for year in years}
     for row in rows:
@@ -952,18 +1296,23 @@ def write_country(payload: dict) -> None:
 def main() -> None:
     check_quarters()
     rules = load_rules()
-    france = build_france(rules["lookup"]["FR"])
+    france = build_france(rules["lookup"]["FR"], rules["origins"]["FR"])
     download(HIST_URL, HIST_XLSX)
     historical = read_historical(HIST_XLSX)
     print(f"historical stock through 1984: {len(historical)} folded names")
-    england = build_england(rules["lookup"]["EW"], historical)
-    austria = build_austria(rules["lookup"]["AT"])
-    sweden = build_sweden(rules["lookup"]["SE"])
-    switzerland = build_switzerland(rules["lookup"]["CH"])
-    payloads = (france, austria, england, sweden, switzerland)
+    england = build_england(rules["lookup"]["EW"], historical, rules["origins"]["EW"])
+    austria = build_austria(rules["lookup"]["AT"], rules["origins"]["AT"])
+    sweden = build_sweden(rules["lookup"]["SE"], rules["origins"]["SE"])
+    switzerland = build_switzerland(rules["lookup"]["CH"], rules["origins"]["CH"])
+    ireland = build_ireland(rules["lookup"]["IE"], rules["origins"]["IE"])
+    poland = build_poland(rules["lookup"]["PL"], rules["origins"]["PL"])
+    payloads = (france, ireland, england, austria, switzerland, poland, sweden)
     for payload in payloads:
         if payload["granularity"] != "year":
             raise SystemExit(f"{payload['iso2']} is not annual. A quarter needs three published months.")
+        if any("-Q" in row["period"] for row in payload["series"]):
+            raise SystemExit(f"{payload['iso2']} contains a quarter that was not published as three months")
+        attach_reading(payload)
         write_country(payload)
     index = {
         "featured": "FR",
@@ -974,6 +1323,8 @@ def main() -> None:
             "A quarter is kept only when the register publishes all three months. "
             "These registers publish a year, so the grain stays the year. No quarter was estimated."
         ),
+        "continuity_rule": CONTINUITY_NOTE,
+        "origin_rule": ORIGIN_NOTE,
         "countries": [
             {
                 "iso2": payload["iso2"],
@@ -982,6 +1333,12 @@ def main() -> None:
                 "granularity": payload["granularity"],
                 "from": payload["series"][0]["period"],
                 "to": payload["series"][-1]["period"],
+                "continuity": payload["continuity"]["latest"]["share"],
+                "opening": payload["continuity"]["opening"]["share"],
+                "shift": payload["continuity"]["shift"],
+                "traditional": payload["series"][-1]["traditional"],
+                "foreign": payload["series"][-1]["foreign"],
+                "unclassified": payload["series"][-1]["unclassified"],
             }
             for payload in payloads
         ],

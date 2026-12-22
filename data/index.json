@@ -4,6 +4,8 @@
   "updated": "2026-12-22",
   "sample": true,
   "grain_rule": "A quarter is kept only when the register publishes all three months. These registers publish a year, so the grain stays the year. No quarter was estimated.",
+  "continuity_rule": "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country.",
+  "origin_rule": "Foreign origins split only the names on the foreign list. Each of those names has one origin in the ruleset. A name in another band is not given an origin.",
   "countries": [
     {
       "iso2": "FR",
@@ -11,15 +13,27 @@
       "confidence": "A",
       "granularity": "year",
       "from": "1970",
-      "to": "2025"
+      "to": "2025",
+      "continuity": 73.9,
+      "opening": 96.0,
+      "shift": -22.1,
+      "traditional": 12.7,
+      "foreign": 5.8,
+      "unclassified": 19.7
     },
     {
-      "iso2": "AT",
-      "name": "Austria",
+      "iso2": "IE",
+      "name": "Ireland",
       "confidence": "A",
       "granularity": "year",
-      "from": "2010",
-      "to": "2025"
+      "from": "1964",
+      "to": "2025",
+      "continuity": 59.3,
+      "opening": 89.4,
+      "shift": -30.1,
+      "traditional": 9.3,
+      "foreign": 1.3,
+      "unclassified": 39.1
     },
     {
       "iso2": "EW",
@@ -27,15 +41,27 @@
       "confidence": "A",
       "granularity": "year",
       "from": "1996",
-      "to": "2025"
+      "to": "2025",
+      "continuity": 72.5,
+      "opening": 88.9,
+      "shift": -16.4,
+      "traditional": 19.9,
+      "foreign": 3.5,
+      "unclassified": 23.8
     },
     {
-      "iso2": "SE",
-      "name": "Sweden",
+      "iso2": "AT",
+      "name": "Austria",
       "confidence": "A",
       "granularity": "year",
-      "from": "1998",
-      "to": "2022"
+      "from": "2010",
+      "to": "2025",
+      "continuity": 56.0,
+      "opening": 63.7,
+      "shift": -7.7,
+      "traditional": 40.8,
+      "foreign": 0.3,
+      "unclassified": 43.7
     },
     {
       "iso2": "CH",
@@ -43,7 +69,41 @@
       "confidence": "A",
       "granularity": "year",
       "from": "2000",
-      "to": "2025"
+      "to": "2025",
+      "continuity": 43.4,
+      "opening": 58.4,
+      "shift": -15.0,
+      "traditional": 18.7,
+      "foreign": 0.1,
+      "unclassified": 56.3
+    },
+    {
+      "iso2": "PL",
+      "name": "Poland",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "2000",
+      "to": "2025",
+      "continuity": 94.6,
+      "opening": 98.3,
+      "shift": -3.7,
+      "traditional": 70.6,
+      "foreign": 0.0,
+      "unclassified": 5.4
+    },
+    {
+      "iso2": "SE",
+      "name": "Sweden",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1998",
+      "to": "2022",
+      "continuity": 65.6,
+      "opening": 89.0,
+      "shift": -23.4,
+      "traditional": 26.8,
+      "foreign": 0.3,
+      "unclassified": 34.0
     }
   ]
 }

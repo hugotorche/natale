@@ -17,12 +17,12 @@ const ORDER = [
 ];
 
 const COLORS = {
-  traditional: "#14452f",
-  modern: "#a62639",
-  regional: "#b8860b",
-  foreign: "#1f4e79",
-  invented: "#6b4c9a",
-  unclassified: "#8a8175",
+  traditional: "#3dbe78",
+  modern: "#e15b6a",
+  regional: "#e0c36a",
+  foreign: "#8eb7d6",
+  invented: "#c7b0e4",
+  unclassified: "#7d756c",
 };
 
 const BADGE = {
@@ -31,13 +31,17 @@ const BADGE = {
   C: "C · Collected proxy",
 };
 
+const LOCAL = ["traditional", "modern", "regional"];
+
 const state = {
   index: null,
+  europe: null,
   country: null,
   iso: "FR",
   highlight: null,
   yearIndex: null,
   sex: "all",
+  rank: "local",
 };
 
 const $ = (id) => document.getElementById(id);
@@ -82,6 +86,12 @@ function kickerFor(sex) {
   return "Share of published births";
 }
 
+function whoFor(sex) {
+  if (sex === "girls") return "girls";
+  if (sex === "boys") return "boys";
+  return "births";
+}
+
 function countryUrl(iso) {
   const url = new URL(location.href);
   url.hash = escapeHash(iso);
@@ -97,9 +107,31 @@ function formatPct(value) {
   return Number(value).toFixed(1) + "%";
 }
 
+function formatShare(births, share) {
+  if (births > 0 && Number(share) < 0.1) return "<0.1%";
+  return formatPct(share);
+}
+
 function formatLeader(item) {
-  if (item.births > 0 && Number(item.share) < 0.1) return "<0.1%";
-  return Number(item.share).toFixed(1) + "%";
+  return formatShare(item.births, item.share);
+}
+
+function formatShift(value) {
+  const number = Number(value);
+  const sign = number > 0 ? "+" : "";
+  return sign + number.toFixed(1);
+}
+
+function localShare(row) {
+  const sum = LOCAL.reduce((total, key) => total + Number(row[key] || 0), 0);
+  return Math.round(sum * 10) / 10;
+}
+
+function registerForShape(shapeId) {
+  if (!state.index) return null;
+  if (state.index.countries.some((country) => country.iso2 === shapeId)) return shapeId;
+  if (shapeId === "GB" && state.index.countries.some((country) => country.iso2 === "EW")) return "EW";
+  return null;
 }
 
 async function loadJson(path) {
@@ -132,6 +164,97 @@ function renderSelector() {
   }
   $("empty").hidden = shown !== 0;
   $("sample").textContent = state.index.grain_rule || "";
+}
+
+function renderRank() {
+  const host = $("sorts");
+  host.replaceChildren();
+  for (const [value, label] of [["local", "Local"], ["shift", "Shift"], ["traditional", "Traditional"]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", state.rank === value ? "true" : "false");
+    button.addEventListener("click", () => {
+      state.rank = value;
+      renderRank();
+    });
+    host.append(button);
+  }
+  const rows = state.index.countries.slice();
+  if (state.rank === "shift") rows.sort((a, b) => a.shift - b.shift || a.name.localeCompare(b.name));
+  else if (state.rank === "traditional") rows.sort((a, b) => b.traditional - a.traditional || a.name.localeCompare(b.name));
+  else rows.sort((a, b) => b.continuity - a.continuity || a.name.localeCompare(b.name));
+  const table = document.createElement("table");
+  table.className = "rank-table";
+  const head = document.createElement("tr");
+  for (const [text, quiet] of [["Register", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true], ["Unclassified", true]]) {
+    const th = document.createElement("th");
+    th.textContent = text;
+    if (quiet) th.className = "quiet";
+    head.append(th);
+  }
+  const thead = document.createElement("thead");
+  thead.append(head);
+  const body = document.createElement("tbody");
+  for (const country of rows) {
+    const tr = document.createElement("tr");
+    if (country.iso2 === state.iso) tr.setAttribute("aria-current", "true");
+    const name = document.createElement("td");
+    const link = document.createElement("a");
+    link.href = escapeHash(country.iso2);
+    link.textContent = country.name;
+    name.append(link);
+    tr.append(name);
+    const cells = [
+      [formatPct(country.continuity), "local"],
+      [formatShift(country.shift), ""],
+      [formatPct(country.traditional), "quiet"],
+      [formatPct(country.foreign), "quiet"],
+      [formatPct(country.unclassified), "quiet"],
+    ];
+    for (const [text, className] of cells) {
+      const td = document.createElement("td");
+      td.textContent = text;
+      if (className) td.className = className;
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  table.append(thead, body);
+  $("rank").replaceChildren(table);
+  $("rank-note").textContent =
+    (state.index.continuity_rule || "") +
+    " A low local stock is often the unclassified tail, not the foreign list. Read those two columns beside the score.";
+}
+
+function renderMap() {
+  const svg = $("map");
+  const note = $("map-note");
+  if (!state.europe) {
+    note.textContent = "The map did not load. The list below still opens a register.";
+    return;
+  }
+  const ns = "http://www.w3.org/2000/svg";
+  svg.setAttribute("viewBox", state.europe.viewBox);
+  svg.replaceChildren();
+  for (const shape of state.europe.shapes) {
+    const iso = registerForShape(shape.id);
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", shape.d);
+    const title = document.createElementNS(ns, "title");
+    const known = iso && state.index.countries.find((country) => country.iso2 === iso);
+    title.textContent = known ? known.name : shape.name;
+    path.append(title);
+    if (!iso) path.setAttribute("class", "off");
+    else {
+      path.setAttribute("class", iso === state.iso ? "on" : "live");
+      path.addEventListener("click", () => {
+        location.hash = escapeHash(iso);
+      });
+    }
+    svg.append(path);
+  }
+  note.textContent = state.europe.note || "";
 }
 
 function setBadge(country) {
@@ -185,7 +308,7 @@ function drawChart() {
   const svg = $("chart");
   const width = 720;
   const height = 360;
-  const pad = { l: 56, r: 20, t: 14, b: 46 };
+  const pad = { l: 44, r: 16, t: 16, b: 36 };
   const innerW = width - pad.l - pad.r;
   const innerH = height - pad.t - pad.b;
   const n = series.length;
@@ -201,14 +324,17 @@ function drawChart() {
     return node;
   }
 
+  svg.append(el("rect", { x: "0", y: "0", width: String(width), height: String(height), fill: "transparent" }));
+
   for (const mark of [0, 25, 50, 75, 100]) {
     const y = yAt(mark);
     svg.append(el("line", {
       x1: pad.l, x2: width - pad.r, y1: y, y2: y,
-      stroke: "#111827", "stroke-opacity": mark === 0 ? "1" : "0.15", "stroke-width": mark === 0 ? "2" : "1",
+      stroke: "#d4af5a", "stroke-opacity": mark === 0 ? "0.7" : "0.18", "stroke-width": "1",
     }));
     const label = el("text", {
-      x: pad.l - 8, y: y + 5, "text-anchor": "end", "font-size": "18", "font-weight": "700", fill: "#111827",
+      x: pad.l - 8, y: y + 4, "text-anchor": "end",
+      "font-size": "12", "font-family": "ui-monospace, monospace", fill: "#a89b88",
     });
     label.textContent = String(mark);
     svg.append(label);
@@ -218,7 +344,7 @@ function drawChart() {
   for (let ki = 0; ki < ORDER.length; ki += 1) {
     const key = ORDER[ki];
     const group = el("g", { "data-cat": key });
-    if (state.highlight && state.highlight !== key) group.setAttribute("opacity", "0.18");
+    if (state.highlight && state.highlight !== key) group.setAttribute("opacity", "0.16");
     for (const [a, b] of segments) {
       if (b - a === 1) {
         const i = a;
@@ -259,8 +385,9 @@ function drawChart() {
     if (seen.has(index)) continue;
     seen.add(index);
     const label = el("text", {
-      x: xAt(index), y: height - 12, "text-anchor": index === 0 ? "start" : index === n - 1 ? "end" : "middle",
-      "font-size": "22", "font-weight": "700", fill: "#111827",
+      x: xAt(index), y: height - 10,
+      "text-anchor": index === 0 ? "start" : index === n - 1 ? "end" : "middle",
+      "font-size": "13", "font-family": "ui-monospace, monospace", fill: "#c8bfae",
     });
     label.textContent = quarterly ? series[index].period.slice(0, 4) : series[index].period;
     svg.append(label);
@@ -270,7 +397,7 @@ function drawChart() {
   svg.append(el("line", {
     id: "cursor",
     x1: xAt(active), x2: xAt(active), y1: pad.t, y2: pad.t + innerH,
-    stroke: "#111827", "stroke-width": "2",
+    stroke: "#d4af5a", "stroke-width": "1.25",
   }));
 
   svg.dataset.padLeft = String(pad.l);
@@ -333,8 +460,98 @@ function renderReadout(index) {
   }
   const births = document.createElement("p");
   births.className = "births";
-  births.textContent = formatInt(row.births) + " published births";
+  births.textContent = formatInt(row.births) + " published " + whoFor(state.sex);
   host.append(births);
+  renderScore();
+  renderOrigins(row);
+}
+
+function renderTip(index, event) {
+  const row = activeSeries()[index];
+  const tip = $("tip");
+  const lines = [formatPeriod(row.period)];
+  for (const key of ORDER) lines.push(LABELS[key] + "  " + formatPct(row[key]));
+  lines.push(formatInt(row.births) + " published");
+  tip.textContent = lines.join("\n");
+  tip.style.whiteSpace = "pre";
+  tip.hidden = false;
+  const pad = 16;
+  const box = tip.getBoundingClientRect();
+  let x = event.clientX + pad;
+  let y = event.clientY + pad;
+  if (x + box.width > window.innerWidth - 8) x = event.clientX - box.width - pad;
+  if (y + box.height > window.innerHeight - 8) y = event.clientY - box.height - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+
+function renderScore() {
+  const series = activeSeries();
+  const opening = localShare(series[0]);
+  const latest = localShare(series[series.length - 1]);
+  const shift = Math.round((latest - opening) * 10) / 10;
+  const host = $("score");
+  host.replaceChildren();
+  const title = document.createElement("h2");
+  title.textContent = "Continuity";
+  const num = document.createElement("p");
+  num.className = "score-num";
+  num.textContent = formatPct(latest);
+  const meta = document.createElement("p");
+  meta.className = "score-meta";
+  meta.textContent =
+    "Local stock in " + formatPeriod(series[series.length - 1].period) +
+    ", " + whoFor(state.sex) + ". Opened at " + formatPct(opening) +
+    " in " + formatPeriod(series[0].period) + ". Shift " + formatShift(shift) + ".";
+  const note = document.createElement("p");
+  note.className = "origin-note";
+  note.textContent = "Traditional, modern local, and regional. Not ancestry, and not a verdict.";
+  host.append(title, num, meta, note);
+}
+
+function renderOrigins(row) {
+  const host = $("origins");
+  host.replaceChildren();
+  const title = document.createElement("h2");
+  title.textContent = "Foreign by origin";
+  host.append(title);
+  const origins = (row.origins || []).filter((item) => item.births > 0);
+  if (!origins.length) {
+    const empty = document.createElement("p");
+    empty.className = "origin-note";
+    empty.textContent = "No published name on the foreign list in this period.";
+    host.append(empty);
+  } else {
+    const max = Math.max(...origins.map((item) => item.births));
+    for (const item of origins) {
+      const line = document.createElement("div");
+      line.className = "origin-row";
+      const swatch = document.createElement("i");
+      swatch.className = "swatch foreign";
+      const name = document.createElement("span");
+      name.textContent = item.origin;
+      const pct = document.createElement("span");
+      pct.className = "pct";
+      pct.textContent = formatShare(item.births, item.share);
+      const bar = document.createElement("span");
+      bar.className = "bar";
+      const fill = document.createElement("i");
+      fill.style.width = Math.max(4, Math.round(item.births / max * 100)) + "%";
+      bar.append(fill);
+      const who = document.createElement("p");
+      who.className = "origin-who";
+      const leaders = item.leaders || [];
+      who.textContent = leaders.length
+        ? leaders.map((leader) => leader.name + " " + formatLeader(leader)).join(" · ")
+        : "";
+      line.append(swatch, name, pct, bar, who);
+      host.append(line);
+    }
+  }
+  const note = document.createElement("p");
+  note.className = "origin-note";
+  note.textContent = state.country.origin_note || state.index.origin_rule || "";
+  host.append(note);
 }
 
 function renderLegend() {
@@ -421,11 +638,13 @@ function renderStory() {
   const series = activeSeries();
   const first = series[0];
   const last = series[series.length - 1];
-  const who = state.sex === "girls" ? "girls" : state.sex === "boys" ? "boys" : "births";
+  const who = whoFor(state.sex);
   $("story").textContent =
     "From " + formatPeriod(first.period) + " to " + formatPeriod(last.period) +
-    ", traditional local names went from " + formatPct(first.traditional) +
-    " to " + formatPct(last.traditional) + " of published " + who + ".";
+    ", the local stock went from " + formatPct(localShare(first)) +
+    " to " + formatPct(localShare(last)) + " of published " + who +
+    ". Traditional local names went from " + formatPct(first.traditional) +
+    " to " + formatPct(last.traditional) + ".";
 }
 
 function renderSex() {
@@ -451,6 +670,7 @@ function renderSex() {
       const kept = next.findIndex((row) => row.period === current.period);
       state.yearIndex = kept >= 0 ? kept : next.length - 1;
       $("chart-kicker").textContent = kickerFor(state.sex);
+      $("tip").hidden = true;
       drawChart();
       renderSex();
       renderLegend();
@@ -472,6 +692,7 @@ function renderCountry() {
   state.highlight = null;
   state.sex = "all";
   state.yearIndex = country.series.length - 1;
+  $("tip").hidden = true;
   $("chart-kicker").textContent = kickerFor("all");
   renderSex();
   drawChart();
@@ -481,10 +702,14 @@ function renderCountry() {
   renderTable();
   renderSources(country);
   renderSelector();
+  renderMap();
+  renderRank();
 }
 
 async function show(iso) {
   const known = state.index.countries.some((country) => country.iso2 === iso);
+  renderMap();
+  renderRank();
   if (!known) {
     state.iso = null;
     $("view").hidden = true;
@@ -510,10 +735,15 @@ function bindChart() {
   svg.tabIndex = 0;
   const move = (event) => {
     if (!state.country) return;
-    renderReadout(yearFromEvent(event));
+    const index = yearFromEvent(event);
+    renderReadout(index);
+    renderTip(index, event);
   };
   svg.addEventListener("pointermove", move);
   svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", () => {
+    $("tip").hidden = true;
+  });
   svg.addEventListener("keydown", (event) => {
     if (!state.country) return;
     const last = activeSeries().length - 1;
@@ -555,6 +785,11 @@ async function main() {
   } catch (error) {
     $("status").textContent = "The country list did not load.";
     return;
+  }
+  try {
+    state.europe = await loadJson("data/europe.json");
+  } catch (error) {
+    state.europe = null;
   }
   const requested = readHash() || readQuery();
   await show(requested || state.index.featured);

@@ -4,18 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natale</title>
-  <meta name="description" content="How the names given at birth shift, one country at a time.">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="How the names given at birth shift, one European register at a time.">
+  <meta name="theme-color" content="#0c100e">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <a class="mark" href="./">Natale</a>
+    <a class="mark" href="./"><span class="star" aria-hidden="true">✶</span>Natale</a>
+    <p class="dossier">Dossier · name stock</p>
   </header>
   <main class="screen">
-    <p class="lead">How the names given at birth shift, one country at a time.</p>
-    <p class="sample" id="sample">A quarter is kept only when the register publishes all three months. A year is not split into quarters.</p>
+    <p class="lead">How the names given at birth shift, one register at a time.</p>
+    <p class="sample" id="sample"></p>
+    <section class="board" aria-label="Europe and the ranking">
+      <div class="map-card">
+        <p class="kicker">Europe</p>
+        <svg id="map" role="img" aria-label="Europe. Choose a register."></svg>
+        <p class="map-note" id="map-note"></p>
+      </div>
+      <div class="rank-card">
+        <div class="rank-head">
+          <p class="kicker">Name-stock continuity</p>
+          <div class="sorts" id="sorts"></div>
+        </div>
+        <p class="rank-note" id="rank-note"></p>
+        <div id="rank"></div>
+      </div>
+    </section>
     <label class="label" for="filter">Find a country</label>
     <input id="filter" type="search" autocomplete="off" enterkeyhint="search" placeholder="France">
     <div class="countries" id="countries"></div>
@@ -30,14 +46,23 @@
         <p class="grain-note" id="grain-note"></p>
         <p class="grain-note" id="vintage"></p>
       </div>
-      <div class="chart-card">
-        <p class="kicker" id="chart-kicker">Share of published births</p>
-        <div class="sexes" id="sexes"></div>
-        <p class="story" id="story"></p>
-        <svg id="chart" role="img" aria-labelledby="chart-kicker"></svg>
+      <div class="stage">
+        <div class="chart-card">
+          <p class="kicker" id="chart-kicker">Share of published births</p>
+          <div class="sexes" id="sexes"></div>
+          <p class="story" id="story"></p>
+          <div class="plot">
+            <svg id="chart" role="img" aria-labelledby="chart-kicker"></svg>
+            <div id="tip" class="tip" hidden></div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <aside class="rail" id="rail">
+          <section class="readout" id="readout" aria-live="off"></section>
+          <section id="score"></section>
+          <section id="origins"></section>
+        </aside>
       </div>
-      <div class="legend" id="legend"></div>
-      <section class="readout" id="readout" aria-live="off"></section>
       <button type="button" class="btn" id="copy">Copy link</button>
       <details class="numbers">
         <summary>Show every period</summary>
