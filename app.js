@@ -110,6 +110,14 @@ function whoFor(sex) {
   return "births";
 }
 
+function publishedLine(country, row, sex) {
+  if (country && country.figures === "weights") {
+    return "Published " + (country.coverage || "list");
+  }
+  const who = sex ? " " + whoFor(sex) : "";
+  return formatInt(row.births) + " published" + who;
+}
+
 function safeSourceUrl(url) {
   try {
     const parsed = new URL(url);
@@ -345,7 +353,9 @@ function setBadge(country) {
   badge.textContent = BADGE[country.confidence] || country.confidence;
   badge.className = "pill " + country.confidence.toLowerCase();
   const grain = country.granularity === "quarter" ? "Quarter" : "Year";
-  $("grain").textContent = country.series[0].period + "–" + country.series[country.series.length - 1].period + " · " + grain;
+  let label = country.series[0].period + "–" + country.series[country.series.length - 1].period + " · " + grain;
+  if (country.coverage) label += " · " + country.coverage;
+  $("grain").textContent = label;
 }
 
 function chartSegments(series) {
@@ -586,7 +596,7 @@ function renderReadout(index) {
   if (missed.length) host.append(missedRow(missed));
   const births = document.createElement("p");
   births.className = "births";
-  births.textContent = formatInt(row.births) + " published " + whoFor(state.sex);
+  births.textContent = publishedLine(state.country, row, state.sex);
   host.append(births);
   renderScore();
 }
@@ -656,7 +666,7 @@ function renderTip(index, event) {
   }
   const births = document.createElement("p");
   births.className = "tip-births";
-  births.textContent = formatInt(row.births) + " published";
+  births.textContent = publishedLine(state.country, row, "");
   tip.append(births);
   tip.hidden = false;
   placeTip(tip, event);
@@ -742,10 +752,12 @@ function renderTable() {
 function renderSources(country) {
   $("source-name").textContent = country.name;
   const grain = country.granularity === "quarter" ? "Quarter" : "Year";
-  $("source-kicker").textContent =
+  let kicker =
     (BADGE[country.confidence] || country.confidence) + " · " +
     country.series[0].period + "–" + country.series[country.series.length - 1].period +
     " · " + grain;
+  if (country.coverage) kicker += " · " + country.coverage;
+  $("source-kicker").textContent = kicker;
   $("source-vintage").textContent = country.vintage_note || "";
   const method = $("method");
   method.className = "method";
@@ -830,6 +842,12 @@ function applyView() {
 function renderCountry() {
   const country = state.country;
   document.title = country.name + " · Natale";
+  $("chart").setAttribute(
+    "aria-label",
+    country.figures === "weights"
+      ? "Share of the published " + (country.coverage || "list")
+      : "Share of published births"
+  );
   $("view").hidden = false;
   $("status").textContent = "";
   $("cname").textContent = country.name;

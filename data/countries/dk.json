@@ -1,0 +1,6857 @@
+{
+  "iso2": "DK",
+  "name": "Denmark",
+  "granularity": "year",
+  "confidence": "A",
+  "coverage": "top 50",
+  "confidence_note": "Official name statistics, Statistics Denmark, from the civil register. The file is the published top, not every birth. The categories are a reading of the spellings, not a DST classification.",
+  "grain_note": "Annual top list. 1985–1992 are the top 25. From 1993 the list is the top 50. Spellings are grouped and shown with the most-used spelling. Before 1996 the list is Danish citizens only.",
+  "vintage_note": "Traditional means at least 40 children in 1985, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is the published top, not every birth. 1985–1992 are the top 25 and later years are the top 50. Before 1996 only Danish citizens are counted.",
+  "denominator": "Published counts in the Statistics Denmark top list, both sexes. 1985–1992 are the top 25. From 1993 the list is the top 50. A name that never reaches the list is absent, not set to zero.",
+  "sources": [
+    {
+      "label": "Statistics Denmark, top names for newborns, 1985–2025",
+      "url": "https://www.dst.dk/en/Statistik/emner/borgere/navne/navne-til-nyfoedte"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the Statistics Denmark top list of first names given to newborns, girls and boys, from 1985 to 2025. The source is the civil register. 1985–1992 publish the top 25 of each sex. From 1993 the list is the top 50. Spellings of one name are grouped and shown with the most-used spelling. This page does not group them any further.",
+    "Before 1996 the list counts Danish citizens only. From 1996 it counts children resident in Denmark. Both parts are the same published series. Neither was rewritten to match the other.",
+    "The denominator is the published top, not every live birth. A name that never reaches the list is absent, not set to zero. The office does not put this series in StatBank.",
+    "The bands are ruleset v1. A short foreign list keeps three spellings that are in the top and are not Danish stock: Mohammad, Mohamed, and Aya. A name given to at least 40 children in 1985 is otherwise traditional. A name that reaches 40 later is modern. Noah and Liam are modern on that test. A name under the bar is still read. Scandinavian and the shared European stock stay local.",
+    "Girls are the Pigenavne table and boys are the Drengenavne table. They use the same categories. The commonness test is run on both sexes together.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "1985",
+      "births": 28129,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1190,
+            "share": 4.2
+          },
+          {
+            "name": "Christian",
+            "births": 1090,
+            "share": 3.9
+          },
+          {
+            "name": "Kasper",
+            "births": 1057,
+            "share": 3.8
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1986",
+      "births": 27932,
+      "traditional": 94.7,
+      "modern": 5.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Kasper",
+            "births": 1171,
+            "share": 4.2
+          },
+          {
+            "name": "Christian",
+            "births": 1166,
+            "share": 4.2
+          },
+          {
+            "name": "Martin",
+            "births": 1074,
+            "share": 3.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Nicolai",
+            "births": 372,
+            "share": 1.3
+          },
+          {
+            "name": "Mark",
+            "births": 319,
+            "share": 1.1
+          },
+          {
+            "name": "Michelle",
+            "births": 297,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1987",
+      "births": 28549,
+      "traditional": 95.2,
+      "modern": 4.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Kasper",
+            "births": 1215,
+            "share": 4.3
+          },
+          {
+            "name": "Christian",
+            "births": 1118,
+            "share": 3.9
+          },
+          {
+            "name": "Martin",
+            "births": 994,
+            "share": 3.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Nikolaj",
+            "births": 472,
+            "share": 1.7
+          },
+          {
+            "name": "Sofie",
+            "births": 300,
+            "share": 1.1
+          },
+          {
+            "name": "Cecilie",
+            "births": 299,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1988",
+      "births": 29960,
+      "traditional": 88.5,
+      "modern": 11.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Kasper",
+            "births": 1419,
+            "share": 4.7
+          },
+          {
+            "name": "Christian",
+            "births": 1168,
+            "share": 3.9
+          },
+          {
+            "name": "Camilla",
+            "births": 1167,
+            "share": 3.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakob",
+            "births": 732,
+            "share": 2.4
+          },
+          {
+            "name": "Nikolaj",
+            "births": 622,
+            "share": 2.1
+          },
+          {
+            "name": "Mark",
+            "births": 431,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1989",
+      "births": 31307,
+      "traditional": 85.6,
+      "modern": 14.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Kasper",
+            "births": 1341,
+            "share": 4.3
+          },
+          {
+            "name": "Camilla",
+            "births": 1253,
+            "share": 4.0
+          },
+          {
+            "name": "Christian",
+            "births": 1212,
+            "share": 3.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Nicolaj",
+            "births": 725,
+            "share": 2.3
+          },
+          {
+            "name": "Nanna",
+            "births": 501,
+            "share": 1.6
+          },
+          {
+            "name": "Mathias",
+            "births": 484,
+            "share": 1.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1990",
+      "births": 32720,
+      "traditional": 79.4,
+      "modern": 20.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Camilla",
+            "births": 1366,
+            "share": 4.2
+          },
+          {
+            "name": "Christian",
+            "births": 1301,
+            "share": 4.0
+          },
+          {
+            "name": "Kasper",
+            "births": 1295,
+            "share": 4.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "Nikolaj",
+            "births": 994,
+            "share": 3.0
+          },
+          {
+            "name": "Mathias",
+            "births": 653,
+            "share": 2.0
+          },
+          {
+            "name": "Sarah",
+            "births": 622,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1991",
+      "births": 33280,
+      "traditional": 77.3,
+      "modern": 22.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Camilla",
+            "births": 1412,
+            "share": 4.2
+          },
+          {
+            "name": "Kasper",
+            "births": 1326,
+            "share": 4.0
+          },
+          {
+            "name": "Christian",
+            "births": 1314,
+            "share": 3.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Nicolai",
+            "births": 1027,
+            "share": 3.1
+          },
+          {
+            "name": "Mathias",
+            "births": 912,
+            "share": 2.7
+          },
+          {
+            "name": "Nicklas",
+            "births": 695,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1992",
+      "births": 34901,
+      "traditional": 74.0,
+      "modern": 26.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Camilla",
+            "births": 1408,
+            "share": 4.0
+          },
+          {
+            "name": "Christian",
+            "births": 1295,
+            "share": 3.7
+          },
+          {
+            "name": "Kasper",
+            "births": 1205,
+            "share": 3.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 1204,
+            "share": 3.4
+          },
+          {
+            "name": "Nicolai",
+            "births": 1102,
+            "share": 3.2
+          },
+          {
+            "name": "Frederik",
+            "births": 664,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1993",
+      "births": 46531,
+      "traditional": 58.0,
+      "modern": 42.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 1263,
+            "share": 2.7
+          },
+          {
+            "name": "Camilla",
+            "births": 1257,
+            "share": 2.7
+          },
+          {
+            "name": "Kasper",
+            "births": 1147,
+            "share": 2.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 1104,
+            "share": 2.4
+          },
+          {
+            "name": "Nicolai",
+            "births": 1087,
+            "share": 2.3
+          },
+          {
+            "name": "Frederik",
+            "births": 861,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1994",
+      "births": 48295,
+      "traditional": 53.9,
+      "modern": 46.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 1289,
+            "share": 2.7
+          },
+          {
+            "name": "Camilla",
+            "births": 1206,
+            "share": 2.5
+          },
+          {
+            "name": "Kasper",
+            "births": 1145,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 1186,
+            "share": 2.5
+          },
+          {
+            "name": "Nicolai",
+            "births": 1150,
+            "share": 2.4
+          },
+          {
+            "name": "Frederik",
+            "births": 1061,
+            "share": 2.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1995",
+      "births": 49207,
+      "traditional": 51.4,
+      "modern": 48.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Rasmus",
+            "births": 1114,
+            "share": 2.3
+          },
+          {
+            "name": "Kasper",
+            "births": 1102,
+            "share": 2.2
+          },
+          {
+            "name": "Mikkel",
+            "births": 1102,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 1337,
+            "share": 2.7
+          },
+          {
+            "name": "Frederik",
+            "births": 1276,
+            "share": 2.6
+          },
+          {
+            "name": "Nicolai",
+            "births": 1090,
+            "share": 2.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1996",
+      "births": 47413,
+      "traditional": 49.8,
+      "modern": 49.8,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 1257,
+            "share": 2.7
+          },
+          {
+            "name": "Kasper",
+            "births": 1111,
+            "share": 2.3
+          },
+          {
+            "name": "Christian",
+            "births": 1095,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 1357,
+            "share": 2.9
+          },
+          {
+            "name": "Frederik",
+            "births": 1276,
+            "share": 2.7
+          },
+          {
+            "name": "Nicolai",
+            "births": 922,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohammad",
+            "births": 192,
+            "share": 0.4
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 192,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Mohammad",
+              "births": 192,
+              "share": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "1997",
+      "births": 46927,
+      "traditional": 45.1,
+      "modern": 54.5,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mads",
+            "births": 1167,
+            "share": 2.5
+          },
+          {
+            "name": "Christian",
+            "births": 1068,
+            "share": 2.3
+          },
+          {
+            "name": "Mikkel",
+            "births": 1059,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Frederik",
+            "births": 1344,
+            "share": 2.9
+          },
+          {
+            "name": "Mathias",
+            "births": 1136,
+            "share": 2.4
+          },
+          {
+            "name": "Cecilie",
+            "births": 969,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohamed",
+            "births": 179,
+            "share": 0.4
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 179,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 179,
+              "share": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "1998",
+      "births": 45719,
+      "traditional": 42.9,
+      "modern": 56.7,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mads",
+            "births": 1132,
+            "share": 2.5
+          },
+          {
+            "name": "Christian",
+            "births": 1102,
+            "share": 2.4
+          },
+          {
+            "name": "Rasmus",
+            "births": 1072,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Frederik",
+            "births": 1152,
+            "share": 2.5
+          },
+          {
+            "name": "Mathias",
+            "births": 1076,
+            "share": 2.4
+          },
+          {
+            "name": "Emma",
+            "births": 1047,
+            "share": 2.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohamed",
+            "births": 203,
+            "share": 0.4
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 203,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Mohamed",
+              "births": 203,
+              "share": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "1999",
+      "births": 45477,
+      "traditional": 39.7,
+      "modern": 59.8,
+      "regional": 0.0,
+      "foreign": 0.5,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mads",
+            "births": 1050,
+            "share": 2.3
+          },
+          {
+            "name": "Christian",
+            "births": 1014,
+            "share": 2.2
+          },
+          {
+            "name": "Rasmus",
+            "births": 1012,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 1098,
+            "share": 2.4
+          },
+          {
+            "name": "Emma",
+            "births": 1009,
+            "share": 2.2
+          },
+          {
+            "name": "Oliver",
+            "births": 947,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohammad",
+            "births": 210,
+            "share": 0.5
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 210,
+          "share": 0.5,
+          "leaders": [
+            {
+              "name": "Mohammad",
+              "births": 210,
+              "share": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2000",
+      "births": 45364,
+      "traditional": 38.6,
+      "modern": 61.0,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mads",
+            "births": 1034,
+            "share": 2.3
+          },
+          {
+            "name": "Mikkel",
+            "births": 992,
+            "share": 2.2
+          },
+          {
+            "name": "Julie",
+            "births": 960,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 1101,
+            "share": 2.4
+          },
+          {
+            "name": "Sofie",
+            "births": 941,
+            "share": 2.1
+          },
+          {
+            "name": "Emil",
+            "births": 928,
+            "share": 2.0
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohammad",
+            "births": 190,
+            "share": 0.4
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 190,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Mohammad",
+              "births": 190,
+              "share": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2001",
+      "births": 43603,
+      "traditional": 33.8,
+      "modern": 65.7,
+      "regional": 0.0,
+      "foreign": 0.5,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mads",
+            "births": 904,
+            "share": 2.1
+          },
+          {
+            "name": "Julie",
+            "births": 891,
+            "share": 2.0
+          },
+          {
+            "name": "Rasmus",
+            "births": 881,
+            "share": 2.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mathias",
+            "births": 991,
+            "share": 2.3
+          },
+          {
+            "name": "Nikolaj",
+            "births": 939,
+            "share": 2.2
+          },
+          {
+            "name": "Emma",
+            "births": 901,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohammad",
+            "births": 211,
+            "share": 0.5
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 211,
+          "share": 0.5,
+          "leaders": [
+            {
+              "name": "Mohammad",
+              "births": 211,
+              "share": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2002",
+      "births": 42507,
+      "traditional": 33.0,
+      "modern": 66.7,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 923,
+            "share": 2.2
+          },
+          {
+            "name": "Mads",
+            "births": 918,
+            "share": 2.2
+          },
+          {
+            "name": "Julie",
+            "births": 885,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Sofie",
+            "births": 976,
+            "share": 2.3
+          },
+          {
+            "name": "Emma",
+            "births": 917,
+            "share": 2.2
+          },
+          {
+            "name": "Frederik",
+            "births": 908,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohammad",
+            "births": 142,
+            "share": 0.3
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 142,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "Mohammad",
+              "births": 142,
+              "share": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2003",
+      "births": 42260,
+      "traditional": 27.9,
+      "modern": 71.7,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 899,
+            "share": 2.1
+          },
+          {
+            "name": "Julie",
+            "births": 892,
+            "share": 2.1
+          },
+          {
+            "name": "Mads",
+            "births": 807,
+            "share": 1.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emma",
+            "births": 1017,
+            "share": 2.4
+          },
+          {
+            "name": "Frederik",
+            "births": 936,
+            "share": 2.2
+          },
+          {
+            "name": "Mathilde",
+            "births": 910,
+            "share": 2.2
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Mohammad",
+            "births": 182,
+            "share": 0.4
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 182,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "Mohammad",
+              "births": 182,
+              "share": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2004",
+      "births": 42238,
+      "traditional": 25.9,
+      "modern": 74.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 840,
+            "share": 2.0
+          },
+          {
+            "name": "Mads",
+            "births": 780,
+            "share": 1.8
+          },
+          {
+            "name": "Julie",
+            "births": 754,
+            "share": 1.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lucas",
+            "births": 988,
+            "share": 2.3
+          },
+          {
+            "name": "Mathias",
+            "births": 982,
+            "share": 2.3
+          },
+          {
+            "name": "Mathilde",
+            "births": 968,
+            "share": 2.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2005",
+      "births": 41503,
+      "traditional": 23.8,
+      "modern": 76.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 771,
+            "share": 1.9
+          },
+          {
+            "name": "Mads",
+            "births": 685,
+            "share": 1.7
+          },
+          {
+            "name": "Sara",
+            "births": 672,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lucas",
+            "births": 963,
+            "share": 2.3
+          },
+          {
+            "name": "Magnus",
+            "births": 920,
+            "share": 2.2
+          },
+          {
+            "name": "Mathilde",
+            "births": 868,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2006",
+      "births": 41399,
+      "traditional": 22.6,
+      "modern": 77.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 823,
+            "share": 2.0
+          },
+          {
+            "name": "Mads",
+            "births": 751,
+            "share": 1.8
+          },
+          {
+            "name": "Christian",
+            "births": 658,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lucas",
+            "births": 909,
+            "share": 2.2
+          },
+          {
+            "name": "Laura",
+            "births": 823,
+            "share": 2.0
+          },
+          {
+            "name": "Sofie",
+            "births": 801,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2007",
+      "births": 39793,
+      "traditional": 20.9,
+      "modern": 79.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 800,
+            "share": 2.0
+          },
+          {
+            "name": "Mads",
+            "births": 696,
+            "share": 1.7
+          },
+          {
+            "name": "Christian",
+            "births": 679,
+            "share": 1.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lucas",
+            "births": 838,
+            "share": 2.1
+          },
+          {
+            "name": "Noah",
+            "births": 765,
+            "share": 1.9
+          },
+          {
+            "name": "Mathilde",
+            "births": 756,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2008",
+      "births": 39391,
+      "traditional": 18.6,
+      "modern": 81.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 755,
+            "share": 1.9
+          },
+          {
+            "name": "Christian",
+            "births": 618,
+            "share": 1.6
+          },
+          {
+            "name": "Mads",
+            "births": 609,
+            "share": 1.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lucas",
+            "births": 816,
+            "share": 2.1
+          },
+          {
+            "name": "Emma",
+            "births": 784,
+            "share": 2.0
+          },
+          {
+            "name": "Oliver",
+            "births": 782,
+            "share": 2.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2009",
+      "births": 36464,
+      "traditional": 17.0,
+      "modern": 83.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 713,
+            "share": 2.0
+          },
+          {
+            "name": "Christian",
+            "births": 506,
+            "share": 1.4
+          },
+          {
+            "name": "Sara",
+            "births": 502,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lucas",
+            "births": 709,
+            "share": 1.9
+          },
+          {
+            "name": "William",
+            "births": 699,
+            "share": 1.9
+          },
+          {
+            "name": "Emil",
+            "births": 679,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2010",
+      "births": 35546,
+      "traditional": 13.9,
+      "modern": 86.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 587,
+            "share": 1.7
+          },
+          {
+            "name": "Mads",
+            "births": 470,
+            "share": 1.3
+          },
+          {
+            "name": "Christian",
+            "births": 469,
+            "share": 1.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 806,
+            "share": 2.3
+          },
+          {
+            "name": "Noah",
+            "births": 716,
+            "share": 2.0
+          },
+          {
+            "name": "Isabella",
+            "births": 685,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2011",
+      "births": 32018,
+      "traditional": 12.2,
+      "modern": 87.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 499,
+            "share": 1.6
+          },
+          {
+            "name": "Christian",
+            "births": 393,
+            "share": 1.2
+          },
+          {
+            "name": "Mads",
+            "births": 384,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 667,
+            "share": 2.1
+          },
+          {
+            "name": "Emma",
+            "births": 598,
+            "share": 1.9
+          },
+          {
+            "name": "Oliver",
+            "births": 598,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2012",
+      "births": 30168,
+      "traditional": 11.4,
+      "modern": 88.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Mikkel",
+            "births": 457,
+            "share": 1.5
+          },
+          {
+            "name": "Christian",
+            "births": 365,
+            "share": 1.2
+          },
+          {
+            "name": "Mads",
+            "births": 348,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 580,
+            "share": 1.9
+          },
+          {
+            "name": "Lucas",
+            "births": 572,
+            "share": 1.9
+          },
+          {
+            "name": "Victor",
+            "births": 570,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2013",
+      "births": 27955,
+      "traditional": 8.5,
+      "modern": 91.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 375,
+            "share": 1.3
+          },
+          {
+            "name": "Mikkel",
+            "births": 349,
+            "share": 1.2
+          },
+          {
+            "name": "Mads",
+            "births": 340,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 610,
+            "share": 2.2
+          },
+          {
+            "name": "Lucas",
+            "births": 558,
+            "share": 2.0
+          },
+          {
+            "name": "Noah",
+            "births": 533,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2014",
+      "births": 27531,
+      "traditional": 8.8,
+      "modern": 90.6,
+      "regional": 0.0,
+      "foreign": 0.6,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 331,
+            "share": 1.2
+          },
+          {
+            "name": "Mikkel",
+            "births": 322,
+            "share": 1.2
+          },
+          {
+            "name": "Mads",
+            "births": 283,
+            "share": 1.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 617,
+            "share": 2.2
+          },
+          {
+            "name": "Noah",
+            "births": 585,
+            "share": 2.1
+          },
+          {
+            "name": "Lucas",
+            "births": 507,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 153,
+            "share": 0.6
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 153,
+          "share": 0.6,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 153,
+              "share": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2015",
+      "births": 28302,
+      "traditional": 5.7,
+      "modern": 93.6,
+      "regional": 0.0,
+      "foreign": 0.7,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 324,
+            "share": 1.1
+          },
+          {
+            "name": "Mikkel",
+            "births": 283,
+            "share": 1.0
+          },
+          {
+            "name": "Mads",
+            "births": 257,
+            "share": 0.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 591,
+            "share": 2.1
+          },
+          {
+            "name": "Sofia",
+            "births": 555,
+            "share": 2.0
+          },
+          {
+            "name": "Noah",
+            "births": 543,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 188,
+            "share": 0.7
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 188,
+          "share": 0.7,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 188,
+              "share": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2016",
+      "births": 28583,
+      "traditional": 4.9,
+      "modern": 94.2,
+      "regional": 0.0,
+      "foreign": 0.9,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 328,
+            "share": 1.1
+          },
+          {
+            "name": "Mikkel",
+            "births": 273,
+            "share": 1.0
+          },
+          {
+            "name": "Sara",
+            "births": 231,
+            "share": 0.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Noah",
+            "births": 538,
+            "share": 1.9
+          },
+          {
+            "name": "Victor",
+            "births": 531,
+            "share": 1.9
+          },
+          {
+            "name": "Oliver",
+            "births": 523,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 246,
+            "share": 0.9
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 246,
+          "share": 0.9,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 246,
+              "share": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2017",
+      "births": 27942,
+      "traditional": 4.1,
+      "modern": 94.9,
+      "regional": 0.0,
+      "foreign": 1.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 263,
+            "share": 0.9
+          },
+          {
+            "name": "Mikkel",
+            "births": 239,
+            "share": 0.9
+          },
+          {
+            "name": "Marie",
+            "births": 231,
+            "share": 0.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 565,
+            "share": 2.0
+          },
+          {
+            "name": "Noah",
+            "births": 495,
+            "share": 1.8
+          },
+          {
+            "name": "Ida",
+            "births": 486,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 268,
+            "share": 1.0
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 268,
+          "share": 1.0,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 268,
+              "share": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2018",
+      "births": 27949,
+      "traditional": 4.0,
+      "modern": 95.0,
+      "regional": 0.0,
+      "foreign": 1.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Christian",
+            "births": 257,
+            "share": 0.9
+          },
+          {
+            "name": "Mikkel",
+            "births": 249,
+            "share": 0.9
+          },
+          {
+            "name": "Mads",
+            "births": 212,
+            "share": 0.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 600,
+            "share": 2.1
+          },
+          {
+            "name": "Noah",
+            "births": 528,
+            "share": 1.9
+          },
+          {
+            "name": "Oscar",
+            "births": 506,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 282,
+            "share": 1.0
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 282,
+          "share": 1.0,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 282,
+              "share": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2019",
+      "births": 28452,
+      "traditional": 3.3,
+      "modern": 95.7,
+      "regional": 0.0,
+      "foreign": 1.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Marie",
+            "births": 226,
+            "share": 0.8
+          },
+          {
+            "name": "Mikkel",
+            "births": 200,
+            "share": 0.7
+          },
+          {
+            "name": "Christian",
+            "births": 195,
+            "share": 0.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 568,
+            "share": 2.0
+          },
+          {
+            "name": "Alfred",
+            "births": 523,
+            "share": 1.8
+          },
+          {
+            "name": "Oscar",
+            "births": 514,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 286,
+            "share": 1.0
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 286,
+          "share": 1.0,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 286,
+              "share": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2020",
+      "births": 28344,
+      "traditional": 1.9,
+      "modern": 97.3,
+      "regional": 0.0,
+      "foreign": 0.8,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Marie",
+            "births": 204,
+            "share": 0.7
+          },
+          {
+            "name": "Christian",
+            "births": 171,
+            "share": 0.6
+          },
+          {
+            "name": "Sara",
+            "births": 153,
+            "share": 0.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Alfred",
+            "births": 520,
+            "share": 1.8
+          },
+          {
+            "name": "Oscar",
+            "births": 516,
+            "share": 1.8
+          },
+          {
+            "name": "Alma",
+            "births": 514,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 231,
+            "share": 0.8
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 231,
+          "share": 0.8,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 231,
+              "share": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2021",
+      "births": 29211,
+      "traditional": 1.4,
+      "modern": 97.8,
+      "regional": 0.0,
+      "foreign": 0.8,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Marie",
+            "births": 223,
+            "share": 0.8
+          },
+          {
+            "name": "Christian",
+            "births": 181,
+            "share": 0.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Oscar",
+            "births": 562,
+            "share": 1.9
+          },
+          {
+            "name": "Karl",
+            "births": 555,
+            "share": 1.9
+          },
+          {
+            "name": "William",
+            "births": 520,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 242,
+            "share": 0.8
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 242,
+          "share": 0.8,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 242,
+              "share": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2022",
+      "births": 26945,
+      "traditional": 1.3,
+      "modern": 98.0,
+      "regional": 0.0,
+      "foreign": 0.7,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Marie",
+            "births": 192,
+            "share": 0.7
+          },
+          {
+            "name": "Christian",
+            "births": 159,
+            "share": 0.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "William",
+            "births": 560,
+            "share": 2.1
+          },
+          {
+            "name": "Karl",
+            "births": 466,
+            "share": 1.7
+          },
+          {
+            "name": "Emil",
+            "births": 459,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 197,
+            "share": 0.7
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 197,
+          "share": 0.7,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 197,
+              "share": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2023",
+      "births": 26428,
+      "traditional": 1.3,
+      "modern": 97.8,
+      "regional": 0.0,
+      "foreign": 0.9,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Marie",
+            "births": 181,
+            "share": 0.7
+          },
+          {
+            "name": "Christian",
+            "births": 151,
+            "share": 0.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Carl",
+            "births": 477,
+            "share": 1.8
+          },
+          {
+            "name": "William",
+            "births": 458,
+            "share": 1.7
+          },
+          {
+            "name": "Oscar",
+            "births": 452,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 246,
+            "share": 0.9
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 246,
+          "share": 0.9,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 246,
+              "share": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2024",
+      "births": 26186,
+      "traditional": 0.6,
+      "modern": 98.5,
+      "regional": 0.0,
+      "foreign": 0.9,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Marie",
+            "births": 166,
+            "share": 0.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Oscar",
+            "births": 483,
+            "share": 1.8
+          },
+          {
+            "name": "Carl",
+            "births": 466,
+            "share": 1.8
+          },
+          {
+            "name": "William",
+            "births": 457,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 231,
+            "share": 0.9
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 231,
+          "share": 0.9,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 231,
+              "share": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2025",
+      "births": 27462,
+      "traditional": 0.7,
+      "modern": 98.5,
+      "regional": 0.0,
+      "foreign": 0.8,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Marie",
+            "births": 190,
+            "share": 0.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Oscar",
+            "births": 540,
+            "share": 2.0
+          },
+          {
+            "name": "Karl",
+            "births": 514,
+            "share": 1.9
+          },
+          {
+            "name": "Alma",
+            "births": 499,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "Aya",
+            "births": 222,
+            "share": 0.8
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 222,
+          "share": 0.8,
+          "leaders": [
+            {
+              "name": "Aya",
+              "births": 222,
+              "share": 0.8
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "1985",
+        "births": 11899,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Louise",
+              "births": 932,
+              "share": 7.8
+            },
+            {
+              "name": "Mette",
+              "births": 897,
+              "share": 7.5
+            },
+            {
+              "name": "Maria",
+              "births": 869,
+              "share": 7.3
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1986",
+        "births": 12024,
+        "traditional": 93.4,
+        "modern": 6.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christina",
+              "births": 1060,
+              "share": 8.8
+            },
+            {
+              "name": "Louise",
+              "births": 950,
+              "share": 7.9
+            },
+            {
+              "name": "Camilla",
+              "births": 919,
+              "share": 7.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Michelle",
+              "births": 297,
+              "share": 2.5
+            },
+            {
+              "name": "Sofie",
+              "births": 258,
+              "share": 2.1
+            },
+            {
+              "name": "Cecilie",
+              "births": 244,
+              "share": 2.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1987",
+        "births": 12089,
+        "traditional": 92.6,
+        "modern": 7.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 960,
+              "share": 7.9
+            },
+            {
+              "name": "Christina",
+              "births": 905,
+              "share": 7.5
+            },
+            {
+              "name": "Louise",
+              "births": 851,
+              "share": 7.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofie",
+              "births": 300,
+              "share": 2.5
+            },
+            {
+              "name": "Cecilie",
+              "births": 299,
+              "share": 2.5
+            },
+            {
+              "name": "Michelle",
+              "births": 292,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1988",
+        "births": 12824,
+        "traditional": 90.1,
+        "modern": 9.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1167,
+              "share": 9.1
+            },
+            {
+              "name": "Christina",
+              "births": 934,
+              "share": 7.3
+            },
+            {
+              "name": "Louise",
+              "births": 900,
+              "share": 7.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Michelle",
+              "births": 366,
+              "share": 2.9
+            },
+            {
+              "name": "Cecilie",
+              "births": 315,
+              "share": 2.5
+            },
+            {
+              "name": "Sofie",
+              "births": 308,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1989",
+        "births": 13740,
+        "traditional": 81.7,
+        "modern": 18.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1253,
+              "share": 9.1
+            },
+            {
+              "name": "Louise",
+              "births": 899,
+              "share": 6.5
+            },
+            {
+              "name": "Christina",
+              "births": 881,
+              "share": 6.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nanna",
+              "births": 501,
+              "share": 3.6
+            },
+            {
+              "name": "Carina",
+              "births": 478,
+              "share": 3.5
+            },
+            {
+              "name": "Cecilie",
+              "births": 411,
+              "share": 3.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1990",
+        "births": 14147,
+        "traditional": 74.5,
+        "modern": 25.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1366,
+              "share": 9.7
+            },
+            {
+              "name": "Louise",
+              "births": 998,
+              "share": 7.1
+            },
+            {
+              "name": "Maria",
+              "births": 793,
+              "share": 5.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sarah",
+              "births": 622,
+              "share": 4.4
+            },
+            {
+              "name": "Nanna",
+              "births": 514,
+              "share": 3.6
+            },
+            {
+              "name": "Sofie",
+              "births": 486,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1991",
+        "births": 14302,
+        "traditional": 76.2,
+        "modern": 23.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1412,
+              "share": 9.9
+            },
+            {
+              "name": "Louise",
+              "births": 941,
+              "share": 6.6
+            },
+            {
+              "name": "Line",
+              "births": 859,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sarah",
+              "births": 565,
+              "share": 4.0
+            },
+            {
+              "name": "Cecilie",
+              "births": 563,
+              "share": 3.9
+            },
+            {
+              "name": "Sofie",
+              "births": 551,
+              "share": 3.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1992",
+        "births": 15188,
+        "traditional": 70.4,
+        "modern": 29.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1408,
+              "share": 9.3
+            },
+            {
+              "name": "Louise",
+              "births": 950,
+              "share": 6.3
+            },
+            {
+              "name": "Line",
+              "births": 871,
+              "share": 5.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Cecilie",
+              "births": 641,
+              "share": 4.2
+            },
+            {
+              "name": "Sofie",
+              "births": 629,
+              "share": 4.1
+            },
+            {
+              "name": "Nanna",
+              "births": 596,
+              "share": 3.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1993",
+        "births": 20427,
+        "traditional": 56.3,
+        "modern": 43.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1257,
+              "share": 6.2
+            },
+            {
+              "name": "Katrine",
+              "births": 881,
+              "share": 4.3
+            },
+            {
+              "name": "Louise",
+              "births": 841,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Cecilie",
+              "births": 673,
+              "share": 3.3
+            },
+            {
+              "name": "Sofie",
+              "births": 631,
+              "share": 3.1
+            },
+            {
+              "name": "Nanna",
+              "births": 559,
+              "share": 2.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1994",
+        "births": 21499,
+        "traditional": 49.0,
+        "modern": 51.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1206,
+              "share": 5.6
+            },
+            {
+              "name": "Katrine",
+              "births": 915,
+              "share": 4.3
+            },
+            {
+              "name": "Julie",
+              "births": 881,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Cecilie",
+              "births": 794,
+              "share": 3.7
+            },
+            {
+              "name": "Sofie",
+              "births": 783,
+              "share": 3.6
+            },
+            {
+              "name": "Sarah",
+              "births": 643,
+              "share": 3.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1995",
+        "births": 21805,
+        "traditional": 48.8,
+        "modern": 51.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 1012,
+              "share": 4.6
+            },
+            {
+              "name": "Julie",
+              "births": 905,
+              "share": 4.2
+            },
+            {
+              "name": "Katrine",
+              "births": 851,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Cecilie",
+              "births": 796,
+              "share": 3.7
+            },
+            {
+              "name": "Sofie",
+              "births": 771,
+              "share": 3.5
+            },
+            {
+              "name": "Emma",
+              "births": 708,
+              "share": 3.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1996",
+        "births": 20886,
+        "traditional": 46.5,
+        "modern": 53.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Camilla",
+              "births": 992,
+              "share": 4.7
+            },
+            {
+              "name": "Julie",
+              "births": 923,
+              "share": 4.4
+            },
+            {
+              "name": "Sara",
+              "births": 832,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 835,
+              "share": 4.0
+            },
+            {
+              "name": "Sofie",
+              "births": 762,
+              "share": 3.6
+            },
+            {
+              "name": "Cecilie",
+              "births": 752,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1997",
+        "births": 20751,
+        "traditional": 38.8,
+        "modern": 61.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 853,
+              "share": 4.1
+            },
+            {
+              "name": "Katrine",
+              "births": 776,
+              "share": 3.7
+            },
+            {
+              "name": "Camilla",
+              "births": 762,
+              "share": 3.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Cecilie",
+              "births": 969,
+              "share": 4.7
+            },
+            {
+              "name": "Emma",
+              "births": 934,
+              "share": 4.5
+            },
+            {
+              "name": "Sarah",
+              "births": 889,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1998",
+        "births": 20214,
+        "traditional": 35.8,
+        "modern": 64.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 829,
+              "share": 4.1
+            },
+            {
+              "name": "Katrine",
+              "births": 732,
+              "share": 3.6
+            },
+            {
+              "name": "Camilla",
+              "births": 686,
+              "share": 3.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 1047,
+              "share": 5.2
+            },
+            {
+              "name": "Cecilie",
+              "births": 1021,
+              "share": 5.1
+            },
+            {
+              "name": "Sofie",
+              "births": 931,
+              "share": 4.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1999",
+        "births": 20291,
+        "traditional": 31.5,
+        "modern": 68.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 938,
+              "share": 4.6
+            },
+            {
+              "name": "Katrine",
+              "births": 704,
+              "share": 3.5
+            },
+            {
+              "name": "Camilla",
+              "births": 630,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 1009,
+              "share": 5.0
+            },
+            {
+              "name": "Sarah",
+              "births": 892,
+              "share": 4.4
+            },
+            {
+              "name": "Sofie",
+              "births": 888,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2000",
+        "births": 20290,
+        "traditional": 33.0,
+        "modern": 67.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 960,
+              "share": 4.7
+            },
+            {
+              "name": "Sara",
+              "births": 898,
+              "share": 4.4
+            },
+            {
+              "name": "Katrine",
+              "births": 670,
+              "share": 3.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofie",
+              "births": 941,
+              "share": 4.6
+            },
+            {
+              "name": "Cecilie",
+              "births": 874,
+              "share": 4.3
+            },
+            {
+              "name": "Emma",
+              "births": 866,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2001",
+        "births": 19507,
+        "traditional": 26.3,
+        "modern": 73.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 891,
+              "share": 4.6
+            },
+            {
+              "name": "Katrine",
+              "births": 594,
+              "share": 3.0
+            },
+            {
+              "name": "Signe",
+              "births": 493,
+              "share": 2.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 901,
+              "share": 4.6
+            },
+            {
+              "name": "Sofie",
+              "births": 895,
+              "share": 4.6
+            },
+            {
+              "name": "Sarah",
+              "births": 847,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2002",
+        "births": 19045,
+        "traditional": 27.3,
+        "modern": 72.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 885,
+              "share": 4.6
+            },
+            {
+              "name": "Sara",
+              "births": 734,
+              "share": 3.9
+            },
+            {
+              "name": "Katrine",
+              "births": 550,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofie",
+              "births": 976,
+              "share": 5.1
+            },
+            {
+              "name": "Emma",
+              "births": 917,
+              "share": 4.8
+            },
+            {
+              "name": "Laura",
+              "births": 825,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2003",
+        "births": 18982,
+        "traditional": 19.7,
+        "modern": 80.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 892,
+              "share": 4.7
+            },
+            {
+              "name": "Katrine",
+              "births": 453,
+              "share": 2.4
+            },
+            {
+              "name": "Signe",
+              "births": 411,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 1017,
+              "share": 5.4
+            },
+            {
+              "name": "Mathilde",
+              "births": 910,
+              "share": 4.8
+            },
+            {
+              "name": "Sofie",
+              "births": 835,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2004",
+        "births": 18999,
+        "traditional": 18.6,
+        "modern": 81.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 754,
+              "share": 4.0
+            },
+            {
+              "name": "Katrine",
+              "births": 482,
+              "share": 2.5
+            },
+            {
+              "name": "Signe",
+              "births": 421,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathilde",
+              "births": 968,
+              "share": 5.1
+            },
+            {
+              "name": "Emma",
+              "births": 915,
+              "share": 4.8
+            },
+            {
+              "name": "Laura",
+              "births": 838,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2005",
+        "births": 18667,
+        "traditional": 20.3,
+        "modern": 79.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 672,
+              "share": 3.6
+            },
+            {
+              "name": "Julie",
+              "births": 641,
+              "share": 3.4
+            },
+            {
+              "name": "Katrine",
+              "births": 444,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathilde",
+              "births": 868,
+              "share": 4.6
+            },
+            {
+              "name": "Laura",
+              "births": 847,
+              "share": 4.5
+            },
+            {
+              "name": "Sofie",
+              "births": 834,
+              "share": 4.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2006",
+        "births": 18606,
+        "traditional": 18.4,
+        "modern": 81.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 629,
+              "share": 3.4
+            },
+            {
+              "name": "Julie",
+              "births": 601,
+              "share": 3.2
+            },
+            {
+              "name": "Signe",
+              "births": 457,
+              "share": 2.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Laura",
+              "births": 823,
+              "share": 4.4
+            },
+            {
+              "name": "Sofie",
+              "births": 801,
+              "share": 4.3
+            },
+            {
+              "name": "Mathilde",
+              "births": 768,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2007",
+        "births": 17891,
+        "traditional": 15.0,
+        "modern": 85.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 555,
+              "share": 3.1
+            },
+            {
+              "name": "Julie",
+              "births": 490,
+              "share": 2.7
+            },
+            {
+              "name": "Marie",
+              "births": 363,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathilde",
+              "births": 756,
+              "share": 4.2
+            },
+            {
+              "name": "Emma",
+              "births": 751,
+              "share": 4.2
+            },
+            {
+              "name": "Sofie",
+              "births": 700,
+              "share": 3.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2008",
+        "births": 17766,
+        "traditional": 12.9,
+        "modern": 87.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 514,
+              "share": 2.9
+            },
+            {
+              "name": "Julie",
+              "births": 483,
+              "share": 2.7
+            },
+            {
+              "name": "Marie",
+              "births": 342,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 784,
+              "share": 4.4
+            },
+            {
+              "name": "Freja",
+              "births": 735,
+              "share": 4.1
+            },
+            {
+              "name": "Ida",
+              "births": 720,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2009",
+        "births": 16608,
+        "traditional": 11.5,
+        "modern": 88.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 502,
+              "share": 3.0
+            },
+            {
+              "name": "Julie",
+              "births": 400,
+              "share": 2.4
+            },
+            {
+              "name": "Marie",
+              "births": 315,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Freja",
+              "births": 649,
+              "share": 3.9
+            },
+            {
+              "name": "Ida",
+              "births": 628,
+              "share": 3.8
+            },
+            {
+              "name": "Emma",
+              "births": 620,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2010",
+        "births": 16225,
+        "traditional": 6.8,
+        "modern": 93.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 355,
+              "share": 2.2
+            },
+            {
+              "name": "Marie",
+              "births": 302,
+              "share": 1.9
+            },
+            {
+              "name": "Signe",
+              "births": 235,
+              "share": 1.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Isabella",
+              "births": 685,
+              "share": 4.2
+            },
+            {
+              "name": "Ida",
+              "births": 635,
+              "share": 3.9
+            },
+            {
+              "name": "Anna",
+              "births": 573,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2011",
+        "births": 14794,
+        "traditional": 6.1,
+        "modern": 93.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Julie",
+              "births": 273,
+              "share": 1.8
+            },
+            {
+              "name": "Marie",
+              "births": 258,
+              "share": 1.7
+            },
+            {
+              "name": "Signe",
+              "births": 219,
+              "share": 1.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 598,
+              "share": 4.0
+            },
+            {
+              "name": "Ida",
+              "births": 514,
+              "share": 3.5
+            },
+            {
+              "name": "Clara",
+              "births": 508,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 13919,
+        "traditional": 7.6,
+        "modern": 92.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 242,
+              "share": 1.7
+            },
+            {
+              "name": "Sara",
+              "births": 240,
+              "share": 1.7
+            },
+            {
+              "name": "Julie",
+              "births": 233,
+              "share": 1.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 552,
+              "share": 4.0
+            },
+            {
+              "name": "Ida",
+              "births": 529,
+              "share": 3.8
+            },
+            {
+              "name": "Freja",
+              "births": 514,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 13043,
+        "traditional": 4.7,
+        "modern": 95.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 217,
+              "share": 1.7
+            },
+            {
+              "name": "Julie",
+              "births": 200,
+              "share": 1.5
+            },
+            {
+              "name": "Marie",
+              "births": 192,
+              "share": 1.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 516,
+              "share": 4.0
+            },
+            {
+              "name": "Ida",
+              "births": 505,
+              "share": 3.9
+            },
+            {
+              "name": "Isabella",
+              "births": 439,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 12958,
+        "traditional": 6.4,
+        "modern": 92.4,
+        "regional": 0.0,
+        "foreign": 1.2,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 254,
+              "share": 2.0
+            },
+            {
+              "name": "Marie",
+              "births": 215,
+              "share": 1.7
+            },
+            {
+              "name": "Signe",
+              "births": 183,
+              "share": 1.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 496,
+              "share": 3.8
+            },
+            {
+              "name": "Sofia",
+              "births": 462,
+              "share": 3.6
+            },
+            {
+              "name": "Ida",
+              "births": 454,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 153,
+              "share": 1.2
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 153,
+            "share": 1.2,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 153,
+                "share": 1.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2015",
+        "births": 13324,
+        "traditional": 5.6,
+        "modern": 93.0,
+        "regional": 0.0,
+        "foreign": 1.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 235,
+              "share": 1.8
+            },
+            {
+              "name": "Marie",
+              "births": 205,
+              "share": 1.5
+            },
+            {
+              "name": "Julie",
+              "births": 155,
+              "share": 1.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 555,
+              "share": 4.2
+            },
+            {
+              "name": "Freja",
+              "births": 459,
+              "share": 3.4
+            },
+            {
+              "name": "Ella",
+              "births": 449,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 188,
+              "share": 1.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 188,
+            "share": 1.4,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 188,
+                "share": 1.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2016",
+        "births": 13482,
+        "traditional": 4.4,
+        "modern": 93.8,
+        "regional": 0.0,
+        "foreign": 1.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Sara",
+              "births": 231,
+              "share": 1.7
+            },
+            {
+              "name": "Marie",
+              "births": 210,
+              "share": 1.6
+            },
+            {
+              "name": "Signe",
+              "births": 146,
+              "share": 1.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 480,
+              "share": 3.6
+            },
+            {
+              "name": "Alma",
+              "births": 447,
+              "share": 3.3
+            },
+            {
+              "name": "Emma",
+              "births": 439,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 246,
+              "share": 1.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 246,
+            "share": 1.8,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 246,
+                "share": 1.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2017",
+        "births": 13445,
+        "traditional": 3.3,
+        "modern": 94.7,
+        "regional": 0.0,
+        "foreign": 2.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 231,
+              "share": 1.7
+            },
+            {
+              "name": "Sara",
+              "births": 212,
+              "share": 1.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Ida",
+              "births": 486,
+              "share": 3.6
+            },
+            {
+              "name": "Emma",
+              "births": 471,
+              "share": 3.5
+            },
+            {
+              "name": "Sofia",
+              "births": 464,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 268,
+              "share": 2.0
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 268,
+            "share": 2.0,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 268,
+                "share": 2.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2018",
+        "births": 13359,
+        "traditional": 2.9,
+        "modern": 95.0,
+        "regional": 0.0,
+        "foreign": 2.1,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 206,
+              "share": 1.5
+            },
+            {
+              "name": "Sara",
+              "births": 184,
+              "share": 1.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Ida",
+              "births": 456,
+              "share": 3.4
+            },
+            {
+              "name": "Emma",
+              "births": 453,
+              "share": 3.4
+            },
+            {
+              "name": "Alma",
+              "births": 437,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 282,
+              "share": 2.1
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 282,
+            "share": 2.1,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 282,
+                "share": 2.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2019",
+        "births": 13639,
+        "traditional": 2.8,
+        "modern": 95.1,
+        "regional": 0.0,
+        "foreign": 2.1,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 226,
+              "share": 1.7
+            },
+            {
+              "name": "Sara",
+              "births": 152,
+              "share": 1.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 486,
+              "share": 3.6
+            },
+            {
+              "name": "Alma",
+              "births": 453,
+              "share": 3.3
+            },
+            {
+              "name": "Clara",
+              "births": 438,
+              "share": 3.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 286,
+              "share": 2.1
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 286,
+            "share": 2.1,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 286,
+                "share": 2.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2020",
+        "births": 13660,
+        "traditional": 2.6,
+        "modern": 95.7,
+        "regional": 0.0,
+        "foreign": 1.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 204,
+              "share": 1.5
+            },
+            {
+              "name": "Sara",
+              "births": 153,
+              "share": 1.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Alma",
+              "births": 514,
+              "share": 3.8
+            },
+            {
+              "name": "Agnes",
+              "births": 456,
+              "share": 3.3
+            },
+            {
+              "name": "Ella",
+              "births": 448,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 231,
+              "share": 1.7
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 231,
+            "share": 1.7,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 231,
+                "share": 1.7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2021",
+        "births": 13969,
+        "traditional": 1.6,
+        "modern": 96.7,
+        "regional": 0.0,
+        "foreign": 1.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 223,
+              "share": 1.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Alma",
+              "births": 482,
+              "share": 3.5
+            },
+            {
+              "name": "Ida",
+              "births": 474,
+              "share": 3.4
+            },
+            {
+              "name": "Clara",
+              "births": 437,
+              "share": 3.1
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 242,
+              "share": 1.7
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 242,
+            "share": 1.7,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 242,
+                "share": 1.7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2022",
+        "births": 12840,
+        "traditional": 1.5,
+        "modern": 97.0,
+        "regional": 0.0,
+        "foreign": 1.5,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 192,
+              "share": 1.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Ella",
+              "births": 442,
+              "share": 3.4
+            },
+            {
+              "name": "Freja",
+              "births": 413,
+              "share": 3.2
+            },
+            {
+              "name": "Alma",
+              "births": 409,
+              "share": 3.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 197,
+              "share": 1.5
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 197,
+            "share": 1.5,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 197,
+                "share": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2023",
+        "births": 12632,
+        "traditional": 1.4,
+        "modern": 96.7,
+        "regional": 0.0,
+        "foreign": 1.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 181,
+              "share": 1.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Frida",
+              "births": 425,
+              "share": 3.4
+            },
+            {
+              "name": "Luna",
+              "births": 412,
+              "share": 3.3
+            },
+            {
+              "name": "Ella",
+              "births": 410,
+              "share": 3.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 246,
+              "share": 1.9
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 246,
+            "share": 1.9,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 246,
+                "share": 1.9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2024",
+        "births": 12332,
+        "traditional": 1.3,
+        "modern": 96.8,
+        "regional": 0.0,
+        "foreign": 1.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 166,
+              "share": 1.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emma",
+              "births": 445,
+              "share": 3.6
+            },
+            {
+              "name": "Ella",
+              "births": 437,
+              "share": 3.5
+            },
+            {
+              "name": "Luna",
+              "births": 423,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 231,
+              "share": 1.9
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 231,
+            "share": 1.9,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 231,
+                "share": 1.9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2025",
+        "births": 12947,
+        "traditional": 1.5,
+        "modern": 96.8,
+        "regional": 0.0,
+        "foreign": 1.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Marie",
+              "births": 190,
+              "share": 1.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Alma",
+              "births": 499,
+              "share": 3.9
+            },
+            {
+              "name": "Sofia",
+              "births": 476,
+              "share": 3.7
+            },
+            {
+              "name": "Agnes",
+              "births": 450,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Aya",
+              "births": 222,
+              "share": 1.7
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 222,
+            "share": 1.7,
+            "leaders": [
+              {
+                "name": "Aya",
+                "births": 222,
+                "share": 1.7
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "boys": [
+      {
+        "period": "1985",
+        "births": 16230,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1190,
+              "share": 7.3
+            },
+            {
+              "name": "Christian",
+              "births": 1090,
+              "share": 6.7
+            },
+            {
+              "name": "Kasper",
+              "births": 1057,
+              "share": 6.5
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1986",
+        "births": 15908,
+        "traditional": 95.7,
+        "modern": 4.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kasper",
+              "births": 1171,
+              "share": 7.4
+            },
+            {
+              "name": "Christian",
+              "births": 1166,
+              "share": 7.3
+            },
+            {
+              "name": "Martin",
+              "births": 1074,
+              "share": 6.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nicolai",
+              "births": 372,
+              "share": 2.3
+            },
+            {
+              "name": "Mark",
+              "births": 319,
+              "share": 2.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1987",
+        "births": 16460,
+        "traditional": 97.1,
+        "modern": 2.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kasper",
+              "births": 1215,
+              "share": 7.4
+            },
+            {
+              "name": "Christian",
+              "births": 1118,
+              "share": 6.8
+            },
+            {
+              "name": "Martin",
+              "births": 994,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nikolaj",
+              "births": 472,
+              "share": 2.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1988",
+        "births": 17136,
+        "traditional": 87.2,
+        "modern": 12.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kasper",
+              "births": 1419,
+              "share": 8.3
+            },
+            {
+              "name": "Christian",
+              "births": 1168,
+              "share": 6.8
+            },
+            {
+              "name": "Martin",
+              "births": 1050,
+              "share": 6.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakob",
+              "births": 732,
+              "share": 4.3
+            },
+            {
+              "name": "Nikolaj",
+              "births": 622,
+              "share": 3.6
+            },
+            {
+              "name": "Mark",
+              "births": 431,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1989",
+        "births": 17567,
+        "traditional": 88.7,
+        "modern": 11.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kasper",
+              "births": 1341,
+              "share": 7.6
+            },
+            {
+              "name": "Christian",
+              "births": 1212,
+              "share": 6.9
+            },
+            {
+              "name": "Martin",
+              "births": 981,
+              "share": 5.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nicolaj",
+              "births": 725,
+              "share": 4.1
+            },
+            {
+              "name": "Mathias",
+              "births": 484,
+              "share": 2.8
+            },
+            {
+              "name": "Mark",
+              "births": 389,
+              "share": 2.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1990",
+        "births": 18573,
+        "traditional": 83.2,
+        "modern": 16.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 1301,
+              "share": 7.0
+            },
+            {
+              "name": "Kasper",
+              "births": 1295,
+              "share": 7.0
+            },
+            {
+              "name": "Rasmus",
+              "births": 1004,
+              "share": 5.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nikolaj",
+              "births": 994,
+              "share": 5.4
+            },
+            {
+              "name": "Mathias",
+              "births": 653,
+              "share": 3.5
+            },
+            {
+              "name": "Nicklas",
+              "births": 612,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1991",
+        "births": 18978,
+        "traditional": 78.1,
+        "modern": 21.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kasper",
+              "births": 1326,
+              "share": 7.0
+            },
+            {
+              "name": "Christian",
+              "births": 1314,
+              "share": 6.9
+            },
+            {
+              "name": "Rasmus",
+              "births": 1016,
+              "share": 5.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nicolai",
+              "births": 1027,
+              "share": 5.4
+            },
+            {
+              "name": "Mathias",
+              "births": 912,
+              "share": 4.8
+            },
+            {
+              "name": "Nicklas",
+              "births": 695,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1992",
+        "births": 19713,
+        "traditional": 76.8,
+        "modern": 23.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 1295,
+              "share": 6.6
+            },
+            {
+              "name": "Kasper",
+              "births": 1205,
+              "share": 6.1
+            },
+            {
+              "name": "Martin",
+              "births": 1081,
+              "share": 5.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 1204,
+              "share": 6.1
+            },
+            {
+              "name": "Nicolai",
+              "births": 1102,
+              "share": 5.6
+            },
+            {
+              "name": "Frederik",
+              "births": 664,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1993",
+        "births": 26104,
+        "traditional": 59.3,
+        "modern": 40.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 1263,
+              "share": 4.8
+            },
+            {
+              "name": "Kasper",
+              "births": 1147,
+              "share": 4.4
+            },
+            {
+              "name": "Rasmus",
+              "births": 1012,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 1104,
+              "share": 4.2
+            },
+            {
+              "name": "Nicolai",
+              "births": 1087,
+              "share": 4.2
+            },
+            {
+              "name": "Frederik",
+              "births": 861,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1994",
+        "births": 26796,
+        "traditional": 57.8,
+        "modern": 42.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 1289,
+              "share": 4.8
+            },
+            {
+              "name": "Kasper",
+              "births": 1145,
+              "share": 4.3
+            },
+            {
+              "name": "Rasmus",
+              "births": 1097,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 1186,
+              "share": 4.4
+            },
+            {
+              "name": "Nicolai",
+              "births": 1150,
+              "share": 4.3
+            },
+            {
+              "name": "Frederik",
+              "births": 1061,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1995",
+        "births": 27402,
+        "traditional": 53.5,
+        "modern": 46.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Rasmus",
+              "births": 1114,
+              "share": 4.1
+            },
+            {
+              "name": "Kasper",
+              "births": 1102,
+              "share": 4.0
+            },
+            {
+              "name": "Mikkel",
+              "births": 1102,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 1337,
+              "share": 4.9
+            },
+            {
+              "name": "Frederik",
+              "births": 1276,
+              "share": 4.7
+            },
+            {
+              "name": "Nicolai",
+              "births": 1090,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1996",
+        "births": 26527,
+        "traditional": 52.4,
+        "modern": 46.9,
+        "regional": 0.0,
+        "foreign": 0.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 1257,
+              "share": 4.7
+            },
+            {
+              "name": "Kasper",
+              "births": 1111,
+              "share": 4.2
+            },
+            {
+              "name": "Christian",
+              "births": 1095,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 1357,
+              "share": 5.1
+            },
+            {
+              "name": "Frederik",
+              "births": 1276,
+              "share": 4.8
+            },
+            {
+              "name": "Nicolai",
+              "births": 922,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohammad",
+              "births": 192,
+              "share": 0.7
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 192,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "Mohammad",
+                "births": 192,
+                "share": 0.7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "1997",
+        "births": 26176,
+        "traditional": 50.1,
+        "modern": 49.2,
+        "regional": 0.0,
+        "foreign": 0.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mads",
+              "births": 1167,
+              "share": 4.5
+            },
+            {
+              "name": "Christian",
+              "births": 1068,
+              "share": 4.1
+            },
+            {
+              "name": "Mikkel",
+              "births": 1059,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Frederik",
+              "births": 1344,
+              "share": 5.1
+            },
+            {
+              "name": "Mathias",
+              "births": 1136,
+              "share": 4.3
+            },
+            {
+              "name": "Nicolai",
+              "births": 969,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohamed",
+              "births": 179,
+              "share": 0.7
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 179,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 179,
+                "share": 0.7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "1998",
+        "births": 25505,
+        "traditional": 48.5,
+        "modern": 50.7,
+        "regional": 0.0,
+        "foreign": 0.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mads",
+              "births": 1132,
+              "share": 4.4
+            },
+            {
+              "name": "Christian",
+              "births": 1102,
+              "share": 4.3
+            },
+            {
+              "name": "Rasmus",
+              "births": 1072,
+              "share": 4.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Frederik",
+              "births": 1152,
+              "share": 4.5
+            },
+            {
+              "name": "Mathias",
+              "births": 1076,
+              "share": 4.2
+            },
+            {
+              "name": "Emil",
+              "births": 927,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohamed",
+              "births": 203,
+              "share": 0.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 203,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "Mohamed",
+                "births": 203,
+                "share": 0.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "1999",
+        "births": 25186,
+        "traditional": 46.3,
+        "modern": 52.9,
+        "regional": 0.0,
+        "foreign": 0.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mads",
+              "births": 1050,
+              "share": 4.2
+            },
+            {
+              "name": "Christian",
+              "births": 1014,
+              "share": 4.0
+            },
+            {
+              "name": "Rasmus",
+              "births": 1012,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 1098,
+              "share": 4.4
+            },
+            {
+              "name": "Oliver",
+              "births": 947,
+              "share": 3.8
+            },
+            {
+              "name": "Frederik",
+              "births": 943,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohammad",
+              "births": 210,
+              "share": 0.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 210,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "Mohammad",
+                "births": 210,
+                "share": 0.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2000",
+        "births": 25074,
+        "traditional": 43.2,
+        "modern": 56.0,
+        "regional": 0.0,
+        "foreign": 0.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mads",
+              "births": 1034,
+              "share": 4.1
+            },
+            {
+              "name": "Mikkel",
+              "births": 992,
+              "share": 4.0
+            },
+            {
+              "name": "Rasmus",
+              "births": 948,
+              "share": 3.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 1101,
+              "share": 4.4
+            },
+            {
+              "name": "Emil",
+              "births": 928,
+              "share": 3.7
+            },
+            {
+              "name": "Oliver",
+              "births": 905,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohammad",
+              "births": 190,
+              "share": 0.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 190,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "Mohammad",
+                "births": 190,
+                "share": 0.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2001",
+        "births": 24096,
+        "traditional": 39.9,
+        "modern": 59.2,
+        "regional": 0.0,
+        "foreign": 0.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mads",
+              "births": 904,
+              "share": 3.8
+            },
+            {
+              "name": "Rasmus",
+              "births": 881,
+              "share": 3.7
+            },
+            {
+              "name": "Mikkel",
+              "births": 875,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mathias",
+              "births": 991,
+              "share": 4.1
+            },
+            {
+              "name": "Nikolaj",
+              "births": 939,
+              "share": 3.9
+            },
+            {
+              "name": "Emil",
+              "births": 900,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohammad",
+              "births": 211,
+              "share": 0.9
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 211,
+            "share": 0.9,
+            "leaders": [
+              {
+                "name": "Mohammad",
+                "births": 211,
+                "share": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2002",
+        "births": 23462,
+        "traditional": 37.5,
+        "modern": 61.9,
+        "regional": 0.0,
+        "foreign": 0.6,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 923,
+              "share": 3.9
+            },
+            {
+              "name": "Mads",
+              "births": 918,
+              "share": 3.9
+            },
+            {
+              "name": "Christian",
+              "births": 878,
+              "share": 3.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Frederik",
+              "births": 908,
+              "share": 3.9
+            },
+            {
+              "name": "Mathias",
+              "births": 900,
+              "share": 3.8
+            },
+            {
+              "name": "Emil",
+              "births": 836,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohammad",
+              "births": 142,
+              "share": 0.6
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 142,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "Mohammad",
+                "births": 142,
+                "share": 0.6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2003",
+        "births": 23278,
+        "traditional": 34.6,
+        "modern": 64.6,
+        "regional": 0.0,
+        "foreign": 0.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 899,
+              "share": 3.9
+            },
+            {
+              "name": "Mads",
+              "births": 807,
+              "share": 3.5
+            },
+            {
+              "name": "Christian",
+              "births": 798,
+              "share": 3.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Frederik",
+              "births": 936,
+              "share": 4.0
+            },
+            {
+              "name": "Mathias",
+              "births": 873,
+              "share": 3.8
+            },
+            {
+              "name": "Oliver",
+              "births": 820,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Mohammad",
+              "births": 182,
+              "share": 0.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 182,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "Mohammad",
+                "births": 182,
+                "share": 0.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2004",
+        "births": 23239,
+        "traditional": 31.9,
+        "modern": 68.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 840,
+              "share": 3.6
+            },
+            {
+              "name": "Mads",
+              "births": 780,
+              "share": 3.4
+            },
+            {
+              "name": "Rasmus",
+              "births": 680,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lucas",
+              "births": 988,
+              "share": 4.3
+            },
+            {
+              "name": "Mathias",
+              "births": 982,
+              "share": 4.2
+            },
+            {
+              "name": "Magnus",
+              "births": 924,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2005",
+        "births": 22836,
+        "traditional": 26.6,
+        "modern": 73.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 771,
+              "share": 3.4
+            },
+            {
+              "name": "Mads",
+              "births": 685,
+              "share": 3.0
+            },
+            {
+              "name": "Rasmus",
+              "births": 632,
+              "share": 2.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lucas",
+              "births": 963,
+              "share": 4.2
+            },
+            {
+              "name": "Magnus",
+              "births": 920,
+              "share": 4.0
+            },
+            {
+              "name": "Mathias",
+              "births": 832,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2006",
+        "births": 22793,
+        "traditional": 26.0,
+        "modern": 74.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 823,
+              "share": 3.6
+            },
+            {
+              "name": "Mads",
+              "births": 751,
+              "share": 3.3
+            },
+            {
+              "name": "Christian",
+              "births": 658,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lucas",
+              "births": 909,
+              "share": 4.0
+            },
+            {
+              "name": "Frederik",
+              "births": 770,
+              "share": 3.4
+            },
+            {
+              "name": "Magnus",
+              "births": 768,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2007",
+        "births": 21902,
+        "traditional": 25.7,
+        "modern": 74.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 800,
+              "share": 3.7
+            },
+            {
+              "name": "Mads",
+              "births": 696,
+              "share": 3.2
+            },
+            {
+              "name": "Christian",
+              "births": 679,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lucas",
+              "births": 838,
+              "share": 3.8
+            },
+            {
+              "name": "Noah",
+              "births": 765,
+              "share": 3.5
+            },
+            {
+              "name": "William",
+              "births": 753,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2008",
+        "births": 21625,
+        "traditional": 23.3,
+        "modern": 76.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 755,
+              "share": 3.5
+            },
+            {
+              "name": "Christian",
+              "births": 618,
+              "share": 2.9
+            },
+            {
+              "name": "Mads",
+              "births": 609,
+              "share": 2.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lucas",
+              "births": 816,
+              "share": 3.8
+            },
+            {
+              "name": "Oliver",
+              "births": 782,
+              "share": 3.6
+            },
+            {
+              "name": "Emil",
+              "births": 769,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2009",
+        "births": 19856,
+        "traditional": 21.6,
+        "modern": 78.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 713,
+              "share": 3.6
+            },
+            {
+              "name": "Christian",
+              "births": 506,
+              "share": 2.5
+            },
+            {
+              "name": "Mads",
+              "births": 469,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lucas",
+              "births": 709,
+              "share": 3.6
+            },
+            {
+              "name": "William",
+              "births": 699,
+              "share": 3.5
+            },
+            {
+              "name": "Emil",
+              "births": 679,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2010",
+        "births": 19321,
+        "traditional": 19.8,
+        "modern": 80.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 587,
+              "share": 3.0
+            },
+            {
+              "name": "Mads",
+              "births": 470,
+              "share": 2.4
+            },
+            {
+              "name": "Christian",
+              "births": 469,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 806,
+              "share": 4.2
+            },
+            {
+              "name": "Noah",
+              "births": 716,
+              "share": 3.7
+            },
+            {
+              "name": "Lucas",
+              "births": 626,
+              "share": 3.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2011",
+        "births": 17224,
+        "traditional": 17.3,
+        "modern": 82.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 499,
+              "share": 2.9
+            },
+            {
+              "name": "Christian",
+              "births": 393,
+              "share": 2.3
+            },
+            {
+              "name": "Mads",
+              "births": 384,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 667,
+              "share": 3.9
+            },
+            {
+              "name": "Oliver",
+              "births": 598,
+              "share": 3.5
+            },
+            {
+              "name": "Noah",
+              "births": 563,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 16249,
+        "traditional": 14.7,
+        "modern": 85.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 457,
+              "share": 2.8
+            },
+            {
+              "name": "Christian",
+              "births": 365,
+              "share": 2.2
+            },
+            {
+              "name": "Mads",
+              "births": 348,
+              "share": 2.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 580,
+              "share": 3.6
+            },
+            {
+              "name": "Lucas",
+              "births": 572,
+              "share": 3.5
+            },
+            {
+              "name": "Victor",
+              "births": 570,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 14912,
+        "traditional": 11.8,
+        "modern": 88.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 375,
+              "share": 2.5
+            },
+            {
+              "name": "Mikkel",
+              "births": 349,
+              "share": 2.3
+            },
+            {
+              "name": "Mads",
+              "births": 340,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 610,
+              "share": 4.1
+            },
+            {
+              "name": "Lucas",
+              "births": 558,
+              "share": 3.7
+            },
+            {
+              "name": "Noah",
+              "births": 533,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 14573,
+        "traditional": 10.8,
+        "modern": 89.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 331,
+              "share": 2.3
+            },
+            {
+              "name": "Mikkel",
+              "births": 322,
+              "share": 2.2
+            },
+            {
+              "name": "Mads",
+              "births": 283,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 617,
+              "share": 4.2
+            },
+            {
+              "name": "Noah",
+              "births": 585,
+              "share": 4.0
+            },
+            {
+              "name": "Lucas",
+              "births": 507,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 14978,
+        "traditional": 5.8,
+        "modern": 94.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 324,
+              "share": 2.2
+            },
+            {
+              "name": "Mikkel",
+              "births": 283,
+              "share": 1.9
+            },
+            {
+              "name": "Mads",
+              "births": 257,
+              "share": 1.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 591,
+              "share": 3.9
+            },
+            {
+              "name": "Noah",
+              "births": 543,
+              "share": 3.6
+            },
+            {
+              "name": "Lucas",
+              "births": 534,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 15101,
+        "traditional": 5.4,
+        "modern": 94.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 328,
+              "share": 2.2
+            },
+            {
+              "name": "Mikkel",
+              "births": 273,
+              "share": 1.8
+            },
+            {
+              "name": "Mads",
+              "births": 222,
+              "share": 1.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Noah",
+              "births": 538,
+              "share": 3.6
+            },
+            {
+              "name": "Victor",
+              "births": 531,
+              "share": 3.5
+            },
+            {
+              "name": "Oliver",
+              "births": 523,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 14497,
+        "traditional": 4.9,
+        "modern": 95.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 263,
+              "share": 1.8
+            },
+            {
+              "name": "Mikkel",
+              "births": 239,
+              "share": 1.6
+            },
+            {
+              "name": "Mads",
+              "births": 206,
+              "share": 1.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 565,
+              "share": 3.9
+            },
+            {
+              "name": "Noah",
+              "births": 495,
+              "share": 3.4
+            },
+            {
+              "name": "Oscar",
+              "births": 486,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 14590,
+        "traditional": 4.9,
+        "modern": 95.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 257,
+              "share": 1.8
+            },
+            {
+              "name": "Mikkel",
+              "births": 249,
+              "share": 1.7
+            },
+            {
+              "name": "Mads",
+              "births": 212,
+              "share": 1.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 600,
+              "share": 4.1
+            },
+            {
+              "name": "Noah",
+              "births": 528,
+              "share": 3.6
+            },
+            {
+              "name": "Oscar",
+              "births": 506,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 14813,
+        "traditional": 3.8,
+        "modern": 96.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mikkel",
+              "births": 200,
+              "share": 1.4
+            },
+            {
+              "name": "Christian",
+              "births": 195,
+              "share": 1.3
+            },
+            {
+              "name": "Mads",
+              "births": 169,
+              "share": 1.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 568,
+              "share": 3.8
+            },
+            {
+              "name": "Alfred",
+              "births": 523,
+              "share": 3.5
+            },
+            {
+              "name": "Oscar",
+              "births": 514,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 14684,
+        "traditional": 1.2,
+        "modern": 98.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 171,
+              "share": 1.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Alfred",
+              "births": 520,
+              "share": 3.5
+            },
+            {
+              "name": "Oscar",
+              "births": 516,
+              "share": 3.5
+            },
+            {
+              "name": "Carl",
+              "births": 503,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 15242,
+        "traditional": 1.2,
+        "modern": 98.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 181,
+              "share": 1.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Oscar",
+              "births": 562,
+              "share": 3.7
+            },
+            {
+              "name": "Karl",
+              "births": 555,
+              "share": 3.6
+            },
+            {
+              "name": "William",
+              "births": 520,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 14105,
+        "traditional": 1.1,
+        "modern": 98.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 159,
+              "share": 1.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "William",
+              "births": 560,
+              "share": 4.0
+            },
+            {
+              "name": "Karl",
+              "births": 466,
+              "share": 3.3
+            },
+            {
+              "name": "Emil",
+              "births": 459,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 13796,
+        "traditional": 1.1,
+        "modern": 98.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Christian",
+              "births": 151,
+              "share": 1.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Carl",
+              "births": 477,
+              "share": 3.5
+            },
+            {
+              "name": "William",
+              "births": 458,
+              "share": 3.3
+            },
+            {
+              "name": "Oscar",
+              "births": 452,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 13854,
+        "traditional": 0.0,
+        "modern": 100.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [],
+          "modern": [
+            {
+              "name": "Oscar",
+              "births": 483,
+              "share": 3.5
+            },
+            {
+              "name": "Carl",
+              "births": 466,
+              "share": 3.4
+            },
+            {
+              "name": "William",
+              "births": 457,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 14515,
+        "traditional": 0.0,
+        "modern": 100.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [],
+          "modern": [
+            {
+              "name": "Oscar",
+              "births": 540,
+              "share": 3.7
+            },
+            {
+              "name": "Karl",
+              "births": 514,
+              "share": 3.5
+            },
+            {
+              "name": "Alfred",
+              "births": 479,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "1985",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 99.2
+    },
+    "shift": -0.8
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

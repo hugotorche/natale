@@ -11,6 +11,8 @@ Ireland: CSO VSA50 and VSA60, names given to at least three children, 1964–202
 Poland: Ministry of Digital Affairs, first names, 2000–2025.
 Slovenia: SURS live-birth names, 1992–2025. A dash is under 5 and is left out.
 Latvia: CSP residents under one year old on 1 January, 2012–2026. The Latvia row only.
+Denmark: Statistics Denmark top list, 1985–2025. Counts, not every birth.
+Germany: GfdS first-name top 10, 2019–2025. Percentages, not a headcount.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -21,6 +23,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 import unicodedata
 import zipfile
@@ -87,6 +90,18 @@ def fold(name: str) -> str:
     text = unicodedata.normalize("NFD", text)
     text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
     return text.replace("Œ", "OE").replace("Æ", "AE")
+
+
+def group_fold(name: str) -> str:
+    """One key for a published group whose label swaps order across years.
+
+    Hannah/Hanna and Hanna/Hannah are the same GfdS row. The parts are not
+    split into two names.
+    """
+    parts = [fold(part) for part in name.split("/") if part.strip()]
+    if len(parts) > 1:
+        return "/".join(sorted(parts))
+    return fold(name)
 
 
 def residual(folded: str) -> bool:
@@ -308,6 +323,50 @@ def read_https(url: str, timeout: int, headers: dict[str, str], data: bytes | No
     if not body or head.startswith((b"<", b"<!doctype")):
         raise SystemExit(f"download is empty or an HTML page, not the register: {url}")
     return body
+
+
+def read_marked(
+    url: str,
+    timeout: int,
+    marker: bytes,
+    data: bytes | None = None,
+) -> bytes:
+    """Download an official table that is published as HTML.
+
+    read_https refuses every HTML body so a challenge page cannot be saved
+    as a register. Denmark and Germany publish the table itself as HTML.
+    The marker is text a challenge page does not contain.
+    """
+    if not url.startswith("https://"):
+        raise SystemExit(f"refusing a download that is not https: {url}")
+    import urllib.request
+
+    request = urllib.request.Request(
+        url,
+        data=data,
+        headers={"User-Agent": "natale-sample/0.1"},
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        body = response.read()
+    head = body[:1500].lower()
+    if (
+        not body
+        or marker.lower() not in body.lower()
+        or b"just a moment" in head
+        or b"attention required" in head
+        or b"access denied" in head
+    ):
+        raise SystemExit(f"download is empty, a challenge page, or not the table: {url}")
+    return body
+
+
+def ensure_marked(url: str, dest: Path, marker: bytes, data: bytes | None = None) -> None:
+    if dest.exists() and dest.stat().st_size > 500 and marker.lower() in dest.read_bytes().lower():
+        return
+    print(f"downloading {dest.name}")
+    body = read_marked(url, 60, marker, data)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(body)
 
 
 def assert_sex(all_rows: list[dict], girl_rows: list[dict], boy_rows: list[dict], label: str) -> None:
@@ -1868,6 +1927,290 @@ def build_norway(origin_of: dict[str, str]) -> dict:
     )
 
 
+DK_DIR = RAW / "denmark"
+DK_TOP_URL = (
+    "https://www.dst.dk/DstDk-Global/sider/ajax.aspx"
+    "?controlid=%7BE53ECEF3-D45A-4245-9544-1DE42E43A5D6%7D"
+)
+DE_DIR = RAW / "germany"
+
+
+def ensure_denmark() -> None:
+    DK_DIR.mkdir(parents=True, exist_ok=True)
+    for year in range(1985, 2026):
+        # The widget's own menu: 2000–2025 are *_2, 1985–1999 are *_1.
+        code = f"{year}_2" if year >= 2000 else f"{year}_1"
+        ensure_marked(
+            DK_TOP_URL,
+            DK_DIR / f"{year}.html",
+            b"Pigenavne",
+            data=f"p1={code}".encode(),
+        )
+
+
+def parse_denmark(path: Path) -> tuple[dict[str, int], dict[str, int]]:
+    year = int(path.stem)
+    text = path.read_text(encoding="utf-8")
+    chunks = re.split(r'class="names__headerName">', text)[1:]
+    expect = 25 if year <= 1992 else 50
+    girls: dict[str, int] = {}
+    boys: dict[str, int] = {}
+    found = set()
+    for chunk in chunks:
+        sex = chunk.split("<", 1)[0].strip()
+        if sex not in {"Pigenavne", "Drengenavne"}:
+            continue
+        found.add(sex)
+        bucket = girls if sex == "Pigenavne" else boys
+        triples = re.findall(
+            r"<td>\s*(\d+)\s*</td>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>",
+            chunk,
+        )
+        if len(triples) != expect:
+            raise SystemExit(f"DK {year} {sex} has {len(triples)} rows, expected {expect}")
+        for _rank, name, count in triples:
+            name = name.strip()
+            if not name or name in bucket:
+                raise SystemExit(f"DK {year} {sex} bad name {name!r}")
+            bucket[name] = int(count.strip())
+            if bucket[name] <= 0:
+                raise SystemExit(f"DK {year} {name} is not a positive count")
+    if found != {"Pigenavne", "Drengenavne"}:
+        raise SystemExit(f"DK {year} is missing a sex table: {found}")
+    return girls, boys
+
+
+def build_denmark() -> dict:
+    ensure_denmark()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(1985, 2026):
+        girl_rows, boy_rows = parse_denmark(DK_DIR / f"{year}.html")
+        for name, count in girl_rows.items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_rows.items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    bar = common_bar(sum(window[1985].values()))
+    # Already in the published top, and not Danish stock. The bar would call
+    # them modern, which would hide them inside the local share.
+    origin_of: dict[str, str] = {
+        "MOHAMMAD": "Arabic",
+        "MOHAMED": "Arabic",
+        "AYA": "Arabic",
+    }
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 1985, bar, "DK", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "DK", window, girls, boys, cat_of, 1985, 2025,
+        {
+            "LOUISE": "traditional",
+            "ALMA": "modern",
+            "NOAH": "modern",
+            "LIAM": "modern",
+            "MOHAMMAD": "foreign",
+            "MOHAMED": "foreign",
+            "AYA": "foreign",
+        },
+        20_000, 60_000, origin_of,
+    )
+    print("DK unmatched pins checked")
+    print_snapshot("DK", rows, (1985, 1993, 2010, 2025))
+    return with_sex(
+        {
+            "iso2": "DK",
+            "name": "Denmark",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "top 50",
+            "confidence_note": "Official name statistics, Statistics Denmark, from the civil register. The file is the published top, not every birth. The categories are a reading of the spellings, not a DST classification.",
+            "grain_note": "Annual top list. 1985–1992 are the top 25. From 1993 the list is the top 50. Spellings are grouped and shown with the most-used spelling. Before 1996 the list is Danish citizens only.",
+            "vintage_note": bar_sentence(bar, 1985) + " The denominator is the published top, not every birth. 1985–1992 are the top 25 and later years are the top 50. Before 1996 only Danish citizens are counted.",
+            "denominator": "Published counts in the Statistics Denmark top list, both sexes. 1985–1992 are the top 25. From 1993 the list is the top 50. A name that never reaches the list is absent, not set to zero.",
+            "sources": [
+                {
+                    "label": "Statistics Denmark, top names for newborns, 1985–2025",
+                    "url": "https://www.dst.dk/en/Statistik/emner/borgere/navne/navne-til-nyfoedte",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the Statistics Denmark top list of first names given to newborns, girls and boys, from 1985 to 2025. The source is the civil register. 1985–1992 publish the top 25 of each sex. From 1993 the list is the top 50. Spellings of one name are grouped and shown with the most-used spelling. This page does not group them any further.",
+                "Before 1996 the list counts Danish citizens only. From 1996 it counts children resident in Denmark. Both parts are the same published series. Neither was rewritten to match the other.",
+                "The denominator is the published top, not every live birth. A name that never reaches the list is absent, not set to zero. The office does not put this series in StatBank.",
+                f"The bands are ruleset v1. A short foreign list keeps three spellings that are in the top and are not Danish stock: Mohammad, Mohamed, and Aya. A name given to at least {bar} children in 1985 is otherwise traditional. A name that reaches {bar} later is modern. Noah and Liam are modern on that test. A name under the bar is still read. Scandinavian and the shared European stock stay local.",
+                "Girls are the Pigenavne table and boys are the Drengenavne table. They use the same categories. The commonness test is run on both sexes together.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+def ensure_germany() -> None:
+    DE_DIR.mkdir(parents=True, exist_ok=True)
+    for year in range(2019, 2026):
+        ensure_marked(
+            f"https://gfds.de/die-beliebtesten-vornamen-{year}/",
+            DE_DIR / f"{year}.html",
+            b"Erstname",
+        )
+
+
+def _table_cells(table: str) -> list[str]:
+    cells = []
+    for cell in re.findall(r"<t[dh][^>]*>([\s\S]*?)</t[dh]>", table, flags=re.I):
+        cell = re.sub(r"<[^>]+>", " ", cell)
+        cell = re.sub(r"&nbsp;|&#\d+;", " ", cell)
+        cell = re.sub(r"\s+", " ", cell).strip()
+        cells.append(cell)
+    return cells
+
+
+def _clean_german_name(cell: str) -> str:
+    cell = re.sub(r"^\d+\.\s*", "", cell.strip())
+    cell = re.sub(r"\s*\(\d+\)\s*$", "", cell)
+    return cell.strip()
+
+
+def parse_germany(path: Path) -> tuple[list[tuple[str, int]], list[tuple[str, int]]]:
+    """The national first-name top 10, as published percentages.
+
+    The percentage is of that sex's first names. A following-name table on
+    the same page is not used. A rank without a percentage is not used.
+    """
+    text = path.read_text(encoding="utf-8")
+    parts = re.split(r"(<table[\s\S]*?</table>)", text, flags=re.I)
+    chosen: list[str] | None = None
+    for index, part in enumerate(parts):
+        if not part.lower().startswith("<table"):
+            continue
+        previous = re.sub(r"<[^>]+>", " ", parts[index - 1] if index else "").lower()
+        tail = previous[-1500:]
+        if "erstname" not in tail and "erstvorname" not in tail:
+            continue
+        if "folgenamen" in tail[-700:] or "zweitnamen" in tail[-700:]:
+            continue
+        chosen = _table_cells(part)
+        break
+    if not chosen:
+        raise SystemExit(f"DE {path.stem} has no first-name percentage table")
+    width = 6 if any(cell.lower().startswith("gesamt") for cell in chosen[:6]) else 4
+    girls: list[tuple[str, int]] = []
+    boys: list[tuple[str, int]] = []
+    for start in range(width, len(chosen), width):
+        row = chosen[start : start + width]
+        if len(row) < width:
+            break
+        if width == 4:
+            girl, girl_pct, boy, boy_pct = row
+        else:
+            girl, _rank, girl_pct, boy, _rank, boy_pct = row
+        if not re.match(r"^\d+\.", girl):
+            break
+        if not re.fullmatch(r"\d{1,2},\d{2}", girl_pct) or not re.fullmatch(r"\d{1,2},\d{2}", boy_pct):
+            raise SystemExit(f"DE {path.stem} percentage is not a published figure: {row}")
+        girl_name = _clean_german_name(girl)
+        boy_name = _clean_german_name(boy)
+        if not girl_name or not boy_name:
+            raise SystemExit(f"DE {path.stem} blank name in {row}")
+        girls.append((girl_name, int(girl_pct.replace(",", ""))))
+        boys.append((boy_name, int(boy_pct.replace(",", ""))))
+    if len(girls) != 10 or len(boys) != 10:
+        raise SystemExit(f"DE {path.stem} is not a top 10: {len(girls)} girls, {len(boys)} boys")
+    return girls, boys
+
+
+def build_germany() -> dict:
+    ensure_germany()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(2019, 2026):
+        girl_rows, boy_rows = parse_germany(DE_DIR / f"{year}.html")
+        for name, weight in girl_rows:
+            window[year][name] += weight
+            girls[year][name] += weight
+            folded_year[group_fold(name)][year] += weight
+        for name, weight in boy_rows:
+            window[year][name] += weight
+            boys[year][name] += weight
+            folded_year[group_fold(name)][year] += weight
+    bar = common_bar(sum(window[2019].values()))
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2019, bar, "DE", origin_of)
+    for year_rows in window.values():
+        for name in year_rows:
+            raw = fold(name)
+            key = group_fold(name)
+            cat_of[raw] = cat_of[key]
+            if key in origin_of:
+                origin_of[raw] = origin_of[key]
+    rows, girl_rows, boy_rows = finish_register(
+        "DE", window, girls, boys, cat_of, 2019, 2025,
+        {
+            "EMMA": "traditional",
+            "NOAH": "traditional",
+            "SOPHIA/SOFIA": "traditional",
+            "HANNAH/HANNA": "traditional",
+            "THEO": "modern",
+            "LIAM": "modern",
+            "LIA/LIAH": "modern",
+        },
+        1_800, 4_000, origin_of,
+    )
+    print("DE unmatched pins checked")
+    print_snapshot("DE", rows, (2019, 2022, 2025))
+    return with_sex(
+        {
+            "iso2": "DE",
+            "name": "Germany",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 10",
+            "figures": "weights",
+            "confidence_note": "Press list from the Gesellschaft für deutsche Sprache, from voluntary registry-office returns. Not a Destatis register. The categories are a reading of the spellings, not a GfdS classification.",
+            "grain_note": "Annual first-name top 10, 2019–2025. The figures are published percentages, not headcounts. Earlier percentage tables are the combined list and are not used. A Land is not added.",
+            "vintage_note": "Traditional means the spelling is already in the 2019 top 10. A name that enters the list later is modern. Every published name clears the commonness floor of 40. The figures are the published percentages, not a headcount, and the denominator is that top 10, not every birth.",
+            "denominator": "Published percentages of the national first-name top 10, stored in hundredths of a point. Not a count of births. Girls and boys are added as percentage points. Länder are not added.",
+            "sources": [
+                {
+                    "label": "GfdS, most popular first names, 2025",
+                    "url": "https://gfds.de/die-beliebtesten-vornamen-2025/",
+                },
+                {
+                    "label": "GfdS, most popular first names, 2019",
+                    "url": "https://gfds.de/die-beliebtesten-vornamen-2019/",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The figures are the Gesellschaft für deutsche Sprache top 10 of first names, girls and boys, from 2019 to 2025. Each number is the published percentage of that sex's first names, kept in hundredths of a point. It is not a headcount. Girls and boys are added as percentage points.",
+                "The returns come from registry offices that answer the GfdS. Recent years cover about nine in ten names given. Destatis does not publish a national name cube, and a Land's list is not added on top of this one.",
+                "2019 is the first year the percentage table is the first-name list. Earlier pages print a percentage for the combined list, or a rank for first names without a percentage. A rank is not turned into a weight, so those years are not on the chart. The paid top-200 booklet is not used.",
+                "Lookalike spellings stay in the one row GfdS prints, such as Sophia/Sofia. The row is not split. Hannah/Hanna and Hanna/Hannah are the same row when only the order changes. A cell is kept as printed, including the 2023 anchor that reads Liah, Liah.",
+                "The denominator is the published top 10, not every birth. The other names are absent, not left as an unclassified band.",
+                "The bands are ruleset v1. Germany has no foreign list on this top 10. A name already in the 2019 list is traditional. Emma, Noah, and Sophia/Sofia are. A name that joins the list later is modern. Theo, Liam, and Lia/Liah are. German and the shared European stock stay local.",
+                "The same categories apply to girls and boys. The commonness test is run on both sexes together.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -1886,9 +2229,12 @@ def main() -> None:
     slovenia = build_slovenia(rules["lookup"]["SI"], rules["origins"]["SI"])
     latvia = build_latvia(rules["lookup"]["LV"], rules["origins"]["LV"])
     norway = build_norway({})
+    germany = build_germany()
+    denmark = build_denmark()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
+        germany, denmark,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
@@ -1900,7 +2246,7 @@ def main() -> None:
     index = {
         "featured": "FR",
         "ruleset": "v1",
-        "updated": "2026-12-22",
+        "updated": "2026-12-23",
         "sample": True,
         "grain_rule": "The grain is the year the register publishes.",
         "continuity_rule": CONTINUITY_NOTE,

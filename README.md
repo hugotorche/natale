@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark. This cut is twelve official registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
+The question sits beside the wordmark. This cut is fourteen registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
 
 ## In this cut
 
@@ -18,6 +18,8 @@ The question sits beside the wordmark. This cut is twelve official registers. It
 - **Slovenia.** SURS, live births, 1992–2025. Annual. Confidence A. A count under 5 is left out. The commonness bar is 40.
 - **Latvia.** CSP, children under one year old in the resident population on 1 January, 2012–2026. Annual. Confidence A. The national row only. The year on the chart is that 1 January.
 - **Norway.** Statistics Norway, table 10467, 1990–2025. Annual. Confidence A. Marked `≥200`. The list is names already used by at least 200 people. Counts under 4 are left out. From 2021 the year is the year of naming, not the year of birth.
+- **Denmark.** Statistics Denmark, top names for newborns, 1985–2025. Annual. Confidence A. Marked `top 50`. 1985–1992 are the top 25. The counts are real, and they are not every birth. Before 1996 the list is Danish citizens only.
+- **Germany.** Gesellschaft für deutsche Sprache, first-name top 10, 2019–2025. Annual. Confidence B. Marked `top 10`. The figures are published percentages, not a headcount. Earlier years are a different list and are not on the chart. A Land is not added.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart. The map and the ranking open a register. There is no second finder.
 

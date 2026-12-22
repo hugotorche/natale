@@ -1,6 +1,6 @@
 # natale — backlog
 
-Dated 2026-12-22. The page is twelve official annual registers: France, Ireland, England and Wales, Scotland, Northern Ireland, Austria, Switzerland, Poland, Sweden, Slovenia, Latvia, and Norway. Norway is marked `≥200` because the file is not every birth. Ruleset v1. The tail under the commonness bar is read. Unclassified rounds to zero and stays off the chart. The map and the ranking select a register. The drawing is not a score map. England and Wales stays one register. Wales is drawn with England. Scotland and Northern Ireland are their own shapes. Latvia’s year is the 1 January snapshot, not the calendar birth year. Quarters are not the goal.
+Dated 2026-12-23. The page is fourteen annual registers: France, Ireland, England and Wales, Scotland, Northern Ireland, Austria, Switzerland, Poland, Sweden, Slovenia, Latvia, Norway, Germany, and Denmark. Norway is marked `≥200`, Denmark `top 50`, and Germany `top 10`. Twelve are full official counts. Denmark is an official top list, confidence A. Germany is a press list, confidence B. Ruleset v1. The tail under the commonness bar is read. Unclassified rounds to zero and stays off the chart. The map and the ranking select a register. The drawing is not a score map. England and Wales stays one register. Wales is drawn with England. Scotland and Northern Ireland are their own shapes. Latvia’s year is the 1 January snapshot, not the calendar birth year. Quarters are not the goal.
 
 Each new register still needs a national count file. Do not invent the missing ones.
 
@@ -14,10 +14,11 @@ Each new register still needs a national count file. Do not invent the missing o
 - **A quarter.** These offices publish a year. Keep a quarter only if a register actually publishes all three months. Do not split a year into four points.
 - **A name search.** The country view comes first.
 - **A map coloured by the score, accounts, mail, or payment.**
-- **Files that are not a national birth series.** Left out on the V7 pass. Spain’s INE publishes the 100 most frequent newborn names, plus a resident-name stock. Portugal’s IRN publishes a top 10 or top 20, and a legal list of allowed names. Italy’s ISTAT publishes a top 50 and does not release the full list. Germany has no national birth-name cube. Denmark’s StatBank barometer is a top 50 with spellings grouped. Luxembourg publishes the top names in a brochure. Czechia publishes ranks. The Netherlands, Estonia, Iceland, Finland, Hungary, Lithuania, and Croatia are still top lists or resident stock. Do not present any of these as the full published births, and do not rank them beside France.
+- **Files that are not a national birth series.** Left out. Spain’s INE publishes the 100 most frequent newborn names, plus a resident-name stock. Portugal’s IRN publishes a top 10 or top 20, and a legal list of allowed names. Italy’s ISTAT publishes a top 50 and does not release the full list. Luxembourg publishes the top names in a brochure. Czechia publishes ranks. The Netherlands, Estonia, Iceland, Finland, Hungary, Lithuania, and Croatia are still top lists or resident stock. Do not present any of these as the full published births, and do not add one without a coverage mark. Germany and Denmark are already on the chart with theirs.
 
 ## Shipped
 
+- 2026-12-23: Germany and Denmark are on the chart. Germany is the GfdS first-name top 10, marked `top 10`, confidence B. Denmark is the official top list, marked `top 50`, confidence A. See `FEATURES.md`.
 - 2026-12-22: a download that comes back as HTML is refused, and the remaining French source label is in English. See `FEATURES.md`.
 - 2026-12-22: the tail is read, Norway is on the chart with its limit, and the question sits beside the wordmark. See `FEATURES.md`.
 - 2026-12-22: the map fills a square, the chart fills the width, and the ranking is numbered. See `FEATURES.md`.

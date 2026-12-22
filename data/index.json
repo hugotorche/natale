@@ -1,7 +1,7 @@
 {
   "featured": "FR",
   "ruleset": "v1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "sample": true,
   "grain_rule": "The grain is the year the register publishes.",
   "continuity_rule": "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country.",
@@ -176,6 +176,36 @@
       "foreign": 2.2,
       "unclassified": 0.0,
       "coverage": "≥200"
+    },
+    {
+      "iso2": "DE",
+      "name": "Germany",
+      "confidence": "B",
+      "granularity": "year",
+      "from": "2019",
+      "to": "2025",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 70.2,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 10"
+    },
+    {
+      "iso2": "DK",
+      "name": "Denmark",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1985",
+      "to": "2025",
+      "continuity": 99.2,
+      "opening": 100.0,
+      "shift": -0.8,
+      "traditional": 0.7,
+      "foreign": 0.8,
+      "unclassified": 0.0,
+      "coverage": "top 50"
     }
   ]
 }
