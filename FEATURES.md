@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `7860f36`
 - **Shipped:** Germany and Denmark are on the chart. Denmark is the Statistics Denmark top list, 1985–2025, confidence A, marked `top 50`. 1985–1992 are the top 25, and the counts are children, not every birth. Germany is the GfdS first-name top 10, 2019–2025, confidence B, marked `top 10`. Those figures are published percentages, not a headcount, and the year card says so. A Land is not added. Earlier German pages are ranks or the combined list, so they are not on the chart.
 - **Limits:** the German continuity number is the mix of that top 10, and the Danish one is the mix of the published top. Neither is every birth. Spain, Portugal, Italy, Luxembourg, and Czechia stay off. Belgium’s workbook is still a challenge page. Quarters stay off the page.
 
