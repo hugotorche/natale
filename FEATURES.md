@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `79fb004`
 - **Shipped:** "What is your name?" uses the wordmark’s serif, at the same size and letter-spacing.
 - **Limits:** the question stays in sentence case. The country title keeps its own size.
 
