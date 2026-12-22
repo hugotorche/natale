@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark. This cut is fourteen registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
+The question sits beside the wordmark, in the same serif. This cut is fourteen registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
 
 ## In this cut
 

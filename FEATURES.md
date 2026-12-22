@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### The question’s type
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** "What is your name?" uses the wordmark’s serif, at the same size and letter-spacing.
+- **Limits:** the question stays in sentence case. The country title keeps its own size.
+
 ### Order by Foreign
 
 - **Date:** 2026-12-23
