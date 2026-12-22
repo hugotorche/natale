@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `b8f22c7`
 - **Shipped:** The ranking table header says Country.
 - **Limits:** the registers and the shares are unchanged.
 
