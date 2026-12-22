@@ -269,7 +269,7 @@ function renderRank() {
   table.className = "rank-table";
   const head = document.createElement("tr");
   const showTail = state.index.countries.some((country) => Number(country.unclassified) >= 0.1);
-  for (const [text, quiet] of [["#", false], ["Register", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true]].concat(showTail ? [["Unclassified", true]] : [])) {
+  for (const [text, quiet] of [["#", false], ["Country", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true]].concat(showTail ? [["Unclassified", true]] : [])) {
     const th = document.createElement("th");
     th.textContent = text;
     if (text === "#") th.className = "place";

@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Country column
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** The ranking table header says Country.
+- **Limits:** the registers and the shares are unchanged.
+
 ### Germany and Denmark
 
 - **Date:** 2026-12-23
