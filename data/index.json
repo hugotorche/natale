@@ -1,0 +1,24 @@
+{
+  "featured": "FR",
+  "ruleset": "v1",
+  "updated": "2026-12-22",
+  "sample": true,
+  "countries": [
+    {
+      "iso2": "FR",
+      "name": "France",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1970",
+      "to": "2025"
+    },
+    {
+      "iso2": "EW",
+      "name": "England and Wales",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "1996",
+      "to": "2025"
+    }
+  ]
+}

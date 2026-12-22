@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natale</title>
+  <meta name="description" content="How the names given at birth shift, one country at a time.">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="./">Natale</a>
+  </header>
+  <main class="screen">
+    <p class="lead">How the names given at birth shift, one country at a time.</p>
+    <p class="sample" id="sample">A sample of official registers. The chart uses the years they publish, and leaves a missing year blank.</p>
+    <label class="label" for="filter">Find a country</label>
+    <input id="filter" type="search" autocomplete="off" enterkeyhint="search" placeholder="France">
+    <div class="countries" id="countries"></div>
+    <p class="empty" id="empty" hidden>Nothing in this sample matches.</p>
+    <article id="view" hidden>
+      <div class="country-head">
+        <h1 id="cname"></h1>
+        <div class="pills">
+          <span class="pill" id="badge"></span>
+          <span class="pill grain" id="grain"></span>
+        </div>
+        <p class="grain-note" id="grain-note"></p>
+      </div>
+      <div class="chart-card">
+        <p class="kicker" id="chart-kicker">Share of published births</p>
+        <svg id="chart" role="img" aria-labelledby="chart-kicker"></svg>
+      </div>
+      <div class="legend" id="legend"></div>
+      <section class="readout" id="readout" aria-live="off"></section>
+      <button type="button" class="btn" id="copy">Copy link</button>
+      <details class="numbers">
+        <summary>Show every year</summary>
+        <div class="table-wrap" id="table"></div>
+      </details>
+      <section class="sources">
+        <h2>Sources and methodology</h2>
+        <ul id="sources"></ul>
+        <div id="method"></div>
+      </section>
+    </article>
+    <p class="status" id="status"></p>
+  </main>
+  <noscript><p class="screen">Natale needs JavaScript to draw the chart. The figures are the JSON files next to this page.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>

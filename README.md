@@ -1,0 +1,36 @@
+# Natale
+
+How the names given at birth shift, one country at a time.
+
+This cut is a sample. It is not the 50-country panel. The page is static and is meant for GitHub Pages.
+
+## In this cut
+
+- **France.** INSEE national file, 1970–2025. Annual. Confidence A.
+- **England and Wales.** ONS birth registration, 1996–2025. Annual. Confidence A. `EW` is the code used on the page. It is not an ISO country code.
+
+Quarters are not published by these registers, so none are invented. A missing year would be left blank.
+
+The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. Names the ruleset does not claim stay in Unclassified.
+
+## Run it
+
+Open `index.html` through a local server. Fetching the JSON from a `file://` page will fail.
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open http://127.0.0.1:8765/
+
+## Rebuild the sample
+
+The raw registers are downloaded into `pipeline/raw/` and are not committed.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python pipeline/build_sample.py
+```
+
+The script stops if a year is missing, a share does not sum to 100, or a known name lands in the wrong band.
