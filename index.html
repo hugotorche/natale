@@ -54,8 +54,8 @@
             </div>
           </div>
           <div class="head-toggles">
-            <div class="sexes" id="sexes"></div>
-            <div class="sexes" id="scripts" hidden></div>
+            <div class="quiet-switch" id="sexes" role="group" aria-label="Sex"></div>
+            <div class="quiet-switch" id="scripts" role="group" aria-label="Script" hidden></div>
           </div>
         </div>
         <p class="map-note" id="script-note" hidden></p>
@@ -75,13 +75,15 @@
       </article>
     </div>
     <article id="names-view" hidden>
-      <h1 id="names-name"></h1>
+      <div class="names-head">
+        <h1 id="names-name"></h1>
+        <div class="head-toggles">
+          <div class="quiet-switch" id="names-sexes" role="group" aria-label="Sex"></div>
+          <div class="quiet-switch" id="names-scripts" role="group" aria-label="Script" hidden></div>
+        </div>
+      </div>
       <p class="map-note" id="names-note" hidden></p>
       <div class="names-controls" id="names-controls">
-        <div class="names-toggles">
-          <div class="sexes" id="names-sexes"></div>
-          <div class="sexes" id="names-scripts" hidden></div>
-        </div>
         <div class="name-year" id="name-year" hidden></div>
         <div class="names-pair">
           <div class="name-top" id="name-top"></div>

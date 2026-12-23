@@ -1105,22 +1105,29 @@ function scriptCountry() {
   return state.iso === "JP" || state.iso === "CN";
 }
 
+function sexAvailable() {
+  const extra = (state.country && state.country.by_sex) || {};
+  return !!(extra.girls && extra.girls.length && extra.boys && extra.boys.length);
+}
+
 function renderSex() {
   const hosts = [$("sexes"), $("names-sexes")].filter(Boolean);
-  const extra = (state.country && state.country.by_sex) || {};
-  const available = extra.girls && extra.girls.length && extra.boys && extra.boys.length;
+  const available = sexAvailable();
   if (!available) state.sex = "all";
   for (const host of hosts) {
     host.replaceChildren();
-    host.hidden = !available;
-    if (!available) continue;
+    host.hidden = false;
+    host.title = available ? "" : "This file does not split girls and boys.";
     for (const [value, label] of [["all", "All"], ["girls", "Girls"], ["boys", "Boys"]]) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = label;
+      const off = !available && value !== "all";
+      button.disabled = off;
       button.setAttribute("aria-pressed", state.sex === value ? "true" : "false");
+      if (off) button.title = "This file does not split girls and boys.";
       button.addEventListener("click", () => {
-        if (state.sex === value) return;
+        if (off || state.sex === value) return;
         const shown = activeSeries();
         const current = shown[state.yearIndex == null ? shown.length - 1 : state.yearIndex];
         state.sex = value;
