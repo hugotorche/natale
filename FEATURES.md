@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Origins, and a name's change
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `06c49df`
+- **Shipped:** The first tab is Origins. Names shows the top 10 of the latest published year. Choosing a name shows its share and the change from the first year that prints it to the last.
+- **Limits:** the change is a share of that file, not of every birth when the file is a top or a floor. A year that leaves the name out is not counted as zero. Ukraine stays off. OpenHeritage is a living-stock map for one place, not a newborn series. The ministry lists are still half-years by region.
+
 ### Luxembourg and Iceland
 
 - **Date:** 2026-12-23
