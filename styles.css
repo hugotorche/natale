@@ -444,6 +444,9 @@ h1 {
   font-size: 11px;
 }
 
+.tip-sub { margin-left: 12px; }
+.tip-sub span { font-size: 12px; }
+
 .swatch {
   display: inline-block;
   width: 8px;
@@ -632,9 +635,7 @@ h1 {
 .name-row .place { color: var(--gold); }
 .name-evol {
   display: flex;
-  flex: 1 1 auto;
   flex-direction: column;
-  min-height: 0;
   margin: 8px 0 0;
   color: var(--ink);
   font-size: 15px;
@@ -642,47 +643,14 @@ h1 {
 }
 .name-evol p { margin: 0; }
 .name-plot {
-  display: grid;
-  flex: 1 1 auto;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: minmax(280px, 1fr) auto;
-  gap: 4px 8px;
-  min-height: 280px;
-  margin-top: 8px;
+  position: relative;
+  flex: 0 0 auto;
+  height: min(306px, 34vh);
+  min-height: 220px;
+  margin-top: 10px;
 }
-.name-scale {
-  display: flex;
-  grid-column: 1;
-  grid-row: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  color: var(--muted);
-  font-family: ui-monospace, "SFMono-Regular", monospace;
-  font-size: 11px;
-  line-height: 1;
-}
-.name-canvas { position: relative; grid-column: 2; grid-row: 1; min-width: 0; min-height: 280px; cursor: pointer; }
-.name-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.name-dot {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border: 1px solid #f0d48a;
-  border-radius: 50%;
-  background: var(--gold);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.name-axis {
-  display: flex;
-  grid-column: 2;
-  grid-row: 2;
-  justify-content: space-between;
-  color: var(--muted);
-  font-family: ui-monospace, "SFMono-Regular", monospace;
-  font-size: 11px;
-}
-.name-axis span { white-space: nowrap; }
+.name-canvas { position: absolute; inset: 0; min-width: 0; cursor: crosshair; }
+.name-canvas svg { display: block; width: 100%; height: 100%; }
 .name-result {
   margin: 0;
   color: var(--ink);
@@ -841,8 +809,7 @@ summary { cursor: pointer; }
 
 @media (max-width: 700px) {
   .names-pair { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .name-plot { grid-template-rows: minmax(260px, 1fr) auto; }
-  .name-canvas { min-height: 260px; }
+  .name-plot { height: min(260px, 42vh); min-height: 200px; }
   .name-or-word { margin-bottom: 0; }
   .top, .rank-head, .brand, .mast { flex-direction: column; align-items: flex-start; }
   .tabs { align-self: flex-end; }

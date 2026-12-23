@@ -841,6 +841,19 @@ function renderReadout(index) {
       who.textContent = leaders.map((leader) => displayName(leader.name) + " " + formatLeader(leader)).join(" · ");
       item.append(who);
     }
+    if (line.id === "origin:other") {
+      const parts = otherOrigins(row, chartLines(series));
+      if (parts.length) {
+        const who = document.createElement("p");
+        who.className = "who";
+        who.textContent = parts.map((part) => {
+          const leader = (part.leaders || [])[0];
+          const named = leader ? part.origin + " " + displayName(leader.name) : part.origin;
+          return named + " " + formatShare(part.births, part.share);
+        }).join(" · ");
+        item.append(who);
+      }
+    }
     host.append(item);
   }
   const missed = missedOrigins(row, chartLines(series));
@@ -850,6 +863,17 @@ function renderReadout(index) {
   births.textContent = publishedLine(state.country, row, state.sex);
   host.append(births);
   renderScore();
+}
+
+function otherOrigins(row, lines) {
+  const shown = new Set(
+    lines
+      .filter((line) => line.id.startsWith("origin:") && line.id !== "origin:other")
+      .map((line) => line.id.slice("origin:".length))
+  );
+  return (row.origins || [])
+    .filter((item) => item.births > 0 && !shown.has(item.origin))
+    .sort((a, b) => b.births - a.births || a.origin.localeCompare(b.origin));
 }
 
 function missedOrigins(row, lines) {
@@ -914,6 +938,21 @@ function renderTip(index, event) {
     pct.textContent = formatLineShare(value);
     item.append(swatch, name, pct);
     tip.append(item);
+    if (line.id === "origin:other") {
+      for (const part of otherOrigins(row, chartLines(series))) {
+        const sub = document.createElement("div");
+        sub.className = "tip-row tip-sub";
+        const mark = document.createElement("i");
+        mark.style.background = originColor(part.origin);
+        const label = document.createElement("span");
+        const leader = (part.leaders || [])[0];
+        label.textContent = leader ? part.origin + " · " + displayName(leader.name) : part.origin;
+        const share = document.createElement("b");
+        share.textContent = formatShare(part.births, part.share);
+        sub.append(mark, label, share);
+        tip.append(sub);
+      }
+    }
   }
   const births = document.createElement("p");
   births.className = "tip-births";
@@ -1441,131 +1480,245 @@ function refreshNamePanel() {
   paintEvolution($("name-evol"), still.name);
 }
 
-function sparkline(points, year) {
-  if (!points || points.length < 2 || !state.tracks) return null;
-  const years = state.tracks.years;
-  const span = years.length;
-  if (span < 2) return null;
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 100 100");
-  svg.setAttribute("preserveAspectRatio", "none");
-  svg.setAttribute("role", "img");
-  const max = Math.max(...points.map((point) => point.share), 0.1);
-  const xAt = (index) => (index / (span - 1)) * 100;
-  const yAt = (share) => 100 - (share / max) * 100;
-  const segments = [];
-  let segment = [];
-  let previous = null;
-  for (const point of points) {
-    if (previous && point.index - previous.index > 1 && segment.length) {
-      segments.push(segment);
-      segment = [];
-    }
-    segment.push(point);
-    previous = point;
+function niceShareCeiling(maxShare) {
+  for (const step of [0.5, 1, 2, 5, 10, 20, 50, 100]) {
+    if (maxShare <= step) return step;
   }
-  if (segment.length) segments.push(segment);
-  for (const run of segments) {
-    if (run.length < 2) continue;
-    let fill = "M" + xAt(run[0].index).toFixed(2) + " " + yAt(run[0].share).toFixed(2);
-    for (let i = 1; i < run.length; i += 1) {
-      fill += "L" + xAt(run[i].index).toFixed(2) + " " + yAt(run[i].share).toFixed(2);
-    }
-    fill += "L" + xAt(run[run.length - 1].index).toFixed(2) + " 100";
-    fill += "L" + xAt(run[0].index).toFixed(2) + " 100Z";
-    const area = document.createElementNS(ns, "path");
-    area.setAttribute("d", fill);
-    area.setAttribute("fill", "rgba(212, 175, 90, 0.22)");
-    area.setAttribute("stroke", "none");
-    svg.append(area);
-  }
-  let path = "";
-  previous = null;
-  for (const point of points) {
-    const command = !previous || point.index - previous.index > 1 ? "M" : "L";
-    path += command + xAt(point.index).toFixed(2) + " " + yAt(point.share).toFixed(2);
-    previous = point;
-  }
-  const line = document.createElementNS(ns, "path");
-  line.setAttribute("d", path);
-  line.setAttribute("fill", "none");
-  line.setAttribute("stroke", "#d4af5a");
-  line.setAttribute("stroke-width", "2.5");
-  line.setAttribute("stroke-linejoin", "round");
-  line.setAttribute("stroke-linecap", "round");
-  line.setAttribute("vector-effect", "non-scaling-stroke");
-  svg.append(line);
-  const selected = years.indexOf(year);
-  let dot = null;
-  if (selected >= 0) {
-    const guide = document.createElementNS(ns, "line");
-    const x = xAt(selected).toFixed(2);
-    guide.setAttribute("x1", x);
-    guide.setAttribute("x2", x);
-    guide.setAttribute("y1", "0");
-    guide.setAttribute("y2", "100");
-    guide.setAttribute("stroke", "rgba(235, 228, 214, 0.55)");
-    guide.setAttribute("stroke-width", "1.5");
-    guide.setAttribute("vector-effect", "non-scaling-stroke");
-    svg.append(guide);
-    const hit = points.find((point) => point.index === selected);
-    if (hit) dot = { x: xAt(selected), y: yAt(hit.share) };
-  }
-  const first = years[0];
-  const last = years[years.length - 1];
-  svg.setAttribute("aria-label", "Share from " + first + " to " + last);
-  return { svg, max, first, last, dot };
+  return 100;
+}
+
+function shareGrid(max) {
+  if (max <= 0.5) return [0, 0.5];
+  if (max <= 1) return [0, 0.5, 1];
+  if (max <= 2) return [0, 1, 2];
+  if (max <= 5) return [0, 1, 2, 3, 4, 5];
+  if (max <= 10) return [0, 5, 10];
+  if (max <= 20) return [0, 5, 10, 15, 20];
+  if (max <= 50) return [0, 10, 20, 30, 40, 50];
+  return [0, 20, 40, 60, 80, 100];
+}
+
+function gridLabel(value, max) {
+  if (value === 0) return "0";
+  if (max < 10) return (value % 1 === 0 ? String(value) : value.toFixed(1)) + "%";
+  return String(value);
+}
+
+function nameYearTicks(count) {
+  if (count <= 8) return Array.from({ length: count }, (_, index) => index);
+  const last = count - 1;
+  const ticks = new Set([0, last]);
+  const step = Math.max(1, Math.round(last / 4));
+  for (let index = step; index < last; index += step) ticks.add(index);
+  return [...ticks].sort((a, b) => a - b);
+}
+
+function hideNameTip() {
+  const tip = $("name-tip");
+  if (tip) tip.hidden = true;
+}
+
+function renderNameTip(year, point, event) {
+  const tip = $("name-tip");
+  if (!tip) return;
+  tip.replaceChildren();
+  const heading = document.createElement("p");
+  heading.className = "tip-year";
+  heading.textContent = String(year);
+  tip.append(heading);
+  const item = document.createElement("div");
+  item.className = "tip-row";
+  const swatch = document.createElement("i");
+  swatch.style.background = "#d4af5a";
+  const label = document.createElement("span");
+  label.textContent = state.namePick ? displayName(state.namePick.name) : "Share";
+  const pct = document.createElement("b");
+  pct.textContent = point ? shareText(point.count, point.total) : "—";
+  item.append(swatch, label, pct);
+  tip.append(item);
+  const births = document.createElement("p");
+  births.className = "tip-births";
+  births.textContent = point
+    ? formatInt(point.count) + " children · of " + formatInt(point.total)
+    : "Not printed in this file.";
+  tip.append(births);
+  tip.hidden = false;
+  placeTip(tip, event);
 }
 
 function paintEvolution(host, name) {
   host.replaceChildren();
+  hideNameTip();
   if (!name) return;
   const points = namePoints(name);
   const line = document.createElement("p");
   if (points == null) line.textContent = "The yearly counts did not load.";
   else line.textContent = evolutionLine(points);
   host.append(line);
-  const drawn = points && points.length > 1 ? sparkline(points, selectedNameYear()) : null;
-  if (!drawn) return;
+  const years = state.tracks && state.tracks.years;
+  if (!points || points.length < 2 || !years || years.length < 2) return;
+  const byIndex = new Map(points.map((point) => [point.index, point]));
   const plot = document.createElement("div");
   plot.className = "name-plot";
-  const scale = document.createElement("div");
-  scale.className = "name-scale";
-  const top = document.createElement("span");
-  top.textContent = drawn.max < 0.1 ? "<0.1%" : drawn.max.toFixed(1) + "%";
-  const bottom = document.createElement("span");
-  bottom.textContent = "0";
-  scale.append(top, bottom);
   const canvas = document.createElement("div");
   canvas.className = "name-canvas";
-  canvas.append(drawn.svg);
-  if (drawn.dot) {
-    const marker = document.createElement("i");
-    marker.className = "name-dot";
-    marker.style.left = drawn.dot.x + "%";
-    marker.style.top = drawn.dot.y + "%";
-    canvas.append(marker);
+  plot.append(canvas);
+  host.append(plot);
+  const ns = "http://www.w3.org/2000/svg";
+  const ceiling = niceShareCeiling(Math.max(...points.map((point) => point.share), 0.1));
+
+  function el(tag, attrs) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
   }
+
+  function draw() {
+    const width = Math.max(520, Math.round(canvas.clientWidth || 760));
+    const height = Math.max(180, Math.round(canvas.clientHeight || 306));
+    const pad = { l: 44, r: 16, t: 14, b: 28 };
+    const innerW = width - pad.l - pad.r;
+    const innerH = height - pad.t - pad.b;
+    const count = years.length;
+    const xAt = (index) => pad.l + (count === 1 ? innerW / 2 : (index / (count - 1)) * innerW);
+    const yAt = (share) => pad.t + (1 - Math.max(0, share) / ceiling) * innerH;
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Share from " + years[0] + " to " + years[years.length - 1]);
+    svg.append(el("rect", { x: "0", y: "0", width: String(width), height: String(height), fill: "transparent" }));
+    for (const mark of shareGrid(ceiling)) {
+      const y = yAt(mark);
+      svg.append(el("line", {
+        x1: pad.l, x2: width - pad.r, y1: y, y2: y,
+        stroke: "#d4af5a", "stroke-opacity": mark === 0 ? "0.55" : "0.22", "stroke-width": "1",
+        "stroke-dasharray": mark === 0 ? "none" : "2 5",
+      }));
+      const label = el("text", {
+        x: pad.l - 8, y: y + 4, "text-anchor": "end",
+        "font-size": "12", "font-family": "ui-monospace, monospace", fill: "#a89b88",
+      });
+      label.textContent = gridLabel(mark, ceiling);
+      svg.append(label);
+    }
+    let path = "";
+    let previous = null;
+    for (const point of points) {
+      const command = !previous || point.index - previous.index > 1 ? "M" : "L";
+      path += command + xAt(point.index).toFixed(1) + " " + yAt(point.share).toFixed(1);
+      previous = point;
+    }
+    svg.append(el("path", {
+      d: path, fill: "none", stroke: "#d4af5a", "stroke-width": "2.4",
+      "stroke-linejoin": "round", "stroke-linecap": "round",
+    }));
+    const selected = Math.max(0, years.indexOf(selectedNameYear()));
+    const hit = byIndex.get(selected);
+    if (hit) {
+      svg.append(el("circle", {
+        class: "name-selected-dot",
+        cx: xAt(selected).toFixed(1), cy: yAt(hit.share).toFixed(1), r: "4.5",
+        fill: "#d4af5a", stroke: "#0c100e", "stroke-width": "1.5",
+      }));
+    }
+    svg.append(el("circle", {
+      class: "name-hover-dot",
+      cx: "0", cy: "0", r: "4.5",
+      fill: "#f0d48a", stroke: "#0c100e", "stroke-width": "1.5", opacity: "0",
+    }));
+    svg.append(el("line", {
+      class: "name-cursor",
+      x1: xAt(selected), x2: xAt(selected), y1: pad.t, y2: pad.t + innerH,
+      stroke: "#ebe4d6", "stroke-width": "1", "stroke-dasharray": "3 4", "stroke-opacity": "0.85",
+    }));
+    for (const index of nameYearTicks(count)) {
+      const label = el("text", {
+        x: xAt(index), y: height - 8,
+        "text-anchor": index === 0 ? "start" : index === count - 1 ? "end" : "middle",
+        "font-size": "13", "font-family": "ui-monospace, monospace", fill: "#c8bfae",
+      });
+      label.textContent = String(years[index]);
+      svg.append(label);
+    }
+    svg.dataset.padLeft = String(pad.l);
+    svg.dataset.padTop = String(pad.t);
+    svg.dataset.innerW = String(innerW);
+    svg.dataset.innerH = String(innerH);
+    svg.dataset.ceiling = String(ceiling);
+    svg.dataset.count = String(count);
+    canvas.replaceChildren(svg);
+  }
+
+  function indexFromEvent(event) {
+    const svg = canvas.querySelector("svg");
+    if (!svg || !svg.getScreenCTM()) return 0;
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const local = point.matrixTransform(svg.getScreenCTM().inverse());
+    const count = Number(svg.dataset.count);
+    if (count <= 1) return 0;
+    const ratio = (local.x - Number(svg.dataset.padLeft)) / Number(svg.dataset.innerW);
+    return Math.max(0, Math.min(count - 1, Math.round(ratio * (count - 1))));
+  }
+
+  function moveCursor(index) {
+    const svg = canvas.querySelector("svg");
+    if (!svg) return;
+    const count = Number(svg.dataset.count);
+    const padLeft = Number(svg.dataset.padLeft);
+    const padTop = Number(svg.dataset.padTop);
+    const innerW = Number(svg.dataset.innerW);
+    const innerH = Number(svg.dataset.innerH);
+    const x = padLeft + (count === 1 ? innerW / 2 : (index / (count - 1)) * innerW);
+    const cursor = svg.querySelector(".name-cursor");
+    if (cursor) {
+      cursor.setAttribute("x1", x);
+      cursor.setAttribute("x2", x);
+      cursor.setAttribute("y1", padTop);
+      cursor.setAttribute("y2", padTop + innerH);
+    }
+    const dot = svg.querySelector(".name-hover-dot");
+    const point = byIndex.get(index);
+    const selected = years.indexOf(selectedNameYear());
+    if (!dot) return;
+    if (!point || index === selected) {
+      dot.setAttribute("opacity", "0");
+      return;
+    }
+    const y = padTop + (1 - point.share / ceiling) * innerH;
+    dot.setAttribute("opacity", "1");
+    dot.setAttribute("cx", x.toFixed(1));
+    dot.setAttribute("cy", y.toFixed(1));
+  }
+
+  canvas.addEventListener("pointermove", (event) => {
+    const index = indexFromEvent(event);
+    moveCursor(index);
+    renderNameTip(years[index], byIndex.get(index) || null, event);
+  });
+  canvas.addEventListener("pointerleave", () => {
+    hideNameTip();
+    const selected = Math.max(0, years.indexOf(selectedNameYear()));
+    moveCursor(selected);
+  });
   canvas.addEventListener("click", (event) => {
-    const years = state.tracks && state.tracks.years;
-    if (!years || years.length < 2) return;
-    const rect = canvas.getBoundingClientRect();
-    const ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
-    const index = Math.round(Math.min(1, Math.max(0, ratio)) * (years.length - 1));
+    const index = indexFromEvent(event);
     state.nameYear = years[index];
     renderNameYear();
     refreshNamePanel();
   });
-  const axis = document.createElement("div");
-  axis.className = "name-axis";
-  const start = document.createElement("span");
-  start.textContent = String(drawn.first);
-  const end = document.createElement("span");
-  end.textContent = String(drawn.last);
-  axis.append(start, end);
-  plot.append(scale, canvas, axis);
-  host.append(plot);
+  draw();
+  if (typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(() => {
+      const key = canvas.clientWidth + "x" + canvas.clientHeight;
+      if (canvas.clientWidth < 40 || canvas.clientHeight < 40 || key === canvas.dataset.drawn) return;
+      canvas.dataset.drawn = key;
+      draw();
+    });
+    observer.observe(canvas);
+  }
 }
 
 function renderTop() {
@@ -1812,6 +1965,7 @@ function applyView() {
   $("chart-view").hidden = sources || names;
   $("sources-view").hidden = !sources;
   $("names-view").hidden = !names;
+  if (!names) hideNameTip();
   const iso = state.iso || (state.index && state.index.featured) || "FR";
   $("tab-chart").href = "#/" + iso;
   $("tab-names").href = "#/" + iso + "/names";

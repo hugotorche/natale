@@ -4340,6 +4340,26 @@ def load_brazil_year(year: int) -> list[dict]:
     return rows
 
 
+# Read before the 2020 bar. Not Portuguese, and not the shared European stock.
+# Arthur, Alice, Theo, Aurora, Miguel, and Helena stay off this list.
+BR_FOREIGN = {
+    "RAVI": "Hindi",
+    "NOAH": "Hebrew",
+    "LEVI": "Hebrew",
+    "ISAAC": "Hebrew",
+    "ANTHONY": "English",
+    "LIZ": "English",
+    "GAEL": "Breton",
+    "JADE": "French",
+    "MATTEO": "Italian",
+    "ANTONELLA": "Italian",
+    "ISIS": "Greek",
+    "MELISSA": "Greek",
+    "MAITE": "Basque",
+    "BENICIO": "Spanish",
+}
+
+
 def build_brazil() -> dict:
     """National top 50 from the civil-registry portal, one reading, 2015–2025.
 
@@ -4393,27 +4413,50 @@ def build_brazil() -> dict:
     if window[2015]["Maria Júlia"] != 2495 or any(ord(ch) > 127 for name in window[2019] for ch in name):
         raise SystemExit("BR accents drifted")
     bar = common_bar(sum(window[2020].values()))
-    origin_of: dict[str, str] = {}
-    cat_of = classify(folded_year, {}, 2020, bar, "BR", origin_of)
+    # The list wins before the bar. These spellings are not Portuguese and not
+    # the shared European stock. Helena, Miguel, Arthur, Alice, Theo, and Aurora
+    # stay where the bar puts them.
+    origin_of = dict(BR_FOREIGN)
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 2020, bar, "BR", origin_of)
     rows, girl_rows, boy_rows = finish_register(
         "BR", window, girls, boys, cat_of, 2015, 2025,
         {
             "HELENA": "traditional",
             "MIGUEL": "traditional",
-            "GAEL": "traditional",
             "MARIA CECILIA": "traditional",
-            "RAVI": "modern",
-            "NOAH": "modern",
+            "ARTHUR": "traditional",
+            "ALICE": "traditional",
+            "THEO": "traditional",
+            "AURORA": "modern",
+            "GAEL": "foreign",
+            "RAVI": "foreign",
+            "NOAH": "foreign",
+            "LEVI": "foreign",
+            "MAITE": "foreign",
+            "BENICIO": "foreign",
+            "JADE": "foreign",
         },
         250_000, 750_000, origin_of,
     )
     if girl_rows or boy_rows:
         raise SystemExit("BR portal has no sex split")
     by_period = {row["period"]: row for row in rows}
-    if by_period["2025"]["foreign"] != 0.0 or by_period["2025"]["unclassified"] != 0.0:
+    if (
+        round(by_period["2025"]["traditional"], 1) != 60.0
+        or round(by_period["2025"]["modern"], 1) != 10.8
+        or round(by_period["2025"]["foreign"], 1) != 29.2
+        or by_period["2025"]["unclassified"] != 0.0
+    ):
         raise SystemExit(f"BR 2025 bands drifted: {by_period['2025']}")
-    if by_period["2020"]["traditional"] != 100.0:
-        raise SystemExit(f"BR 2020 is not all traditional: {by_period['2020']}")
+    if (
+        round(by_period["2020"]["traditional"], 1) != 91.8
+        or by_period["2020"]["modern"] != 0.0
+        or round(by_period["2020"]["foreign"], 1) != 8.2
+    ):
+        raise SystemExit(f"BR 2020 bands drifted: {by_period['2020']}")
+    if by_period["2015"]["foreign"] != 0.0 or round(by_period["2015"]["traditional"], 1) != 94.4:
+        raise SystemExit(f"BR 2015 bands drifted: {by_period['2015']}")
     print("BR pins checked")
     print_snapshot("BR", rows, (2015, 2019, 2020, 2025))
     return with_sex(
@@ -4426,8 +4469,8 @@ def build_brazil() -> dict:
             "continent": "south-america",
             "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not split girls and boys. The categories are a reading of the spellings, not an Arpen classification.",
             "grain_note": "National top 50 of names registered in each year, 2015 to 2025, from one reading of the portal. 2015 to 2019 are a smaller pool. Years before 2015 are not a usable top. 2026 is not closed.",
-            "vintage_note": bar_sentence(bar, 2020) + " Helena, Miguel, Gael, and Maria Cecilia are already in the 2020 top, so they are traditional. Ravi and Noah join later and are modern. The denominator is this top 50, not every birth.",
-            "denominator": "Published counts of the national top 50, both sexes together, for registrations dated in that calendar year. Maria Cecilia is one name. The portal prints no accent. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. 2026 is left out because the year is not closed.",
+            "vintage_note": bar_sentence(bar, 2020) + " Helena, Miguel, Arthur, Alice, and Maria Cecilia are already in the 2020 top, so they are traditional. Theo is in that top and stays traditional. Aurora joins later and is modern. A short foreign list is read before the bar: Gael is Breton, Maite is Basque, Ravi is Hindi, Noah, Levi, and Isaac are Hebrew, Anthony and Liz are English, Jade is French, Matteo and Antonella are Italian, Isis and Melissa are Greek, and Benicio is Spanish. The denominator is this top 50, not every birth.",
+            "denominator": "Published counts of the national top 50, both sexes together, for registrations dated in that calendar year. Maria Cecilia is one name. Accents stay as printed through 2018 and are dropped in 2019. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. 2026 is left out because the year is not closed.",
             "sources": [
                 {
                     "label": "Portal da Transparência do Registro Civil, national top 50, read 23 December 2026",
@@ -4439,7 +4482,7 @@ def build_brazil() -> dict:
                 "The counts are the national top 50 from the Portal da Transparência do Registro Civil, Arpen-Brasil. Each year is the same query: 1 January to 31 December, every region, accent distinction left as the portal returns it. From 2015 to 2018 the portal keeps accents. From 2019 it prints none. Maria Cecilia is one name.",
                 "The file is the reading of 23 December 2026. A registration filed late can still change an earlier year, so this is one snapshot, not a mix with the 22 December 2025 press top 10. In that snapshot Helena is 25,483 in 2020 and 30,387 in 2025. Ravi is 23,423 in 2025 and is not in the 2020 top.",
                 "2015 to 2019 are the same national top 50 and stay on the chart. In this reading the published top is 276,258 children in 2015 and 319,047 in 2019, then 660,256 in 2020. The portal keeps accents through 2018 and drops them in 2019. João and Joao fold to one category and stay separate spellings. Years before 2015 return a top whose counts are not this list, so they stay out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero. The portal does not split sex, so this series does not either.",
-                f"The bands are ruleset v1. The bar is {bar}, scaled to the 2020 published top. Every name in that top clears it, so Helena, Miguel, Gael, and Maria Cecilia are traditional. Ravi and Noah are absent in 2020 and clear the bar later, so they are modern. This top has no foreign list.",
+                f"The bands are ruleset v1. The bar is {bar}, scaled to the 2020 published top. Every name in that top clears it. Helena, Miguel, Arthur, Alice, Theo, and Maria Cecilia stay in the local stock. Aurora is absent in 2020 and clears the bar later, so Aurora is modern. The foreign list is read first: Gael, Maite, Benicio, Isaac, and Antonella are already in the 2020 top and stay foreign. Ravi, Noah, Levi, Anthony, Liz, Isis, Matteo, Melissa, and Jade are foreign too.",
                 "The commonness test is run on the published top. There is no girls’ file and no boys’ file.",
             ],
             "categories": CATS,
