@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Brazil and Japan
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `3bcbbfa`
+- **Shipped:** Brazil is the civil-registry portal’s national top 50, 2020–2025, grade B. Japan is Meiji Yasuda’s kanji best 100 of boys and of girls, 2020–2025, grade B. Asia is a third map. China stays dim.
+- **Limits:** the Brazil file is the 23 December 2026 reading of the portal, not the 22 December 2025 press top 10. The portal prints no accent and no sex. 2015–2019 and 2026 stay out. Japan is the insurer’s customers, not the koseki. Readings stay off. The 2026 website list stays off. A state and a prefecture are not added. The Europe card stays 460×306, and the Europe drawing stays 438×269.
+
 ### Name pool
 
 - **Date:** 2026-12-23
