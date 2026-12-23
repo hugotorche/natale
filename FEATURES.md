@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Year on the name list
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `c6e028b`
+- **Shipped:** On Names, Stock, how common, Suggest, and Look up sit to the right of the top 10. The year slider changes that top 10. An earlier year uses names still printed in the latest year.
+- **Limits:** a name that has since disappeared is left out. France 1900 can miss one. The chart of a chosen name stays under those controls. A year that leaves the name out is not drawn as zero.
+
 ### Kanji or Romaji
 
 - **Date:** 2026-12-23
