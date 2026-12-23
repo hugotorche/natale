@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `7474600`
 - **Shipped:** The Europe drawing uses the full width of the card. The card height stays the short card. The ranking has no Unclassified column. Finland’s mark is `top 50`.
 - **Limits:** the Finnish file is still only the Finnish-speaking first names. The sources text still says so. The chart can still draw the unclassified line when a year is above zero.
 
