@@ -1,0 +1,187 @@
+{
+  "iso2": "CZ",
+  "name": "Czech Republic",
+  "granularity": "year",
+  "confidence": "A",
+  "coverage": "top 100",
+  "confidence_note": "Official statistical office, Czech Statistical Office. The file is the national top 100 of children born in 2025, not every birth. The categories are a reading of the spellings, not an office classification.",
+  "grain_note": "Annual national top 100 of children born in 2025, girls and boys. A tie at the last place is kept. The 2022–2024 workbooks are ranks without a count and are not on the chart.",
+  "vintage_note": "Traditional means at least 40 children in 2025, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is that national top 100, not every birth. The file is one year, so a published name stays traditional. Oliver clears the bar. Ema and Emma stay separate, and Sofie and Sofia stay separate. The row Nezjištěno is not a given name and stays unclassified. This top has no foreign list.",
+  "denominator": "Published counts in the office’s national top 100 for children born in Czechia in 2025, both sexes. A tie at the cutoff is kept. A name outside this top is absent, not set to zero. The row Nezjištěno is the not-ascertained bucket and is not a given name. A kraj is not added. The 2022–2024 national workbooks print ranks and no counts, so those years are not on the chart. A chart of earlier generations counts people still living and is not a birth series.",
+  "sources": [
+    {
+      "label": "Czech Statistical Office, 100 most frequent children’s names in Czechia, 2025",
+      "url": "https://csu.gov.cz/produkty/viktorie-byla-vubec-poprve-nejoblibenejsi-jakub-prvenstvi-obhajil-tesne"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the Czech Statistical Office’s national top 100 of children born in Czechia in 2025, girls and boys, from the basic population register. The workbook of the 20 most frequent names by kraj is not added. The 2022, 2023, and 2024 national workbooks on the same press series print a rank and a name, and no count. A rank is not turned into a weight, so those years are not on the chart. Charts of names by generation before that count people born in Czechia who were still living, and that stock is not a birth series.",
+    "The denominator is the published top 100. A name that never reaches the list is absent, not set to zero. The total of all births is not the denominator. A tie at the last place is kept, so the boys’ sheet has 101 rows and the girls’ sheet has 100. In 2025 the published top is 57,608 children.",
+    "The bands are ruleset v1. A name given to at least 40 children in 2025 is traditional. Jakub, Viktorie, Eliška, Sofie, and Anna are. Every published name clears that floor. Oliver clears it, so he stays traditional. The file has no later year, so nothing in it is modern. Ema and Emma stay separate spellings. Sofie and Sofia stay separate. This top has no foreign list.",
+    "The row Nezjištěno is the office’s not-ascertained bucket, 104 boys and 90 girls. It is not a given name, so it stays unclassified.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. Apart from the unknown row, the two sexes do not share a spelling. Spellings are not merged.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2025",
+      "births": 57608,
+      "traditional": 99.7,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.3,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Jakub",
+            "births": 1320,
+            "share": 2.3
+          },
+          {
+            "name": "Matyáš",
+            "births": 1302,
+            "share": 2.3
+          },
+          {
+            "name": "Viktorie",
+            "births": 1193,
+            "share": 2.1
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "Nezjištěno",
+            "births": 194,
+            "share": 0.3
+          }
+        ]
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2025",
+        "births": 26230,
+        "traditional": 99.7,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.3,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Viktorie",
+              "births": 1193,
+              "share": 4.5
+            },
+            {
+              "name": "Eliška",
+              "births": 1125,
+              "share": 4.3
+            },
+            {
+              "name": "Sofie",
+              "births": 1003,
+              "share": 3.8
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Nezjištěno",
+              "births": 90,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2025",
+        "births": 31378,
+        "traditional": 99.7,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.3,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Jakub",
+              "births": 1320,
+              "share": 4.2
+            },
+            {
+              "name": "Matyáš",
+              "births": 1302,
+              "share": 4.1
+            },
+            {
+              "name": "Jan",
+              "births": 1010,
+              "share": 3.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": [
+            {
+              "name": "Nezjištěno",
+              "births": 104,
+              "share": 0.3
+            }
+          ]
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2025",
+      "share": 99.7
+    },
+    "latest": {
+      "period": "2025",
+      "share": 99.7
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

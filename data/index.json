@@ -4278,6 +4278,29 @@
           "f": 0.0
         }
       ]
+    },
+    {
+      "iso2": "CZ",
+      "name": "Czech Republic",
+      "confidence": "A",
+      "granularity": "year",
+      "from": "2025",
+      "to": "2025",
+      "continuity": 99.7,
+      "opening": 99.7,
+      "shift": 0.0,
+      "traditional": 99.7,
+      "foreign": 0.0,
+      "unclassified": 0.3,
+      "coverage": "top 100",
+      "points": [
+        {
+          "y": 2025,
+          "c": 99.7,
+          "t": 99.7,
+          "f": 0.0
+        }
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark, in the same serif. This cut is twenty registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
+The question sits beside the wordmark, in the same serif. This cut is twenty-one registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
 
 ## In this cut
 
@@ -35,7 +35,7 @@ The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an of
 
 Continuity is the share in traditional, modern local, and regional. The ranking says Order by, and it sorts by that local share, the shift, traditional, or foreign. The list fills the card beside the map and scrolls the rest. Years is a two-thumb slider in front of that. It limits the ranking, the chart, and the every-year table. A register with no year in the span leaves the ranking and stays on the map. The span is not in the address. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict. The tooltip and the year card list the largest share first.
 
-The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the question stays on the wordmark’s line. The Europe card is half the board, capped at 720px, and as tall as the drawing. The drawing is not stretched. A short window scrolls. The ranking beside it is numbered, and the chart fills the width under them.
+The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the question stays on the wordmark’s line. The Europe card is short again, about 306px tall, and the drawing fills it. The drawing is not stretched. The ranking beside it shows about ten countries and scrolls the rest. The chart fills the width under them.
 
 ## Run it
 

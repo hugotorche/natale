@@ -504,24 +504,20 @@ summary { cursor: pointer; }
 
 @media (min-width: 980px) {
   .board {
-    grid-template-columns: minmax(420px, min(50%, 720px)) minmax(0, 1fr);
-    grid-template-rows: auto;
+    grid-template-columns: min(600px, calc(48vh + 28px)) minmax(0, 1fr);
+    grid-template-rows: min(306px, 34vh);
     align-items: stretch;
   }
-  .map-card {
-    display: flex;
-    flex-direction: column;
-    padding-right: 10px;
-    padding-left: 10px;
-  }
-  .rank-card {
+  .map-card, .rank-card {
+    height: 100%;
     min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
-  #map { flex: none; width: 100%; height: auto; }
-  #rank { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+  .map-card { padding-right: 10px; padding-left: 10px; }
+  #map { flex: 1; width: 100%; height: 100%; min-height: 0; }
+  #rank { flex: 1; min-height: 0; max-height: 242px; overflow: auto; }
   .rank-head { margin-bottom: 2px; }
   .sorts button { min-height: 26px; padding: 0 10px; }
   .year-range { height: 26px; }
@@ -556,6 +552,48 @@ summary { cursor: pointer; }
     align-items: start;
   }
   .source-links { margin-top: 0; }
+}
+
+@media (min-width: 980px) and (min-height: 740px) {
+  body:has(#chart-view:not([hidden])) {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(#chart-view:not([hidden])) .screen {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 12px;
+  }
+  body:has(#chart-view:not([hidden])) #chart-view,
+  body:has(#chart-view:not([hidden])) #view:not([hidden]) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(#chart-view:not([hidden])) .stage {
+    flex: 1;
+    min-height: 0;
+  }
+  body:has(#chart-view:not([hidden])) .chart-card {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+  body:has(#chart-view:not([hidden])) .plot {
+    flex: 1;
+    min-height: 0;
+  }
+  body:has(#chart-view:not([hidden])) .rail {
+    max-height: none;
+    height: auto;
+    min-height: 0;
+  }
 }
 
 @media (max-width: 979px) {

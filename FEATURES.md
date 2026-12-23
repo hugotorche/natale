@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### The short map, and the Czech Republic
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** The Czech Republic is the statistical office’s national top 100 of children born in 2025, confidence A, marked `top 100`. A tie at the last place is kept. The row Nezjištěno stays unclassified. The kraj file is not added. The 2022–2024 workbooks are ranks without a count and are not on the chart. The Europe card is `min(306px, 34vh)` tall again, and the drawing fills it. The ranking is the same height and shows about ten countries, then scrolls. The year slider stays 260px wide. The year detail still shows about six bands and scrolls. Legend chips stay wrapped.
+- **Limits:** the Czech file is one year, and it is not every birth. Belgium’s national workbook is still a challenge page. Ukraine’s lists are by region and by half-year, and no national count file came back. Greece publishes birth counts and a census stock, not a newborn name series. Germany’s free page is still the top 10.
+
 ### The desktop, and Finland
 
 - **Date:** 2026-12-23

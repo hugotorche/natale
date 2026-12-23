@@ -19,6 +19,7 @@ Netherlands: SVB, every name given at least 10 times, 2017–2025. Counts of tha
 Slovakia: Interior Ministry top 50, 1980–2025. Counts of that top, not every birth. The 2026 column stops on 9 December and is left out.
 Hungary: Interior Ministry top 100 of first given names, birth years 2010–2025. Counts of that top, not every birth. The living-name stock and the second given name are not used.
 Finland: Digital and Population Data Services Agency, Finnish-speaking children, top 50 of first given names, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, which include a second given name, are not used.
+Czech Republic: Czech Statistical Office national top 100, births in 2025. Counts of that top, not every birth. The kraj file is not added. The 2022–2024 workbooks are ranks without a count and are not used.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -3184,6 +3185,160 @@ def build_finland() -> dict:
     )
 
 
+CZ_DIR = RAW / "czechia"
+CZ_PAGE = (
+    "https://csu.gov.cz/produkty/"
+    "viktorie-byla-vubec-poprve-nejoblibenejsi-jakub-prvenstvi-obhajil-tesne"
+)
+# The product page is HTML. The national top 100 for 2025 is this workbook.
+# The kraj workbook on the same page is not read. 2022–2024 are ranks only.
+CZ_FILE = (
+    "https://csu.gov.cz/docs/107508/0a6170f4-bc53-7d35-afe2-3d5fcd0acb47/"
+    "data_detska_jmena_top_100_cesko_2025.xlsx?version=1.0"
+)
+CZ_YEAR = 2025
+
+
+def ensure_czechia() -> None:
+    CZ_DIR.mkdir(parents=True, exist_ok=True)
+    dest = CZ_DIR / f"{CZ_YEAR}.xlsx"
+    if dest.exists() and dest.stat().st_size > 8000 and dest.read_bytes().startswith(b"PK"):
+        return
+    body = read_https(CZ_FILE, 60, {"User-Agent": BROWSER})
+    if not body.startswith(b"PK"):
+        raise SystemExit("CZ 2025 is not the workbook")
+    dest.write_bytes(body)
+
+
+def parse_czechia(path: Path, year: int) -> tuple[dict[str, int], dict[str, int]]:
+    import openpyxl
+
+    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    if wb.sheetnames != ["Chlapci", "Dívky"]:
+        names = wb.sheetnames
+        wb.close()
+        raise SystemExit(f"CZ {year} sheets are {names}, not the national boys and girls")
+    parsed: dict[str, dict[str, int]] = {}
+    for sheet in ("Chlapci", "Dívky"):
+        rows = [list(row) for row in wb[sheet].iter_rows(values_only=True)]
+        header = tuple(_hungary_text(cell) for cell in (rows[0][:3] if rows else ()))
+        if header != ("Jméno", "Počet", "Pořadí"):
+            wb.close()
+            raise SystemExit(f"CZ {year} {sheet} header is {header}, not a count table")
+        counts: dict[str, int] = {}
+        for row in rows[1:]:
+            if not row or all(cell is None or _hungary_text(cell) == "" for cell in row[:3]):
+                continue
+            raw_name = _hungary_text(row[0])
+            count = _hungary_count(row[1] if len(row) > 1 else None)
+            rank = row[2] if len(row) > 2 else None
+            if not raw_name or count is None or count < 1 or rank is None or _hungary_text(rank) == "":
+                wb.close()
+                raise SystemExit(f"CZ {year} {sheet} row {row[:3]!r} is not a count")
+            name = show_name(raw_name)
+            if name in counts:
+                wb.close()
+                raise SystemExit(f"CZ {year} {sheet} repeats {name}")
+            counts[name] = count
+        parsed[sheet] = counts
+    wb.close()
+    boys, girls = parsed["Chlapci"], parsed["Dívky"]
+    if len(boys) != 101 or len(girls) != 100:
+        raise SystemExit(f"CZ {year} is {len(boys)}+{len(girls)}, not the published top")
+    if boys.get("Jakub") != 1320 or boys.get("Matyáš") != 1302 or boys.get("Jan") != 1010:
+        raise SystemExit("CZ 2025 boys are not the national top")
+    if boys.get("Oliver") != 788 or boys.get("Kristian") != 50 or boys.get("Timotej") != 50:
+        raise SystemExit("CZ 2025 boys cutoff is not the national top")
+    if girls.get("Viktorie") != 1193 or girls.get("Eliška") != 1125 or girls.get("Sofie") != 1003:
+        raise SystemExit("CZ 2025 girls are not the national top")
+    if girls.get("Ema") != 694 or girls.get("Emma") != 485 or girls.get("Sofia") != 221:
+        raise SystemExit("CZ 2025 keeps Ema, Emma, Sofie, and Sofia as published")
+    if boys.get("Nezjištěno") != 104 or girls.get("Nezjištěno") != 90:
+        raise SystemExit("CZ 2025 Nezjištěno is not the published unknown row")
+    if sum(boys.values()) != 31378 or sum(girls.values()) != 26230:
+        raise SystemExit(f"CZ sums are {sum(boys.values())} and {sum(girls.values())}")
+    shared = set(boys) & set(girls)
+    if shared != {"Nezjištěno"}:
+        raise SystemExit(f"CZ {year} shares a spelling across the sexes: {sorted(shared)[:5]}")
+    return girls, boys
+
+
+def build_czechia() -> dict:
+    ensure_czechia()
+    girl_rows, boy_rows = parse_czechia(CZ_DIR / f"{CZ_YEAR}.xlsx", CZ_YEAR)
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for name, count in girl_rows.items():
+        window[CZ_YEAR][name] += count
+        girls[CZ_YEAR][name] += count
+        folded_year[fold(name)][CZ_YEAR] += count
+    for name, count in boy_rows.items():
+        window[CZ_YEAR][name] += count
+        boys[CZ_YEAR][name] += count
+        folded_year[fold(name)][CZ_YEAR] += count
+    if fold("Nezjištěno") != "NEZJISTENO":
+        raise SystemExit("CZ unknown row did not fold")
+    bar = common_bar(sum(window[CZ_YEAR].values()))
+    if bar != 40:
+        raise SystemExit(f"CZ bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    lookup = {"NEZJISTENO": "unclassified"}
+    cat_of = classify(folded_year, lookup, CZ_YEAR, bar, "CZ", origin_of)
+    rows, girl_series, boy_series = finish_register(
+        "CZ", window, girls, boys, cat_of, CZ_YEAR, CZ_YEAR,
+        {
+            "JAKUB": "traditional",
+            "MATYAS": "traditional",
+            "VIKTORIE": "traditional",
+            "ELISKA": "traditional",
+            "SOFIE": "traditional",
+            "SOFIA": "traditional",
+            "ANNA": "traditional",
+            "OLIVER": "traditional",
+            "EMA": "traditional",
+            "EMMA": "traditional",
+            "NEZJISTENO": "unclassified",
+        },
+        55_000, 60_000, origin_of,
+    )
+    print("CZ unmatched pins checked")
+    print_snapshot("CZ", rows, (CZ_YEAR,))
+    return with_sex(
+        {
+            "iso2": "CZ",
+            "name": "Czech Republic",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "top 100",
+            "confidence_note": "Official statistical office, Czech Statistical Office. The file is the national top 100 of children born in 2025, not every birth. The categories are a reading of the spellings, not an office classification.",
+            "grain_note": "Annual national top 100 of children born in 2025, girls and boys. A tie at the last place is kept. The 2022–2024 workbooks are ranks without a count and are not on the chart.",
+            "vintage_note": bar_sentence(bar, CZ_YEAR) + " The denominator is that national top 100, not every birth. The file is one year, so a published name stays traditional. Oliver clears the bar. Ema and Emma stay separate, and Sofie and Sofia stay separate. The row Nezjištěno is not a given name and stays unclassified. This top has no foreign list.",
+            "denominator": "Published counts in the office’s national top 100 for children born in Czechia in 2025, both sexes. A tie at the cutoff is kept. A name outside this top is absent, not set to zero. The row Nezjištěno is the not-ascertained bucket and is not a given name. A kraj is not added. The 2022–2024 national workbooks print ranks and no counts, so those years are not on the chart. A chart of earlier generations counts people still living and is not a birth series.",
+            "sources": [
+                {
+                    "label": "Czech Statistical Office, 100 most frequent children’s names in Czechia, 2025",
+                    "url": CZ_PAGE,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the Czech Statistical Office’s national top 100 of children born in Czechia in 2025, girls and boys, from the basic population register. The workbook of the 20 most frequent names by kraj is not added. The 2022, 2023, and 2024 national workbooks on the same press series print a rank and a name, and no count. A rank is not turned into a weight, so those years are not on the chart. Charts of names by generation before that count people born in Czechia who were still living, and that stock is not a birth series.",
+                "The denominator is the published top 100. A name that never reaches the list is absent, not set to zero. The total of all births is not the denominator. A tie at the last place is kept, so the boys’ sheet has 101 rows and the girls’ sheet has 100. In 2025 the published top is 57,608 children.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2025 is traditional. Jakub, Viktorie, Eliška, Sofie, and Anna are. Every published name clears that floor. Oliver clears it, so he stays traditional. The file has no later year, so nothing in it is modern. Ema and Emma stay separate spellings. Sofie and Sofia stay separate. This top has no foreign list.",
+                "The row Nezjištěno is the office’s not-ascertained bucket, 104 boys and 90 girls. It is not a given name, so it stays unclassified.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. Apart from the unknown row, the two sexes do not share a spelling. Spellings are not merged.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_series,
+        boy_series,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -3210,10 +3365,12 @@ def main() -> None:
     slovakia = build_slovakia()
     hungary = build_hungary()
     finland = build_finland()
+    czechia = build_czechia()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
+        czechia,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
