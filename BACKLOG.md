@@ -18,6 +18,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-23: the continuity detail sits to the right of the word Continuity. The percentage stays underneath. See `FEATURES.md`.
 - 2026-12-23: Portugal is on the chart, marked `top 20`, grade C. The ranking shows A, B, or C on every row. A is a complete annual register. See `FEATURES.md`.
 - 2026-12-23: the Europe drawing uses the full width of the card. The ranking has no Unclassified column. Finland’s mark is `top 50`. See `FEATURES.md`.
 - 2026-12-23: Croatia is on the chart, marked `top 50`, for 2017–2025. The 2016 top 10, the quarterly issues, and the 2026 half-year are left out. See `FEATURES.md`.

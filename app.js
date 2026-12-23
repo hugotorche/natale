@@ -852,11 +852,10 @@ function renderScore() {
   const shift = Math.round((latest - opening) * 10) / 10;
   const host = $("score");
   host.replaceChildren();
+  const head = document.createElement("div");
+  head.className = "score-head";
   const title = document.createElement("h2");
   title.textContent = "Continuity";
-  const num = document.createElement("p");
-  num.className = "score-num";
-  num.textContent = formatPct(latest);
   const meta = document.createElement("p");
   meta.className = "score-meta";
   meta.textContent =
@@ -864,7 +863,11 @@ function renderScore() {
     " · opened " + formatPct(opening) +
     " in " + formatPeriod(series[0].period) +
     " · " + formatShift(shift);
-  host.append(title, num, meta);
+  head.append(title, meta);
+  const num = document.createElement("p");
+  num.className = "score-num";
+  num.textContent = formatPct(latest);
+  host.append(head, num);
 }
 
 function renderLegend() {
