@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Names
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `9a877b1`
+- **Shipped:** Names is a third tab. It suggests one name from the latest published list of the selected register, and it shows the share of a typed name. The country stays the one on the map.
+- **Limits:** the share is of that file, not of every birth when the file is a top or a floor. The suggestion is weighted by the published count inside the chosen band. Local stock is traditional, modern, and regional. It is not called harmony. No new country was added. Iceland, Turkey, Lithuania, and Russia stay off because the reprints do not agree. Canada and the United States stay off because the office files did not download, and the US reprints do not agree. There is no continent switch.
+
 ### Continuity detail
 
 - **Date:** 2026-12-23
