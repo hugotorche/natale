@@ -818,7 +818,7 @@ function renderReadout(index) {
     if (leaders.length) {
       const who = document.createElement("p");
       who.className = "who";
-      who.textContent = leaders.map((leader) => leader.name + " " + formatLeader(leader)).join(" · ");
+      who.textContent = leaders.map((leader) => displayName(leader.name) + " " + formatLeader(leader)).join(" · ");
       item.append(who);
     }
     host.append(item);
@@ -854,7 +854,7 @@ function missedRow(missed) {
   const who = document.createElement("p");
   who.className = "who";
   who.textContent = missed.map((item) => {
-    const leaders = (item.leaders || []).slice(0, 2).map((leader) => leader.name).join(", ");
+    const leaders = (item.leaders || []).slice(0, 2).map((leader) => displayName(leader.name)).join(", ");
     return leaders ? item.origin + " " + leaders : item.origin;
   }).join(" · ");
   item.append(swatch, name, pct, who);
@@ -1075,6 +1075,24 @@ function renderSex() {
   }
 }
 
+function displayName(name) {
+  const text = String(name || "");
+  const letters = [...text].filter((ch) => /\p{L}/u.test(ch));
+  if (!letters.length || letters.some((ch) => ch !== ch.toUpperCase())) return text;
+  let capital = true;
+  let out = "";
+  for (const ch of text) {
+    if (/\p{L}/u.test(ch)) {
+      out += capital ? ch.toLocaleUpperCase("und") : ch.toLocaleLowerCase("und");
+      capital = false;
+    } else {
+      out += ch;
+      if (ch === " " || ch === "-" || ch === "/") capital = true;
+    }
+  }
+  return out;
+}
+
 function foldName(name) {
   return String(name || "")
     .trim()
@@ -1147,7 +1165,7 @@ function paintResult(host, name, line) {
   if (!line) return;
   if (name) {
     const strong = document.createElement("strong");
-    strong.textContent = name;
+    strong.textContent = displayName(name);
     host.append(strong);
   }
   host.append(document.createTextNode(line));
@@ -1274,7 +1292,7 @@ function renderTop(view) {
     place.className = "place";
     place.textContent = String(index + 1);
     const who = document.createElement("span");
-    who.textContent = row.name;
+    who.textContent = displayName(row.name);
     const pct = document.createElement("span");
     pct.className = "pct";
     pct.textContent = shareText(row.count, view.total);
@@ -1387,7 +1405,7 @@ function lookupName() {
     const block = document.createElement("span");
     block.className = "name-hit";
     const strong = document.createElement("strong");
-    strong.textContent = row.name;
+    strong.textContent = displayName(row.name);
     block.append(strong, document.createTextNode(placeLine(state.country, row, view.total, view.year)));
     const evol = document.createElement("span");
     evol.className = "name-evol";
