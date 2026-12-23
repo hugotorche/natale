@@ -56,6 +56,9 @@ const state = {
   highlight: null,
   yearIndex: null,
   sex: "all",
+  script: "kanji",
+  readings: null,
+  readingsIso: null,
   rank: "local",
   view: "chart",
   yearFrom: null,
@@ -1057,6 +1060,12 @@ function renderSources(country) {
   renderTable();
 }
 
+const SCRIPT_NOTE = "Romaji is the first reading printed beside the kanji. A name with no printed reading stays in kanji.";
+
+function scriptCountry() {
+  return state.iso === "JP" || state.iso === "CN";
+}
+
 function renderSex() {
   const hosts = [$("sexes"), $("names-sexes")].filter(Boolean);
   const extra = (state.country && state.country.by_sex) || {};
@@ -1092,7 +1101,59 @@ function renderSex() {
   }
 }
 
+function renderScript() {
+  const on = scriptCountry();
+  if (!on) state.script = "kanji";
+  const hosts = [$("scripts"), $("names-scripts")].filter(Boolean);
+  for (const host of hosts) {
+    host.replaceChildren();
+    host.hidden = !on;
+    host.setAttribute("aria-label", "Script");
+    if (!on) continue;
+    for (const [value, label] of [["kanji", "Kanji"], ["romaji", "Romaji"]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.setAttribute("aria-pressed", state.script === value ? "true" : "false");
+      if (value === "romaji") button.title = SCRIPT_NOTE;
+      button.addEventListener("click", () => {
+        if (state.script === value) return;
+        state.script = value;
+        renderScript();
+        renderReadout(state.yearIndex);
+        if (state.view === "names") renderNames();
+      });
+      host.append(button);
+    }
+  }
+  const note = $("script-note");
+  if (note) {
+    const show = on && state.script === "romaji";
+    note.hidden = !show;
+    note.textContent = show ? SCRIPT_NOTE : "";
+  }
+}
+
+function readingLabel(name) {
+  if (state.script !== "romaji" || !scriptCountry()) return "";
+  const readings = state.readings;
+  if (!readings) return "";
+  const key = state.sex === "girls" ? "g" : state.sex === "boys" ? "b" : "all";
+  const table = readings[key];
+  return (table && table[name]) || "";
+}
+
+function printedReadings(name) {
+  const readings = state.readings;
+  if (!readings || !scriptCountry()) return [];
+  if (state.sex === "girls") return [readings.g && readings.g[name]];
+  if (state.sex === "boys") return [readings.b && readings.b[name]];
+  return [readings.all && readings.all[name], readings.g && readings.g[name], readings.b && readings.b[name]];
+}
+
 function displayName(name) {
+  const gloss = readingLabel(name);
+  if (gloss) return gloss;
   const text = String(name || "");
   const letters = [...text].filter((ch) => /\p{L}/u.test(ch));
   if (!letters.length || letters.some((ch) => ch !== ch.toUpperCase())) return text;
@@ -1594,7 +1655,8 @@ function lookupName() {
   const folded = foldName(query);
   const found = view.rows.filter((row) => {
     if (foldName(row.name) === folded) return true;
-    return row.name.split("/").some((part) => foldName(part) === folded);
+    if (row.name.split("/").some((part) => foldName(part) === folded)) return true;
+    return printedReadings(row.name).some((value) => value && foldName(value) === folded);
   });
   if (!found.length) {
     state.namePick = null;
@@ -1664,8 +1726,9 @@ async function renderNames() {
   }
   const view = rosterView();
   fillStock(view);
-  $("names-note").hidden = true;
-  $("names-note").textContent = "";
+  const gloss = scriptCountry() && state.script === "romaji";
+  $("names-note").hidden = !gloss;
+  $("names-note").textContent = gloss ? SCRIPT_NOTE : "";
   renderNameYear();
   $("names-foot").textContent = "The percentage is a share of " + listPhrase(country) + ", for the sex selected. The change runs from the first year that prints the name to the last. A year that leaves it out is not counted as zero. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
   if (state.namePick) {
@@ -1710,6 +1773,7 @@ function applyView() {
   $("tab-chart").setAttribute("aria-current", !sources && !names ? "true" : "false");
   $("tab-names").setAttribute("aria-current", names ? "true" : "false");
   $("tab-sources").setAttribute("aria-current", sources ? "true" : "false");
+  if (!sources && !names && state.country) renderReadout(state.yearIndex);
   if (names) renderNames();
 }
 
@@ -1733,6 +1797,7 @@ function renderCountry() {
   state.yearIndex = Math.max(0, activeSeries().length - 1);
   $("tip").hidden = true;
   renderSex();
+  renderScript();
   drawChart();
   renderLegend();
   renderReadout(state.yearIndex);
@@ -1772,6 +1837,7 @@ async function show(iso) {
     state.rosterIso = null;
     state.tracks = null;
     state.tracksIso = null;
+    if (iso !== "JP" && iso !== "CN") state.script = "kanji";
   }
   state.iso = iso;
   $("status").textContent = "Loading " + iso + "…";
@@ -1784,6 +1850,19 @@ async function show(iso) {
     $("status").textContent = "The figures did not load.";
     applyView();
     return;
+  }
+  if (state.iso !== iso) return;
+  if (iso === "JP" || iso === "CN") {
+    try {
+      state.readings = await loadJson("data/readings/" + iso.toLowerCase() + ".json");
+    } catch (error) {
+      state.readings = null;
+    }
+    if (state.iso !== iso) return;
+    state.readingsIso = iso;
+  } else {
+    state.readings = null;
+    state.readingsIso = null;
   }
   renderCountry();
 }

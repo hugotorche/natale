@@ -25,7 +25,7 @@ Portugal: IRN national top 20, 2017–2023. The justice host and the open-data p
 Luxembourg: STATEC brochure, national total column of the top 5, 2024–2025. A tie at the boundary is kept. The nationality split is not added.
 Iceland: Registers Iceland, sexed top 10 of first given names, 2025. Counts come from the same page’s full list. The names that page does not sex stay off. The living-name stock is not used.
 Brazil: Portal da Transparência do Registro Civil, national top 50, 2020–2025, one reading on 23 December 2026. 2015–2019 are a smaller pool and stay off. 2026 is not closed. The portal does not split sex.
-Japan: Meiji Yasuda kanji best 100, boys and girls, survey years 2020–2025. A reading is not the name. The list is the insurer’s customers, not every birth. 2026 on the website is still being surveyed.
+Japan: Meiji Yasuda kanji best 100, boys and girls, survey years 2020–2025. A reading is not the count. pipeline/jp_readings.py writes the first printed reading for display. The list is the insurer’s customers, not every birth. 2026 on the website is still being surveyed.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.

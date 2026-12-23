@@ -574,7 +574,15 @@ h1 {
   letter-spacing: 0;
   text-transform: none;
 }
-.names-controls .sexes { flex: 1 0 100%; margin: 0 0 2px; }
+.head-toggles, .names-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+}
+.head-toggles { justify-content: flex-end; }
+.names-controls .names-toggles { flex: 1 0 100%; margin: 0 0 2px; }
+.names-controls .names-toggles .sexes { flex: 0 1 auto; margin: 0; }
 .names-pair {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
