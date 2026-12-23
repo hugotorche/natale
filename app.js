@@ -1216,6 +1216,35 @@ function rosterView() {
   return { year: roster.year, total, rows: [...merged.values()] };
 }
 
+function yearView() {
+  const latest = rosterView();
+  if (!latest) return null;
+  const tracks = state.tracks;
+  const year = selectedNameYear();
+  if (!tracks || tracks.missing || year == null || year === latest.year) return latest;
+  const index = tracks.years.indexOf(year);
+  if (index < 0) return latest;
+  const rows = [];
+  for (const [name, entry] of tracks.byName) {
+    let count = 0;
+    let present = false;
+    if (state.sex !== "boys" && entry.g.has(index)) {
+      count += entry.g.get(index);
+      present = true;
+    }
+    if (state.sex !== "girls" && entry.b.has(index)) {
+      count += entry.b.get(index);
+      present = true;
+    }
+    if (!present || count <= 0) continue;
+    rows.push({ name, count, cat: entry.cat, origin: entry.origin || "" });
+  }
+  const girls = Number(tracks.g[index]) || 0;
+  const boys = Number(tracks.b[index]) || 0;
+  const total = state.sex === "girls" ? girls : state.sex === "boys" ? boys : girls + boys;
+  return { year, total, rows };
+}
+
 function inStock(row, stock) {
   if (stock === "local") return row.cat === "traditional" || row.cat === "modern" || row.cat === "regional";
   if (String(stock).startsWith("origin:")) return row.cat === "foreign" && row.origin === stock.slice(7);
@@ -1256,7 +1285,7 @@ function indexTracks(raw) {
     const sex = row[1];
     let entry = byName.get(name);
     if (!entry) {
-      entry = { g: new Map(), b: new Map() };
+      entry = { g: new Map(), b: new Map(), cat: row[2], origin: row[3] || "" };
       byName.set(name, entry);
     }
     const dest = sex === "g" ? entry.g : entry.b;
@@ -1383,7 +1412,10 @@ function renderNameYear() {
     const choose = (index) => {
       state.nameYear = years[index];
       paintTrack();
+      paintNamesFoot();
+      renderTop();
       refreshNamePanel();
+      if ($("name-query").value.trim()) lookupName();
     };
     input.addEventListener("input", () => choose(Number(input.value)));
     track.addEventListener("pointerdown", (event) => {
@@ -1536,9 +1568,10 @@ function paintEvolution(host, name) {
   host.append(plot);
 }
 
-function renderTop(view) {
+function renderTop() {
   const host = $("name-top");
   host.replaceChildren();
+  const view = yearView();
   if (!view) return;
   const shown = [...view.rows].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 10);
   const kicker = document.createElement("p");
@@ -1569,13 +1602,13 @@ function renderTop(view) {
 }
 
 function selectName(row, view, source) {
-  const current = view || rosterView();
+  const current = view || yearView();
   if (!current || !state.country) return;
   if (source !== "lookup") $("name-query").value = "";
   state.namePick = row;
   paintResult($("name-result"), row.name, focusLine(state.country, row, current));
   paintEvolution($("name-evol"), row.name);
-  renderTop(current);
+  renderTop();
 }
 
 function fillStock(view) {
@@ -1618,7 +1651,7 @@ function fillStock(view) {
 }
 
 function suggestName() {
-  const view = rosterView();
+  const view = yearView();
   const host = $("name-result");
   if (!view || !state.country) return;
   const band = state.nameBand || "common";
@@ -1631,7 +1664,7 @@ function suggestName() {
     state.namePick = null;
     paintResult(host, "", "No name in this file sits in that band.");
     $("name-evol").replaceChildren();
-    renderTop(view);
+    renderTop();
     return;
   }
   let total = 0;
@@ -1651,7 +1684,8 @@ function suggestName() {
 function lookupName() {
   const query = $("name-query").value.trim();
   const view = rosterView();
-  if (!query || !view || !state.country) return;
+  const shown = yearView();
+  if (!query || !view || !shown || !state.country) return;
   const folded = foldName(query);
   const found = view.rows.filter((row) => {
     if (foldName(row.name) === folded) return true;
@@ -1662,7 +1696,7 @@ function lookupName() {
     state.namePick = null;
     paintResult($("name-result"), "", query + " is not in " + listPhrase(state.country) + " for " + view.year + ".");
     $("name-evol").replaceChildren();
-    renderTop(view);
+    renderTop();
     return;
   }
   found.sort((a, b) => {
@@ -1671,7 +1705,19 @@ function lookupName() {
     if (exactA !== exactB) return exactB - exactA;
     return b.count - a.count || a.name.localeCompare(b.name);
   });
-  selectName(found[0], view, "lookup");
+  selectName(found[0], shown, "lookup");
+}
+
+function paintNamesFoot() {
+  const country = state.country;
+  if (!country) return;
+  let text = "The percentage is a share of " + listPhrase(country) + ", for the sex selected. The change runs from the first year that prints the name to the last. A year that leaves it out is not counted as zero. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
+  const latest = rosterView();
+  const year = selectedNameYear();
+  if (latest && year != null && year !== latest.year) {
+    text += " The list is that year's top among names still printed in " + latest.year + ".";
+  }
+  $("names-foot").textContent = text;
 }
 
 async function ensureRoster() {
@@ -1730,7 +1776,7 @@ async function renderNames() {
   $("names-note").hidden = !gloss;
   $("names-note").textContent = gloss ? SCRIPT_NOTE : "";
   renderNameYear();
-  $("names-foot").textContent = "The percentage is a share of " + listPhrase(country) + ", for the sex selected. The change runs from the first year that prints the name to the last. A year that leaves it out is not counted as zero. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
+  paintNamesFoot();
   if (state.namePick) {
     const still = view.rows.find((row) => row.name === state.namePick.name);
     if (still) {
@@ -1745,7 +1791,7 @@ async function renderNames() {
   } else {
     $("name-evol").replaceChildren();
   }
-  renderTop(view);
+  renderTop();
   if ($("name-query").value.trim()) lookupName();
 }
 
