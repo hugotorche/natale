@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Kanji or Romaji
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `30218cd`
+- **Shipped:** Japan and China have a Kanji or Romaji control. Romaji is the first reading printed beside the kanji. A kana spelling is romanized from itself. The choice is not in the hash.
+- **Limits:** the count stays the kanji spelling. The reading best-50 tables stay out. A name with no printed reading stays in kanji. 184 of the 235 spellings in Japan’s 2025 list have none. China has the control and no reading file. The Europe card stays 460×306.
+
 ### Brazil and Japan
 
 - **Date:** 2026-12-23
