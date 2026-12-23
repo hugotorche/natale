@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Argentina
+
+- **Date:** 2026-12-24
+- **Status:** shipped
+- **Commit:** `300270e`
+- **Shipped:** Argentina is the civil-registry frequency of given names, 2012–2024, grade B, marked `≥2`. The 24 provinces and Sin determinar are added once. In 2024 traditional is 83.8, modern 10.6, foreign 0.4, unclassified 5.2, and local 94.4. The page calls the counts given names. The once-only row stays unclassified and is labelled once-only spellings.
+- **Limits:** China stays dim. The 2020 and 2021 national reports are a top 10 of ranks. In 2021 only 沐宸 (23,000) and 若汐 (18,000) have a headcount. No national counted file was found for 2022–2025. Uruguay stays off. The 2023 civil-registry news is one short list. The INE table is a stock of residents. Montevideo is one department. 2025 and 2026 are not in the Argentine file. A province is not added. The living-name stock is not used.
+
 ### Chile and South Korea
 
 - **Date:** 2026-12-24
