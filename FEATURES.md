@@ -6,9 +6,17 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ### South America and East Asia, 23 December 2026
 
-Nothing was added to the page. No official file was a full national newborn series, or a top of at least 50, over more than one year. China, South Korea, Taiwan, Mongolia, North Korea, Argentina, Chile, Uruguay, Colombia, Ecuador, Peru, Paraguay, and Bolivia stay off. Venezuela, Guyana, Suriname, and French Guiana were not found as that file. The reasons are in `BACKLOG.md`.
+Nothing was added to the page that day. No official file was a full national newborn series, or a top of at least 50, over more than one year. China, Taiwan, Mongolia, North Korea, Argentina, Uruguay, Colombia, Ecuador, Peru, Paraguay, and Bolivia stayed off. Venezuela, Guyana, Suriname, and French Guiana were not found as that file. The reasons are in `BACKLOG.md`. On 24 December the South America and Asia bar became a top 10 or a top 20 over more than five years. Chile and South Korea are recorded under Shipped.
 
 ## Shipped
+
+### Chile and South Korea
+
+- **Date:** 2026-12-24
+- **Status:** shipped
+- **Commit:** `850c548`
+- **Shipped:** Chile is the civil-registry top 100 of inscriptions by sex, 2018–2025, grade B. In 2025 traditional is 91.2, modern 8.8, foreign 0, and local 100. South Korea is the court’s top 20 of each sex, 2008–2025, grade B. In 2025 traditional is 16.0, modern 84.0, foreign 0, and local 100. South America and Asia list a top 10 or a top 20 when the file covers more than five years. Europe stays at a top 50.
+- **Limits:** Argentina, China, and Uruguay stay off. The Argentine newborn file did not open, and the open CSVs are a living stock by province. China’s public reports are ranks, not a counted series of more than five years. Uruguay’s civil-registry list is not a multi-year top 20. 2026 stays off. The Korea row 기타 is not a name. A province is not added. Germany, Portugal, Iceland, Bulgaria, and Romania stay off.
 
 ### Quiet sex and script words
 
