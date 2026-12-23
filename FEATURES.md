@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Earlier years for Austria, Brazil, and Japan
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `f8aaacd`
+- **Shipped:** Austria’s chart runs 1984–2025. 1984–2009 count Austrian citizens, and from 2010 the file counts every baby. The vintage bar stays on 2010, so Liam stays traditional. Brazil’s top 50 runs 2015–2025. The vintage bar stays on 2020. Japan’s kanji best 100 runs 2011–2025. The vintage bar stays on 2020, so 紬 and 翠 stay modern and 湊 stays traditional.
+- **Limits:** nothing before 1984 in Austria. Brazil before 2015 is not a usable top and stays out. Japan’s 2010 PDF cannot be read, so 2006–2009 stay off. 2026 stays off for Brazil and Japan. Switzerland stays 2000–2025. In 2025 Austria is traditional 79.0 and Japan is traditional 75.0. Brazil’s 2025 shares are unchanged.
+
 ### Year on the name list
 
 - **Date:** 2026-12-23

@@ -19,6 +19,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-23: Austria is on the chart for 1984–2025. 1984–2009 count citizens only, and the vintage bar stays on 2010. Brazil’s top 50 starts in 2015. Japan’s kanji best 100 starts in 2011. The 2010 Japan survey cannot be read, so 2006–2009 stay off. See `FEATURES.md`.
 - 2026-12-23: On Names, the stock sits to the right of the top 10, and the year slider changes that list. A name that has since disappeared is left out. See `FEATURES.md`.
 - 2026-12-23: Brazil is on the chart, marked `top 50`, grade B, for 2020–2025. Japan is on the chart, marked `top 100`, grade B, in the kanji the survey printed, for 2020–2025. Asia is a third map. China stays dim. See `FEATURES.md`.
 - 2026-12-23: Europe and South America sit in the header, after the title. The page lists a register when the pool is at least a top 50 and the file covers more than one year. See `FEATURES.md`.
