@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `8d22276`
 - **Shipped:** Years limits the ranking, the chart, and the every-year table. Spain is the INE national top 100, 1996–2025, confidence A, marked `top 100`. Italy is the ISTAT top 50, 1999–2025, confidence A, marked `top 50`. Both use the published counts. The all-births total is not the denominator. A region is not added.
 - **Limits:** neither top is every birth. Italy’s published top has no foreign name, so its local share stays 100. Belgium’s workbook is still a challenge page. Portugal’s file host did not answer. The year span is not in the address.
 
