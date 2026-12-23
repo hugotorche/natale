@@ -24,6 +24,8 @@ Croatia: Ministry of Justice, Public Administration and Digital Transformation, 
 Portugal: IRN national top 20, 2017–2023. The justice host and the open-data proxy did not return the workbook. The counts are that top as reprinted, not every birth. A November press list is not used.
 Luxembourg: STATEC brochure, national total column of the top 5, 2024–2025. A tie at the boundary is kept. The nationality split is not added.
 Iceland: Registers Iceland, sexed top 10 of first given names, 2025. Counts come from the same page’s full list. The names that page does not sex stay off. The living-name stock is not used.
+Brazil: Portal da Transparência do Registro Civil, national top 50, 2020–2025, one reading on 23 December 2026. 2015–2019 are a smaller pool and stay off. 2026 is not closed. The portal does not split sex.
+Japan: Meiji Yasuda kanji best 100, boys and girls, survey years 2020–2025. A reading is not the name. The list is the insurer’s customers, not every birth. 2026 on the website is still being surveyed.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -381,6 +383,8 @@ def ensure_marked(url: str, dest: Path, marker: bytes, data: bytes | None = None
 
 
 def assert_sex(all_rows: list[dict], girl_rows: list[dict], boy_rows: list[dict], label: str) -> None:
+    if not girl_rows and not boy_rows:
+        return
     periods = [row["period"] for row in all_rows]
     if periods != [row["period"] for row in girl_rows] or periods != [row["period"] for row in boy_rows]:
         raise SystemExit(f"{label} girls or boys do not cover the same periods as the total")
@@ -746,6 +750,20 @@ def build_england(lookup: dict[str, str], historical: set[str], origin_of: dict[
     }
 
 
+def sex_pairs(window: dict, girls: dict, boys: dict):
+    """The published sexes, or the one list when the file does not split them.
+
+    An unsexed list is stored as girls so the names tab can read it while
+    sex stays All. It is not a claim that the children are girls.
+    """
+    def filled(table: dict) -> bool:
+        return any(counts for counts in table.values() if counts)
+
+    if filled(girls) or filled(boys):
+        return (("g", girls), ("b", boys))
+    return (("g", window),)
+
+
 def write_roster(
     iso: str,
     window: dict,
@@ -762,7 +780,7 @@ def write_roster(
         raise SystemExit(f"{iso} roster has no year")
     year = max(int(key) for key in window)
     names = []
-    for sex, table in (("g", girls), ("b", boys)):
+    for sex, table in sex_pairs(window, girls, boys):
         for name, count in table.get(year, {}).items():
             if count <= 0:
                 continue
@@ -846,8 +864,13 @@ def write_tracks(
             totals.append(total)
         return totals, kept
 
-    totals_g, girls_kept = collect(girls)
-    totals_b, boys_kept = collect(boys)
+    if sex_pairs(window, girls, boys) == (("g", window),):
+        totals_g, girls_kept = collect(window)
+        totals_b = [0 for _ in years]
+        boys_kept = {}
+    else:
+        totals_g, girls_kept = collect(girls)
+        totals_b, boys_kept = collect(boys)
     last = len(years) - 1
     rows = []
     for code, kept in (("g", girls_kept), ("b", boys_kept)):
@@ -4283,100 +4306,412 @@ def build_romania() -> dict:
     )
 
 
-BR_GIRLS_2025 = {
-    "Helena": 28271, "Maitê": 20677, "Cecília": 20378, "Maria Cecília": 16889,
-    "Aurora": 16506, "Alice": 14777, "Laura": 14487, "Antonella": 10436,
-    "Isis": 10378, "Heloísa": 9703,
-}
-BR_BOYS_2025 = {
-    "Ravi": 21982, "Miguel": 21654, "Heitor": 17751, "Arthur": 17514,
-    "Theo": 16766, "Gael": 16201, "Bernardo": 15395, "Davi": 14425,
-    "Noah": 14182, "Samuel": 14021,
-}
+def portal_name(name: str) -> str:
+    """The portal prints capitals and no accent. Each word keeps a capital."""
+    words = []
+    for word in name.strip().split():
+        parts = []
+        for part in word.split("-"):
+            if not part:
+                parts.append(part)
+                continue
+            parts.append(part[:1].upper() + part[1:].lower())
+        words.append("-".join(parts))
+    return " ".join(words)
+
+
+def load_brazil_year(year: int) -> list[dict]:
+    dest = RAW / "brazil" / f"{year}.json"
+    if not (dest.exists() and dest.stat().st_size > 200 and dest.read_bytes()[:1] == b"{"):
+        url = (
+            "https://transparencia.registrocivil.org.br/api/record/all-name"
+            f"?start_date={year}-01-01&end_date={year}-12-31&translate=1"
+        )
+        print(f"downloading Brazil {year}")
+        body = read_https(url, 60, {"User-Agent": BROWSER, "Accept": "application/json"})
+        if not body.startswith(b"{"):
+            raise SystemExit(f"BR {year} is not the portal JSON")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(body)
+    payload = json.loads(dest.read_text(encoding="utf-8"))
+    rows = payload.get("data")
+    if not isinstance(rows, list) or len(rows) != 50:
+        raise SystemExit(f"BR {year} is not a top 50")
+    return rows
 
 
 def build_brazil() -> dict:
+    """National top 50 from the civil-registry portal, one reading, 2020–2025.
+
+    2015–2019 print about half as many children in the same top 50, so that
+    earlier pool stays off. 2026 is not a closed year. The portal does not
+    split sex. A state is not added.
+    """
     window = defaultdict(lambda: defaultdict(int))
     girls = defaultdict(lambda: defaultdict(int))
     boys = defaultdict(lambda: defaultdict(int))
     folded_year = defaultdict(lambda: defaultdict(int))
-    _fill_sex(window, girls, boys, folded_year, 2025, BR_GIRLS_2025, BR_BOYS_2025)
-    if girls[2025]["Helena"] != 28271 or boys[2025]["Ravi"] != 21982 or boys[2025]["Miguel"] != 21654:
-        raise SystemExit("BR 2025 leaders drifted")
-    if girls[2025]["Maria Cecília"] != 16889 or girls[2025]["Isis"] != 10378 or girls[2025]["Heloísa"] != 9703:
-        raise SystemExit("BR 2025 spellings drifted")
-    if "Maria" in window[2025]:
-        raise SystemExit("BR split Maria Cecília")
-    if len(BR_GIRLS_2025) != 10 or len(BR_BOYS_2025) != 10:
-        raise SystemExit("BR top is not 10 and 10")
-    if sum(girls[2025].values()) != 162502 or sum(boys[2025].values()) != 169891:
-        raise SystemExit("BR sex sums drifted")
-    if sum(window[2025].values()) != 332393:
-        raise SystemExit("BR published top drifted")
-    bar = common_bar(sum(window[2025].values()))
-    if bar != 40:
-        raise SystemExit(f"BR bar is {bar}, not the floor of 40")
+    pinned = {
+        2020: ("Miguel", 31786, 660256),
+        2024: ("Helena", 25419, 608434),
+        2025: ("Helena", 30387, 623428),
+    }
+    for year in range(2020, 2026):
+        seen = set()
+        for row in load_brazil_year(year):
+            try:
+                count = int(row["total"])
+            except (KeyError, TypeError, ValueError):
+                raise SystemExit(f"BR {year} row has no count: {row!r}")
+            shown = portal_name(str(row.get("name") or ""))
+            if count <= 0 or not shown:
+                raise SystemExit(f"BR {year} dropped a row: {row!r}")
+            if shown in seen:
+                raise SystemExit(f"BR {year} repeats {shown}")
+            seen.add(shown)
+            window[year][shown] = count
+            folded_year[fold(shown)][year] += count
+        if len(window[year]) != 50:
+            raise SystemExit(f"BR {year} kept {len(window[year])} names")
+        if "Maria" in window[year] and "Maria Cecilia" in window[year]:
+            raise SystemExit("BR split Maria Cecilia")
+        total = sum(window[year].values())
+        leader = max(window[year], key=lambda name: (window[year][name], name))
+        expect = pinned.get(year)
+        if expect and (leader != expect[0] or window[year][leader] != expect[1] or total != expect[2]):
+            raise SystemExit(f"BR {year} drifted: {leader} {window[year][leader]} sum {total}")
+        if not 550_000 <= total <= 750_000:
+            raise SystemExit(f"BR {year} published top {total} is outside the 2020s pool")
+    if window[2020]["Helena"] != 25483 or window[2021]["Ravi"] != 11471 or window[2025]["Ravi"] != 23423:
+        raise SystemExit("BR spellings drifted")
+    if window[2025]["Miguel"] != 23201 or window[2025]["Maria Cecilia"] != 18265:
+        raise SystemExit("BR 2025 Miguel or Maria Cecilia drifted")
+    bar = common_bar(sum(window[2020].values()))
     origin_of: dict[str, str] = {}
-    cat_of = classify(folded_year, {}, 2025, bar, "BR", origin_of)
-    if origin_of or any(cat != "traditional" for cat in cat_of.values()):
-        raise SystemExit(f"BR categories drifted: {cat_of} {origin_of}")
+    cat_of = classify(folded_year, {}, 2020, bar, "BR", origin_of)
     rows, girl_rows, boy_rows = finish_register(
-        "BR", window, girls, boys, cat_of, 2025, 2025,
+        "BR", window, girls, boys, cat_of, 2020, 2025,
         {
             "HELENA": "traditional",
-            "RAVI": "traditional",
             "MIGUEL": "traditional",
-            "NOAH": "traditional",
+            "GAEL": "traditional",
             "MARIA CECILIA": "traditional",
+            "RAVI": "modern",
+            "NOAH": "modern",
         },
-        320_000, 350_000, origin_of,
+        550_000, 750_000, origin_of,
     )
+    if girl_rows or boy_rows:
+        raise SystemExit("BR portal has no sex split")
     by_period = {row["period"]: row for row in rows}
-    leaders = [item["name"] for item in by_period["2025"]["leaders"]["traditional"]]
-    if leaders != ["Helena", "Ravi", "Miguel"]:
-        raise SystemExit(f"BR leaders drifted: {leaders}")
-    if (
-        by_period["2025"]["births"] != 332393
-        or by_period["2025"]["traditional"] != 100.0
-        or by_period["2025"]["modern"] != 0.0
-        or by_period["2025"]["foreign"] != 0.0
-        or by_period["2025"]["unclassified"] != 0.0
-    ):
-        raise SystemExit(f"BR 2025 drifted: {by_period['2025']}")
+    if by_period["2025"]["foreign"] != 0.0 or by_period["2025"]["unclassified"] != 0.0:
+        raise SystemExit(f"BR 2025 bands drifted: {by_period['2025']}")
+    if by_period["2020"]["traditional"] != 100.0:
+        raise SystemExit(f"BR 2020 is not all traditional: {by_period['2020']}")
     print("BR pins checked")
-    print_snapshot("BR", rows, (2025,))
+    print_snapshot("BR", rows, (2020, 2024, 2025))
     return with_sex(
         {
             "iso2": "BR",
             "name": "Brazil",
             "granularity": "year",
-            "confidence": "C",
-            "coverage": "top 10",
-            "confidence_note": "Grade C. The 22 December 2025 Arpen release of the national top 10 was printed with the same counts by CNN Brasil and Metrópoles. The portal file itself was not downloaded. This is not every birth. The categories are a reading of the spellings, not an Arpen classification.",
-            "grain_note": "National top 10 of names registered in 2025, girls and boys, from the 22 December 2025 release. A later reading of the live portal is not mixed in.",
-            "vintage_note": bar_sentence(bar, 2025) + " Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
-            "denominator": "Published counts of the 22 December 2025 national top 10, both sexes. Maria Cecília is one name. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. A later reading of the live portal is a different window.",
+            "confidence": "B",
+            "coverage": "top 50",
+            "continent": "south-america",
+            "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not split girls and boys. The categories are a reading of the spellings, not an Arpen classification.",
+            "grain_note": "National top 50 of names registered in each year, 2020 to 2025, from one reading of the portal. 2015 to 2019 are a smaller pool and are left out. 2026 is not closed.",
+            "vintage_note": bar_sentence(bar, 2020) + " Helena, Miguel, Gael, and Maria Cecilia are already in the 2020 top, so they are traditional. Ravi and Noah join later and are modern. The denominator is this top 50, not every birth.",
+            "denominator": "Published counts of the national top 50, both sexes together, for registrations dated in that calendar year. Maria Cecilia is one name. The portal prints no accent. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. 2026 is left out because the year is not closed.",
             "sources": [
                 {
-                    "label": "CNN Brasil, Arpen top names registered in 2025, 22 December 2025",
-                    "url": "https://www.cnnbrasil.com.br/nacional/brasil/helena-e-ravi-lideram-ranking-de-nomes-mais-registrados-no-brasil-em-2025/",
-                },
-                {
-                    "label": "Metrópoles, the same 22 December 2025 top with the same counts",
-                    "url": "https://www.metropoles.com/brasil/helena-ravi-e-miguel-confira-nomes-mais-registrados-no-pais-em-2025",
-                },
-                {
-                    "label": "Portal da Transparência do Registro Civil, the live counter, not this release",
+                    "label": "Portal da Transparência do Registro Civil, national top 50, read 23 December 2026",
                     "url": "https://transparencia.registrocivil.org.br/inicio",
                 },
                 {"label": "Ruleset v1", "url": GITHUB_RULES},
             ],
             "methodology": [
-                "The counts are the national top 10 of names registered for girls and for boys in 2025, as Arpen-Brasil’s 22 December 2025 release was printed by CNN Brasil. Helena is 28,271, Ravi is 21,982, and Miguel is 21,654. Metrópoles prints the same counts.",
-                "Maria Cecília is one name, 16,889. There is no separate Maria row in this top. Isis is the spelling CNN printed, without an accent. Heloísa, Maitê, and Cecília keep the accent that page printed.",
-                "The portal itself was not downloaded. A later reading of that live counter is higher, because registrations continue after the announcement. Those later figures are not mixed with this release. A state total is not added. The count of all births is not the denominator. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 332,393 children.",
-                f"The bands are ruleset v1. The bar is {bar}. Every name in this top clears it. One year is the baseline, so Helena, Ravi, Miguel, and Noah are traditional. This top has no foreign name.",
-                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+                "The counts are the national top 50 from the Portal da Transparência do Registro Civil, Arpen-Brasil. Each year is the same query: 1 January to 31 December, every region, accent distinction left as the portal returns it. The portal returns capitals and no accent. Maria Cecilia is one name.",
+                "The file is the reading of 23 December 2026. A registration filed late can still change an earlier year, so this is one snapshot, not a mix with the 22 December 2025 press top 10. In that snapshot Helena is 25,483 in 2020 and 30,387 in 2025. Ravi is 23,423 in 2025 and is not in the 2020 top.",
+                "2015 to 2019 print about half as many children in the same top 50. That earlier pool is left out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero. The portal does not split sex, so this series does not either.",
+                f"The bands are ruleset v1. The bar is {bar}, scaled to the 2020 published top. Every name in that top clears it, so Helena, Miguel, Gael, and Maria Cecilia are traditional. Ravi and Noah are absent in 2020 and clear the bar later, so they are modern. This top has no foreign list.",
+                "The commonness test is run on the published top. There is no girls’ file and no boys’ file.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+JP_PDFS = {
+    2020: "https://www.meijiyasuda.co.jp/profile/news/release/2020/pdf/20201126_01.pdf",
+    2021: "https://www.meijiyasuda.co.jp/profile/news/release/2021/pdf/20211129_01.pdf",
+    2022: "https://www.meijiyasuda.co.jp/profile/news/release/2022/pdf/20221205_01.pdf",
+    2023: "https://www.meijiyasuda.co.jp/profile/news/release/2023/pdf/20231204_01.pdf",
+    2024: "https://www.meijiyasuda.co.jp/profile/news/release/2024/pdf/20241213_01.pdf",
+    2025: "https://www.meijiyasuda.co.jp/profile/news/release/2025/pdf/20251209_01.pdf",
+}
+
+
+def load_japan_pdf(year: int) -> Path:
+    dest = RAW / "japan" / f"{year}.pdf"
+    if dest.exists() and dest.stat().st_size > 50_000 and dest.read_bytes()[:4] == b"%PDF":
+        return dest
+    print(f"downloading Japan {year}")
+    body = read_https(JP_PDFS[year], 120, {"User-Agent": "natale-sample/0.1"})
+    if not body.startswith(b"%PDF"):
+        raise SystemExit(f"JP {year} is not the Meiji PDF")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(body)
+    return dest
+
+
+def _jp_tokens(line: str) -> list[tuple[int, str]]:
+    out = []
+    cur = ""
+    start = None
+    for index, ch in enumerate(line):
+        if ch == " ":
+            if cur:
+                out.append((start, cur))
+                cur = ""
+                start = None
+        else:
+            if start is None:
+                start = index
+            cur += ch
+    if cur:
+        out.append((start, cur))
+    return out
+
+
+def _jp_collapse(text: str) -> str:
+    return re.sub(
+        r"(?<=[\u3040-\u30ff\u4e00-\u9fff\u3005])\s+(?=[\u3040-\u30ff\u4e00-\u9fff\u3005])",
+        "",
+        text,
+    )
+
+
+def _jp_clean(name: str) -> str:
+    name = re.sub(r"[0-9.%※①②③④⑤\s]+", "", name)
+    return name.replace("〃", "").replace("（", "").replace("）", "").replace("(", "").replace(")", "")
+
+
+_JP_ENTRY = re.compile(r"第\s*(\d+)\s*位\s*([^\d〃第]+?)\s*(\d+)\s*人|〃\s*([^\d〃第（(]+?)\s*〃")
+
+
+def _jp_parse_blob(text: str, last: int | None) -> tuple[list[tuple[str, int]], int | None]:
+    text = _jp_collapse(text)
+    text = re.sub(r"（[^）]*）", "", text)
+    text = re.sub(r"\([^)]*\)", "", text)
+    found = []
+    for match in _JP_ENTRY.finditer(text):
+        if match.group(1):
+            name = _jp_clean(match.group(2))
+            count = int(match.group(3))
+            if name:
+                found.append((name, count))
+                last = count
+        else:
+            name = _jp_clean(match.group(4) or "")
+            if name and last:
+                found.append((name, last))
+    return found, last
+
+
+def _jp_split_line(line: str) -> list[tuple[str, str]]:
+    toks = _jp_tokens(line)
+    if not toks:
+        return []
+    blob = "".join(token for _, token in toks)
+    rank_x = [x for x, token in toks if token == "第"]
+    if len(rank_x) >= 2:
+        cut = rank_x[1]
+        return [
+            ("L", "".join(token for x, token in toks if x < cut)),
+            ("R", "".join(token for x, token in toks if x >= cut)),
+        ]
+    right_ditto = min((x for x, token in toks if x >= 450 and "〃" in token), default=None)
+    left_rank = any(x < 200 and token == "第" for x, token in toks)
+    if right_ditto and left_rank:
+        return [
+            ("L", "".join(token for x, token in toks if x < right_ditto)),
+            ("R", "".join(token for x, token in toks if x >= right_ditto)),
+        ]
+    right_rank = min((x for x in rank_x if x >= 450), default=None)
+    left_ditto = any(x < 200 and "〃" in token for x, token in toks)
+    if right_rank and left_ditto:
+        return [
+            ("L", "".join(token for x, token in toks if x < right_rank)),
+            ("R", "".join(token for x, token in toks if x >= right_rank)),
+        ]
+    if "〃" in blob and not rank_x and "(第" not in blob and "（第" not in blob:
+        collapsed = _jp_collapse(blob)
+        marks = list(re.finditer(r"〃([^〃]+)〃〃", collapsed))
+        if len(marks) >= 2:
+            return [("L", marks[0].group(0)), ("R", "".join(mark.group(0) for mark in marks[1:]))]
+        if len(marks) == 1:
+            return [("L", marks[0].group(0))]
+        return []
+    if rank_x or "〃" in blob:
+        return [("L", blob)]
+    return []
+
+
+def _jp_table_start(reader, sex: str) -> int:
+    key = "男の子" if sex == "b" else "女の子"
+    for index, page in enumerate(reader.pages):
+        if index < 10:
+            continue
+        text = page.extract_text() or ""
+        if "ベスト１００" in text and key in text and "第 1 位" in text:
+            return index
+    raise SystemExit(f"JP best 100 for {key} was not in the PDF")
+
+
+def parse_japan_sex(path: Path, sex: str) -> dict[str, int]:
+    from pypdf import PdfReader
+
+    reader = PdfReader(str(path))
+    boys_at = _jp_table_start(reader, "b")
+    girls_at = _jp_table_start(reader, "g")
+    indexes = list(range(boys_at, girls_at)) if sex == "b" else [girls_at, girls_at + 1]
+    last = {"L": None, "R": None}
+    found: dict[str, int] = {}
+    for index in indexes:
+        text = reader.pages[index].extract_text(extraction_mode="layout") or ""
+        for line in text.splitlines():
+            for side, blob in _jp_split_line(line):
+                rows, last[side] = _jp_parse_blob(blob, last[side])
+                for name, count in rows:
+                    if not re.fullmatch(r"[\u3040-\u30ff\u4e00-\u9fff\u3005]{1,8}", name):
+                        raise SystemExit(f"JP {path.name} {sex} name is not a spelling: {name!r}")
+                    if name in found:
+                        raise SystemExit(f"JP {path.name} {sex} repeats {name}")
+                    found[name] = count
+    if not 90 <= len(found) <= 160:
+        raise SystemExit(f"JP {path.name} {sex} has {len(found)} spellings")
+    return found
+
+
+def japan_survey(path: Path) -> tuple[int, int]:
+    from pypdf import PdfReader
+
+    reader = PdfReader(str(path))
+    trans = str.maketrans("０１２３４５６７８９", "0123456789")
+    for page in reader.pages[:8]:
+        text = page.extract_text() or ""
+        if "表記" not in text or "調査数" not in text or "男の子" not in text or "女の子" not in text:
+            continue
+        norm = text.translate(trans)
+        boys = re.search(r"男の子\s*（\s*調査数：\s*([0-9,]+)\s*人", norm)
+        girls = re.search(r"女\s*の\s*子\s*（\s*調査数：\s*([0-9,]+)\s*人", norm)
+        if boys and girls:
+            return int(boys.group(1).replace(",", "")), int(girls.group(1).replace(",", ""))
+    raise SystemExit(f"JP survey size missing in {path.name}")
+
+
+def build_japan() -> dict:
+    """Kanji spellings from Meiji Yasuda’s own best 100, 2020–2025.
+
+    The reading table is a different list and is not added. 2026 on the
+    website is the year that is still being surveyed, so it stays off.
+    """
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    surveys = {}
+    for year in range(2020, 2026):
+        path = load_japan_pdf(year)
+        boy_rows = parse_japan_sex(path, "b")
+        girl_rows = parse_japan_sex(path, "g")
+        surveys[year] = japan_survey(path)
+        for name, count in boy_rows.items():
+            boys[year][name] += count
+            window[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in girl_rows.items():
+            girls[year][name] += count
+            window[year][name] += count
+            folded_year[fold(name)][year] += count
+        if sum(boy_rows.values()) + sum(girl_rows.values()) != sum(window[year].values()):
+            raise SystemExit(f"JP {year} sexes do not add up")
+    if surveys[2025] != (6312, 6193) or surveys[2021] != (8637, 8501):
+        raise SystemExit(f"JP survey sizes drifted: {surveys}")
+    if surveys[2024] != (7308, 7017) or surveys[2023] != (6957, 6951) or surveys[2022] != (8952, 8561):
+        raise SystemExit(f"JP survey sizes drifted: {surveys}")
+    if surveys[2020] != (9172, 8825):
+        raise SystemExit(f"JP 2020 survey size drifted: {surveys[2020]}")
+    if boys[2025]["湊"] != 38 or boys[2025]["伊織"] != 28 or boys[2025]["結翔"] != 28:
+        raise SystemExit("JP 2025 boys drifted")
+    if girls[2025]["翠"] != 41 or girls[2025]["陽葵"] != 33 or girls[2025]["紬"] != 28:
+        raise SystemExit("JP 2025 girls drifted")
+    if boys[2024]["陽翔"] != 40 or girls[2024]["紬"] != 39:
+        raise SystemExit("JP 2024 leaders drifted")
+    if boys[2020]["蒼"] != 48 or girls[2020]["陽葵"] != 47 or boys[2021]["蓮"] != 46:
+        raise SystemExit("JP early leaders drifted")
+    if girls[2025].get("陽葵") != 33 or boys[2025].get("陽葵") != 6:
+        raise SystemExit("JP 陽葵 is not kept in both sexes")
+    if boys[2020]["湊"] != 35 or "翠" in window[2020]:
+        raise SystemExit("JP 湊 or 翠 baseline drifted")
+    bar = common_bar(sum(window[2020].values()))
+    if bar != 40:
+        raise SystemExit(f"JP bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2020, bar, "JP", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "JP", window, girls, boys, cat_of, 2020, 2025,
+        {
+            "蒼": "traditional",
+            "陽葵": "traditional",
+            "蓮": "traditional",
+            "湊": "traditional",
+            "陽翔": "traditional",
+            "紬": "modern",
+            "翠": "modern",
+        },
+        2_000, 5_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if by_period["2025"]["foreign"] != 0.0 or by_period["2020"]["foreign"] != 0.0:
+        raise SystemExit(f"JP foreign drifted: {by_period['2020']} {by_period['2025']}")
+    if by_period["2025"]["births"] != 1304 + 1355:
+        raise SystemExit(f"JP 2025 published top drifted: {by_period['2025']['births']}")
+    print("JP pins checked", surveys)
+    print_snapshot("JP", rows, (2020, 2025))
+    return with_sex(
+        {
+            "iso2": "JP",
+            "name": "Japan",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 100",
+            "continent": "asia",
+            "confidence_note": "Grade B. Meiji Yasuda prints the kanji best 100 of its own customers, with a headcount, for each survey year. It is not the civil registry and not every birth. The categories are a reading of the spellings, not a Meiji classification.",
+            "grain_note": "Kanji spellings, best 100 of boys and of girls, survey years 2020 to 2025. A reading in kana is not this list. 2026 on the website is still being surveyed and is left out.",
+            "vintage_note": bar_sentence(bar, 2020) + " 蒼, 陽葵, 蓮, and 陽翔 clear that floor in 2020. 湊 is already in the 2020 list and stays under the floor, so 湊 stays traditional. 紬 clears the floor in 2021, and 翠 joins after 2020, so both are modern. The denominator is this best 100, not every birth.",
+            "denominator": "Published headcounts of the kanji best 100, girls and boys, among policies on the books in September and surveyed that November. A tie at the boundary is kept. A reading is not added to a spelling. A name outside that list is absent, not set to zero. A prefecture is not added. The count of all births is not the denominator.",
+            "sources": [
+                {
+                    "label": "Meiji Yasuda, name survey for children born in 2025, 9 December 2025",
+                    "url": JP_PDFS[2025],
+                },
+                {
+                    "label": "Meiji Yasuda, the same survey for 2020 to 2024",
+                    "url": "https://www.meijiyasuda.co.jp/profile/news/release/",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are table 1 and table 2 of Meiji Yasuda’s own PDF, the kanji best 100 for boys and for girls. The reading tables in the same PDF are a different list. They are not added, and a reading is not used in place of the spelling.",
+                "Each survey is the insurer’s policies on the books in September, counted in November, for children born that year. In 2025 that is 6,312 boys and 6,193 girls. In 2021 it is 8,637 boys and 8,501 girls. Those survey sizes are not the denominator. The denominator is the published best 100.",
+                "2020 to 2025 are the closed survey years in hand. The 2026 list on the website is the year still being surveyed, and it is left out. A prefecture is not added. There is no national office file of given names behind this list. A name outside the best 100 is absent, not set to zero.",
+                f"The bands are ruleset v1. The bar is {bar}. 蒼 is 48 in 2020, 陽葵 is 47, 蓮 is 47, and 陽翔 is 41, so they are traditional. 湊 is 35 in the 2020 list and never clears the floor, so 湊 stays traditional. 紬 is 34 in 2020 and 49 in 2021, so 紬 is modern. 翠 is not in the 2020 list, so 翠 is modern. Spellings stay as printed, including a hiragana spelling. 陽葵 is kept for boys and for girls when both lists print it.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. In 2025 the girls’ 翠 is 41 and the boys’ 翠 is 13, so the published top counts 翠 once for each sex.",
             ],
             "categories": CATS,
             "ruleset": "v1",
@@ -4441,11 +4776,13 @@ def main() -> None:
     bulgaria = build_bulgaria()
     romania = build_romania()
     brazil = build_brazil()
+    japan = build_japan()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
         czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
+        japan,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

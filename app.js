@@ -49,6 +49,7 @@ const state = {
   index: null,
   europe: null,
   southAmerica: null,
+  asia: null,
   continent: "europe",
   country: null,
   iso: "FR",
@@ -486,8 +487,15 @@ function continentOf(country) {
   return (country && country.continent) || "europe";
 }
 
+function continentLabel(id) {
+  if (id === "south-america") return "South America";
+  if (id === "asia") return "Asia";
+  return "Europe";
+}
+
 function activeMap() {
   if (state.continent === "south-america") return state.southAmerica;
+  if (state.continent === "asia") return state.asia;
   return state.europe;
 }
 
@@ -496,7 +504,7 @@ function renderContinents() {
   if (!host) return;
   host.hidden = false;
   host.replaceChildren();
-  for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"]]) {
+  for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"], ["asia", "Asia"]]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
@@ -532,15 +540,17 @@ function renderMap() {
   renderContinents();
   const drawing = activeMap();
   const kicker = $("map-kicker");
-  if (kicker) kicker.textContent = state.continent === "south-america" ? "South America" : "Europe";
-  svg.setAttribute("aria-label", (state.continent === "south-america" ? "South America" : "Europe") + ". Choose a register.");
+  const label = continentLabel(state.continent);
+  if (kicker) kicker.textContent = label;
+  svg.setAttribute("aria-label", label + ". Choose a register.");
   if (!drawing) {
     note.textContent = "The map did not load. The ranking still opens a register.";
     return;
   }
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", drawing.viewBox);
-  svg.setAttribute("preserveAspectRatio", state.continent === "south-america" ? "xMidYMid meet" : "none");
+  const meet = state.continent === "south-america" || state.continent === "asia";
+  svg.setAttribute("preserveAspectRatio", meet ? "xMidYMid meet" : "none");
   const box = drawing.viewBox.split(/[\s,]+/).map(Number);
   if (box.length === 4 && box[2] > 0 && box[3] > 0) {
     svg.style.aspectRatio = box[2] + " / " + box[3];
@@ -1834,6 +1844,11 @@ async function main() {
     state.southAmerica = await loadJson("data/south-america.json");
   } catch (error) {
     state.southAmerica = null;
+  }
+  try {
+    state.asia = await loadJson("data/asia.json");
+  } catch (error) {
+    state.asia = null;
   }
   renderYears();
   const route = readHash();

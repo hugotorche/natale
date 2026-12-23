@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark, in the same serif. Europe and South America sit after that title. This cut lists twenty registers. A register is listed when the pool is at least a top 50 and the file covers more than one year. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The origins chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: the top of the latest published list, and the change in share for a chosen name.
+The question sits beside the wordmark, in the same serif. Europe, South America, and Asia sit after that title. This cut lists twenty-two registers. A register is listed when the pool is at least a top 50 and the file covers more than one year. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The origins chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: the top of the latest published list, and the change in share for a chosen name.
 
 ## In this cut
 
@@ -26,8 +26,10 @@ The question sits beside the wordmark, in the same serif. Europe and South Ameri
 - **Hungary.** Ministry of the Interior, national top 100 of first given names, 2010–2025. Annual. Confidence B. Marked `top 100`. The counts are that top. The second given name and the stock of living names are not used. A region is not added.
 - **Finland.** Digital and Population Data Services Agency, top 50 of first given names of Finnish-speaking children, 2021–2025. Annual. Confidence B. Marked `top 50`. The Swedish-speaking list, the other-language list, and a second given name are not added. The counts are that top.
 - **Croatia.** Ministry of Justice, Public Administration and Digital Transformation, national top 50, 2017–2025. Annual. Confidence B. Marked `top 50`. The counts are that top. The 2016 top 10 and the quarterly issues are left out.
+- **Brazil.** Portal da Transparência do Registro Civil, national top 50, 2020–2025. Annual. Confidence B. Marked `top 50`. One reading of the portal on 23 December 2026. The portal prints capitals and no accent, and it does not split sex. Maria Cecilia is one name. 2015–2019 are a smaller pool and are left out. 2026 is not closed. A state is not added. French Guiana is drawn and is not part of this series.
+- **Japan.** Meiji Yasuda name survey, kanji best 100 of boys and of girls, 2020–2025. Annual. Confidence B. Marked `top 100`. The counts are that best 100. It is the insurer’s customers, not every birth. Readings stay off. Spellings stay as printed. 2026 on the website is still being surveyed and is left out. A prefecture is not added.
 
-Germany’s top 10, the Czech 2025 top 100, Portugal’s top 20, Luxembourg’s top 5, and the 2025 top 10s for Iceland, Bulgaria, Romania, and Brazil are kept and are not listed. South America stays on the switch. Nothing on that map is lit.
+Germany’s top 10, the Czech 2025 top 100, Portugal’s top 20, Luxembourg’s top 5, and the 2025 top 10s for Iceland, Bulgaria, and Romania are kept and are not listed. China stays dim: the national report is a top 10 of given names. Argentina and Colombia stay off.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens Origins. The map and the ranking open a register. There is no second finder.
 

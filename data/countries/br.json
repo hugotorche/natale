@@ -2,23 +2,16 @@
   "iso2": "BR",
   "name": "Brazil",
   "granularity": "year",
-  "confidence": "C",
-  "coverage": "top 10",
-  "confidence_note": "Grade C. The 22 December 2025 Arpen release of the national top 10 was printed with the same counts by CNN Brasil and Metrópoles. The portal file itself was not downloaded. This is not every birth. The categories are a reading of the spellings, not an Arpen classification.",
-  "grain_note": "National top 10 of names registered in 2025, girls and boys, from the 22 December 2025 release. A later reading of the live portal is not mixed in.",
-  "vintage_note": "Traditional means at least 40 children in 2025, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
-  "denominator": "Published counts of the 22 December 2025 national top 10, both sexes. Maria Cecília is one name. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. A later reading of the live portal is a different window.",
+  "confidence": "B",
+  "coverage": "top 50",
+  "continent": "south-america",
+  "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not split girls and boys. The categories are a reading of the spellings, not an Arpen classification.",
+  "grain_note": "National top 50 of names registered in each year, 2020 to 2025, from one reading of the portal. 2015 to 2019 are a smaller pool and are left out. 2026 is not closed.",
+  "vintage_note": "Traditional means at least 75 children in 2020, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Helena, Miguel, Gael, and Maria Cecilia are already in the 2020 top, so they are traditional. Ravi and Noah join later and are modern. The denominator is this top 50, not every birth.",
+  "denominator": "Published counts of the national top 50, both sexes together, for registrations dated in that calendar year. Maria Cecilia is one name. The portal prints no accent. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. 2026 is left out because the year is not closed.",
   "sources": [
     {
-      "label": "CNN Brasil, Arpen top names registered in 2025, 22 December 2025",
-      "url": "https://www.cnnbrasil.com.br/nacional/brasil/helena-e-ravi-lideram-ranking-de-nomes-mais-registrados-no-brasil-em-2025/"
-    },
-    {
-      "label": "Metrópoles, the same 22 December 2025 top with the same counts",
-      "url": "https://www.metropoles.com/brasil/helena-ravi-e-miguel-confira-nomes-mais-registrados-no-pais-em-2025"
-    },
-    {
-      "label": "Portal da Transparência do Registro Civil, the live counter, not this release",
+      "label": "Portal da Transparência do Registro Civil, national top 50, read 23 December 2026",
       "url": "https://transparencia.registrocivil.org.br/inicio"
     },
     {
@@ -27,11 +20,11 @@
     }
   ],
   "methodology": [
-    "The counts are the national top 10 of names registered for girls and for boys in 2025, as Arpen-Brasil’s 22 December 2025 release was printed by CNN Brasil. Helena is 28,271, Ravi is 21,982, and Miguel is 21,654. Metrópoles prints the same counts.",
-    "Maria Cecília is one name, 16,889. There is no separate Maria row in this top. Isis is the spelling CNN printed, without an accent. Heloísa, Maitê, and Cecília keep the accent that page printed.",
-    "The portal itself was not downloaded. A later reading of that live counter is higher, because registrations continue after the announcement. Those later figures are not mixed with this release. A state total is not added. The count of all births is not the denominator. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 332,393 children.",
-    "The bands are ruleset v1. The bar is 40. Every name in this top clears it. One year is the baseline, so Helena, Ravi, Miguel, and Noah are traditional. This top has no foreign name.",
-    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+    "The counts are the national top 50 from the Portal da Transparência do Registro Civil, Arpen-Brasil. Each year is the same query: 1 January to 31 December, every region, accent distinction left as the portal returns it. The portal returns capitals and no accent. Maria Cecilia is one name.",
+    "The file is the reading of 23 December 2026. A registration filed late can still change an earlier year, so this is one snapshot, not a mix with the 22 December 2025 press top 10. In that snapshot Helena is 25,483 in 2020 and 30,387 in 2025. Ravi is 23,423 in 2025 and is not in the 2020 top.",
+    "2015 to 2019 print about half as many children in the same top 50. That earlier pool is left out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero. The portal does not split sex, so this series does not either.",
+    "The bands are ruleset v1. The bar is 75, scaled to the 2020 published top. Every name in that top clears it, so Helena, Miguel, Gael, and Maria Cecilia are traditional. Ravi and Noah are absent in 2020 and clear the bar later, so they are modern. This top has no foreign list.",
+    "The commonness test is run on the published top. There is no girls’ file and no boys’ file.",
     "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
     "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
   ],
@@ -46,8 +39,8 @@
   "ruleset": "v1",
   "series": [
     {
-      "period": "2025",
-      "births": 332393,
+      "period": "2020",
+      "births": 660256,
       "traditional": 100.0,
       "modern": 0.0,
       "regional": 0.0,
@@ -57,19 +50,19 @@
       "leaders": {
         "traditional": [
           {
-            "name": "Helena",
-            "births": 28271,
-            "share": 8.5
-          },
-          {
-            "name": "Ravi",
-            "births": 21982,
-            "share": 6.6
-          },
-          {
             "name": "Miguel",
-            "births": 21654,
-            "share": 6.5
+            "births": 31786,
+            "share": 4.8
+          },
+          {
+            "name": "Arthur",
+            "births": 31057,
+            "share": 4.7
+          },
+          {
+            "name": "Heitor",
+            "births": 27076,
+            "share": 4.1
           }
         ],
         "modern": [],
@@ -79,83 +72,266 @@
         "unclassified": []
       },
       "origins": []
+    },
+    {
+      "period": "2021",
+      "births": 649977,
+      "traditional": 91.4,
+      "modern": 8.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Miguel",
+            "births": 30805,
+            "share": 4.7
+          },
+          {
+            "name": "Arthur",
+            "births": 29054,
+            "share": 4.5
+          },
+          {
+            "name": "Gael",
+            "births": 26408,
+            "share": 4.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Noah",
+            "births": 11635,
+            "share": 1.8
+          },
+          {
+            "name": "Ravi",
+            "births": 11471,
+            "share": 1.8
+          },
+          {
+            "name": "Elisa",
+            "births": 9111,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2022",
+      "births": 645095,
+      "traditional": 86.0,
+      "modern": 14.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Miguel",
+            "births": 29258,
+            "share": 4.5
+          },
+          {
+            "name": "Gael",
+            "births": 27426,
+            "share": 4.3
+          },
+          {
+            "name": "Maria Alice",
+            "births": 26213,
+            "share": 4.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Ravi",
+            "births": 15881,
+            "share": 2.5
+          },
+          {
+            "name": "Noah",
+            "births": 14347,
+            "share": 2.2
+          },
+          {
+            "name": "Anthony",
+            "births": 10797,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2023",
+      "births": 642503,
+      "traditional": 81.4,
+      "modern": 18.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Miguel",
+            "births": 27296,
+            "share": 4.2
+          },
+          {
+            "name": "Helena",
+            "births": 25091,
+            "share": 3.9
+          },
+          {
+            "name": "Gael",
+            "births": 24452,
+            "share": 3.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Ravi",
+            "births": 17827,
+            "share": 2.8
+          },
+          {
+            "name": "Noah",
+            "births": 16066,
+            "share": 2.5
+          },
+          {
+            "name": "Anthony",
+            "births": 15263,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2024",
+      "births": 608434,
+      "traditional": 74.5,
+      "modern": 25.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Helena",
+            "births": 25419,
+            "share": 4.2
+          },
+          {
+            "name": "Miguel",
+            "births": 24696,
+            "share": 4.1
+          },
+          {
+            "name": "Gael",
+            "births": 21973,
+            "share": 3.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Ravi",
+            "births": 21787,
+            "share": 3.6
+          },
+          {
+            "name": "Noah",
+            "births": 17994,
+            "share": 3.0
+          },
+          {
+            "name": "Anthony",
+            "births": 13796,
+            "share": 2.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2025",
+      "births": 623428,
+      "traditional": 72.3,
+      "modern": 27.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Helena",
+            "births": 30387,
+            "share": 4.9
+          },
+          {
+            "name": "Miguel",
+            "births": 23201,
+            "share": 3.7
+          },
+          {
+            "name": "Maite",
+            "births": 22061,
+            "share": 3.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Ravi",
+            "births": 23423,
+            "share": 3.8
+          },
+          {
+            "name": "Aurora",
+            "births": 17917,
+            "share": 2.9
+          },
+          {
+            "name": "Noah",
+            "births": 15112,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
     }
   ],
   "by_sex": {
-    "girls": [
-      {
-        "period": "2025",
-        "births": 162502,
-        "traditional": 100.0,
-        "modern": 0.0,
-        "regional": 0.0,
-        "foreign": 0.0,
-        "invented": 0.0,
-        "unclassified": 0.0,
-        "leaders": {
-          "traditional": [
-            {
-              "name": "Helena",
-              "births": 28271,
-              "share": 17.4
-            },
-            {
-              "name": "Maitê",
-              "births": 20677,
-              "share": 12.7
-            },
-            {
-              "name": "Cecília",
-              "births": 20378,
-              "share": 12.5
-            }
-          ],
-          "modern": [],
-          "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": []
-        },
-        "origins": []
-      }
-    ],
-    "boys": [
-      {
-        "period": "2025",
-        "births": 169891,
-        "traditional": 100.0,
-        "modern": 0.0,
-        "regional": 0.0,
-        "foreign": 0.0,
-        "invented": 0.0,
-        "unclassified": 0.0,
-        "leaders": {
-          "traditional": [
-            {
-              "name": "Ravi",
-              "births": 21982,
-              "share": 12.9
-            },
-            {
-              "name": "Miguel",
-              "births": 21654,
-              "share": 12.7
-            },
-            {
-              "name": "Heitor",
-              "births": 17751,
-              "share": 10.4
-            }
-          ],
-          "modern": [],
-          "regional": [],
-          "foreign": [],
-          "invented": [],
-          "unclassified": []
-        },
-        "origins": []
-      }
-    ]
+    "girls": [],
+    "boys": []
   },
   "continuity": {
     "bands": [
@@ -164,7 +340,7 @@
       "regional"
     ],
     "opening": {
-      "period": "2025",
+      "period": "2020",
       "share": 100.0
     },
     "latest": {
