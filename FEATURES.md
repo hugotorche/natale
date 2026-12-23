@@ -2,7 +2,21 @@
 
 The journal starts with the sample page. There is no earlier release to reconstruct.
 
+## Checked, not shipped
+
+### South America and East Asia, 23 December 2026
+
+Nothing was added to the page. No official file was a full national newborn series, or a top of at least 50, over more than one year. China, South Korea, Taiwan, Mongolia, North Korea, Argentina, Chile, Uruguay, Colombia, Ecuador, Peru, Paraguay, and Bolivia stay off. Venezuela, Guyana, Suriname, and French Guiana were not found as that file. The reasons are in `BACKLOG.md`.
+
 ## Shipped
+
+### Quiet sex and script words
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `e5a93d6`
+- **Shipped:** All, Girls, Boys, Kanji, and Romaji sit on the title line as quiet words. The chosen word is gold and underlined. On Names they sit beside the country name. Brazil shows Girls and Boys and leaves them quiet: the portal file has no sex split.
+- **Limits:** the words do not invent a girls’ file or a boys’ file. Kanji and Romaji still appear only for Japan and China. The choice stays out of the hash.
 
 ### Name chart and Brazil's origins
 
