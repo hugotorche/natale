@@ -16,8 +16,10 @@ from build_sample import (
     build_germany,
     build_hungary,
     build_ireland,
+    build_iceland,
     build_italy,
     build_latvia,
+    build_luxembourg,
     build_netherlands,
     build_northern_ireland,
     build_norway,
@@ -72,6 +74,8 @@ def main() -> None:
     build_czechia()
     build_croatia()
     build_portugal()
+    build_luxembourg()
+    build_iceland()
 
 
 if __name__ == "__main__":

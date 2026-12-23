@@ -22,6 +22,8 @@ Finland: Digital and Population Data Services Agency, Finnish-speaking children,
 Czech Republic: Czech Statistical Office national top 100, births in 2025. Counts of that top, not every birth. The kraj file is not added. The 2022–2024 workbooks are ranks without a count and are not used.
 Croatia: Ministry of Justice, Public Administration and Digital Transformation, annual national top 50, 2017–2025. Counts of that top, not every birth. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added.
 Portugal: IRN national top 20, 2017–2023. The justice host and the open-data proxy did not return the workbook. The counts are that top as reprinted, not every birth. A November press list is not used.
+Luxembourg: STATEC brochure, national total column of the top 5, 2024–2025. A tie at the boundary is kept. The nationality split is not added.
+Iceland: Registers Iceland, sexed top 10 of first given names, 2025. Counts come from the same page’s full list. The names that page does not sex stay off. The living-name stock is not used.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -3792,6 +3794,204 @@ def build_portugal() -> dict:
     )
 
 
+# National total column only. The brochure also prints a split by nationality.
+# Those rows are not added: the total is already the national count.
+LU_GIRLS = {
+    2024: {"Emma": 43, "Olivia": 33, "Charlotte": 32, "Chloé": 26, "Mia": 26, "Eva": 23},
+    2025: {"Sofia": 43, "Olivia": 40, "Emma": 36, "Mia": 33, "Alice": 27},
+}
+LU_BOYS = {
+    2024: {"Noah": 61, "Gabriel": 50, "Matteo": 47, "Liam": 40, "Leo": 39},
+    2025: {"Noah": 55, "Gabriel": 39, "Louis": 39, "Liam": 38, "Leo": 36, "Matteo": 35},
+}
+
+# Sexed top 10 on the 2025 Registers Iceland page, joined to that page's
+# count list. The rest of the list has a count and no sex, so it stays off.
+IS_GIRLS_2025 = {
+    "Matthildur": 34, "Embla": 25, "Salka": 23, "Emma": 21, "Sóldís": 19,
+    "Andrea": 18, "Viktoría": 18, "Hildur": 17, "Sóley": 17, "Emilía": 17,
+}
+IS_BOYS_2025 = {
+    "Birnir": 33, "Matthías": 29, "Jökull": 26, "Emil": 26, "Aron": 24,
+    "Ýmir": 23, "Óliver": 23, "Jón": 21, "Björn": 20, "Stefán": 20,
+}
+
+
+def _fill_sex(window, girls, boys, folded_year, year, girl_rows, boy_rows) -> None:
+    shared = set(girl_rows) & set(boy_rows)
+    if shared:
+        raise SystemExit(f"a spelling is in both sexes: {sorted(shared)}")
+    for name, count in girl_rows.items():
+        window[year][name] += count
+        girls[year][name] += count
+        folded_year[fold(name)][year] += count
+    for name, count in boy_rows.items():
+        window[year][name] += count
+        boys[year][name] += count
+        folded_year[fold(name)][year] += count
+
+
+def build_luxembourg() -> dict:
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in (2024, 2025):
+        _fill_sex(window, girls, boys, folded_year, year, LU_GIRLS[year], LU_BOYS[year])
+    if girls[2024]["Emma"] != 43 or boys[2024]["Noah"] != 61:
+        raise SystemExit("LU 2024 leaders drifted")
+    if girls[2025]["Sofia"] != 43 or boys[2025]["Noah"] != 55 or boys[2025]["Louis"] != 39:
+        raise SystemExit("LU 2025 leaders drifted")
+    if sum(window[2024].values()) != 420 or sum(window[2025].values()) != 421:
+        raise SystemExit("LU published top drifted")
+    bar = common_bar(sum(window[2024].values()))
+    if bar != 40:
+        raise SystemExit(f"LU bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2024, bar, "LU", origin_of)
+    if origin_of:
+        raise SystemExit(f"LU origins {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "LU", window, girls, boys, cat_of, 2024, 2025,
+        {
+            "EMMA": "traditional",
+            "NOAH": "traditional",
+            "GABRIEL": "traditional",
+            "LIAM": "traditional",
+            "LEO": "traditional",
+            "OLIVIA": "modern",
+            "SOFIA": "modern",
+            "ALICE": "modern",
+            "LOUIS": "modern",
+        },
+        400, 450, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if by_period["2024"]["births"] != 420 or by_period["2024"]["traditional"] != 92.1 or by_period["2024"]["modern"] != 7.9:
+        raise SystemExit(f"LU 2024 drifted: {by_period['2024']}")
+    if (
+        by_period["2025"]["births"] != 421
+        or by_period["2025"]["traditional"] != 64.6
+        or by_period["2025"]["modern"] != 35.4
+        or by_period["2025"]["foreign"] != 0.0
+    ):
+        raise SystemExit(f"LU 2025 drifted: {by_period['2025']}")
+    print("LU pins checked")
+    print_snapshot("LU", rows, (2024, 2025))
+    return with_sex(
+        {
+            "iso2": "LU",
+            "name": "Luxembourg",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 5",
+            "confidence_note": "Grade B. STATEC publishes the national top 5 of newborn names, with a count. A tie at the last place is kept. This is not every birth. The categories are a reading of the spellings, not a STATEC classification.",
+            "grain_note": "Annual national top 5, girls and boys, 2024–2025. The total column is the national count. The split by nationality is not added.",
+            "vintage_note": bar_sentence(bar, 2024) + " The denominator is that top, not every birth. Emma, Noah, Gabriel, and Liam clear the bar in 2024 and stay traditional. Olivia is already in the 2024 top, under the bar, and reaches 40 in 2025, so the bar counts her as modern. Sofia, Alice, and Louis join the published top in 2025.",
+            "denominator": "Published counts in the STATEC national total column of the top 5, both sexes. A tie at the boundary is kept. A name outside that top is absent, not set to zero. The rows split by nationality are not added. The count of all births is not the denominator.",
+            "sources": [
+                {
+                    "label": "STATEC, La démographie luxembourgeoise en chiffres, 2026 edition, births in 2025",
+                    "url": "https://statistiques.public.lu/dam-assets/catalogue-publications/en-chiffres/2026/demographie-en-chiffres-2026-statec.pdf",
+                },
+                {
+                    "label": "STATEC, La démographie luxembourgeoise en chiffres, 2025 edition, births in 2024",
+                    "url": "https://statistiques.public.lu/dam-assets/catalogue-publications/en-chiffres/2025/population-chiffres-2025.pdf",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the STATEC national top of names given to newborns, girls and boys, for 2024 and 2025. The figure is the Total column. STATEC calls it a top 5. A tie at the boundary is kept, so 2024 has six girls’ names and 2025 has six boys’ names.",
+                "The same table splits the top by nationality, Luxembourgish and foreign. Those rows are not added. The total is already the national count. Different spellings stay apart: Leo is the spelling in the total column, and STATEC says Leo and Léo are counted separately.",
+                "The denominator is that published top, not the 6,459 births of 2024 or the 6,439 births of 2025. A name outside the top is absent, not set to zero. In 2024 the published top is 420 children. In 2025 it is 421.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2024 is traditional. Emma, Noah, Gabriel, Matteo, and Liam clear that bar. Olivia is in the 2024 top with 33 children, under the bar, and reaches 40 in 2025, so she is modern. Sofia, Alice, and Louis are outside the 2024 top and modern. This top has no foreign name.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+def build_iceland() -> dict:
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    _fill_sex(window, girls, boys, folded_year, 2025, IS_GIRLS_2025, IS_BOYS_2025)
+    if girls[2025]["Matthildur"] != 34 or boys[2025]["Birnir"] != 33:
+        raise SystemExit("IS 2025 leaders drifted")
+    if boys[2025]["Matthías"] != 29 or girls[2025]["Embla"] != 25:
+        raise SystemExit("IS 2025 second names drifted")
+    if len(IS_GIRLS_2025) != 10 or len(IS_BOYS_2025) != 10 or sum(window[2025].values()) != 454:
+        raise SystemExit("IS published top drifted")
+    if "Heiðar" in window[2025]:
+        raise SystemExit("IS included a name the sexed top does not list")
+    bar = common_bar(sum(window[2025].values()))
+    if bar != 40:
+        raise SystemExit(f"IS bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2025, bar, "IS", origin_of)
+    if origin_of or any(cat != "traditional" for cat in cat_of.values()):
+        raise SystemExit(f"IS categories drifted: {cat_of} {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "IS", window, girls, boys, cat_of, 2025, 2025,
+        {
+            "MATTHILDUR": "traditional",
+            "BIRNIR": "traditional",
+            "EMBLA": "traditional",
+            "EMMA": "traditional",
+            "OLIVER": "traditional",
+        },
+        400, 500, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if (
+        by_period["2025"]["births"] != 454
+        or by_period["2025"]["traditional"] != 100.0
+        or by_period["2025"]["modern"] != 0.0
+        or by_period["2025"]["foreign"] != 0.0
+    ):
+        raise SystemExit(f"IS 2025 drifted: {by_period['2025']}")
+    print("IS pins checked")
+    print_snapshot("IS", rows, (2025,))
+    return with_sex(
+        {
+            "iso2": "IS",
+            "name": "Iceland",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 10",
+            "confidence_note": "Grade B. Registers Iceland publishes the sexed top 10 and, on the same page, a count for every first name. The count list does not give the sex. This series is the sexed top 10, with those counts. It is not every birth. The categories are a reading of the spellings, not a Registers Iceland classification.",
+            "grain_note": "Sexed top 10 of first given names, girls and boys, 2025. Counts are from the same official page. Names that page does not sex stay off.",
+            "vintage_note": bar_sentence(bar, 2025) + " Every name in this top is under 40, so the bar does not move them. Each one is already in 2025, and the reading keeps it in the local stock. The denominator is this top 10, not every birth.",
+            "denominator": "Published counts of the sexed top 10, both sexes, taken from the count list on the same Registers Iceland page. A name outside that top is absent, not set to zero. The longer list has counts and no sex, and it is not used. The stock of living people is not a birth series. 4,439 records and 4,227 children who received a first name are not the denominator.",
+            "sources": [
+                {
+                    "label": "Registers Iceland, most popular first names of children born in 2025",
+                    "url": "https://www.skra.is/gogn/thjodskrargattin/vinsaelustu-nofnin/vinsaelustu-nofnin-2025/",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the Registers Iceland top 10 of first given names for girls and for boys born in 2025. The rank table gives the sex. The count list on the same page gives the number. Matthildur is 34 and Birnir is 33. Matthías is 29 and Embla is 25.",
+                "The same page lists every first name with a count and does not give the sex. A sex is not guessed for those rows, so they stay off. Heiðar has 20 children, the same count as Björn and Stefán, and is not in the sexed top, so Heiðar stays off. The stock of names among living people is not used. A second given name is not added.",
+                "The denominator is this published top, not the 4,439 records and not the 4,227 children who received a first name. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 454 children.",
+                f"The bands are ruleset v1. The bar is {bar}. Every name in this top is under it. One year is the baseline, the reading keeps each spelling in the local stock, and the foreign share is 0. Matthildur, Birnir, Embla, and Emma are traditional.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top. Spellings are not merged.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -3821,11 +4021,13 @@ def main() -> None:
     czechia = build_czechia()
     croatia = build_croatia()
     portugal = build_portugal()
+    luxembourg = build_luxembourg()
+    iceland = build_iceland()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
-        czechia, croatia, portugal,
+        czechia, croatia, portugal, luxembourg, iceland,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

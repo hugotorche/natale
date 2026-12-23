@@ -1,0 +1,323 @@
+{
+  "iso2": "LU",
+  "name": "Luxembourg",
+  "granularity": "year",
+  "confidence": "B",
+  "coverage": "top 5",
+  "confidence_note": "Grade B. STATEC publishes the national top 5 of newborn names, with a count. A tie at the last place is kept. This is not every birth. The categories are a reading of the spellings, not a STATEC classification.",
+  "grain_note": "Annual national top 5, girls and boys, 2024–2025. The total column is the national count. The split by nationality is not added.",
+  "vintage_note": "Traditional means at least 40 children in 2024, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is that top, not every birth. Emma, Noah, Gabriel, and Liam clear the bar in 2024 and stay traditional. Olivia is already in the 2024 top, under the bar, and reaches 40 in 2025, so the bar counts her as modern. Sofia, Alice, and Louis join the published top in 2025.",
+  "denominator": "Published counts in the STATEC national total column of the top 5, both sexes. A tie at the boundary is kept. A name outside that top is absent, not set to zero. The rows split by nationality are not added. The count of all births is not the denominator.",
+  "sources": [
+    {
+      "label": "STATEC, La démographie luxembourgeoise en chiffres, 2026 edition, births in 2025",
+      "url": "https://statistiques.public.lu/dam-assets/catalogue-publications/en-chiffres/2026/demographie-en-chiffres-2026-statec.pdf"
+    },
+    {
+      "label": "STATEC, La démographie luxembourgeoise en chiffres, 2025 edition, births in 2024",
+      "url": "https://statistiques.public.lu/dam-assets/catalogue-publications/en-chiffres/2025/population-chiffres-2025.pdf"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the STATEC national top of names given to newborns, girls and boys, for 2024 and 2025. The figure is the Total column. STATEC calls it a top 5. A tie at the boundary is kept, so 2024 has six girls’ names and 2025 has six boys’ names.",
+    "The same table splits the top by nationality, Luxembourgish and foreign. Those rows are not added. The total is already the national count. Different spellings stay apart: Leo is the spelling in the total column, and STATEC says Leo and Léo are counted separately.",
+    "The denominator is that published top, not the 6,459 births of 2024 or the 6,439 births of 2025. A name outside the top is absent, not set to zero. In 2024 the published top is 420 children. In 2025 it is 421.",
+    "The bands are ruleset v1. A name given to at least 40 children in 2024 is traditional. Emma, Noah, Gabriel, Matteo, and Liam clear that bar. Olivia is in the 2024 top with 33 children, under the bar, and reaches 40 in 2025, so she is modern. Sofia, Alice, and Louis are outside the 2024 top and modern. This top has no foreign name.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2024",
+      "births": 420,
+      "traditional": 92.1,
+      "modern": 7.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Noah",
+            "births": 61,
+            "share": 14.5
+          },
+          {
+            "name": "Gabriel",
+            "births": 50,
+            "share": 11.9
+          },
+          {
+            "name": "Matteo",
+            "births": 47,
+            "share": 11.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Olivia",
+            "births": 33,
+            "share": 7.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2025",
+      "births": 421,
+      "traditional": 64.6,
+      "modern": 35.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Noah",
+            "births": 55,
+            "share": 13.1
+          },
+          {
+            "name": "Gabriel",
+            "births": 39,
+            "share": 9.3
+          },
+          {
+            "name": "Liam",
+            "births": 38,
+            "share": 9.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "Sofia",
+            "births": 43,
+            "share": 10.2
+          },
+          {
+            "name": "Olivia",
+            "births": 40,
+            "share": 9.5
+          },
+          {
+            "name": "Louis",
+            "births": 39,
+            "share": 9.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2024",
+        "births": 183,
+        "traditional": 82.0,
+        "modern": 18.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emma",
+              "births": 43,
+              "share": 23.5
+            },
+            {
+              "name": "Charlotte",
+              "births": 32,
+              "share": 17.5
+            },
+            {
+              "name": "Chloé",
+              "births": 26,
+              "share": 14.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Olivia",
+              "births": 33,
+              "share": 18.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 179,
+        "traditional": 38.5,
+        "modern": 61.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Emma",
+              "births": 36,
+              "share": 20.1
+            },
+            {
+              "name": "Mia",
+              "births": 33,
+              "share": 18.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 43,
+              "share": 24.0
+            },
+            {
+              "name": "Olivia",
+              "births": 40,
+              "share": 22.3
+            },
+            {
+              "name": "Alice",
+              "births": 27,
+              "share": 15.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2024",
+        "births": 237,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Noah",
+              "births": 61,
+              "share": 25.7
+            },
+            {
+              "name": "Gabriel",
+              "births": 50,
+              "share": 21.1
+            },
+            {
+              "name": "Matteo",
+              "births": 47,
+              "share": 19.8
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 242,
+        "traditional": 83.9,
+        "modern": 16.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Noah",
+              "births": 55,
+              "share": 22.7
+            },
+            {
+              "name": "Gabriel",
+              "births": 39,
+              "share": 16.1
+            },
+            {
+              "name": "Liam",
+              "births": 38,
+              "share": 15.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Louis",
+              "births": 39,
+              "share": 16.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2024",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

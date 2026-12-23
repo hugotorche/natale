@@ -4431,6 +4431,58 @@
           "f": 0.0
         }
       ]
+    },
+    {
+      "iso2": "LU",
+      "name": "Luxembourg",
+      "confidence": "B",
+      "granularity": "year",
+      "from": "2024",
+      "to": "2025",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 64.6,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 5",
+      "points": [
+        {
+          "y": 2024,
+          "c": 100.0,
+          "t": 92.1,
+          "f": 0.0
+        },
+        {
+          "y": 2025,
+          "c": 100.0,
+          "t": 64.6,
+          "f": 0.0
+        }
+      ]
+    },
+    {
+      "iso2": "IS",
+      "name": "Iceland",
+      "confidence": "B",
+      "granularity": "year",
+      "from": "2025",
+      "to": "2025",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 100.0,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 10",
+      "points": [
+        {
+          "y": 2025,
+          "c": 100.0,
+          "t": 100.0,
+          "f": 0.0
+        }
+      ]
     }
   ]
 }

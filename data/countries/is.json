@@ -1,0 +1,169 @@
+{
+  "iso2": "IS",
+  "name": "Iceland",
+  "granularity": "year",
+  "confidence": "B",
+  "coverage": "top 10",
+  "confidence_note": "Grade B. Registers Iceland publishes the sexed top 10 and, on the same page, a count for every first name. The count list does not give the sex. This series is the sexed top 10, with those counts. It is not every birth. The categories are a reading of the spellings, not a Registers Iceland classification.",
+  "grain_note": "Sexed top 10 of first given names, girls and boys, 2025. Counts are from the same official page. Names that page does not sex stay off.",
+  "vintage_note": "Traditional means at least 40 children in 2025, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Every name in this top is under 40, so the bar does not move them. Each one is already in 2025, and the reading keeps it in the local stock. The denominator is this top 10, not every birth.",
+  "denominator": "Published counts of the sexed top 10, both sexes, taken from the count list on the same Registers Iceland page. A name outside that top is absent, not set to zero. The longer list has counts and no sex, and it is not used. The stock of living people is not a birth series. 4,439 records and 4,227 children who received a first name are not the denominator.",
+  "sources": [
+    {
+      "label": "Registers Iceland, most popular first names of children born in 2025",
+      "url": "https://www.skra.is/gogn/thjodskrargattin/vinsaelustu-nofnin/vinsaelustu-nofnin-2025/"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the Registers Iceland top 10 of first given names for girls and for boys born in 2025. The rank table gives the sex. The count list on the same page gives the number. Matthildur is 34 and Birnir is 33. Matthías is 29 and Embla is 25.",
+    "The same page lists every first name with a count and does not give the sex. A sex is not guessed for those rows, so they stay off. Heiðar has 20 children, the same count as Björn and Stefán, and is not in the sexed top, so Heiðar stays off. The stock of names among living people is not used. A second given name is not added.",
+    "The denominator is this published top, not the 4,439 records and not the 4,227 children who received a first name. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 454 children.",
+    "The bands are ruleset v1. The bar is 40. Every name in this top is under it. One year is the baseline, the reading keeps each spelling in the local stock, and the foreign share is 0. Matthildur, Birnir, Embla, and Emma are traditional.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top. Spellings are not merged.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2025",
+      "births": 454,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Matthildur",
+            "births": 34,
+            "share": 7.5
+          },
+          {
+            "name": "Birnir",
+            "births": 33,
+            "share": 7.3
+          },
+          {
+            "name": "Matthías",
+            "births": 29,
+            "share": 6.4
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2025",
+        "births": 209,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Matthildur",
+              "births": 34,
+              "share": 16.3
+            },
+            {
+              "name": "Embla",
+              "births": 25,
+              "share": 12.0
+            },
+            {
+              "name": "Salka",
+              "births": 23,
+              "share": 11.0
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2025",
+        "births": 245,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Birnir",
+              "births": 33,
+              "share": 13.5
+            },
+            {
+              "name": "Matthías",
+              "births": 29,
+              "share": 11.8
+            },
+            {
+              "name": "Emil",
+              "births": 26,
+              "share": 10.6
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}
