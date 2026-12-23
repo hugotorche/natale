@@ -240,18 +240,27 @@ function kickerFor(sex) {
   return "Share of published births";
 }
 
-function whoFor(sex) {
+function whoFor(sex, country) {
   if (sex === "girls") return "girls";
   if (sex === "boys") return "boys";
+  if (country && country.unit) return country.unit;
   return "births";
+}
+
+function peopleWord(country) {
+  if (state.sex === "girls") return "girls";
+  if (state.sex === "boys") return "boys";
+  if (country && country.unit) return country.unit;
+  return "children";
 }
 
 function publishedLine(country, row, sex) {
   if (country && country.figures === "weights") {
     return "Published " + (country.coverage || "list");
   }
-  const who = sex ? " " + whoFor(sex) : "";
-  return formatInt(row.births) + " published" + who;
+  if (sex) return formatInt(row.births) + " published " + whoFor(sex, country);
+  if (country && country.unit) return formatInt(row.births) + " published " + country.unit;
+  return formatInt(row.births) + " published";
 }
 
 function safeSourceUrl(url) {
@@ -1198,6 +1207,7 @@ function printedReadings(name) {
 }
 
 function displayName(name) {
+  if (String(name || "").trim().toUpperCase() === "NOMBRE UNICO") return "Once-only spellings";
   const gloss = readingLabel(name);
   if (gloss) return gloss;
   const text = String(name || "");
@@ -1309,7 +1319,7 @@ function placeLine(country, item, total, year) {
   const origin = item.cat === "foreign" && item.origin ? " · " + item.origin : "";
   const share = shareText(item.count, total) + " of " + listPhrase(country);
   if (country.figures === "weights") return share + " · " + kind + origin + " · " + year;
-  const who = state.sex === "girls" ? "girls" : state.sex === "boys" ? "boys" : "children";
+  const who = peopleWord(country);
   return share + " · " + kind + origin + " · " + formatInt(item.count) + " " + who + " · " + year;
 }
 
@@ -1546,7 +1556,7 @@ function renderNameTip(year, point, event) {
   const births = document.createElement("p");
   births.className = "tip-births";
   births.textContent = point
-    ? formatInt(point.count) + " children · of " + formatInt(point.total)
+    ? formatInt(point.count) + " " + peopleWord(state.country) + " · of " + formatInt(point.total)
     : "Not printed in this file.";
   tip.append(births);
   tip.hidden = false;
@@ -1991,7 +2001,7 @@ function renderCountry() {
     "aria-label",
     country.figures === "weights"
       ? "Share of the published " + (country.coverage || "list")
-      : "Share of published births"
+      : "Share of published " + (country.unit || "births")
   );
   $("view").hidden = false;
   $("status").textContent = "";

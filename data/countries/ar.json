@@ -1,0 +1,5498 @@
+{
+  "iso2": "AR",
+  "name": "Argentina",
+  "granularity": "year",
+  "confidence": "B",
+  "coverage": "≥2",
+  "unit": "given names",
+  "continent": "south-america",
+  "confidence_note": "Grade B. The national file is the frequency of given names by province. A spelling registered once in a province is collapsed, so this is not every spelling. The categories are a reading of the spellings, not the office’s classification.",
+  "grain_note": "Given names of identified live births, one calendar year at a time, 2012 to 2024. A second given name is counted on its own. 2025 is not in this file.",
+  "vintage_note": "Traditional means at least 157 given names in 2012, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Benjamin, Isabella, Liam, Noah, and Gael already clear that bar, so they stay in the local stock. Eithan does not, and later clears it, so Eithan is modern. The denominator is every published given name, including the unique-name row.",
+  "denominator": "Published counts of given names, summed once across the 24 provinces and the row Sin determinar. Each given name is its own row. A multi-word spelling the file still prints stays one row. A name registered once in a province is inside NOMBRE UNICO and is not listed. The count of babies is not the denominator. A province top 20 is not added. 2025 and 2026 are not in this file.",
+  "sources": [
+    {
+      "label": "Dirección Nacional de Población, RENAPER, given names by province and year, 2012 to 2024",
+      "url": "https://datosabiertos.renaper.gob.ar/nombres_propios_provincia_anio_2012_2024.csv"
+    },
+    {
+      "label": "Methodology, given names assigned at birth",
+      "url": "https://datosabiertos.renaper.gob.ar/Metodologia_nombres_propios_Argentina.pdf"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the Dirección Nacional de Población frequency of given names of people born in Argentina who lived in Argentina at birth. The table is one row per province, spelling, and year. The 24 provinces and the row Sin determinar are a complete partition of that file, so they are added once. There is no separate national total to add again. The top 20 by province is a different file and is not used.",
+    "The office counts each given name on its own. A second name is not joined to the first. A multi-word spelling that the table still prints, such as Maria de los Angeles, stays one row. Accents are already gone in the file. Benjamin and Sofia stay in the capitals the table prints. The file does not split sex.",
+    "NOMBRE UNICO is every spelling registered once in that province. It is not a given name, so it stays unclassified and out of the name list. It stays in the denominator, because the published total includes it. A name under two registrations in a province is inside that row, not set to zero.",
+    "The download host did not complete a TLS handshake on 24 December 2026. This reading is the official CSV published at that address, as captured on 19 April 2026. 2024 is in that file. 2025 is not. A press ranking is not used. 2026 is open and is left out.",
+    "The bands are ruleset v1. The bar is 157, scaled to the 2012 published total of given names. Benjamin, Isabella, Mateo, Liam, Noah, and Gael already clear it, so they are traditional. The language reading does not move them. Eithan is under the bar in 2012 and later clears it, so Eithan is modern. A spelling under the bar takes the language reading. Spanish and the shared European stock stay local.",
+    "There is no girls’ file and no boys’ file. The commonness test is run on the published given names of both sexes together.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published given names in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2012",
+      "births": 1384256,
+      "traditional": 96.8,
+      "modern": 1.0,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 2.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 30010,
+            "share": 2.2
+          },
+          {
+            "name": "JAZMIN",
+            "births": 19160,
+            "share": 1.4
+          },
+          {
+            "name": "THIAGO",
+            "births": 15039,
+            "share": 1.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "ALMENDRA",
+            "births": 156,
+            "share": 0.0
+          },
+          {
+            "name": "RAFAELA",
+            "births": 156,
+            "share": 0.0
+          },
+          {
+            "name": "IMANOL",
+            "births": 155,
+            "share": 0.0
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "TALIA",
+            "births": 135,
+            "share": 0.0
+          },
+          {
+            "name": "ASTRID",
+            "births": 129,
+            "share": 0.0
+          },
+          {
+            "name": "LAYLA",
+            "births": 110,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 27612,
+            "share": 2.0
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 461,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "RYAN",
+              "births": 81,
+              "share": 0.0
+            },
+            {
+              "name": "JESSICA",
+              "births": 74,
+              "share": 0.0
+            },
+            {
+              "name": "TAYLOR",
+              "births": 65,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 376,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 87,
+              "share": 0.0
+            },
+            {
+              "name": "CHANTAL",
+              "births": 84,
+              "share": 0.0
+            },
+            {
+              "name": "PIERRE",
+              "births": 47,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 342,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ALESSANDRA",
+              "births": 85,
+              "share": 0.0
+            },
+            {
+              "name": "ARIANNA",
+              "births": 85,
+              "share": 0.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 41,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 306,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "TALIA",
+              "births": 135,
+              "share": 0.0
+            },
+            {
+              "name": "NATAN",
+              "births": 85,
+              "share": 0.0
+            },
+            {
+              "name": "TAMAR",
+              "births": 41,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 269,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 110,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 70,
+              "share": 0.0
+            },
+            {
+              "name": "MOHAMED",
+              "births": 20,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 156,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 129,
+              "share": 0.0
+            },
+            {
+              "name": "ANDERS",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 138,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "OLGA",
+              "births": 78,
+              "share": 0.0
+            },
+            {
+              "name": "IVANNA",
+              "births": 50,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAY",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 106,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 85,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 7,
+              "share": 0.0
+            },
+            {
+              "name": "KURT",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 103,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 66,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 37,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 78,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 42,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 36,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 77,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 65,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 12,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 24,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "ARMIN",
+              "births": 7,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 23,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 23,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 9,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ILIAN",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "NELA",
+              "births": 3,
+              "share": 0.0
+            },
+            {
+              "name": "NIKA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 8,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "KAYA",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hindi",
+          "births": 6,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "PRIYA",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "RAVI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2013",
+      "births": 1388041,
+      "traditional": 96.2,
+      "modern": 1.6,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 2.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 33214,
+            "share": 2.4
+          },
+          {
+            "name": "SANTINO",
+            "births": 20066,
+            "share": 1.4
+          },
+          {
+            "name": "JAZMIN",
+            "births": 17879,
+            "share": 1.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "MILAN",
+            "births": 446,
+            "share": 0.0
+          },
+          {
+            "name": "SAMANTA",
+            "births": 320,
+            "share": 0.0
+          },
+          {
+            "name": "BRITANY",
+            "births": 277,
+            "share": 0.0
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "TALIA",
+            "births": 140,
+            "share": 0.0
+          },
+          {
+            "name": "CIARA",
+            "births": 116,
+            "share": 0.0
+          },
+          {
+            "name": "LAYLA",
+            "births": 114,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 28296,
+            "share": 2.0
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 512,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "RYAN",
+              "births": 92,
+              "share": 0.0
+            },
+            {
+              "name": "JESSICA",
+              "births": 74,
+              "share": 0.0
+            },
+            {
+              "name": "TAYLOR",
+              "births": 65,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 384,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 91,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 59,
+              "share": 0.0
+            },
+            {
+              "name": "PIERRE",
+              "births": 58,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 328,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ALESSANDRA",
+              "births": 85,
+              "share": 0.0
+            },
+            {
+              "name": "ARIANNA",
+              "births": 61,
+              "share": 0.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 47,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 320,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "TALIA",
+              "births": 140,
+              "share": 0.0
+            },
+            {
+              "name": "NATAN",
+              "births": 83,
+              "share": 0.0
+            },
+            {
+              "name": "TAMAR",
+              "births": 37,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 279,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 114,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 52,
+              "share": 0.0
+            },
+            {
+              "name": "NAIMA",
+              "births": 30,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 153,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "OLGA",
+              "births": 92,
+              "share": 0.0
+            },
+            {
+              "name": "IVANNA",
+              "births": 53,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAY",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 149,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 116,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 31,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 139,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 112,
+              "share": 0.0
+            },
+            {
+              "name": "SIGRID",
+              "births": 8,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 126,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 102,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "ANNIKA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 117,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 93,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 21,
+              "share": 0.0
+            },
+            {
+              "name": "ARION",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 76,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "DIOGO",
+              "births": 40,
+              "share": 0.0
+            },
+            {
+              "name": "JOAO",
+              "births": 34,
+              "share": 0.0
+            },
+            {
+              "name": "DAVI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 17,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 17,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 17,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ILIAN",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "NIKA",
+              "births": 5,
+              "share": 0.0
+            },
+            {
+              "name": "NELA",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 8,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 8,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "KAYA",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "NURI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hindi",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "PRIYA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Punjabi",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SINGH",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2014",
+      "births": 1421262,
+      "traditional": 95.7,
+      "modern": 2.0,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 2.1,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 29562,
+            "share": 2.1
+          },
+          {
+            "name": "JAZMIN",
+            "births": 17490,
+            "share": 1.2
+          },
+          {
+            "name": "VALENTINA",
+            "births": 15900,
+            "share": 1.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "NOA",
+            "births": 529,
+            "share": 0.0
+          },
+          {
+            "name": "NOHA",
+            "births": 428,
+            "share": 0.0
+          },
+          {
+            "name": "LUPE",
+            "births": 398,
+            "share": 0.0
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "TALIA",
+            "births": 127,
+            "share": 0.0
+          },
+          {
+            "name": "THALIA",
+            "births": 126,
+            "share": 0.0
+          },
+          {
+            "name": "SOPHIE",
+            "births": 114,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 29943,
+            "share": 2.1
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 539,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "TAYLOR",
+              "births": 92,
+              "share": 0.0
+            },
+            {
+              "name": "RYAN",
+              "births": 78,
+              "share": 0.0
+            },
+            {
+              "name": "JESSICA",
+              "births": 76,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 367,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 114,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 63,
+              "share": 0.0
+            },
+            {
+              "name": "CHANTAL",
+              "births": 43,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 351,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ALESSANDRA",
+              "births": 86,
+              "share": 0.0
+            },
+            {
+              "name": "ARIANNA",
+              "births": 80,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 43,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 338,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "TALIA",
+              "births": 127,
+              "share": 0.0
+            },
+            {
+              "name": "NATAN",
+              "births": 89,
+              "share": 0.0
+            },
+            {
+              "name": "NOAM",
+              "births": 42,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 299,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 107,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 37,
+              "share": 0.0
+            },
+            {
+              "name": "ABDUL",
+              "births": 34,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 166,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "OLGA",
+              "births": 99,
+              "share": 0.0
+            },
+            {
+              "name": "IVANNA",
+              "births": 65,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAY",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 154,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 126,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 20,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOS",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 154,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 102,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 50,
+              "share": 0.0
+            },
+            {
+              "name": "CONOR",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 129,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 103,
+              "share": 0.0
+            },
+            {
+              "name": "ANDERS",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 119,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 92,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 11,
+              "share": 0.0
+            },
+            {
+              "name": "KURT",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 85,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 54,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 31,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 24,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 24,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 22,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 13,
+              "share": 0.0
+            },
+            {
+              "name": "ARMIN",
+              "births": 7,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 17,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NELA",
+              "births": 8,
+              "share": 0.0
+            },
+            {
+              "name": "ALEKSEY",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "NIKA",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 8,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "KAYA",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 2,
+              "share": 0.0
+            },
+            {
+              "name": "NURI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Albanian",
+          "births": 4,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ENA",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2015",
+      "births": 1364379,
+      "traditional": 94.2,
+      "modern": 2.8,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 2.8,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 26081,
+            "share": 1.9
+          },
+          {
+            "name": "JAZMIN",
+            "births": 15834,
+            "share": 1.2
+          },
+          {
+            "name": "BAUTISTA",
+            "births": 14340,
+            "share": 1.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "NOA",
+            "births": 628,
+            "share": 0.0
+          },
+          {
+            "name": "AISHA",
+            "births": 499,
+            "share": 0.0
+          },
+          {
+            "name": "FRANCCESCA",
+            "births": 491,
+            "share": 0.0
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "TAYLOR",
+            "births": 124,
+            "share": 0.0
+          },
+          {
+            "name": "THALIA",
+            "births": 122,
+            "share": 0.0
+          },
+          {
+            "name": "CIARA",
+            "births": 118,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 37751,
+            "share": 2.8
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 547,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "TAYLOR",
+              "births": 124,
+              "share": 0.0
+            },
+            {
+              "name": "JESSICA",
+              "births": 75,
+              "share": 0.0
+            },
+            {
+              "name": "RYAN",
+              "births": 69,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 356,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARIANNA",
+              "births": 89,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 63,
+              "share": 0.0
+            },
+            {
+              "name": "ALESSANDRA",
+              "births": 51,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 355,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 97,
+              "share": 0.0
+            },
+            {
+              "name": "ALAIN",
+              "births": 55,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 49,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 290,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "TALIA",
+              "births": 100,
+              "share": 0.0
+            },
+            {
+              "name": "NATAN",
+              "births": 86,
+              "share": 0.0
+            },
+            {
+              "name": "NOAM",
+              "births": 40,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 270,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 79,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 50,
+              "share": 0.0
+            },
+            {
+              "name": "NAIMA",
+              "births": 25,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 203,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 118,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 78,
+              "share": 0.0
+            },
+            {
+              "name": "NIALL",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 167,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 91,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAY",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 139,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 122,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 17,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 133,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 104,
+              "share": 0.0
+            },
+            {
+              "name": "OLAF",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 113,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 88,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "GUNTHER",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 77,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 48,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 29,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 69,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "OMER",
+              "births": 27,
+              "share": 0.0
+            },
+            {
+              "name": "KEREM",
+              "births": 19,
+              "share": 0.0
+            },
+            {
+              "name": "KAYA",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Albanian",
+          "births": 54,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ERON",
+              "births": 54,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 32,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 22,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 10,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 30,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 30,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 10,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NELA",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "ILIAN",
+              "births": 3,
+              "share": 0.0
+            },
+            {
+              "name": "NIKA",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Kurdish",
+          "births": 3,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARIN",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hindi",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "PRIYA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2016",
+      "births": 1290858,
+      "traditional": 92.4,
+      "modern": 4.0,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 3.4,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 24494,
+            "share": 1.9
+          },
+          {
+            "name": "VALENTINA",
+            "births": 15156,
+            "share": 1.2
+          },
+          {
+            "name": "JAZMIN",
+            "births": 13400,
+            "share": 1.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "OSEIAS",
+            "births": 1630,
+            "share": 0.1
+          },
+          {
+            "name": "NOA",
+            "births": 760,
+            "share": 0.1
+          },
+          {
+            "name": "FRANCCESCA",
+            "births": 723,
+            "share": 0.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "THALIA",
+            "births": 149,
+            "share": 0.0
+          },
+          {
+            "name": "LAYLA",
+            "births": 109,
+            "share": 0.0
+          },
+          {
+            "name": "ARIANNA",
+            "births": 108,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 44175,
+            "share": 3.4
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 561,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "TAYLOR",
+              "births": 100,
+              "share": 0.0
+            },
+            {
+              "name": "RYAN",
+              "births": 78,
+              "share": 0.0
+            },
+            {
+              "name": "JESSICA",
+              "births": 73,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 374,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CHANTAL",
+              "births": 94,
+              "share": 0.0
+            },
+            {
+              "name": "SOPHIE",
+              "births": 82,
+              "share": 0.0
+            },
+            {
+              "name": "ALAIN",
+              "births": 53,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 369,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARIANNA",
+              "births": 108,
+              "share": 0.0
+            },
+            {
+              "name": "ALESSANDRA",
+              "births": 64,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 56,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 307,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 109,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 52,
+              "share": 0.0
+            },
+            {
+              "name": "MUSTAFA",
+              "births": 18,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 251,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "TALIA",
+              "births": 62,
+              "share": 0.0
+            },
+            {
+              "name": "NATAN",
+              "births": 61,
+              "share": 0.0
+            },
+            {
+              "name": "NOAM",
+              "births": 41,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 183,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 149,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 32,
+              "share": 0.0
+            },
+            {
+              "name": "ARION",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 183,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 101,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 71,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 153,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 91,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 62,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 127,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 84,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 13,
+              "share": 0.0
+            },
+            {
+              "name": "FREYA",
+              "births": 10,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 97,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "KURT",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 70,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 49,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 21,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 70,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "KEREM",
+              "births": 26,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 15,
+              "share": 0.0
+            },
+            {
+              "name": "OMER",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 35,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "YASMINE",
+              "births": 15,
+              "share": 0.0
+            },
+            {
+              "name": "ARYAN",
+              "births": 13,
+              "share": 0.0
+            },
+            {
+              "name": "ARMIN",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 24,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 24,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Albanian",
+          "births": 11,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ERON",
+              "births": 11,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 10,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ILIAN",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "BOGDAN",
+              "births": 2,
+              "share": 0.0
+            },
+            {
+              "name": "NELA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 10,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 10,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Kurdish",
+          "births": 6,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AZAD",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hindi",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "RAVI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2017",
+      "births": 1249605,
+      "traditional": 91.3,
+      "modern": 4.9,
+      "regional": 0.0,
+      "foreign": 0.2,
+      "invented": 0.0,
+      "unclassified": 3.6,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 22705,
+            "share": 1.8
+          },
+          {
+            "name": "ISABELLA",
+            "births": 15546,
+            "share": 1.2
+          },
+          {
+            "name": "VALENTINA",
+            "births": 14102,
+            "share": 1.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "OSEIAS",
+            "births": 2351,
+            "share": 0.2
+          },
+          {
+            "name": "LOAN",
+            "births": 1700,
+            "share": 0.1
+          },
+          {
+            "name": "NOHA",
+            "births": 1033,
+            "share": 0.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "THALIA",
+            "births": 148,
+            "share": 0.0
+          },
+          {
+            "name": "ARIANNA",
+            "births": 121,
+            "share": 0.0
+          },
+          {
+            "name": "SOPHIE",
+            "births": 109,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 44608,
+            "share": 3.6
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 606,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "TAYLOR",
+              "births": 82,
+              "share": 0.0
+            },
+            {
+              "name": "RYAN",
+              "births": 77,
+              "share": 0.0
+            },
+            {
+              "name": "JESSICA",
+              "births": 53,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 450,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARIANNA",
+              "births": 121,
+              "share": 0.0
+            },
+            {
+              "name": "ALESSANDRA",
+              "births": 99,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 87,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 409,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 109,
+              "share": 0.0
+            },
+            {
+              "name": "CHANTAL",
+              "births": 83,
+              "share": 0.0
+            },
+            {
+              "name": "ALAIN",
+              "births": 49,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 322,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 98,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "MARYAM",
+              "births": 20,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 276,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 83,
+              "share": 0.0
+            },
+            {
+              "name": "TALIA",
+              "births": 76,
+              "share": 0.0
+            },
+            {
+              "name": "NOAM",
+              "births": 44,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 180,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 148,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 30,
+              "share": 0.0
+            },
+            {
+              "name": "ARION",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 162,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 87,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 63,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAI",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 160,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AIDAN",
+              "births": 80,
+              "share": 0.0
+            },
+            {
+              "name": "CIARA",
+              "births": 69,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 125,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 90,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 8,
+              "share": 0.0
+            },
+            {
+              "name": "BJORN",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 110,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 93,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "KURT",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 81,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 30,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 17,
+              "share": 0.0
+            },
+            {
+              "name": "KEREM",
+              "births": 17,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 64,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 42,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 16,
+              "share": 0.0
+            },
+            {
+              "name": "DAVI",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 33,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 33,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 27,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARMIN",
+              "births": 14,
+              "share": 0.0
+            },
+            {
+              "name": "ARYAN",
+              "births": 7,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 13,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ILIAN",
+              "births": 9,
+              "share": 0.0
+            },
+            {
+              "name": "JOVAN",
+              "births": 2,
+              "share": 0.0
+            },
+            {
+              "name": "NELA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Kurdish",
+          "births": 4,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARIN",
+              "births": 2,
+              "share": 0.0
+            },
+            {
+              "name": "AZAD",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Dutch",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ROEL",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2018",
+      "births": 1214200,
+      "traditional": 90.1,
+      "modern": 5.9,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 3.7,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 20457,
+            "share": 1.7
+          },
+          {
+            "name": "ISABELLA",
+            "births": 16653,
+            "share": 1.4
+          },
+          {
+            "name": "VALENTINA",
+            "births": 14023,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "NAHITAN",
+            "births": 2046,
+            "share": 0.2
+          },
+          {
+            "name": "EITHAN",
+            "births": 1501,
+            "share": 0.1
+          },
+          {
+            "name": "NOHA",
+            "births": 1056,
+            "share": 0.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "ALESSANDRA",
+            "births": 144,
+            "share": 0.0
+          },
+          {
+            "name": "NATAN",
+            "births": 123,
+            "share": 0.0
+          },
+          {
+            "name": "TAYLOR",
+            "births": 114,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 45117,
+            "share": 3.7
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 621,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "TAYLOR",
+              "births": 114,
+              "share": 0.0
+            },
+            {
+              "name": "RYAN",
+              "births": 65,
+              "share": 0.0
+            },
+            {
+              "name": "ARIA",
+              "births": 57,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 479,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ALESSANDRA",
+              "births": 144,
+              "share": 0.0
+            },
+            {
+              "name": "ARIANNA",
+              "births": 83,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 61,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 446,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 112,
+              "share": 0.0
+            },
+            {
+              "name": "ALAIN",
+              "births": 91,
+              "share": 0.0
+            },
+            {
+              "name": "GERARD",
+              "births": 40,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 420,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 94,
+              "share": 0.0
+            },
+            {
+              "name": "MARYAM",
+              "births": 67,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 55,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 296,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 123,
+              "share": 0.0
+            },
+            {
+              "name": "TALIA",
+              "births": 48,
+              "share": 0.0
+            },
+            {
+              "name": "NOAM",
+              "births": 37,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 161,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 99,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 22,
+              "share": 0.0
+            },
+            {
+              "name": "KEREM",
+              "births": 11,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 156,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 83,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 66,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAI",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 147,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 89,
+              "share": 0.0
+            },
+            {
+              "name": "BJORN",
+              "births": 16,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 13,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 144,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 54,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 134,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 100,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 31,
+              "share": 0.0
+            },
+            {
+              "name": "ELARA",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 114,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 73,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 22,
+              "share": 0.0
+            },
+            {
+              "name": "TIMO",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 58,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 31,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 23,
+              "share": 0.0
+            },
+            {
+              "name": "DAVI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 26,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 26,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 18,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 8,
+              "share": 0.0
+            },
+            {
+              "name": "ARMIN",
+              "births": 5,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 10,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 10,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 9,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ALEKSEY",
+              "births": 3,
+              "share": 0.0
+            },
+            {
+              "name": "BOGDAN",
+              "births": 3,
+              "share": 0.0
+            },
+            {
+              "name": "NIKA",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Albanian",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ERON",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Kurdish",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARIN",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2019",
+      "births": 1094829,
+      "traditional": 88.9,
+      "modern": 6.8,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 4.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 17198,
+            "share": 1.6
+          },
+          {
+            "name": "ISABELLA",
+            "births": 14383,
+            "share": 1.3
+          },
+          {
+            "name": "MATEO",
+            "births": 12684,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "NAHITAN",
+            "births": 3807,
+            "share": 0.3
+          },
+          {
+            "name": "EITHAN",
+            "births": 1996,
+            "share": 0.2
+          },
+          {
+            "name": "AINHOA",
+            "births": 1526,
+            "share": 0.1
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "NATAN",
+            "births": 131,
+            "share": 0.0
+          },
+          {
+            "name": "ASTRID",
+            "births": 113,
+            "share": 0.0
+          },
+          {
+            "name": "ALESSANDRA",
+            "births": 109,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 43631,
+            "share": 4.0
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 579,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "SCARLETT",
+              "births": 56,
+              "share": 0.0
+            },
+            {
+              "name": "ARIA",
+              "births": 54,
+              "share": 0.0
+            },
+            {
+              "name": "RYAN",
+              "births": 50,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 447,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ALESSANDRA",
+              "births": 109,
+              "share": 0.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 82,
+              "share": 0.0
+            },
+            {
+              "name": "ARIANNA",
+              "births": 72,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 391,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 82,
+              "share": 0.0
+            },
+            {
+              "name": "ALAIN",
+              "births": 62,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 46,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 366,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "HASSAN",
+              "births": 91,
+              "share": 0.0
+            },
+            {
+              "name": "LAYLA",
+              "births": 67,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 46,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 290,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 131,
+              "share": 0.0
+            },
+            {
+              "name": "TALIA",
+              "births": 43,
+              "share": 0.0
+            },
+            {
+              "name": "LEVI",
+              "births": 38,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 232,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 98,
+              "share": 0.0
+            },
+            {
+              "name": "DEFNE",
+              "births": 40,
+              "share": 0.0
+            },
+            {
+              "name": "KEREM",
+              "births": 36,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 178,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 113,
+              "share": 0.0
+            },
+            {
+              "name": "BJORN",
+              "births": 21,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 13,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 148,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 78,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 50,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 12,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 121,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 98,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 12,
+              "share": 0.0
+            },
+            {
+              "name": "BEN",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 117,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 43,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 116,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 88,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 24,
+              "share": 0.0
+            },
+            {
+              "name": "ARION",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 63,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 46,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 14,
+              "share": 0.0
+            },
+            {
+              "name": "DAVI",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 28,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 28,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 15,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 5,
+              "share": 0.0
+            },
+            {
+              "name": "ARMIN",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 12,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOVAN",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "NIKA",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "ALEKSEY",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 6,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2020",
+      "births": 970978,
+      "traditional": 87.7,
+      "modern": 7.6,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 4.4,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 14237,
+            "share": 1.5
+          },
+          {
+            "name": "ISABELLA",
+            "births": 11978,
+            "share": 1.2
+          },
+          {
+            "name": "MATEO",
+            "births": 11550,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "ROMA",
+            "births": 3240,
+            "share": 0.3
+          },
+          {
+            "name": "CATALEYA",
+            "births": 2038,
+            "share": 0.2
+          },
+          {
+            "name": "NAHITAN",
+            "births": 2033,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "LAYLA",
+            "births": 126,
+            "share": 0.0
+          },
+          {
+            "name": "ASTRID",
+            "births": 125,
+            "share": 0.0
+          },
+          {
+            "name": "ZEYNEP",
+            "births": 97,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 42552,
+            "share": 4.4
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 629,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "TAYLOR",
+              "births": 73,
+              "share": 0.0
+            },
+            {
+              "name": "SCARLETT",
+              "births": 64,
+              "share": 0.0
+            },
+            {
+              "name": "ARIA",
+              "births": 56,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 444,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "GIULIA",
+              "births": 90,
+              "share": 0.0
+            },
+            {
+              "name": "ARIANNA",
+              "births": 85,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 75,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 367,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 80,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 58,
+              "share": 0.0
+            },
+            {
+              "name": "ALAIN",
+              "births": 52,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 277,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 126,
+              "share": 0.0
+            },
+            {
+              "name": "HASSAN",
+              "births": 27,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 27,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 240,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 95,
+              "share": 0.0
+            },
+            {
+              "name": "LEVI",
+              "births": 66,
+              "share": 0.0
+            },
+            {
+              "name": "TALIA",
+              "births": 26,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 231,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 97,
+              "share": 0.0
+            },
+            {
+              "name": "DEFNE",
+              "births": 35,
+              "share": 0.0
+            },
+            {
+              "name": "KEREM",
+              "births": 27,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 208,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 125,
+              "share": 0.0
+            },
+            {
+              "name": "BJORN",
+              "births": 31,
+              "share": 0.0
+            },
+            {
+              "name": "FREYA",
+              "births": 21,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 152,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 91,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 42,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 17,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 132,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 69,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 56,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAI",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 118,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 85,
+              "share": 0.0
+            },
+            {
+              "name": "KURT",
+              "births": 11,
+              "share": 0.0
+            },
+            {
+              "name": "KLAUS",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 103,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 61,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 35,
+              "share": 0.0
+            },
+            {
+              "name": "ELENI",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 62,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 56,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 25,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 25,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 12,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "ARMIN",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 12,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 12,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 10,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIKA",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "ALEKSEY",
+              "births": 2,
+              "share": 0.0
+            },
+            {
+              "name": "ILIAN",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Albanian",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ELION",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2021",
+      "births": 894918,
+      "traditional": 86.6,
+      "modern": 8.4,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 4.7,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 12091,
+            "share": 1.4
+          },
+          {
+            "name": "ISABELLA",
+            "births": 10946,
+            "share": 1.2
+          },
+          {
+            "name": "MATEO",
+            "births": 10398,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "ROMA",
+            "births": 3646,
+            "share": 0.4
+          },
+          {
+            "name": "CATALEYA",
+            "births": 2473,
+            "share": 0.3
+          },
+          {
+            "name": "EITHAN",
+            "births": 1771,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "ASTRID",
+            "births": 134,
+            "share": 0.0
+          },
+          {
+            "name": "URSULA",
+            "births": 112,
+            "share": 0.0
+          },
+          {
+            "name": "SOPHIE",
+            "births": 102,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 41633,
+            "share": 4.7
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 685,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "TAYLOR",
+              "births": 65,
+              "share": 0.0
+            },
+            {
+              "name": "ARIA",
+              "births": 62,
+              "share": 0.0
+            },
+            {
+              "name": "RUBY",
+              "births": 61,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 432,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "GIULIA",
+              "births": 87,
+              "share": 0.0
+            },
+            {
+              "name": "ALESSANDRA",
+              "births": 80,
+              "share": 0.0
+            },
+            {
+              "name": "ARIANNA",
+              "births": 74,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 389,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 102,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 59,
+              "share": 0.0
+            },
+            {
+              "name": "ARTHUR",
+              "births": 36,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 265,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 98,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 51,
+              "share": 0.0
+            },
+            {
+              "name": "OMER",
+              "births": 36,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 254,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 76,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 42,
+              "share": 0.0
+            },
+            {
+              "name": "HASSAN",
+              "births": 30,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 224,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 93,
+              "share": 0.0
+            },
+            {
+              "name": "LEVI",
+              "births": 54,
+              "share": 0.0
+            },
+            {
+              "name": "TALIA",
+              "births": 34,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 211,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 134,
+              "share": 0.0
+            },
+            {
+              "name": "BJORN",
+              "births": 26,
+              "share": 0.0
+            },
+            {
+              "name": "FREYA",
+              "births": 19,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 137,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 112,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 12,
+              "share": 0.0
+            },
+            {
+              "name": "BEN",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 133,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "CIARA",
+              "births": 60,
+              "share": 0.0
+            },
+            {
+              "name": "AIDAN",
+              "births": 57,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 16,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 104,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 52,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 41,
+              "share": 0.0
+            },
+            {
+              "name": "ELARA",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 100,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 62,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 30,
+              "share": 0.0
+            },
+            {
+              "name": "DMITRY",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 67,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 51,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 14,
+              "share": 0.0
+            },
+            {
+              "name": "VASCO",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 34,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 13,
+              "share": 0.0
+            },
+            {
+              "name": "ARMIN",
+              "births": 11,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 26,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 26,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 12,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIKA",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "BOGDAN",
+              "births": 3,
+              "share": 0.0
+            },
+            {
+              "name": "ILIAN",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 8,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 8,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hindi",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "PRIYA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Punjabi",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SINGH",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2022",
+      "births": 837541,
+      "traditional": 85.8,
+      "modern": 8.9,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 4.9,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 11129,
+            "share": 1.3
+          },
+          {
+            "name": "ISABELLA",
+            "births": 10485,
+            "share": 1.3
+          },
+          {
+            "name": "MATEO",
+            "births": 9368,
+            "share": 1.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "ROMA",
+            "births": 3611,
+            "share": 0.4
+          },
+          {
+            "name": "CATALEYA",
+            "births": 2291,
+            "share": 0.3
+          },
+          {
+            "name": "EITHAN",
+            "births": 2235,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "ASTRID",
+            "births": 135,
+            "share": 0.0
+          },
+          {
+            "name": "ARIANNA",
+            "births": 116,
+            "share": 0.0
+          },
+          {
+            "name": "URSULA",
+            "births": 105,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 41156,
+            "share": 4.9
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 705,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "RUBY",
+              "births": 95,
+              "share": 0.0
+            },
+            {
+              "name": "JAYDEN",
+              "births": 65,
+              "share": 0.0
+            },
+            {
+              "name": "ARIA",
+              "births": 60,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 449,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "ARIANNA",
+              "births": 116,
+              "share": 0.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 84,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 78,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 295,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 69,
+              "share": 0.0
+            },
+            {
+              "name": "ARTHUR",
+              "births": 41,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 37,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 268,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 104,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 40,
+              "share": 0.0
+            },
+            {
+              "name": "RAYAN",
+              "births": 16,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 261,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 93,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "KEREM",
+              "births": 31,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 222,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 104,
+              "share": 0.0
+            },
+            {
+              "name": "LEVI",
+              "births": 56,
+              "share": 0.0
+            },
+            {
+              "name": "TAMAR",
+              "births": 16,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 209,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 135,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 27,
+              "share": 0.0
+            },
+            {
+              "name": "FREYA",
+              "births": 14,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 125,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AIDAN",
+              "births": 58,
+              "share": 0.0
+            },
+            {
+              "name": "CIARA",
+              "births": 40,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 19,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 122,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 105,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 10,
+              "share": 0.0
+            },
+            {
+              "name": "BEN",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 96,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 54,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 36,
+              "share": 0.0
+            },
+            {
+              "name": "ELARA",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 79,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 41,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 35,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAI",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 62,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 43,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 14,
+              "share": 0.0
+            },
+            {
+              "name": "DAVI",
+              "births": 5,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 22,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIKA",
+              "births": 9,
+              "share": 0.0
+            },
+            {
+              "name": "MAKSIM",
+              "births": 5,
+              "share": 0.0
+            },
+            {
+              "name": "ILIAN",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 18,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 18,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 5,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 3,
+              "share": 0.0
+            },
+            {
+              "name": "SHIRIN",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Albanian",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ERON",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Dutch",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SEM",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2023",
+      "births": 772445,
+      "traditional": 85.0,
+      "modern": 9.7,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 5.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "ISABELLA",
+            "births": 9786,
+            "share": 1.3
+          },
+          {
+            "name": "BENJAMIN",
+            "births": 9650,
+            "share": 1.2
+          },
+          {
+            "name": "LIONEL",
+            "births": 9505,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "ROMA",
+            "births": 3409,
+            "share": 0.4
+          },
+          {
+            "name": "CATALEYA",
+            "births": 3175,
+            "share": 0.4
+          },
+          {
+            "name": "EITHAN",
+            "births": 2179,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "ARIANNA",
+            "births": 138,
+            "share": 0.0
+          },
+          {
+            "name": "ASTRID",
+            "births": 116,
+            "share": 0.0
+          },
+          {
+            "name": "ZEYNEP",
+            "births": 96,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 38595,
+            "share": 5.0
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 575,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "RUBY",
+              "births": 92,
+              "share": 0.0
+            },
+            {
+              "name": "TAYLOR",
+              "births": 70,
+              "share": 0.0
+            },
+            {
+              "name": "ARIA",
+              "births": 68,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 491,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "ARIANNA",
+              "births": 138,
+              "share": 0.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 86,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 84,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 306,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 96,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 68,
+              "share": 0.0
+            },
+            {
+              "name": "OMER",
+              "births": 40,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 267,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "SOPHIE",
+              "births": 80,
+              "share": 0.0
+            },
+            {
+              "name": "JULIETTE",
+              "births": 48,
+              "share": 0.0
+            },
+            {
+              "name": "ARTHUR",
+              "births": 43,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 222,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 82,
+              "share": 0.0
+            },
+            {
+              "name": "ZAYN",
+              "births": 22,
+              "share": 0.0
+            },
+            {
+              "name": "SALMA",
+              "births": 16,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 191,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 65,
+              "share": 0.0
+            },
+            {
+              "name": "LEVI",
+              "births": 54,
+              "share": 0.0
+            },
+            {
+              "name": "TAMAR",
+              "births": 27,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 181,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 116,
+              "share": 0.0
+            },
+            {
+              "name": "FREYA",
+              "births": 25,
+              "share": 0.0
+            },
+            {
+              "name": "BJORN",
+              "births": 15,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 94,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AIDAN",
+              "births": 51,
+              "share": 0.0
+            },
+            {
+              "name": "CIARA",
+              "births": 31,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 12,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 89,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 67,
+              "share": 0.0
+            },
+            {
+              "name": "DORIS",
+              "births": 6,
+              "share": 0.0
+            },
+            {
+              "name": "BEN",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 79,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "OLGA",
+              "births": 40,
+              "share": 0.0
+            },
+            {
+              "name": "IVANNA",
+              "births": 27,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAI",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 78,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "THALIA",
+              "births": 49,
+              "share": 0.0
+            },
+            {
+              "name": "ATHENA",
+              "births": 29,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 63,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 58,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 3,
+              "share": 0.0
+            },
+            {
+              "name": "DAVI",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 33,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIKA",
+              "births": 12,
+              "share": 0.0
+            },
+            {
+              "name": "MAKSIM",
+              "births": 9,
+              "share": 0.0
+            },
+            {
+              "name": "ILIAN",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 13,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 13,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 8,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARYAN",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "DARYA",
+              "births": 2,
+              "share": 0.0
+            },
+            {
+              "name": "YASMINE",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 6,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Kurdish",
+          "births": 4,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARAS",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hindi",
+          "births": 2,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "PRIYA",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2024",
+      "births": 662466,
+      "traditional": 83.8,
+      "modern": 10.6,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 5.2,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "BENJAMIN",
+            "births": 8835,
+            "share": 1.3
+          },
+          {
+            "name": "ISABELLA",
+            "births": 8379,
+            "share": 1.3
+          },
+          {
+            "name": "MATEO",
+            "births": 7907,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "ROMA",
+            "births": 2856,
+            "share": 0.4
+          },
+          {
+            "name": "CATALEYA",
+            "births": 2789,
+            "share": 0.4
+          },
+          {
+            "name": "EITHAN",
+            "births": 2390,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "ASTRID",
+            "births": 154,
+            "share": 0.0
+          },
+          {
+            "name": "ARIANNA",
+            "births": 150,
+            "share": 0.0
+          },
+          {
+            "name": "ARIA",
+            "births": 99,
+            "share": 0.0
+          }
+        ],
+        "invented": [],
+        "unclassified": [
+          {
+            "name": "NOMBRE UNICO",
+            "births": 34503,
+            "share": 5.2
+          }
+        ]
+      },
+      "origins": [
+        {
+          "origin": "English",
+          "births": 528,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "ARIA",
+              "births": 99,
+              "share": 0.0
+            },
+            {
+              "name": "RUBY",
+              "births": 88,
+              "share": 0.0
+            },
+            {
+              "name": "AIDEN",
+              "births": 33,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Italian",
+          "births": 454,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "ARIANNA",
+              "births": 150,
+              "share": 0.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 95,
+              "share": 0.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 62,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Turkish",
+          "births": 293,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ZEYNEP",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "EREN",
+              "births": 66,
+              "share": 0.0
+            },
+            {
+              "name": "OMER",
+              "births": 50,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Arabic",
+          "births": 284,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "LAYLA",
+              "births": 99,
+              "share": 0.0
+            },
+            {
+              "name": "ZAYN",
+              "births": 73,
+              "share": 0.0
+            },
+            {
+              "name": "HASSAN",
+              "births": 28,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Scandinavian",
+          "births": 240,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ASTRID",
+              "births": 154,
+              "share": 0.0
+            },
+            {
+              "name": "KAIA",
+              "births": 32,
+              "share": 0.0
+            },
+            {
+              "name": "FREYA",
+              "births": 17,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "French",
+          "births": 225,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JULIETTE",
+              "births": 53,
+              "share": 0.0
+            },
+            {
+              "name": "SOPHIE",
+              "births": 49,
+              "share": 0.0
+            },
+            {
+              "name": "ELODIE",
+              "births": 35,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Hebrew",
+          "births": 190,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NATAN",
+              "births": 72,
+              "share": 0.0
+            },
+            {
+              "name": "LEVI",
+              "births": 71,
+              "share": 0.0
+            },
+            {
+              "name": "TAMAR",
+              "births": 14,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Irish",
+          "births": 123,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AIDAN",
+              "births": 77,
+              "share": 0.0
+            },
+            {
+              "name": "CIARA",
+              "births": 40,
+              "share": 0.0
+            },
+            {
+              "name": "CONNOR",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Greek",
+          "births": 76,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ATHENA",
+              "births": 35,
+              "share": 0.0
+            },
+            {
+              "name": "THALIA",
+              "births": 32,
+              "share": 0.0
+            },
+            {
+              "name": "ATLAS",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "German",
+          "births": 64,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "URSULA",
+              "births": 49,
+              "share": 0.0
+            },
+            {
+              "name": "GERHARD",
+              "births": 4,
+              "share": 0.0
+            },
+            {
+              "name": "KURT",
+              "births": 3,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Russian",
+          "births": 61,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "IVANNA",
+              "births": 29,
+              "share": 0.0
+            },
+            {
+              "name": "OLGA",
+              "births": 20,
+              "share": 0.0
+            },
+            {
+              "name": "NIKOLAI",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Portuguese",
+          "births": 44,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "JOAO",
+              "births": 42,
+              "share": 0.0
+            },
+            {
+              "name": "DIOGO",
+              "births": 2,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Albanian",
+          "births": 33,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ELION",
+              "births": 33,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Slavic",
+          "births": 30,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "MAKSIM",
+              "births": 11,
+              "share": 0.0
+            },
+            {
+              "name": "NIKA",
+              "births": 8,
+              "share": 0.0
+            },
+            {
+              "name": "ILIAN",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Welsh",
+          "births": 9,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "NIA",
+              "births": 9,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Basque",
+          "births": 7,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "AITOR",
+              "births": 7,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Kurdish",
+          "births": 6,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "ARAS",
+              "births": 6,
+              "share": 0.0
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 4,
+          "share": 0.0,
+          "leaders": [
+            {
+              "name": "YASMINE",
+              "births": 4,
+              "share": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2012",
+      "share": 97.8
+    },
+    "latest": {
+      "period": "2024",
+      "share": 94.4
+    },
+    "shift": -3.4
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

@@ -28,6 +28,7 @@ Brazil: Portal da Transparência do Registro Civil, national top 50, 2015–2025
 Japan: Meiji Yasuda kanji best 100, boys and girls, survey years 2011–2025. A reading is not the count. pipeline/jp_readings.py writes the first printed reading for display. The list is the insurer’s customers, not every birth. 2010 cannot be read, so 2006–2009 stay off. The vintage bar stays on 2020. 2026 on the website is still being surveyed.
 Chile: Registro Civil, national top 100 of inscriptions by sex, 2018–2025. Counts of that top, not every birth. The vintage bar is 2018. 2026 is not in the names table.
 South Korea: Supreme Court family-registration statistics, national top 20 of each sex, 2008–2025. Counts of that top, not every birth. The row 기타 is everyone else and is left out. The vintage bar is 2008. 2026 is not closed.
+Argentina: Dirección Nacional de Población, given-name frequency by province and year, 2012–2024. The 24 provinces and Sin determinar are one partition and are added once. A second given name is its own row. The row NOMBRE UNICO is not a name. The vintage bar is 2012. 2025 is not in the file.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -5351,6 +5352,210 @@ def build_korea() -> dict:
     )
 
 
+AR_CSV = RAW / "argentina" / "nombres_propios_provincia_anio_2012_2024.csv"
+AR_URL = "https://datosabiertos.renaper.gob.ar/nombres_propios_provincia_anio_2012_2024.csv"
+AR_PROVINCES = frozenset({
+    "Buenos Aires",
+    "Catamarca",
+    "Chaco",
+    "Chubut",
+    "Ciudad Autónoma de Buenos Aires",
+    "Corrientes",
+    "Córdoba",
+    "Entre Ríos",
+    "Formosa",
+    "Jujuy",
+    "La Pampa",
+    "La Rioja",
+    "Mendoza",
+    "Misiones",
+    "Neuquén",
+    "Río Negro",
+    "Salta",
+    "San Juan",
+    "San Luis",
+    "Santa Cruz",
+    "Santa Fe",
+    "Santiago del Estero",
+    "Tierra del Fuego",
+    "Tucumán",
+    "Sin determinar",
+})
+AR_TOTALS = {
+    2012: 1_384_256,
+    2013: 1_388_041,
+    2014: 1_421_262,
+    2015: 1_364_379,
+    2016: 1_290_858,
+    2017: 1_249_605,
+    2018: 1_214_200,
+    2019: 1_094_829,
+    2020: 970_978,
+    2021: 894_918,
+    2022: 837_541,
+    2023: 772_445,
+    2024: 662_466,
+}
+
+
+def build_argentina() -> dict:
+    """Given-name frequency by province, summed once, 2012–2024.
+
+    The file is one partition: 24 jurisdictions and the row Sin determinar.
+    A province top 20 is not this file and is not added. Each given name is
+    its own row. NOMBRE UNICO is every spelling registered once in that
+    province. It is not a name. 2025 is not in the file.
+    """
+    if not AR_CSV.exists() or AR_CSV.stat().st_size < 5_000_000:
+        raise SystemExit(
+            "AR frequency file is missing. The official CSV is "
+            + AR_URL
+            + ". On 24 December 2026 that host did not complete TLS."
+        )
+    raw = AR_CSV.read_bytes()
+    if raw.lstrip()[:1] == b"<":
+        raise SystemExit("AR file is HTML, not the frequency table")
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    seen = set()
+    provinces = set()
+    covered = set()
+    with AR_CSV.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != ["provincia_id", "nombre_provincia", "nombre", "anio", "cantidad"]:
+            raise SystemExit(f"AR columns drifted: {reader.fieldnames}")
+        for row in reader:
+            province = row["nombre_provincia"].strip()
+            name = row["nombre"].strip()
+            year_text = row["anio"].strip()
+            if not year_text.isdigit():
+                raise SystemExit(f"AR year is not a year: {year_text}")
+            year = int(year_text)
+            try:
+                count = int(row["cantidad"])
+            except (TypeError, ValueError):
+                raise SystemExit(f"AR row has no count: {row!r}")
+            key = (row["provincia_id"], name, year)
+            if key in seen or count <= 0 or not name or not province:
+                raise SystemExit(f"AR dropped a row: {row!r}")
+            seen.add(key)
+            if province not in AR_PROVINCES:
+                raise SystemExit(f"AR unexpected province: {province}")
+            if name != "NOMBRE UNICO" and count < 2:
+                raise SystemExit(f"AR published a count under 2: {row!r}")
+            if year < 2012 or year > 2024:
+                raise SystemExit(f"AR year {year} is outside 2012–2024")
+            provinces.add(province)
+            covered.add((province, year))
+            window[year][name] += count
+            folded_year[fold(name)][year] += count
+    if provinces != set(AR_PROVINCES):
+        raise SystemExit(f"AR provinces drifted: {sorted(provinces)}")
+    missing = [
+        (province, year)
+        for province in AR_PROVINCES
+        for year in range(2012, 2025)
+        if (province, year) not in covered
+    ]
+    if missing:
+        raise SystemExit(f"AR is not a complete partition: {missing[:8]}")
+    for year, expect in AR_TOTALS.items():
+        total = sum(window[year].values())
+        if total != expect:
+            raise SystemExit(f"AR {year} published names {total} drifted")
+    if (
+        window[2012]["BENJAMIN"] != 30010
+        or window[2024]["BENJAMIN"] != 8835
+        or window[2024]["ISABELLA"] != 8379
+        or window[2024]["MATEO"] != 7907
+        or window[2024]["NOMBRE UNICO"] != 34503
+        or window[2012].get("EITHAN", 0) >= 157
+    ):
+        raise SystemExit("AR leaders drifted")
+    bar = common_bar(AR_TOTALS[2012])
+    if bar != 157:
+        raise SystemExit(f"AR bar drifted to {bar}")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(
+        folded_year,
+        {fold("NOMBRE UNICO"): "unclassified"},
+        2012,
+        bar,
+        "AR",
+        origin_of,
+    )
+    rows, girl_rows, boy_rows = finish_register(
+        "AR", window, girls, boys, cat_of, 2012, 2024,
+        {
+            "BENJAMIN": "traditional",
+            "ISABELLA": "traditional",
+            "LIAM": "traditional",
+            "NOAH": "traditional",
+            "GAEL": "traditional",
+            "EITHAN": "modern",
+            "NOMBRE UNICO": "unclassified",
+        },
+        650_000, 1_450_000, origin_of,
+    )
+    if girl_rows or boy_rows:
+        raise SystemExit("AR frequency file has no sex split")
+    by_period = {row["period"]: row for row in rows}
+    if (
+        round(by_period["2012"]["traditional"], 1) != 96.8
+        or round(by_period["2012"]["modern"], 1) != 1.0
+        or round(by_period["2012"]["foreign"], 1) != 0.2
+        or round(by_period["2012"]["unclassified"], 1) != 2.0
+        or round(by_period["2024"]["traditional"], 1) != 83.8
+        or round(by_period["2024"]["modern"], 1) != 10.6
+        or round(by_period["2024"]["foreign"], 1) != 0.4
+        or round(by_period["2024"]["unclassified"], 1) != 5.2
+    ):
+        raise SystemExit(f"AR bands drifted: {by_period['2012']} {by_period['2024']}")
+    print("AR pins checked")
+    print_snapshot("AR", rows, (2012, 2024))
+    return {
+        "iso2": "AR",
+        "name": "Argentina",
+        "granularity": "year",
+        "confidence": "B",
+        "coverage": "≥2",
+        "unit": "given names",
+        "continent": "south-america",
+        "confidence_note": "Grade B. The national file is the frequency of given names by province. A spelling registered once in a province is collapsed, so this is not every spelling. The categories are a reading of the spellings, not the office’s classification.",
+        "grain_note": "Given names of identified live births, one calendar year at a time, 2012 to 2024. A second given name is counted on its own. 2025 is not in this file.",
+        "vintage_note": bar_sentence(bar, 2012).replace(
+            f"at least {bar} children in 2012",
+            f"at least {bar} given names in 2012",
+            1,
+        ) + " Benjamin, Isabella, Liam, Noah, and Gael already clear that bar, so they stay in the local stock. Eithan does not, and later clears it, so Eithan is modern. The denominator is every published given name, including the unique-name row.",
+        "denominator": "Published counts of given names, summed once across the 24 provinces and the row Sin determinar. Each given name is its own row. A multi-word spelling the file still prints stays one row. A name registered once in a province is inside NOMBRE UNICO and is not listed. The count of babies is not the denominator. A province top 20 is not added. 2025 and 2026 are not in this file.",
+        "sources": [
+            {
+                "label": "Dirección Nacional de Población, RENAPER, given names by province and year, 2012 to 2024",
+                "url": AR_URL,
+            },
+            {
+                "label": "Methodology, given names assigned at birth",
+                "url": "https://datosabiertos.renaper.gob.ar/Metodologia_nombres_propios_Argentina.pdf",
+            },
+            {"label": "Ruleset v1", "url": GITHUB_RULES},
+        ],
+        "methodology": [
+            "The counts are the Dirección Nacional de Población frequency of given names of people born in Argentina who lived in Argentina at birth. The table is one row per province, spelling, and year. The 24 provinces and the row Sin determinar are a complete partition of that file, so they are added once. There is no separate national total to add again. The top 20 by province is a different file and is not used.",
+            "The office counts each given name on its own. A second name is not joined to the first. A multi-word spelling that the table still prints, such as Maria de los Angeles, stays one row. Accents are already gone in the file. Benjamin and Sofia stay in the capitals the table prints. The file does not split sex.",
+            "NOMBRE UNICO is every spelling registered once in that province. It is not a given name, so it stays unclassified and out of the name list. It stays in the denominator, because the published total includes it. A name under two registrations in a province is inside that row, not set to zero.",
+            "The download host did not complete a TLS handshake on 24 December 2026. This reading is the official CSV published at that address, as captured on 19 April 2026. 2024 is in that file. 2025 is not. A press ranking is not used. 2026 is open and is left out.",
+            f"The bands are ruleset v1. The bar is {bar}, scaled to the 2012 published total of given names. Benjamin, Isabella, Mateo, Liam, Noah, and Gael already clear it, so they are traditional. The language reading does not move them. Eithan is under the bar in 2012 and later clears it, so Eithan is modern. A spelling under the bar takes the language reading. Spanish and the shared European stock stay local.",
+            "There is no girls’ file and no boys’ file. The commonness test is run on the published given names of both sexes together.",
+        ],
+        "categories": CATS,
+        "ruleset": "v1",
+        "series": rows,
+    }
+
+
 def listed_on_page(payload: dict) -> bool:
     """List a register when the pool is deep enough and the file has more than one year.
 
@@ -5417,12 +5622,13 @@ def main() -> None:
     japan = build_japan()
     chile = build_chile()
     korea = build_korea()
+    argentina = build_argentina()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
         czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
-        japan, chile, korea,
+        japan, chile, korea, argentina,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
