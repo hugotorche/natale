@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `0666508`
 - **Shipped:** Finland is the agency top 50 of first given names of Finnish-speaking children, 2021–2025, confidence A, marked `Finnish top 50`. The Swedish-speaking list, the other-language list, and the second given name are not added. The Europe card is half the board, capped at 720px, and as tall as the drawing. The ranking matches that card and scrolls when the list is taller, with the scrollbar kept visible. The year slider is 260px wide. The year detail shows about six bands and scrolls the rest. Legend chips stay wrapped.
 - **Limits:** the Finnish file is not every birth, and it is not the whole country. Portugal’s IRN top 20 is the right file, and neither the justice host nor the open-data proxy returned it. A reprint of those years does not match the IRN press, so Portugal stays off. Iceland still has no multi-year newborn count file. Germany’s free page is still the top 10. The paid top 200 is not used. Russia publishes birth counts, not names, and a western shape would shrink the rest of Europe, so it is not drawn. Belgium’s workbook is still a challenge page.
 
