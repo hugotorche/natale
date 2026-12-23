@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### South America
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `67f46be`
+- **Shipped:** The map card switches between Europe and South America. Brazil is the Arpen-Brasil top 10 released on 22 December 2025, grade C, marked `top 10`. Helena is 28,271, Ravi is 21,982, and Miguel is 21,654. The published top is 332,393. Maria Cecília is one name.
+- **Limits:** the office file was not downloaded. The counts are the ones CNN Brasil and Metrópoles printed for that release. A later reading of the live portal is higher and is not mixed in. A state is not added. French Guiana is drawn and is not part of the Brazilian series. Argentina’s 2025 list stops on 1 December and stays off. Colombia stays off. North America is still not a map. The Europe card stays 460×306, and the Europe drawing stays the full width of that card.
+
 ### Top names beside the suggestion
 
 - **Date:** 2026-12-23
