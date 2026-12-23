@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Bulgaria and Romania
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `689a3f8`
+- **Shipped:** Bulgaria is the NSI newborn top 10 for 2025, grade B, marked `top 10`. Romania is the population-register top 10 for 2025 as reprinted, grade C, marked `top 10`. The counts are the ones those pages printed.
+- **Limits:** the 2015 column on the Bulgarian sheet is not a 2015 top, and the living-stock page is not used. A Romanian compound stays one name. A rank, a living stock, and two reprints that disagree stay off. A missing count is not estimated.
+
 ### Origins, and a name's change
 
 - **Date:** 2026-12-23
