@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Name pool
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `badf804`
+- **Shipped:** Europe and South America sit in the header, after the title. The page lists a register when the pool is at least a top 50 and the file covers more than one year. Twenty registers stay. Germany, the Czech Republic, Portugal, Luxembourg, Iceland, Bulgaria, Romania, and Brazil stay on disk and leave the map and the ranking. South America stays on the switch. Nothing on that map is lit.
+- **Limits:** a top 10 with several years, such as Germany, stays off. A single year stays off, including the Czech top 100. Finland’s top 50 for 2021–2025 stays. A direct link to a country that left the list says it is not in this sample. The Europe card stays 460×306, and the Europe drawing stays 438×269.
+
 ### Name chart
 
 - **Date:** 2026-12-23
