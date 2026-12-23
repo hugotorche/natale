@@ -70,20 +70,26 @@
       <p class="map-note" id="names-note"></p>
       <div class="names-controls" id="names-controls">
         <div class="sexes" id="names-sexes"></div>
-        <div id="name-top"></div>
-        <p class="name-result" id="name-result"></p>
-        <div class="name-evol" id="name-evol"></div>
-        <label>Stock
-          <select id="name-stock"></select>
-        </label>
-        <label>How common
-          <select id="name-band">
-            <option value="common">Common, at least 1 in 200</option>
-            <option value="present">Present, at least 1 in 1,000</option>
-            <option value="uncommon">Uncommon, under 1 in 1,000</option>
-          </select>
-        </label>
-        <button type="button" class="btn" id="name-suggest">Suggest</button>
+        <div class="names-pair">
+          <div class="name-top" id="name-top"></div>
+          <div class="name-pick">
+            <p class="name-result" id="name-result"></p>
+            <div class="name-evol" id="name-evol"></div>
+            <div class="name-filters">
+              <label>Stock
+                <select id="name-stock"></select>
+              </label>
+              <label>How common
+                <select id="name-band">
+                  <option value="common">Common, at least 1 in 200</option>
+                  <option value="present">Present, at least 1 in 1,000</option>
+                  <option value="uncommon">Uncommon, under 1 in 1,000</option>
+                </select>
+              </label>
+              <button type="button" class="btn" id="name-suggest">Suggest</button>
+            </div>
+          </div>
+        </div>
       </div>
       <label id="name-look">Look up a name
         <input id="name-query" type="search" autocomplete="off" spellcheck="false" placeholder="James" enterkeyhint="search">

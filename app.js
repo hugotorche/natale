@@ -1213,6 +1213,7 @@ function renderTop(view) {
   kicker.className = "kicker";
   kicker.textContent = "Top " + shown.length + " · " + view.year;
   const list = document.createElement("div");
+  list.className = "name-rows";
   list.setAttribute("role", "group");
   list.setAttribute("aria-label", "Top " + shown.length + " in " + view.year);
   shown.forEach((row, index) => {
