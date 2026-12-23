@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### The sources text
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** On the Sources tab the method uses the full width of the shell. The source links sit on one wrapping row above the text, so the paragraphs are shorter.
+- **Limits:** the every-year table still sits below the method, closed until it is opened.
+
 ### The short map, and the Czech Republic
 
 - **Date:** 2026-12-23

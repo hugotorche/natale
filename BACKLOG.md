@@ -18,6 +18,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-23: the Sources method uses the full width. The links sit on one row. See `FEATURES.md`.
 - 2026-12-23: the Czech Republic is on the chart, marked `top 100`, for 2025. The Europe card and the ranking are the short height again, about ten countries in view. See `FEATURES.md`.
 - 2026-12-23: Finland is on the chart, marked `Finnish top 50`. The Europe card is half the board, capped at 720px, and as tall as the drawing. See `FEATURES.md`.
 - 2026-12-23: Hungary is on the chart, marked `top 100`. Years is a slider. The ranking shows ten countries and scrolls the rest. See `FEATURES.md`.

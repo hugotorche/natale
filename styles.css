@@ -474,9 +474,22 @@ h1 {
 #sources-view { width: 100%; max-width: none; }
 #sources-view h1 { margin-top: 8px; font-size: 36px; }
 .source-layout { display: block; }
-.source-links { margin-top: 8px; }
-#sources { margin: 8px 0 0; padding-left: 18px; }
-#sources li { margin: 8px 0; line-height: 1.45; }
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin: 0 0 14px;
+}
+#sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#sources li { margin: 0; line-height: 1.45; }
 .status { margin: 6px 0 0; font-size: 13px; }
 .status:empty { display: none; }
 .source-kicker {
@@ -545,13 +558,6 @@ summary { cursor: pointer; }
   .plot { min-height: 260px; }
   .legend { margin: 0 0 6px; gap: 4px; }
   .swatch-btn { min-height: 28px; padding: 0 8px; font-size: 12px; }
-  .source-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
-    gap: 28px 36px;
-    align-items: start;
-  }
-  .source-links { margin-top: 0; }
 }
 
 @media (min-width: 980px) and (min-height: 740px) {
