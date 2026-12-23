@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Hungary, the year slider, and the ten-row ranking
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** Hungary is the Interior Ministry top 100 of first given names, 2010–2025, confidence A, marked `top 100`. The workbook year is the 1 January snapshot, and the births are the previous year. Only the first given name is counted. Years is a two-thumb slider. It limits the ranking, the chart, and the every-year table, and it is not in the address. The ranking keeps ten countries in view and scrolls the rest. The Europe card is a little wider and a little shorter, and the drawing is not stretched.
+- **Limits:** the Hungarian file is not every birth. The living-name stock and the second given name are not used. There is no national series in this file before 2010. Germany’s paid top 200, Denmark’s name barometer, and Italy’s unreleased complete list are not reconstructed. A region is not summed into a country. Belgium’s workbook is still a challenge page.
+
 ### Netherlands and Slovakia
 
 - **Date:** 2026-12-23

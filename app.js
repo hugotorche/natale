@@ -134,34 +134,44 @@ function renderYears() {
   const label = document.createElement("span");
   label.className = "order-by";
   label.textContent = "Years";
-  const from = document.createElement("select");
-  const to = document.createElement("select");
+  const fromRead = document.createElement("span");
+  fromRead.className = "year-read";
+  const toRead = document.createElement("span");
+  toRead.className = "year-read";
+  const track = document.createElement("div");
+  track.className = "year-range";
+  const from = document.createElement("input");
+  const to = document.createElement("input");
+  for (const input of [from, to]) {
+    input.type = "range";
+    input.min = String(extent.min);
+    input.max = String(extent.max);
+    input.step = "1";
+  }
   from.setAttribute("aria-label", "First year");
   to.setAttribute("aria-label", "Last year");
-  for (let year = extent.min; year <= extent.max; year += 1) {
-    const start = document.createElement("option");
-    start.value = String(year);
-    start.textContent = String(year);
-    if (year === state.yearFrom) start.selected = true;
-    from.append(start);
-    const end = document.createElement("option");
-    end.value = String(year);
-    end.textContent = String(year);
-    if (year === state.yearTo) end.selected = true;
-    to.append(end);
-  }
-  const apply = () => {
+  const paint = () => {
+    const span = Math.max(1, extent.max - extent.min);
+    track.style.setProperty("--a", ((state.yearFrom - extent.min) / span) * 100 + "%");
+    track.style.setProperty("--b", ((state.yearTo - extent.min) / span) * 100 + "%");
+    fromRead.textContent = String(state.yearFrom);
+    toRead.textContent = String(state.yearTo);
+    from.value = String(state.yearFrom);
+    to.value = String(state.yearTo);
+    from.style.zIndex = state.yearFrom >= state.yearTo - 1 ? "4" : "3";
+    to.style.zIndex = state.yearFrom >= state.yearTo - 1 ? "3" : "4";
+  };
+  const apply = (active) => {
     let start = Number(from.value);
     let end = Number(to.value);
     if (start > end) {
-      if (document.activeElement === from) end = start;
+      if (active === from) end = start;
       else start = end;
     }
     const previous = activeSeries()[state.yearIndex];
     state.yearFrom = start;
     state.yearTo = end;
-    from.value = String(start);
-    to.value = String(end);
+    paint();
     const series = activeSeries();
     let index = series.length - 1;
     if (previous) {
@@ -178,9 +188,22 @@ function renderYears() {
     }
     renderRank();
   };
-  from.addEventListener("change", apply);
-  to.addEventListener("change", apply);
-  host.append(label, from, to);
+  from.addEventListener("input", () => apply(from));
+  to.addEventListener("input", () => apply(to));
+  from.addEventListener("pointerdown", () => { from.style.zIndex = "5"; });
+  to.addEventListener("pointerdown", () => { to.style.zIndex = "5"; });
+  track.addEventListener("pointerdown", (event) => {
+    if (event.target !== track) return;
+    const rect = track.getBoundingClientRect();
+    const ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
+    const year = Math.round(extent.min + Math.min(1, Math.max(0, ratio)) * (extent.max - extent.min));
+    const active = Math.abs(year - state.yearFrom) <= Math.abs(year - state.yearTo) ? from : to;
+    active.value = String(year);
+    apply(active);
+  });
+  track.append(from, to);
+  host.append(label, fromRead, track, toRead);
+  paint();
 }
 
 function formatPeriod(period) {

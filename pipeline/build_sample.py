@@ -17,6 +17,7 @@ Spain: INE national top 100 of newborns, 1996–2025. Counts of that top, not ev
 Italy: ISTAT Conta nomi, national top 50, 1999–2025. Counts of that top, not every birth.
 Netherlands: SVB, every name given at least 10 times, 2017–2025. Counts of that list, not every birth.
 Slovakia: Interior Ministry top 50, 1980–2025. Counts of that top, not every birth. The 2026 column stops on 9 December and is left out.
+Hungary: Interior Ministry top 100 of first given names, birth years 2010–2025. Counts of that top, not every birth. The living-name stock and the second given name are not used.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -2767,6 +2768,251 @@ def build_slovakia() -> dict:
     )
 
 
+HU_DIR = RAW / "hungary"
+HU_PAGE = "https://kormany.hu/nyilvantartasok/statisztika/lakossagi-szamadatok"
+# The catalogue page is HTML, so the builder keeps the workbook addresses.
+# The label year is the 1 January snapshot. The births are the previous year.
+HU_FILES = (
+    (2011, "xls", "https://cdn.kormany.hu/uploads/document/8/8a/8ab/8abc82b1e6d5856189c5ed55e2d36db69cfc5bf3.xls"),
+    (2012, "xls", "https://cdn.kormany.hu/uploads/document/0/07/07f/07ff8f53a80157cff111b192ef9c2ad5fe55692c.xls"),
+    (2013, "xls", "https://cdn.kormany.hu/uploads/document/e/e1/e1b/e1b695d9a63bf1423ada380547bc4997ca3775f4.xls"),
+    (2014, "xls", "https://cdn.kormany.hu/uploads/document/8/80/802/802a7f375ead9faa18bab7727d477123e6be73ba.xls"),
+    (2015, "xls", "https://cdn.kormany.hu/uploads/document/e/e8/e8f/e8fe4a3475dcf745841383e87d29d70891df6ee3.xls"),
+    (2016, "xls", "https://cdn.kormany.hu/uploads/document/5/5a/5ac/5acb762468ec168aaac80fece3d663d83e6207a4.xls"),
+    (2017, "xlsx", "https://cdn.kormany.hu/uploads/document/9/90/905/90596e49ab0415ecf1a0680ba26feddd36410440.xlsx"),
+    (2018, "xlsx", "https://cdn.kormany.hu/uploads/document/7/7f/7fb/7fb6612f97cb22235ca8425daa2496eb4f8db2e0.xlsx"),
+    (2019, "xlsx", "https://cdn.kormany.hu/uploads/document/c/cd/cd1/cd1c0a4fe1773692fa24aff871653680bf0fc4e4.xlsx"),
+    (2020, "xlsx", "https://cdn.kormany.hu/uploads/document/2/2c/2c9/2c9328c7edfa3cfd078547a315622af9d7e7dfc6.xlsx"),
+    (2021, "xlsx", "https://cdn.kormany.hu/uploads/document/5/5c/5c5/5c5802dbb1958533c94c841c6e50ee983c4a6545.xlsx"),
+    (2022, "xlsx", "https://cdn.kormany.hu/uploads/document/c/c8/c81/c81b3db2cc12aaf296cb9073d6a9c88df2b0fcf1.xlsx"),
+    (2023, "xlsx", "https://cdn.kormany.hu/uploads/document/6/6b/6ba/6bab7fc734cb4a0860e84d6060830c6f0420bd6b.xlsx"),
+    (2024, "xlsx", "https://cdn.kormany.hu/uploads/document/6/6e/6e1/6e18b3e008e2c06756adb4c584bd2df1e80e0766.xlsx"),
+    (2025, "xlsx", "https://cdn.kormany.hu/uploads/document/1/1b/1b7/1b75a80763df72c82f1460a0a922c9f81dcd75d3.xlsx"),
+    (2026, "xlsx", "https://cdn.kormany.hu/uploads/document/c/cf/cf4/cf4316e4063d00f1dffb83c5e61b6cea1cd5954e.xlsx"),
+)
+# Later spellings the reader does not call Hungarian. The 2010 bar would
+# otherwise call them modern. Luca, Amira, and Armin already clear that bar.
+HU_LATER_FOREIGN = {
+    "ELIOT": "English",
+    "ELIZA": "English",
+    "AURORA": "English",
+    "ZORA": "Slavic",
+    "NATAN": "Hebrew",
+    "LAURENT": "French",
+    "IVAN": "Russian",
+    "KONRAD": "German",
+}
+
+
+def ensure_hungary() -> None:
+    HU_DIR.mkdir(parents=True, exist_ok=True)
+    for label, ext, url in HU_FILES:
+        dest = HU_DIR / f"{label}.{ext}"
+        magic = b"PK" if ext == "xlsx" else b"\xd0\xcf\x11\xe0"
+        if dest.exists() and dest.stat().st_size > 8000 and dest.read_bytes().startswith(magic):
+            continue
+        body = read_https(url, 60, {"User-Agent": BROWSER})
+        if not body.startswith(magic):
+            raise SystemExit(f"HU {label} is not the workbook")
+        dest.write_bytes(body)
+
+
+def _hungary_rows(path: Path) -> list[list]:
+    if path.suffix == ".xlsx":
+        import openpyxl
+
+        wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+        sheet = wb[wb.sheetnames[0]]
+        rows = [list(row) for row in sheet.iter_rows(values_only=True)]
+        wb.close()
+        return rows
+    if path.suffix == ".xls":
+        import xlrd
+
+        book = xlrd.open_workbook(path)
+        sheet = book.sheet_by_index(0)
+        return [
+            [sheet.cell_value(row, col) for col in range(sheet.ncols)]
+            for row in range(sheet.nrows)
+        ]
+    raise SystemExit(f"HU {path.name} is not an xls or xlsx")
+
+
+def _hungary_text(cell) -> str:
+    if cell is None:
+        return ""
+    return str(cell).replace("\n", " ").strip()
+
+
+def _hungary_count(cell) -> int | None:
+    if isinstance(cell, bool) or cell is None:
+        return None
+    if isinstance(cell, int):
+        return cell
+    if isinstance(cell, float) and cell.is_integer():
+        return int(cell)
+    return None
+
+
+def parse_hungary(path: Path, birth_year: int) -> tuple[dict[str, int], dict[str, int]]:
+    rows = _hungary_rows(path)
+    header = None
+    columns = None
+    for row in rows:
+        hits = [index for index, cell in enumerate(row) if "első" in _hungary_text(cell).lower()]
+        if len(hits) >= 2:
+            header = row
+            columns = hits[:2]
+            break
+    if header is None or columns is None:
+        raise SystemExit(f"HU {path.name} has no first-name columns")
+    found_years = []
+    for col in columns:
+        match = re.search(r"(20\d{2})-(?:ben|ban)", _hungary_text(header[col]).lower())
+        if not match:
+            raise SystemExit(f"HU {path.name} birth year is missing in {_hungary_text(header[col])!r}")
+        found_years.append(int(match.group(1)))
+    if found_years != [birth_year, birth_year]:
+        raise SystemExit(f"HU {path.name} is births {found_years}, not {birth_year}")
+    boy_name_at = columns[0] - 1
+    girl_name_at = columns[1] - 1
+    if boy_name_at < 0 or girl_name_at < 0:
+        raise SystemExit(f"HU {path.name} name column is missing")
+    girls: dict[str, int] = {}
+    boys: dict[str, int] = {}
+    started = False
+    for row in rows:
+        if row is header:
+            started = True
+            continue
+        if not started:
+            continue
+        boy_raw = _hungary_text(row[boy_name_at]) if boy_name_at < len(row) else ""
+        girl_raw = _hungary_text(row[girl_name_at]) if girl_name_at < len(row) else ""
+        if not boy_raw and not girl_raw:
+            continue
+        boy_count = _hungary_count(row[columns[0]]) if columns[0] < len(row) else None
+        girl_count = _hungary_count(row[columns[1]]) if columns[1] < len(row) else None
+        if not boy_raw or not girl_raw or boy_count is None or girl_count is None:
+            raise SystemExit(f"HU {birth_year} bad row {row!r}")
+        if boy_count < 40 or girl_count < 40:
+            raise SystemExit(f"HU {birth_year} {boy_raw}/{girl_raw} is under the floor of 40")
+        boy = show_name(boy_raw)
+        girl = show_name(girl_raw)
+        if boy in boys or girl in girls:
+            raise SystemExit(f"HU {birth_year} repeats {boy!r} or {girl!r}")
+        boys[boy] = boy_count
+        girls[girl] = girl_count
+        if len(boys) > 100 or len(girls) > 100:
+            raise SystemExit(f"HU {birth_year} has more than the top 100")
+    if len(boys) != 100 or len(girls) != 100:
+        raise SystemExit(f"HU {birth_year} is {len(boys)}+{len(girls)}, not the top 100")
+    return girls, boys
+
+
+def build_hungary() -> dict:
+    ensure_hungary()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    girl_years: dict[int, dict[str, int]] = {}
+    boy_years: dict[int, dict[str, int]] = {}
+    for label, ext, _url in HU_FILES:
+        birth_year = label - 1
+        girl_rows, boy_rows = parse_hungary(HU_DIR / f"{label}.{ext}", birth_year)
+        girl_years[birth_year] = girl_rows
+        boy_years[birth_year] = boy_rows
+        shared = set(girl_rows) & set(boy_rows)
+        if shared:
+            raise SystemExit(f"HU {birth_year} uses one spelling for both sexes: {sorted(shared)[:5]}")
+        for name, count in girl_rows.items():
+            window[birth_year][name] += count
+            girls[birth_year][name] += count
+            folded_year[fold(name)][birth_year] += count
+        for name, count in boy_rows.items():
+            window[birth_year][name] += count
+            boys[birth_year][name] += count
+            folded_year[fold(name)][birth_year] += count
+    if boys_check(boy_years, 2010, "Bence") != 1801 or girls_check(girl_years, 2010, "Jázmin") != 1248:
+        raise SystemExit("HU 2010 is not the ministry top")
+    if boys_check(boy_years, 2010, "Béla") != 70 or girls_check(girl_years, 2010, "Cintia") != 105:
+        raise SystemExit("HU 2010 rank 100 is not the ministry top")
+    if boys_check(boy_years, 2015, "Bence") != 1689 or girls_check(girl_years, 2015, "Hanna") != 1682:
+        raise SystemExit("HU 2015 is not the ministry top")
+    if boys_check(boy_years, 2025, "Dominik") != 1019 or girls_check(girl_years, 2025, "Hanna") != 743:
+        raise SystemExit("HU 2025 is not the ministry top")
+    if sum(window[2010].values()) != 72858 or sum(window[2025].values()) != 54891:
+        raise SystemExit(
+            f"HU sums are {sum(window[2010].values())} and {sum(window[2025].values())}"
+        )
+    bar = common_bar(sum(window[2010].values()))
+    origin_of = dict(HU_LATER_FOREIGN)
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 2010, bar, "HU", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "HU", window, girls, boys, cat_of, 2010, 2025,
+        {
+            "BENCE": "traditional",
+            "MATE": "traditional",
+            "LEVENTE": "traditional",
+            "DOMINIK": "traditional",
+            "ANNA": "traditional",
+            "HANNA": "traditional",
+            "JAZMIN": "traditional",
+            "EMMA": "traditional",
+            "NOEL": "traditional",
+            "ZOE": "traditional",
+            "LUCA": "traditional",
+            "AMIRA": "traditional",
+            "ARMIN": "traditional",
+            "ELIOT": "foreign",
+            "ELIZA": "foreign",
+            "AURORA": "foreign",
+            "ZORA": "foreign",
+            "NATAN": "foreign",
+            "LAURENT": "foreign",
+            "IVAN": "foreign",
+            "KONRAD": "foreign",
+        },
+        50_000, 80_000, origin_of,
+    )
+    print("HU unmatched pins checked")
+    print_snapshot("HU", rows, (2010, 2015, 2020, 2025))
+    return with_sex(
+        {
+            "iso2": "HU",
+            "name": "Hungary",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "top 100",
+            "confidence_note": "Official civil register, Ministry of the Interior. The file is the national top 100 of first given names, not every birth. The categories are a reading of the spellings, not a ministry classification.",
+            "grain_note": "Annual national top 100 of first given names, girls and boys, 2010–2025. The workbook year is the 1 January snapshot, and the births are the previous year. The living-name stock and the second given name are not used.",
+            "vintage_note": bar_sentence(bar, 2010) + " The denominator is that national top 100 of first given names, not every birth. A name already in the 2010 top stays traditional. A later arrival that is not on the foreign list is modern.",
+            "denominator": "Published counts in the ministry’s national top 100 of first given names, both sexes. The second-given-name column is how often the spelling is a middle name, and it is not added. The stock of names in the living register is not a birth series. A name outside the top 100 is absent, not set to zero. A region is not added.",
+            "sources": [
+                {
+                    "label": "Ministry of the Interior, 100 most frequent first names of children born the previous year, 2010–2025",
+                    "url": HU_PAGE,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the Interior Ministry’s national top 100 of first given names of children born the previous year, girls and boys. The file labelled 1 January of year Y counts births of Y−1, from 2010 to 2025. The neighbouring workbook of the 100 most common names in the living register is not used. The statistics office’s chart and its two-year comparisons are not used. A region is not added.",
+                "Each row has a count for the name as a first given name and a count for the same spelling as a second given name. Only the first-given-name count is kept. The denominator is that top 100. A name that never reaches the list is absent, not set to zero. The total of all births is not the denominator.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2010 is traditional. Bence, Anna, Hanna, and Jázmin are. Every published name clears that floor, so a name that joins the top later is modern unless it is on the foreign list. Luca, Amira, and Armin already clear the 2010 bar, so they stay traditional even though a language list would call the spelling Italian, Arabic, or Persian.",
+                "The foreign list is the later spellings the language reading does not call Hungarian. The bar would otherwise call them modern and hide them in the local share. Eliot, Eliza, Aurora, Zora, Nátán, Laurent, Ivan, and Konrad are on it. Liam and Noah are not in this top 100.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this file. Spellings are not merged.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -2791,10 +3037,11 @@ def main() -> None:
     italy = build_italy()
     netherlands = build_netherlands()
     slovakia = build_slovakia()
+    hungary = build_hungary()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
-        germany, denmark, spain, italy, netherlands, slovakia,
+        germany, denmark, spain, italy, netherlands, slovakia, hungary,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

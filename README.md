@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark, in the same serif. This cut is eighteen registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
+The question sits beside the wordmark, in the same serif. This cut is nineteen registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
 
 ## In this cut
 
@@ -24,6 +24,7 @@ The question sits beside the wordmark, in the same serif. This cut is eighteen r
 - **Italy.** ISTAT Conta nomi, national top 50, 1999–2025. Annual. Confidence A. Marked `top 50`. The counts are that top. The percentage of all births is not the denominator. A region is not added.
 - **Netherlands.** SVB, names given at least 10 times, 2017–2025. Annual. Confidence A. Marked `≥10`. The counts are that list. A name under 10 is absent. A province is not added.
 - **Slovakia.** Ministry of the Interior, national top 50, 1980–2025. Annual. Confidence A. Marked `top 50`. The counts are that top. The 2026 column stops on 9 December and is left out. A region is not added.
+- **Hungary.** Ministry of the Interior, national top 100 of first given names, 2010–2025. Annual. Confidence A. Marked `top 100`. The counts are that top. The second given name and the stock of living names are not used. A region is not added.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart. The map and the ranking open a register. There is no second finder.
 
@@ -31,9 +32,9 @@ These registers publish a year. A quarter is not added. A missing period stays b
 
 The bands are ruleset v1, kept in `pipeline/ruleset_v1.json`. They are not an official classification. Common means the share of 100 children in France in 1950, scaled to that register, and never fewer than 40 children. A name under that bar is still read. A language of the country stays local. Another language is foreign, and that language is its origin. An unknown spelling takes the country’s own languages. Unclassified is off this cut. An empty regional list leaves that band at zero. Each foreign origin is its own line when it reaches 0.2. An origin is not a religion and not a race.
 
-Continuity is the share in traditional, modern local, and regional. The ranking says Order by, and it sorts by that local share, the shift, traditional, or foreign. Years sits in front of that. The two selects limit the ranking, the chart, and the every-year table. A register with no year in the span leaves the ranking and stays on the map. The span is not in the address. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict. The tooltip and the year card list the largest share first.
+Continuity is the share in traditional, modern local, and regional. The ranking says Order by, and it sorts by that local share, the shift, traditional, or foreign. Ten countries stay in view and the rest scroll. Years is a two-thumb slider in front of that. It limits the ranking, the chart, and the every-year table. A register with no year in the span leaves the ranking and stays on the map. The span is not in the address. It describes the ruleset. It is not a measure of ancestry, and it is not a verdict. The tooltip and the year card list the largest share first.
 
-The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the question stays on the wordmark’s line. The Europe card is wider than before, the ranking beside it is numbered, and the chart fills the width under them.
+The Europe drawing selects a register. A country with no file stays dim. Scotland, Northern Ireland, and England and Wales are separate shapes. Wales is drawn with England, because the register is not split. On a wide screen the question stays on the wordmark’s line. The Europe card is a little wider and a little shorter than the old square. The drawing is not stretched. The ranking beside it is numbered, and the chart fills the width under them.
 
 ## Run it
 

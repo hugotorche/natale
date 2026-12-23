@@ -121,7 +121,12 @@ body {
   padding: 12px 14px 10px;
 }
 
-#map { display: block; width: 100%; height: auto; }
+#map { display: block; width: 100%; height: auto; margin: 0 auto; }
+#rank {
+  overflow: auto;
+  max-height: 368px;
+  scrollbar-color: rgba(212, 175, 90, 0.45) transparent;
+}
 
 #map path {
   fill: #17211d;
@@ -143,18 +148,90 @@ body {
 
 .rank-head { justify-content: space-between; margin-bottom: 8px; }
 
-.years { display: flex; align-items: center; gap: 6px; }
-.years select {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  min-height: 32px;
-  padding: 0 8px;
+.years {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+  min-width: min(280px, 100%);
 }
-.years option { background: #0c100e; color: var(--ink); }
+.year-read {
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 13px;
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+}
+.year-read:last-child { text-align: right; }
+.year-range {
+  position: relative;
+  flex: 1 1 140px;
+  height: 28px;
+  min-width: 120px;
+  touch-action: none;
+}
+.year-range::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 12px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    rgba(212, 175, 90, 0.28) var(--a, 0%),
+    var(--gold) var(--a, 0%),
+    var(--gold) var(--b, 100%),
+    rgba(212, 175, 90, 0.28) var(--b, 100%)
+  );
+}
+.year-range input[type="range"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.year-range input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: transparent;
+  border: none;
+}
+.year-range input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border: 1px solid #f0d48a;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: grab;
+}
+.year-range input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.year-range input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: transparent;
+  border: none;
+}
+.year-range input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #f0d48a;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: grab;
+}
 
 .sorts button, .sexes button, .swatch-btn, .btn, .country {
   border: 1px solid var(--line);
@@ -177,6 +254,12 @@ body {
 
 .rank-table { width: 100%; border-collapse: collapse; }
 .rank-table th, .rank-table td { padding: 7px 4px; }
+.rank-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #101613;
+}
 .rank-table th {
   color: var(--muted);
   font-size: 11px;
@@ -412,8 +495,8 @@ summary { cursor: pointer; }
 
 @media (min-width: 980px) {
   .board {
-    grid-template-columns: min(560px, 48vh) minmax(0, 1fr);
-    grid-template-rows: min(560px, 48vh);
+    grid-template-columns: min(600px, calc(48vh + 28px)) minmax(0, 1fr);
+    grid-template-rows: min(306px, 34vh);
     align-items: stretch;
   }
   .map-card, .rank-card {
@@ -423,13 +506,14 @@ summary { cursor: pointer; }
     flex-direction: column;
     overflow: hidden;
   }
+  .map-card { padding-right: 10px; padding-left: 10px; }
   #map { flex: 1; width: 100%; height: 100%; min-height: 0; }
-  #rank { flex: 1; min-height: 0; overflow: auto; }
+  #rank { flex: 1; min-height: 0; max-height: 242px; overflow: auto; }
   .rank-head { margin-bottom: 2px; }
   .sorts button { min-height: 26px; padding: 0 10px; }
-  .years select { min-height: 26px; padding: 0 8px; }
+  .year-range { height: 26px; }
   .rank-table td:nth-child(2) { width: 34%; }
-  .rank-table th, .rank-table td { padding: 0 8px; line-height: 1.35; }
+  .rank-table th, .rank-table td { padding: 0 8px; line-height: 1.35; height: 22px; }
   .stage {
     grid-template-columns: minmax(0, 1fr) 320px;
     align-items: stretch;
