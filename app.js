@@ -413,8 +413,7 @@ function renderRank() {
   const table = document.createElement("table");
   table.className = "rank-table";
   const head = document.createElement("tr");
-  const showTail = state.index.countries.some((country) => Number(country.unclassified) >= 0.1);
-  for (const [text, quiet] of [["#", false], ["Country", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true]].concat(showTail ? [["Unclassified", true]] : [])) {
+  for (const [text, quiet] of [["#", false], ["Country", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true]]) {
     const th = document.createElement("th");
     th.textContent = text;
     if (text === "#") th.className = "place";
@@ -449,7 +448,6 @@ function renderRank() {
       [formatPct(country.traditional), "quiet"],
       [formatPct(country.foreign), "quiet"],
     ];
-    if (showTail) cells.push([formatPct(country.unclassified), "quiet"]);
     for (const [text, className] of cells) {
       const td = document.createElement("td");
       td.textContent = text;
@@ -471,7 +469,7 @@ function renderMap() {
   }
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", state.europe.viewBox);
-  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.setAttribute("preserveAspectRatio", "none");
   const box = state.europe.viewBox.split(/[\s,]+/).map(Number);
   if (box.length === 4 && box[2] > 0 && box[3] > 0) {
     svg.style.aspectRatio = box[2] + " / " + box[3];

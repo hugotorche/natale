@@ -25,7 +25,7 @@ The question sits beside the wordmark, in the same serif. This cut is twenty-one
 - **Netherlands.** SVB, names given at least 10 times, 2017–2025. Annual. Confidence A. Marked `≥10`. The counts are that list. A name under 10 is absent. A province is not added.
 - **Slovakia.** Ministry of the Interior, national top 50, 1980–2025. Annual. Confidence A. Marked `top 50`. The counts are that top. The 2026 column stops on 9 December and is left out. A region is not added.
 - **Hungary.** Ministry of the Interior, national top 100 of first given names, 2010–2025. Annual. Confidence A. Marked `top 100`. The counts are that top. The second given name and the stock of living names are not used. A region is not added.
-- **Finland.** Digital and Population Data Services Agency, top 50 of first given names of Finnish-speaking children, 2021–2025. Annual. Confidence A. Marked `Finnish top 50`. The Swedish-speaking list, the other-language list, and a second given name are not added. The counts are that top.
+- **Finland.** Digital and Population Data Services Agency, top 50 of first given names of Finnish-speaking children, 2021–2025. Annual. Confidence A. Marked `top 50`. The Swedish-speaking list, the other-language list, and a second given name are not added. The counts are that top.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart. The map and the ranking open a register. There is no second finder.
 

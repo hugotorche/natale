@@ -3159,7 +3159,7 @@ def build_finland() -> dict:
             "name": "Finland",
             "granularity": "year",
             "confidence": "A",
-            "coverage": "Finnish top 50",
+            "coverage": "top 50",
             "confidence_note": "Official population register, Digital and Population Data Services Agency. The file is the top 50 of first given names of Finnish-speaking children, not every birth. The categories are a reading of the spellings, not an agency classification.",
             "grain_note": "Annual top 50 of first given names of Finnish-speaking children, girls and boys, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, including a second given name, are not used.",
             "vintage_note": bar_sentence(bar, 2021) + " The denominator is that Finnish-speaking first-name top 50, not every birth. A name already in the 2021 top stays traditional. A later arrival is modern. This top has no foreign list.",
