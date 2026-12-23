@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Continuity detail
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `23cce2b`
+- **Shipped:** On the chart, the line "2025 · opened 100.0% in 1900 · -7.2" sits to the right of the word Continuity. The percentage stays underneath.
+- **Limits:** the sentence is the latest year, the opening share, and the shift. It is not a second figure.
+
 ### Portugal and the collection grade
 
 - **Date:** 2026-12-23
