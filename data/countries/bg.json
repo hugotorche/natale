@@ -1,0 +1,173 @@
+{
+  "iso2": "BG",
+  "name": "Bulgaria",
+  "granularity": "year",
+  "confidence": "B",
+  "coverage": "top 10",
+  "confidence_note": "Grade B. The National Statistical Institute publishes the national top 10 of newborn names for 2025, with a count. This is not every birth. The categories are a reading of the spellings, not an NSI classification.",
+  "grain_note": "National top 10 of newborn names, girls and boys, 2025. The 2015 column on the same sheet is not a 2015 top 10.",
+  "vintage_note": "Traditional means at least 40 children in 2025, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
+  "denominator": "Published counts of the NSI national top 10 for children born in 2025, both sexes. A name outside that top is absent, not set to zero. The 2015 column looks up the 2025 names and leaves other 2015 ranks out, so it is not a year. The stock of living people, and the name-day totals, are not a birth series.",
+  "sources": [
+    {
+      "label": "NSI, names in Bulgaria in 2025, infographic",
+      "url": "https://www.nsi.bg/file/33340/Имена-2025-Инфографика.pdf"
+    },
+    {
+      "label": "NSI, names in Bulgaria in 2025",
+      "url": "https://www.nsi.bg/news/imenata-v-balgariya-prez-2025-godina-9373"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the NSI national top 10 of names given to girls and to boys born in 2025. The infographic prints София 472 and Александър 666. Георги is 662 and Виктория is 445. Мария is 460.",
+    "The same sheet prints those 2025 names again for 2015. Елена is rank 11 in 2015 and Михаела is rank 13. On the boys’ side Никола is rank 7, so ranks 5 and 6 are not on the sheet, and Калоян, Борис, Теодор, and Самуил sit outside the 2015 top 10. That column is not the 2015 top, so 2015 is not a year here. The 2024 office page gives Георги 782 and Виктория 538 and does not print the rest of that top, so 2024 stays off.",
+    "A later page of the same file counts people alive at the end of 2025, and another counts name days. Those are a living stock. They are not births. The count of all live births is not the denominator. A name outside the 2025 top 10 is absent, not set to zero. In 2025 the published top is 8,847 children.",
+    "The bands are ruleset v1. The bar is 40. Every name in this top clears it. One year is the baseline, so София, Александър, Георги, Виктория, and Мария are traditional. The spellings stay in Cyrillic, as NSI printed them. This top has no foreign name.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2025",
+      "births": 8847,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Александър",
+            "births": 666,
+            "share": 7.5
+          },
+          {
+            "name": "Георги",
+            "births": 662,
+            "share": 7.5
+          },
+          {
+            "name": "Калоян",
+            "births": 577,
+            "share": 6.5
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2025",
+        "births": 3538,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "София",
+              "births": 472,
+              "share": 13.3
+            },
+            {
+              "name": "Мария",
+              "births": 460,
+              "share": 13.0
+            },
+            {
+              "name": "Виктория",
+              "births": 445,
+              "share": 12.6
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2025",
+        "births": 5309,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Александър",
+              "births": 666,
+              "share": 12.5
+            },
+            {
+              "name": "Георги",
+              "births": 662,
+              "share": 12.5
+            },
+            {
+              "name": "Калоян",
+              "births": 577,
+              "share": 10.9
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

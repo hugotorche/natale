@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark, in the same serif. This cut is twenty-five registers. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The origins chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: the top of the latest published list, and the change in share for a chosen name.
+The question sits beside the wordmark, in the same serif. This cut is twenty-seven registers. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The origins chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: the top of the latest published list, and the change in share for a chosen name.
 
 ## In this cut
 

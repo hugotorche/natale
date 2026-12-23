@@ -4083,6 +4083,206 @@ def build_iceland() -> dict:
     )
 
 
+# NSI infographic for 2025, national newborn top 10. The 2015 column on the
+# same sheet is those 2025 names looked up in 2015: several 2015 top-10
+# ranks are missing, so 2015 is not a year. The living-stock page is not used.
+BG_GIRLS_2025 = {
+    "София": 472, "Мария": 460, "Виктория": 445, "Рая": 429, "Никол": 380,
+    "Дария": 277, "Габриела": 276, "Елена": 269, "Александра": 268, "Михаела": 262,
+}
+BG_BOYS_2025 = {
+    "Александър": 666, "Георги": 662, "Калоян": 577, "Мартин": 576, "Теодор": 506,
+    "Даниел": 500, "Никола": 491, "Димитър": 468, "Борис": 435, "Самуил": 428,
+}
+
+# Evidența Populației national top 10 for 2025, as printed by ProTV and
+# reprinted with the same counts. A compound stays one name. The sentence
+# "over 4,000 girls named Maria" adds the compounds and is not the Maria row.
+RO_GIRLS_2025 = {
+    "Eva-Maria": 815, "Sofia-Maria": 718, "Maria": 654, "Anastasia-Maria": 546,
+    "Selena-Maria": 377, "Anastasia": 376, "Ilinca-Maria": 336, "Sofia": 333,
+    "Antonia-Maria": 332, "Iris-Maria": 313,
+}
+RO_BOYS_2025 = {
+    "Matei": 627, "David": 492, "Andrei": 436, "David-Andrei": 382, "Luca": 368,
+    "Alexandru": 338, "Filip": 288, "Tudor": 275, "Dominic-Andrei": 259, "Ștefan": 256,
+}
+
+
+def build_bulgaria() -> dict:
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    _fill_sex(window, girls, boys, folded_year, 2025, BG_GIRLS_2025, BG_BOYS_2025)
+    if girls[2025]["София"] != 472 or boys[2025]["Александър"] != 666:
+        raise SystemExit("BG 2025 leaders drifted")
+    if boys[2025]["Георги"] != 662 or girls[2025]["Виктория"] != 445 or girls[2025]["Мария"] != 460:
+        raise SystemExit("BG 2025 second names drifted")
+    if len(BG_GIRLS_2025) != 10 or len(BG_BOYS_2025) != 10:
+        raise SystemExit("BG top is not 10 and 10")
+    if sum(girls[2025].values()) != 3538 or sum(boys[2025].values()) != 5309:
+        raise SystemExit("BG sex sums drifted")
+    if sum(window[2025].values()) != 8847:
+        raise SystemExit("BG published top drifted")
+    bar = common_bar(sum(window[2025].values()))
+    if bar != 40:
+        raise SystemExit(f"BG bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2025, bar, "BG", origin_of)
+    if origin_of or any(cat != "traditional" for cat in cat_of.values()):
+        raise SystemExit(f"BG categories drifted: {cat_of} {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "BG", window, girls, boys, cat_of, 2025, 2025,
+        {
+            "СОФИЯ": "traditional",
+            "АЛЕКСАНДЪР": "traditional",
+            "ГЕОРГИ": "traditional",
+            "ВИКТОРИЯ": "traditional",
+            "МАРИЯ": "traditional",
+        },
+        8_000, 10_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    leaders = [item["name"] for item in by_period["2025"]["leaders"]["traditional"]]
+    if leaders != ["Александър", "Георги", "Калоян"]:
+        raise SystemExit(f"BG leaders drifted: {leaders}")
+    if (
+        by_period["2025"]["births"] != 8847
+        or by_period["2025"]["traditional"] != 100.0
+        or by_period["2025"]["modern"] != 0.0
+        or by_period["2025"]["foreign"] != 0.0
+        or by_period["2025"]["unclassified"] != 0.0
+    ):
+        raise SystemExit(f"BG 2025 drifted: {by_period['2025']}")
+    print("BG pins checked")
+    print_snapshot("BG", rows, (2025,))
+    return with_sex(
+        {
+            "iso2": "BG",
+            "name": "Bulgaria",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 10",
+            "confidence_note": "Grade B. The National Statistical Institute publishes the national top 10 of newborn names for 2025, with a count. This is not every birth. The categories are a reading of the spellings, not an NSI classification.",
+            "grain_note": "National top 10 of newborn names, girls and boys, 2025. The 2015 column on the same sheet is not a 2015 top 10.",
+            "vintage_note": bar_sentence(bar, 2025) + " Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
+            "denominator": "Published counts of the NSI national top 10 for children born in 2025, both sexes. A name outside that top is absent, not set to zero. The 2015 column looks up the 2025 names and leaves other 2015 ranks out, so it is not a year. The stock of living people, and the name-day totals, are not a birth series.",
+            "sources": [
+                {
+                    "label": "NSI, names in Bulgaria in 2025, infographic",
+                    "url": "https://www.nsi.bg/file/33340/Имена-2025-Инфографика.pdf",
+                },
+                {
+                    "label": "NSI, names in Bulgaria in 2025",
+                    "url": "https://www.nsi.bg/news/imenata-v-balgariya-prez-2025-godina-9373",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the NSI national top 10 of names given to girls and to boys born in 2025. The infographic prints София 472 and Александър 666. Георги is 662 and Виктория is 445. Мария is 460.",
+                "The same sheet prints those 2025 names again for 2015. Елена is rank 11 in 2015 and Михаела is rank 13. On the boys’ side Никола is rank 7, so ranks 5 and 6 are not on the sheet, and Калоян, Борис, Теодор, and Самуил sit outside the 2015 top 10. That column is not the 2015 top, so 2015 is not a year here. The 2024 office page gives Георги 782 and Виктория 538 and does not print the rest of that top, so 2024 stays off.",
+                "A later page of the same file counts people alive at the end of 2025, and another counts name days. Those are a living stock. They are not births. The count of all live births is not the denominator. A name outside the 2025 top 10 is absent, not set to zero. In 2025 the published top is 8,847 children.",
+                f"The bands are ruleset v1. The bar is {bar}. Every name in this top clears it. One year is the baseline, so София, Александър, Георги, Виктория, and Мария are traditional. The spellings stay in Cyrillic, as NSI printed them. This top has no foreign name.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+def build_romania() -> dict:
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    _fill_sex(window, girls, boys, folded_year, 2025, RO_GIRLS_2025, RO_BOYS_2025)
+    if girls[2025]["Eva-Maria"] != 815 or girls[2025]["Maria"] != 654 or boys[2025]["Matei"] != 627:
+        raise SystemExit("RO 2025 leaders drifted")
+    if girls[2025]["Sofia"] != 333 or boys[2025]["David"] != 492 or boys[2025]["Ștefan"] != 256:
+        raise SystemExit("RO 2025 second names drifted")
+    if "Eva" in window[2025] or girls[2025]["Maria"] == 4000:
+        raise SystemExit("RO split a compound or used the combined Maria sentence")
+    if len(RO_GIRLS_2025) != 10 or len(RO_BOYS_2025) != 10:
+        raise SystemExit("RO top is not 10 and 10")
+    if sum(girls[2025].values()) != 4800 or sum(boys[2025].values()) != 3721:
+        raise SystemExit("RO sex sums drifted")
+    if sum(window[2025].values()) != 8521:
+        raise SystemExit("RO published top drifted")
+    bar = common_bar(sum(window[2025].values()))
+    if bar != 40:
+        raise SystemExit(f"RO bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2025, bar, "RO", origin_of)
+    if origin_of or any(cat != "traditional" for cat in cat_of.values()):
+        raise SystemExit(f"RO categories drifted: {cat_of} {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "RO", window, girls, boys, cat_of, 2025, 2025,
+        {
+            "EVA-MARIA": "traditional",
+            "MARIA": "traditional",
+            "MATEI": "traditional",
+            "SOFIA": "traditional",
+            fold("Ștefan"): "traditional",
+        },
+        8_000, 9_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    leaders = [item["name"] for item in by_period["2025"]["leaders"]["traditional"]]
+    if leaders != ["Eva-Maria", "Sofia-Maria", "Maria"]:
+        raise SystemExit(f"RO leaders drifted: {leaders}")
+    if (
+        by_period["2025"]["births"] != 8521
+        or by_period["2025"]["traditional"] != 100.0
+        or by_period["2025"]["modern"] != 0.0
+        or by_period["2025"]["foreign"] != 0.0
+        or by_period["2025"]["unclassified"] != 0.0
+    ):
+        raise SystemExit(f"RO 2025 drifted: {by_period['2025']}")
+    print("RO pins checked")
+    print_snapshot("RO", rows, (2025,))
+    return with_sex(
+        {
+            "iso2": "RO",
+            "name": "Romania",
+            "granularity": "year",
+            "confidence": "C",
+            "coverage": "top 10",
+            "confidence_note": "Grade C. The population directorate’s 2025 top 10 was not on the office site from here. The counts are the list printed by ProTV and reprinted with the same figures. This is not every birth. The categories are a reading of the spellings, not an official classification.",
+            "grain_note": "National top 10 of newborn names, girls and boys, 2025, collected from the press reprint of the population register. A compound name stays one row.",
+            "vintage_note": bar_sentence(bar, 2025) + " Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
+            "denominator": "Published counts of the reprinted national top 10 for children born in 2025, both sexes. A compound is one name: Eva-Maria is not Maria. A name outside that top is absent, not set to zero. A county list is not added. The count of all live births is not the denominator.",
+            "sources": [
+                {
+                    "label": "ProTV, top names for babies in Romania, 2025, citing Evidența Populației",
+                    "url": "https://stirileprotv.ro/divers/topul-numelor-pentru-bebelusi-in-romania-maria-si-matei-domina-clasamentul.html",
+                },
+                {
+                    "label": "Copilul.ro, the same 2025 top with the same counts",
+                    "url": "https://www.copilul.ro/stiri-copii/despre-copii/topul-numelor-pentru-copii-in-romania-parintii-aleg-masiv-un-singur-prenume-a39324.html",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the national top 10 of names given to girls and to boys born in 2025, as the population register’s list was printed by ProTV on 2 February 2026. Eva-Maria is 815, Maria alone is 654, and Matei is 627. David is 492, not the prose “almost 500”. Andrei is 436, not “over 430”.",
+                "The same counts are reprinted by Copilul.ro and by Părinți și Pitici. A hyphenated name stays one row. Eva-Maria, Sofia-Maria, and Maria are three names. The sentence that more than 4,000 girls were named Maria adds those compounds together. It is not the Maria row, and it is not used. ProTV puts spaces around two hyphens. The other reprints do not. The series uses the hyphen with no spaces.",
+                "The office file itself was not on this machine. This is a collected list, grade C. A Brașov list is one county and is not added. The count of all live births is not the denominator. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 8,521 children.",
+                f"The bands are ruleset v1. The bar is {bar}. Every name in this top clears it. One year is the baseline, so Eva-Maria, Maria, Matei, and Sofia are traditional. Sofia-Maria and Sofia stay separate. This top has no foreign name.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -4114,11 +4314,13 @@ def main() -> None:
     portugal = build_portugal()
     luxembourg = build_luxembourg()
     iceland = build_iceland()
+    bulgaria = build_bulgaria()
+    romania = build_romania()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
-        czechia, croatia, portugal, luxembourg, iceland,
+        czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

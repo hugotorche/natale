@@ -1,0 +1,173 @@
+{
+  "iso2": "RO",
+  "name": "Romania",
+  "granularity": "year",
+  "confidence": "C",
+  "coverage": "top 10",
+  "confidence_note": "Grade C. The population directorate’s 2025 top 10 was not on the office site from here. The counts are the list printed by ProTV and reprinted with the same figures. This is not every birth. The categories are a reading of the spellings, not an official classification.",
+  "grain_note": "National top 10 of newborn names, girls and boys, 2025, collected from the press reprint of the population register. A compound name stays one row.",
+  "vintage_note": "Traditional means at least 40 children in 2025, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
+  "denominator": "Published counts of the reprinted national top 10 for children born in 2025, both sexes. A compound is one name: Eva-Maria is not Maria. A name outside that top is absent, not set to zero. A county list is not added. The count of all live births is not the denominator.",
+  "sources": [
+    {
+      "label": "ProTV, top names for babies in Romania, 2025, citing Evidența Populației",
+      "url": "https://stirileprotv.ro/divers/topul-numelor-pentru-bebelusi-in-romania-maria-si-matei-domina-clasamentul.html"
+    },
+    {
+      "label": "Copilul.ro, the same 2025 top with the same counts",
+      "url": "https://www.copilul.ro/stiri-copii/despre-copii/topul-numelor-pentru-copii-in-romania-parintii-aleg-masiv-un-singur-prenume-a39324.html"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the national top 10 of names given to girls and to boys born in 2025, as the population register’s list was printed by ProTV on 2 February 2026. Eva-Maria is 815, Maria alone is 654, and Matei is 627. David is 492, not the prose “almost 500”. Andrei is 436, not “over 430”.",
+    "The same counts are reprinted by Copilul.ro and by Părinți și Pitici. A hyphenated name stays one row. Eva-Maria, Sofia-Maria, and Maria are three names. The sentence that more than 4,000 girls were named Maria adds those compounds together. It is not the Maria row, and it is not used. ProTV puts spaces around two hyphens. The other reprints do not. The series uses the hyphen with no spaces.",
+    "The office file itself was not on this machine. This is a collected list, grade C. A Brașov list is one county and is not added. The count of all live births is not the denominator. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 8,521 children.",
+    "The bands are ruleset v1. The bar is 40. Every name in this top clears it. One year is the baseline, so Eva-Maria, Maria, Matei, and Sofia are traditional. Sofia-Maria and Sofia stay separate. This top has no foreign name.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2025",
+      "births": 8521,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Eva-Maria",
+            "births": 815,
+            "share": 9.6
+          },
+          {
+            "name": "Sofia-Maria",
+            "births": 718,
+            "share": 8.4
+          },
+          {
+            "name": "Maria",
+            "births": 654,
+            "share": 7.7
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2025",
+        "births": 4800,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Eva-Maria",
+              "births": 815,
+              "share": 17.0
+            },
+            {
+              "name": "Sofia-Maria",
+              "births": 718,
+              "share": 15.0
+            },
+            {
+              "name": "Maria",
+              "births": 654,
+              "share": 13.6
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2025",
+        "births": 3721,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Matei",
+              "births": 627,
+              "share": 16.9
+            },
+            {
+              "name": "David",
+              "births": 492,
+              "share": 13.2
+            },
+            {
+              "name": "Andrei",
+              "births": 436,
+              "share": 11.7
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

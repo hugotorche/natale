@@ -4483,6 +4483,52 @@
           "f": 0.0
         }
       ]
+    },
+    {
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "confidence": "B",
+      "granularity": "year",
+      "from": "2025",
+      "to": "2025",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 100.0,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 10",
+      "points": [
+        {
+          "y": 2025,
+          "c": 100.0,
+          "t": 100.0,
+          "f": 0.0
+        }
+      ]
+    },
+    {
+      "iso2": "RO",
+      "name": "Romania",
+      "confidence": "C",
+      "granularity": "year",
+      "from": "2025",
+      "to": "2025",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 100.0,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 10",
+      "points": [
+        {
+          "y": 2025,
+          "c": 100.0,
+          "t": 100.0,
+          "f": 0.0
+        }
+      ]
     }
   ]
 }
