@@ -559,6 +559,7 @@ def build_france(lookup: dict[str, str], origin_of: dict[str, str]) -> dict:
     unmatched = sorted(name for name in lookup if name not in folded_year)
     print("FR unmatched list names:", ", ".join(unmatched) or "none")
     print_snapshot("FR", rows, (1900, 1950, 1970, 2005, 2025))
+    write_roster("FR", window, girls, boys, cat_of, origin_of)
 
     return {
         "iso2": "FR",
@@ -706,6 +707,7 @@ def build_england(lookup: dict[str, str], historical: set[str], origin_of: dict[
     unmatched = sorted(name for name in lookup if name not in folded_year)
     print("EW unmatched list names:", ", ".join(unmatched) or "none")
     print_snapshot("EW", rows, (1996, 2010, 2025))
+    write_roster("EW", window, girls, boys, cat_of, origin_of)
 
     return {
         "iso2": "EW",
@@ -742,6 +744,44 @@ def build_england(lookup: dict[str, str], historical: set[str], origin_of: dict[
     }
 
 
+def write_roster(
+    iso: str,
+    window: dict,
+    girls: dict,
+    boys: dict,
+    cat_of: dict[str, str],
+    origin_of: dict[str, str],
+) -> None:
+    """Latest published year, every name the file prints.
+
+    The chart keeps three leaders per band. The names tab needs the list.
+    """
+    if not window:
+        raise SystemExit(f"{iso} roster has no year")
+    year = max(int(key) for key in window)
+    names = []
+    for sex, table in (("g", girls), ("b", boys)):
+        for name, count in table.get(year, {}).items():
+            if count <= 0:
+                continue
+            folded = fold(name)
+            cat = cat_of.get(folded)
+            if not cat or cat == "unclassified" or residual(folded):
+                continue
+            origin = origin_of.get(folded, "") if cat == "foreign" else ""
+            names.append([name, int(count), sex, cat, origin])
+    if len(names) < 2:
+        raise SystemExit(f"{iso} roster for {year} has {len(names)} names")
+    names.sort(key=lambda item: (-item[1], item[0], item[2]))
+    path = DATA / "rosters" / f"{iso.lower()}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps({"year": year, "names": names}, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size} bytes, {len(names)} names, {year})")
+
+
 def finish_register(
     label: str,
     window: dict,
@@ -768,6 +808,7 @@ def finish_register(
     for name, cat in expect.items():
         if cat_of.get(name) != cat:
             raise SystemExit(f"{label} {name} is {cat_of.get(name)}, expected {cat}")
+    write_roster(label, window, girls, boys, cat_of, origin_of)
     return rows, girl_rows, boy_rows
 
 

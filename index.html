@@ -17,6 +17,7 @@
     </div>
     <nav class="tabs" aria-label="Sections">
       <a id="tab-chart" href="#/FR">Chart</a>
+      <a id="tab-names" href="#/FR/names">Names</a>
       <a id="tab-sources" href="#/FR/sources">Sources</a>
     </nav>
   </header>
@@ -64,6 +65,30 @@
         </div>
       </article>
     </div>
+    <article id="names-view" hidden>
+      <h1 id="names-name"></h1>
+      <p class="map-note" id="names-note"></p>
+      <div class="names-controls" id="names-controls">
+        <div class="sexes" id="names-sexes"></div>
+        <label>Stock
+          <select id="name-stock"></select>
+        </label>
+        <label>How common
+          <select id="name-band">
+            <option value="common">Common, at least 1 in 200</option>
+            <option value="present">Present, at least 1 in 1,000</option>
+            <option value="uncommon">Uncommon, under 1 in 1,000</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="name-suggest">Suggest</button>
+      </div>
+      <p class="name-result" id="name-result"></p>
+      <label id="name-look">Look up a name
+        <input id="name-query" type="search" autocomplete="off" spellcheck="false" placeholder="James" enterkeyhint="search">
+      </label>
+      <p class="name-result" id="name-lookup"></p>
+      <p class="map-note" id="names-foot"></p>
+    </article>
     <article id="sources-view" hidden>
       <h1 id="source-name"></h1>
       <p class="map-note" id="map-note"></p>

@@ -7,17 +7,18 @@ Each new register still needs a national count file. Do not invent the missing o
 ## Next
 
 1. **Belgium.** The Statbel national workbook is the right file: counts from 5, girls and boys, 1995–2025. The download from this machine was an HTML challenge page. Do not parse that page. Do not sum the municipal files.
-2. **United States.** The SSA national file (`names.zip`) returned 403 from this machine on 2026-12-22. Use the official file when it can be downloaded. Do not swap in a mirror unless Hugo asks.
+2. **North America.** On 2026-12-23 the Statistics Canada zip and the SSA `names.zip` both returned a challenge page. Two public reprints of the US 2024 top do not agree, so neither is used. Add a continent switch only when a counted file is in hand. Do not draw an empty switch.
 
 ## Not now
 
 - **A quarter.** These offices publish a year. Keep a quarter only if a register actually publishes all three months. Do not split a year into four points.
-- **A name search.** The country view comes first.
 - **A map coloured by the score, accounts, mail, or payment.**
+- **A grade from a post, a rank, or two reprints that disagree.** A social-network post is not a birth. Iceland, Turkey, and Lithuania were checked on 2026-12-23 and left off. Russia’s news tops still disagree. A western shape is not drawn.
 - **Files that are not one national birth series.** Left out. Portugal’s IRN top 20, 2017–2023, is on the chart, grade C, marked `top 20`. The justice host did not answer and the open-data proxy returned 502. The counts are a reprint of that top. A November press list is not used. Luxembourg’s brochure splits the top by nationality. The Czech Republic’s 2025 national top 100 is on the chart. Its 2022–2024 workbooks are ranks without a count. Iceland’s public cubes are a stock of names, and the annual register press is a one-year top. Russia publishes birth counts, not given names. A western shape would shrink the rest of Europe, so it is not drawn. Ukraine’s Ministry of Justice publishes half-year lists by region. The page did not return a national count file. The regions are not summed, and a half-year is not a year. Greece’s statistical service publishes birth counts, not given names. The 2021 census is a stock of residents, not a newborn series. Estonia and Lithuania did not yield a national newborn series from this machine. Lithuania’s open file is a quarterly top 20, and the quarters are not summed. Croatia’s annual national top 50, 2017–2025, is on the chart. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added. The all-birth total above the name table is not the denominator. Hungary’s living-name stock is not a birth series. The newborn top 100 is on the chart. Finland’s Swedish-speaking list, its other-language list, and the stock of living citizens are not a national birth series. The Finnish-speaking first-name top 50 is on the chart. Do not present a top as every birth. Germany, Denmark, Spain, Italy, the Netherlands, Slovakia, Hungary, Finland, the Czech Republic, and Croatia are already on the chart with their marks. The paid German top 200, the Danish name barometer, and Italy’s unreleased complete list stay unused.
 
 ## Shipped
 
+- 2026-12-23: Names is a third tab. It suggests one name from the latest published list and shows the share of a typed name. The chart stays the main view. See `FEATURES.md`.
 - 2026-12-23: the continuity detail sits to the right of the word Continuity. The percentage stays underneath. See `FEATURES.md`.
 - 2026-12-23: Portugal is on the chart, marked `top 20`, grade C. The ranking shows A, B, or C on every row. A is a complete annual register. See `FEATURES.md`.
 - 2026-12-23: the Europe drawing uses the full width of the card. The ranking has no Unclassified column. Finland’s mark is `top 50`. See `FEATURES.md`.

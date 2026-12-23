@@ -500,8 +500,50 @@ h1 {
 }
 .bar i { display: block; height: 100%; background: var(--gold); }
 
-#sources-view { width: 100%; max-width: none; }
-#sources-view h1 { margin-top: 8px; font-size: 36px; }
+#sources-view, #names-view { width: 100%; max-width: none; }
+#sources-view h1, #names-view h1 { margin-top: 8px; font-size: 36px; }
+.names-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 18px;
+  margin-top: 4px;
+}
+.names-controls label { margin-top: 0; }
+.names-controls select {
+  display: block;
+  width: min(280px, 100%);
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.names-controls .sexes { flex: 1 0 100%; margin: 0 0 2px; }
+.name-result {
+  margin: 18px 0 0;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.name-hit { display: block; }
+.name-hit + .name-hit { margin-top: 14px; }
+.name-result strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+#names-foot { margin-top: 18px; }
 .source-layout { display: block; }
 .source-links {
   display: flex;

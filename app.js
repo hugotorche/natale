@@ -57,12 +57,19 @@ const state = {
   view: "chart",
   yearFrom: null,
   yearTo: null,
+  roster: null,
+  rosterIso: null,
+  nameStock: "local",
+  nameBand: "common",
+  namePick: null,
 };
 
 const $ = (id) => document.getElementById(id);
 
 function routeHash(iso, view) {
-  return "#/" + iso + (view === "sources" ? "/sources" : "");
+  if (view === "sources") return "#/" + iso + "/sources";
+  if (view === "names") return "#/" + iso + "/names";
+  return "#/" + iso;
 }
 
 function escapeHash(iso) {
@@ -70,9 +77,9 @@ function escapeHash(iso) {
 }
 
 function readHash() {
-  const match = location.hash.match(/^#\/([A-Za-z0-9-]{2,12})(?:\/(sources))?$/i);
+  const match = location.hash.match(/^#\/([A-Za-z0-9-]{2,12})(?:\/(sources|names))?$/i);
   if (!match) return null;
-  return { iso: match[1].toUpperCase(), view: match[2] ? "sources" : "chart" };
+  return { iso: match[1].toUpperCase(), view: match[2] ? match[2].toLowerCase() : "chart" };
 }
 
 function readQuery() {
@@ -983,48 +990,292 @@ function renderSources(country) {
 }
 
 function renderSex() {
-  const host = $("sexes");
-  const extra = state.country.by_sex || {};
+  const hosts = [$("sexes"), $("names-sexes")].filter(Boolean);
+  const extra = (state.country && state.country.by_sex) || {};
   const available = extra.girls && extra.girls.length && extra.boys && extra.boys.length;
+  if (!available) state.sex = "all";
+  for (const host of hosts) {
+    host.replaceChildren();
+    host.hidden = !available;
+    if (!available) continue;
+    for (const [value, label] of [["all", "All"], ["girls", "Girls"], ["boys", "Boys"]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.setAttribute("aria-pressed", state.sex === value ? "true" : "false");
+      button.addEventListener("click", () => {
+        if (state.sex === value) return;
+        const shown = activeSeries();
+        const current = shown[state.yearIndex == null ? shown.length - 1 : state.yearIndex];
+        state.sex = value;
+        const next = activeSeries();
+        const kept = current ? next.findIndex((row) => row.period === current.period) : -1;
+        state.yearIndex = kept >= 0 ? kept : Math.max(0, next.length - 1);
+        $("tip").hidden = true;
+        drawChart();
+        renderSex();
+        renderLegend();
+        renderReadout(state.yearIndex);
+        renderTable();
+        if (state.view === "names") renderNames();
+      });
+      host.append(button);
+    }
+  }
+}
+
+function foldName(name) {
+  return String(name || "")
+    .trim()
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replaceAll("Œ", "OE")
+    .replaceAll("Æ", "AE");
+}
+
+function listPhrase(country) {
+  if (country.figures === "weights") return "the published " + (country.coverage || "list");
+  if (country.coverage) return "the published " + country.coverage;
+  return "the published list";
+}
+
+function shareText(count, total) {
+  if (!total || count <= 0) return "0.0%";
+  const share = Math.round((count * 1000) / total) / 10;
+  if (share < 0.1) return "<0.1%";
+  return share.toFixed(1) + "%";
+}
+
+function rosterView() {
+  const roster = state.roster;
+  if (!roster || !Array.isArray(roster.names)) return null;
+  const want = state.sex === "girls" ? "g" : state.sex === "boys" ? "b" : null;
+  const merged = new Map();
+  let total = 0;
+  for (const row of roster.names) {
+    const name = row[0];
+    const count = row[1];
+    const sexCode = row[2];
+    const cat = row[3];
+    const origin = row[4] || "";
+    if (want && sexCode !== want) continue;
+    if (!name || count <= 0) continue;
+    total += count;
+    const prev = merged.get(name);
+    if (prev) prev.count += count;
+    else merged.set(name, { name, count, cat, origin });
+  }
+  return { year: roster.year, total, rows: [...merged.values()] };
+}
+
+function inStock(row, stock) {
+  if (stock === "local") return row.cat === "traditional" || row.cat === "modern" || row.cat === "regional";
+  if (String(stock).startsWith("origin:")) return row.cat === "foreign" && row.origin === stock.slice(7);
+  return row.cat === stock;
+}
+
+function inBand(count, total, band) {
+  const share = total ? (count * 100) / total : 0;
+  if (band === "common") return share >= 0.5;
+  if (band === "present") return share >= 0.1 && share < 0.5;
+  return share > 0 && share < 0.1;
+}
+
+function placeLine(country, item, total, year) {
+  const kind = LABELS[item.cat] || item.cat;
+  const origin = item.cat === "foreign" && item.origin ? " · " + item.origin : "";
+  const share = shareText(item.count, total) + " of " + listPhrase(country);
+  if (country.figures === "weights") return share + " · " + kind + origin + " · " + year;
+  const who = state.sex === "girls" ? "girls" : state.sex === "boys" ? "boys" : "children";
+  return share + " · " + kind + origin + " · " + formatInt(item.count) + " " + who + " · " + year;
+}
+
+function paintResult(host, name, line) {
   host.replaceChildren();
-  host.hidden = !available;
-  if (!available) {
-    state.sex = "all";
+  if (!line) return;
+  if (name) {
+    const strong = document.createElement("strong");
+    strong.textContent = name;
+    host.append(strong);
+  }
+  host.append(document.createTextNode(line));
+}
+
+function fillStock(view) {
+  const select = $("name-stock");
+  const origins = new Set();
+  for (const row of view.rows) {
+    if (row.cat === "foreign" && row.origin) origins.add(row.origin);
+  }
+  const previous = state.nameStock || "local";
+  select.replaceChildren();
+  const local = document.createElement("optgroup");
+  local.label = "In this file";
+  for (const [value, label] of [
+    ["local", "Local stock"],
+    ["traditional", "Traditional"],
+    ["modern", "Modern"],
+    ["regional", "Regional"],
+  ]) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    local.append(option);
+  }
+  select.append(local);
+  const sorted = [...origins].sort((a, b) => a.localeCompare(b));
+  if (sorted.length) {
+    const group = document.createElement("optgroup");
+    group.label = "A listed origin";
+    for (const origin of sorted) {
+      const option = document.createElement("option");
+      option.value = "origin:" + origin;
+      option.textContent = origin;
+      group.append(option);
+    }
+    select.append(group);
+  }
+  const allowed = new Set(["local", "traditional", "modern", "regional", ...sorted.map((origin) => "origin:" + origin)]);
+  state.nameStock = allowed.has(previous) ? previous : "local";
+  select.value = state.nameStock;
+}
+
+function suggestName() {
+  const view = rosterView();
+  const host = $("name-result");
+  if (!view || !state.country) return;
+  const band = state.nameBand || "common";
+  let pool = view.rows.filter((row) => inStock(row, state.nameStock) && inBand(row.count, view.total, band));
+  if (state.namePick && pool.length > 1) {
+    const other = pool.filter((row) => row.name !== state.namePick.name);
+    if (other.length) pool = other;
+  }
+  if (!pool.length) {
+    state.namePick = null;
+    paintResult(host, "", "No name in this file sits in that band.");
     return;
   }
-  for (const [value, label] of [["all", "All"], ["girls", "Girls"], ["boys", "Boys"]]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.setAttribute("aria-pressed", state.sex === value ? "true" : "false");
-    button.addEventListener("click", () => {
-      if (state.sex === value) return;
-      const shown = activeSeries();
-      const current = shown[state.yearIndex == null ? shown.length - 1 : state.yearIndex];
-      state.sex = value;
-      const next = activeSeries();
-      const kept = current ? next.findIndex((row) => row.period === current.period) : -1;
-      state.yearIndex = kept >= 0 ? kept : Math.max(0, next.length - 1);
-      $("tip").hidden = true;
-      drawChart();
-      renderSex();
-      renderLegend();
-      renderReadout(state.yearIndex);
-      renderTable();
-    });
-    host.append(button);
+  let total = 0;
+  for (const row of pool) total += row.count;
+  let ticket = Math.random() * total;
+  let pick = pool[pool.length - 1];
+  for (const row of pool) {
+    ticket -= row.count;
+    if (ticket <= 0) {
+      pick = row;
+      break;
+    }
   }
+  state.namePick = pick;
+  paintResult(host, pick.name, placeLine(state.country, pick, view.total, view.year));
+}
+
+function lookupName() {
+  const host = $("name-lookup");
+  const query = $("name-query").value.trim();
+  const view = rosterView();
+  if (!query || !view || !state.country) {
+    host.replaceChildren();
+    return;
+  }
+  const folded = foldName(query);
+  const found = view.rows.filter((row) => {
+    if (foldName(row.name) === folded) return true;
+    return row.name.split("/").some((part) => foldName(part) === folded);
+  });
+  host.replaceChildren();
+  if (!found.length) {
+    host.textContent = query + " is not in " + listPhrase(state.country) + " for " + view.year + ".";
+    return;
+  }
+  found.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  for (const row of found) {
+    const block = document.createElement("span");
+    block.className = "name-hit";
+    const strong = document.createElement("strong");
+    strong.textContent = row.name;
+    block.append(strong, document.createTextNode(placeLine(state.country, row, view.total, view.year)));
+    host.append(block);
+  }
+}
+
+async function ensureRoster() {
+  const iso = state.iso;
+  if (state.roster && state.rosterIso === iso) return state.roster;
+  state.roster = null;
+  state.rosterIso = iso;
+  try {
+    state.roster = await loadJson("data/rosters/" + iso.toLowerCase() + ".json");
+  } catch (error) {
+    state.roster = { year: null, names: [] };
+  }
+  if (state.rosterIso !== iso) return null;
+  return state.roster;
+}
+
+async function renderNames() {
+  const country = state.country;
+  const iso = state.iso;
+  if (!country || state.view !== "names") return;
+  $("names-name").textContent = country.name;
+  const roster = await ensureRoster();
+  if (!roster || state.iso !== iso || state.view !== "names") return;
+  const ready = Array.isArray(roster.names) && roster.names.length > 0;
+  $("names-controls").hidden = !ready;
+  $("name-look").hidden = !ready;
+  $("name-band").value = state.nameBand || "common";
+  if (!ready) {
+    $("names-note").textContent = "This register has no name list on the page.";
+    $("names-foot").textContent = "";
+    $("name-result").replaceChildren();
+    $("name-lookup").replaceChildren();
+    return;
+  }
+  const view = rosterView();
+  fillStock(view);
+  $("names-note").textContent = "One name from the " + view.year + " list. The country is the one selected on the map.";
+  $("names-foot").textContent = "The percentage is a share of " + listPhrase(country) + " in " + view.year + ", for the sex selected. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
+  if (state.namePick) {
+    const still = view.rows.find((row) => row.name === state.namePick.name);
+    if (still) paintResult($("name-result"), still.name, placeLine(country, still, view.total, view.year));
+    else {
+      state.namePick = null;
+      $("name-result").replaceChildren();
+    }
+  }
+  lookupName();
+}
+
+function bindNames() {
+  $("name-stock").addEventListener("change", () => {
+    state.nameStock = $("name-stock").value;
+    state.namePick = null;
+    $("name-result").replaceChildren();
+  });
+  $("name-band").addEventListener("change", () => {
+    state.nameBand = $("name-band").value;
+    state.namePick = null;
+    $("name-result").replaceChildren();
+  });
+  $("name-suggest").addEventListener("click", suggestName);
+  $("name-query").addEventListener("input", lookupName);
 }
 
 function applyView() {
   const sources = state.view === "sources" && !!state.country;
-  $("chart-view").hidden = sources;
+  const names = state.view === "names" && !!state.country;
+  $("chart-view").hidden = sources || names;
   $("sources-view").hidden = !sources;
+  $("names-view").hidden = !names;
   const iso = state.iso || (state.index && state.index.featured) || "FR";
   $("tab-chart").href = "#/" + iso;
+  $("tab-names").href = "#/" + iso + "/names";
   $("tab-sources").href = "#/" + iso + "/sources";
-  $("tab-chart").setAttribute("aria-current", sources ? "false" : "true");
+  $("tab-chart").setAttribute("aria-current", !sources && !names ? "true" : "false");
+  $("tab-names").setAttribute("aria-current", names ? "true" : "false");
   $("tab-sources").setAttribute("aria-current", sources ? "true" : "false");
+  if (names) renderNames();
 }
 
 function renderCountry() {
@@ -1061,6 +1312,7 @@ async function show(iso) {
     state.country = null;
     $("view").hidden = true;
     $("sources-view").hidden = true;
+    $("names-view").hidden = true;
     $("chart-view").hidden = false;
     document.title = "Natale";
     $("status").textContent = iso + " is not in this sample.";
@@ -1076,6 +1328,11 @@ async function show(iso) {
     renderRank();
     return;
   }
+  if (state.iso !== iso) {
+    state.namePick = null;
+    state.roster = null;
+    state.rosterIso = null;
+  }
   state.iso = iso;
   $("status").textContent = "Loading " + iso + "…";
   try {
@@ -1083,6 +1340,7 @@ async function show(iso) {
   } catch (error) {
     state.country = null;
     $("view").hidden = true;
+    $("names-view").hidden = true;
     $("status").textContent = "The figures did not load.";
     applyView();
     return;
@@ -1130,6 +1388,7 @@ function bindChart() {
 
 async function main() {
   bindChart();
+  bindNames();
   try {
     state.index = await loadJson("data/index.json");
   } catch (error) {
