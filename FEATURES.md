@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Luxembourg and Iceland
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `9d0feb1`
+- **Shipped:** Luxembourg is the STATEC national top 5, 2024–2025, grade B, marked `top 5`. Iceland is the Registers Iceland sexed top 10 for 2025, grade B, marked `top 10`. The counts are the ones the offices printed.
+- **Limits:** the nationality split in the Luxembourg brochure is not added. Names on the Icelandic count list that have no sex stay off. A rank, a living stock, and two reprints that disagree stay off. A missing count is not estimated. Belgium’s workbook is still a challenge page.
+
 ### Names
 
 - **Date:** 2026-12-23
