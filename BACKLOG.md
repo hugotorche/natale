@@ -18,6 +18,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-23: the name chart fills the height of the top 10. A year slider moves along that name. Suggest and Look up share one row. See `FEATURES.md`.
 - 2026-12-23: given names printed in capitals are shown with a capital on each word. Spain and Italy are the files that print them that way. See `FEATURES.md`.
 - 2026-12-23: South America is a second map. Brazil is the 22 December 2025 top 10, grade C. Argentina and Colombia stay off. See `FEATURES.md`.
 - 2026-12-23: on Names, the top 10 sits beside the suggestion, only as wide as the rank, the name, and the share. On a narrow screen it stacks above. See `FEATURES.md`.

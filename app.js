@@ -66,6 +66,7 @@ const state = {
   nameStock: "local",
   nameBand: "common",
   namePick: null,
+  nameYear: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1231,32 +1232,181 @@ function evolutionLine(points) {
   );
 }
 
-function sparkline(points) {
+function nameYears() {
+  const tracks = state.tracks;
+  if (tracks && Array.isArray(tracks.years) && tracks.years.length) return tracks.years;
+  const view = rosterView();
+  return view && view.year != null ? [view.year] : [];
+}
+
+function selectedNameYear() {
+  const years = nameYears();
+  if (!years.length) return null;
+  if (state.nameYear == null || !years.includes(state.nameYear)) return years[years.length - 1];
+  return state.nameYear;
+}
+
+function focusLine(country, row, view) {
+  const year = selectedNameYear();
+  const points = namePoints(row.name);
+  if (points && year != null) {
+    const point = points.find((item) => item.year === year);
+    if (!point) return "Not in " + listPhrase(country) + " for " + year + ".";
+    return placeLine(country, { count: point.count, cat: row.cat, origin: row.origin }, point.total, year);
+  }
+  return placeLine(country, row, view.total, view.year);
+}
+
+function renderNameYear() {
+  const host = $("name-year");
+  if (!host) return;
+  const years = nameYears();
+  if (years.length < 2) {
+    host.replaceChildren();
+    host.hidden = years.length === 0;
+    delete host.dataset.years;
+    if (years.length === 1) {
+      const label = document.createElement("span");
+      label.className = "kicker";
+      label.textContent = "Year";
+      const read = document.createElement("span");
+      read.className = "year-read";
+      read.textContent = String(years[0]);
+      host.append(label, read);
+      host.hidden = false;
+    }
+    return;
+  }
+  host.hidden = false;
+  const key = years[0] + ":" + years[years.length - 1] + ":" + years.length;
+  if (host.dataset.years !== key) {
+    host.dataset.years = key;
+    host.replaceChildren();
+    const label = document.createElement("span");
+    label.className = "kicker";
+    label.textContent = "Year";
+    const read = document.createElement("span");
+    read.className = "year-read";
+    const track = document.createElement("div");
+    track.className = "year-range";
+    const input = document.createElement("input");
+    input.type = "range";
+    input.min = "0";
+    input.max = String(years.length - 1);
+    input.step = "1";
+    input.setAttribute("aria-label", "Year");
+    const paintTrack = () => {
+      const index = Math.max(0, years.indexOf(selectedNameYear()));
+      const span = Math.max(1, years.length - 1);
+      track.style.setProperty("--a", "0%");
+      track.style.setProperty("--b", (index / span) * 100 + "%");
+      input.value = String(index);
+      read.textContent = String(years[index]);
+    };
+    const choose = (index) => {
+      state.nameYear = years[index];
+      paintTrack();
+      refreshNamePanel();
+    };
+    input.addEventListener("input", () => choose(Number(input.value)));
+    track.addEventListener("pointerdown", (event) => {
+      if (event.target !== track) return;
+      const rect = track.getBoundingClientRect();
+      const ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
+      choose(Math.round(Math.min(1, Math.max(0, ratio)) * (years.length - 1)));
+    });
+    track.append(input);
+    host.append(label, read, track);
+    host._paintYear = paintTrack;
+  }
+  if (typeof host._paintYear === "function") host._paintYear();
+}
+
+function refreshNamePanel() {
+  const view = rosterView();
+  if (!view || !state.country || !state.namePick) return;
+  const still = view.rows.find((row) => row.name === state.namePick.name);
+  if (!still) return;
+  state.namePick = still;
+  paintResult($("name-result"), still.name, focusLine(state.country, still, view));
+  paintEvolution($("name-evol"), still.name);
+}
+
+function sparkline(points, year) {
   if (!points || points.length < 2 || !state.tracks) return null;
-  const span = state.tracks.years.length;
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 100 36");
+  const years = state.tracks.years;
+  const span = years.length;
+  if (span < 2) return null;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
   svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Share across the published years");
   const max = Math.max(...points.map((point) => point.share), 0.1);
-  const xAt = (index) => (span <= 1 ? 0 : (index / (span - 1)) * 100);
-  const yAt = (share) => 32 - (share / max) * 28;
-  let path = "";
+  const xAt = (index) => (index / (span - 1)) * 100;
+  const yAt = (share) => 100 - (share / max) * 100;
+  const segments = [];
+  let segment = [];
   let previous = null;
+  for (const point of points) {
+    if (previous && point.index - previous.index > 1 && segment.length) {
+      segments.push(segment);
+      segment = [];
+    }
+    segment.push(point);
+    previous = point;
+  }
+  if (segment.length) segments.push(segment);
+  for (const run of segments) {
+    if (run.length < 2) continue;
+    let fill = "M" + xAt(run[0].index).toFixed(2) + " " + yAt(run[0].share).toFixed(2);
+    for (let i = 1; i < run.length; i += 1) {
+      fill += "L" + xAt(run[i].index).toFixed(2) + " " + yAt(run[i].share).toFixed(2);
+    }
+    fill += "L" + xAt(run[run.length - 1].index).toFixed(2) + " 100";
+    fill += "L" + xAt(run[0].index).toFixed(2) + " 100Z";
+    const area = document.createElementNS(ns, "path");
+    area.setAttribute("d", fill);
+    area.setAttribute("fill", "rgba(212, 175, 90, 0.22)");
+    area.setAttribute("stroke", "none");
+    svg.append(area);
+  }
+  let path = "";
+  previous = null;
   for (const point of points) {
     const command = !previous || point.index - previous.index > 1 ? "M" : "L";
     path += command + xAt(point.index).toFixed(2) + " " + yAt(point.share).toFixed(2);
     previous = point;
   }
-  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const line = document.createElementNS(ns, "path");
   line.setAttribute("d", path);
   line.setAttribute("fill", "none");
   line.setAttribute("stroke", "#d4af5a");
-  line.setAttribute("stroke-width", "1.25");
+  line.setAttribute("stroke-width", "2.5");
+  line.setAttribute("stroke-linejoin", "round");
+  line.setAttribute("stroke-linecap", "round");
   line.setAttribute("vector-effect", "non-scaling-stroke");
   svg.append(line);
-  return svg;
+  const selected = years.indexOf(year);
+  let dot = null;
+  if (selected >= 0) {
+    const guide = document.createElementNS(ns, "line");
+    const x = xAt(selected).toFixed(2);
+    guide.setAttribute("x1", x);
+    guide.setAttribute("x2", x);
+    guide.setAttribute("y1", "0");
+    guide.setAttribute("y2", "100");
+    guide.setAttribute("stroke", "rgba(235, 228, 214, 0.55)");
+    guide.setAttribute("stroke-width", "1.5");
+    guide.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.append(guide);
+    const hit = points.find((point) => point.index === selected);
+    if (hit) dot = { x: xAt(selected), y: yAt(hit.share) };
+  }
+  const first = years[0];
+  const last = years[years.length - 1];
+  svg.setAttribute("aria-label", "Share from " + first + " to " + last);
+  return { svg, max, first, last, dot };
 }
 
 function paintEvolution(host, name) {
@@ -1267,8 +1417,46 @@ function paintEvolution(host, name) {
   if (points == null) line.textContent = "The yearly counts did not load.";
   else line.textContent = evolutionLine(points);
   host.append(line);
-  const drawn = points && points.length > 1 ? sparkline(points) : null;
-  if (drawn) host.append(drawn);
+  const drawn = points && points.length > 1 ? sparkline(points, selectedNameYear()) : null;
+  if (!drawn) return;
+  const plot = document.createElement("div");
+  plot.className = "name-plot";
+  const scale = document.createElement("div");
+  scale.className = "name-scale";
+  const top = document.createElement("span");
+  top.textContent = drawn.max < 0.1 ? "<0.1%" : drawn.max.toFixed(1) + "%";
+  const bottom = document.createElement("span");
+  bottom.textContent = "0";
+  scale.append(top, bottom);
+  const canvas = document.createElement("div");
+  canvas.className = "name-canvas";
+  canvas.append(drawn.svg);
+  if (drawn.dot) {
+    const marker = document.createElement("i");
+    marker.className = "name-dot";
+    marker.style.left = drawn.dot.x + "%";
+    marker.style.top = drawn.dot.y + "%";
+    canvas.append(marker);
+  }
+  canvas.addEventListener("click", (event) => {
+    const years = state.tracks && state.tracks.years;
+    if (!years || years.length < 2) return;
+    const rect = canvas.getBoundingClientRect();
+    const ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
+    const index = Math.round(Math.min(1, Math.max(0, ratio)) * (years.length - 1));
+    state.nameYear = years[index];
+    renderNameYear();
+    refreshNamePanel();
+  });
+  const axis = document.createElement("div");
+  axis.className = "name-axis";
+  const start = document.createElement("span");
+  start.textContent = String(drawn.first);
+  const end = document.createElement("span");
+  end.textContent = String(drawn.last);
+  axis.append(start, end);
+  plot.append(scale, canvas, axis);
+  host.append(plot);
 }
 
 function renderTop(view) {
@@ -1303,11 +1491,12 @@ function renderTop(view) {
   host.append(kicker, list);
 }
 
-function selectName(row, view) {
+function selectName(row, view, source) {
   const current = view || rosterView();
   if (!current || !state.country) return;
+  if (source !== "lookup") $("name-query").value = "";
   state.namePick = row;
-  paintResult($("name-result"), row.name, placeLine(state.country, row, current.total, current.year));
+  paintResult($("name-result"), row.name, focusLine(state.country, row, current));
   paintEvolution($("name-evol"), row.name);
   renderTop(current);
 }
@@ -1383,36 +1572,28 @@ function suggestName() {
 }
 
 function lookupName() {
-  const host = $("name-lookup");
   const query = $("name-query").value.trim();
   const view = rosterView();
-  if (!query || !view || !state.country) {
-    host.replaceChildren();
-    return;
-  }
+  if (!query || !view || !state.country) return;
   const folded = foldName(query);
   const found = view.rows.filter((row) => {
     if (foldName(row.name) === folded) return true;
     return row.name.split("/").some((part) => foldName(part) === folded);
   });
-  host.replaceChildren();
   if (!found.length) {
-    host.textContent = query + " is not in " + listPhrase(state.country) + " for " + view.year + ".";
+    state.namePick = null;
+    paintResult($("name-result"), "", query + " is not in " + listPhrase(state.country) + " for " + view.year + ".");
+    $("name-evol").replaceChildren();
+    renderTop(view);
     return;
   }
-  found.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  for (const row of found) {
-    const block = document.createElement("span");
-    block.className = "name-hit";
-    const strong = document.createElement("strong");
-    strong.textContent = displayName(row.name);
-    block.append(strong, document.createTextNode(placeLine(state.country, row, view.total, view.year)));
-    const evol = document.createElement("span");
-    evol.className = "name-evol";
-    paintEvolution(evol, row.name);
-    block.append(evol);
-    host.append(block);
-  }
+  found.sort((a, b) => {
+    const exactA = foldName(a.name) === folded ? 1 : 0;
+    const exactB = foldName(b.name) === folded ? 1 : 0;
+    if (exactA !== exactB) return exactB - exactA;
+    return b.count - a.count || a.name.localeCompare(b.name);
+  });
+  selectName(found[0], view, "lookup");
 }
 
 async function ensureRoster() {
@@ -1453,26 +1634,29 @@ async function renderNames() {
   if (!roster || state.iso !== iso || state.view !== "names") return;
   const ready = Array.isArray(roster.names) && roster.names.length > 0;
   $("names-controls").hidden = !ready;
-  $("name-look").hidden = !ready;
+  $("name-or").hidden = !ready;
   $("name-band").value = state.nameBand || "common";
   if (!ready) {
+    $("names-note").hidden = false;
     $("names-note").textContent = "This register has no name list on the page.";
+    $("name-year").hidden = true;
     $("names-foot").textContent = "";
     $("name-top").replaceChildren();
     $("name-result").replaceChildren();
     $("name-evol").replaceChildren();
-    $("name-lookup").replaceChildren();
     return;
   }
   const view = rosterView();
   fillStock(view);
-  $("names-note").textContent = "Top names in the " + view.year + " list. The country is the one selected on the map.";
+  $("names-note").hidden = true;
+  $("names-note").textContent = "";
+  renderNameYear();
   $("names-foot").textContent = "The percentage is a share of " + listPhrase(country) + ", for the sex selected. The change runs from the first year that prints the name to the last. A year that leaves it out is not counted as zero. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
   if (state.namePick) {
     const still = view.rows.find((row) => row.name === state.namePick.name);
     if (still) {
       state.namePick = still;
-      paintResult($("name-result"), still.name, placeLine(country, still, view.total, view.year));
+      paintResult($("name-result"), still.name, focusLine(country, still, view));
       paintEvolution($("name-evol"), still.name);
     } else {
       state.namePick = null;
@@ -1483,7 +1667,7 @@ async function renderNames() {
     $("name-evol").replaceChildren();
   }
   renderTop(view);
-  lookupName();
+  if ($("name-query").value.trim()) lookupName();
 }
 
 function bindNames() {
@@ -1567,6 +1751,7 @@ async function show(iso) {
   }
   if (state.iso !== iso) {
     state.namePick = null;
+    state.nameYear = null;
     state.roster = null;
     state.rosterIso = null;
     state.tracks = null;

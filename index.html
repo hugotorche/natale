@@ -70,34 +70,37 @@
     </div>
     <article id="names-view" hidden>
       <h1 id="names-name"></h1>
-      <p class="map-note" id="names-note"></p>
+      <p class="map-note" id="names-note" hidden></p>
       <div class="names-controls" id="names-controls">
         <div class="sexes" id="names-sexes"></div>
+        <div class="name-year" id="name-year" hidden></div>
         <div class="names-pair">
           <div class="name-top" id="name-top"></div>
           <div class="name-pick">
             <p class="name-result" id="name-result"></p>
             <div class="name-evol" id="name-evol"></div>
-            <div class="name-filters">
-              <label>Stock
-                <select id="name-stock"></select>
-              </label>
-              <label>How common
-                <select id="name-band">
-                  <option value="common">Common, at least 1 in 200</option>
-                  <option value="present">Present, at least 1 in 1,000</option>
-                  <option value="uncommon">Uncommon, under 1 in 1,000</option>
-                </select>
-              </label>
-              <button type="button" class="btn" id="name-suggest">Suggest</button>
-            </div>
           </div>
         </div>
+        <div class="name-or" id="name-or" hidden>
+          <div class="name-filters">
+            <label>Stock
+              <select id="name-stock"></select>
+            </label>
+            <label>How common
+              <select id="name-band">
+                <option value="common">Common, at least 1 in 200</option>
+                <option value="present">Present, at least 1 in 1,000</option>
+                <option value="uncommon">Uncommon, under 1 in 1,000</option>
+              </select>
+            </label>
+            <button type="button" class="btn" id="name-suggest">Suggest</button>
+          </div>
+          <p class="name-or-word">or</p>
+          <label id="name-look">Look up a name
+            <input id="name-query" type="search" autocomplete="off" spellcheck="false" placeholder="James" enterkeyhint="search">
+          </label>
+        </div>
       </div>
-      <label id="name-look">Look up a name
-        <input id="name-query" type="search" autocomplete="off" spellcheck="false" placeholder="James" enterkeyhint="search">
-      </label>
-      <p class="name-result" id="name-lookup"></p>
       <p class="map-note" id="names-foot"></p>
     </article>
     <article id="sources-view" hidden>
