@@ -6,7 +6,7 @@
   "coverage": "top 100",
   "continent": "asia",
   "confidence_note": "Grade B. Meiji Yasuda prints the kanji best 100 of its own customers, with a headcount, for each survey year. It is not the civil registry and not every birth. The categories are a reading of the spellings, not a Meiji classification.",
-  "grain_note": "Kanji spellings, best 100 of boys and of girls, survey years 2020 to 2025. A reading in kana is not this list. 2026 on the website is still being surveyed and is left out.",
+  "grain_note": "Kanji spellings, best 100 of boys and of girls, survey years 2011 to 2025. A reading in kana is not this list. 2010 cannot be read, so earlier surveys stay off. 2026 on the website is still being surveyed and is left out.",
   "vintage_note": "Traditional means at least 40 children in 2020, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. 蒼, 陽葵, 蓮, and 陽翔 clear that floor in 2020. 湊 is already in the 2020 list and stays under the floor, so 湊 stays traditional. 紬 clears the floor in 2021, and 翠 joins after 2020, so both are modern. The denominator is this best 100, not every birth.",
   "denominator": "Published headcounts of the kanji best 100, girls and boys, among policies on the books in September and surveyed that November. A tie at the boundary is kept. A reading is not added to a spelling. A name outside that list is absent, not set to zero. A prefecture is not added. The count of all births is not the denominator.",
   "sources": [
@@ -15,7 +15,7 @@
       "url": "https://www.meijiyasuda.co.jp/profile/news/release/2025/pdf/20251209_01.pdf"
     },
     {
-      "label": "Meiji Yasuda, the same survey for 2020 to 2024",
+      "label": "Meiji Yasuda, the same survey for 2011 to 2024",
       "url": "https://www.meijiyasuda.co.jp/profile/news/release/"
     },
     {
@@ -26,7 +26,7 @@
   "methodology": [
     "The counts are table 1 and table 2 of Meiji Yasuda’s own PDF, the kanji best 100 for boys and for girls. The reading tables in the same PDF are a different list. They are not added, and a reading is not used in place of the spelling.",
     "Each survey is the insurer’s policies on the books in September, counted in November, for children born that year. In 2025 that is 6,312 boys and 6,193 girls. In 2021 it is 8,637 boys and 8,501 girls. Those survey sizes are not the denominator. The denominator is the published best 100.",
-    "2020 to 2025 are the closed survey years in hand. The 2026 list on the website is the year still being surveyed, and it is left out. A prefecture is not added. There is no national office file of given names behind this list. A name outside the best 100 is absent, not set to zero.",
+    "2011 to 2025 are the closed survey years in hand. The 2010 PDF does not yield the names, so 2006 to 2009 are not joined across that hole. The 2026 list on the website is the year still being surveyed, and it is left out. A prefecture is not added. There is no national office file of given names behind this list. A name outside the best 100 is absent, not set to zero.",
     "The bands are ruleset v1. The bar is 40. 蒼 is 48 in 2020, 陽葵 is 47, 蓮 is 47, and 陽翔 is 41, so they are traditional. 湊 is 35 in the 2020 list and never clears the floor, so 湊 stays traditional. 紬 is 34 in 2020 and 49 in 2021, so 紬 is modern. 翠 is not in the 2020 list, so 翠 is modern. Spellings stay as printed, including a hiragana spelling. 陽葵 is kept for boys and for girls when both lists print it.",
     "Girls and boys use the same categories. The commonness test is run on both sexes together. In 2025 the girls’ 翠 is 41 and the boys’ 翠 is 13, so the published top counts 翠 once for each sex.",
     "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
@@ -42,6 +42,440 @@
   ],
   "ruleset": "v1",
   "series": [
+    {
+      "period": "2011",
+      "births": 1763,
+      "traditional": 99.5,
+      "modern": 0.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "大翔",
+            "births": 24,
+            "share": 1.4
+          },
+          {
+            "name": "蓮",
+            "births": 24,
+            "share": 1.4
+          },
+          {
+            "name": "結愛",
+            "births": 19,
+            "share": 1.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "芽依",
+            "births": 8,
+            "share": 0.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2012",
+      "births": 1664,
+      "traditional": 99.0,
+      "modern": 1.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "結衣",
+            "births": 22,
+            "share": 1.3
+          },
+          {
+            "name": "陽菜",
+            "births": 21,
+            "share": 1.3
+          },
+          {
+            "name": "蓮",
+            "births": 20,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "芽依",
+            "births": 12,
+            "share": 0.7
+          },
+          {
+            "name": "澪",
+            "births": 4,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2013",
+      "births": 2591,
+      "traditional": 99.4,
+      "modern": 0.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "結菜",
+            "births": 46,
+            "share": 1.8
+          },
+          {
+            "name": "葵",
+            "births": 46,
+            "share": 1.8
+          },
+          {
+            "name": "悠真",
+            "births": 39,
+            "share": 1.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "芽依",
+            "births": 16,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2014",
+      "births": 1951,
+      "traditional": 98.1,
+      "modern": 1.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "蓮",
+            "births": 34,
+            "share": 1.7
+          },
+          {
+            "name": "葵",
+            "births": 30,
+            "share": 1.5
+          },
+          {
+            "name": "大翔",
+            "births": 27,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "碧",
+            "births": 12,
+            "share": 0.6
+          },
+          {
+            "name": "芽依",
+            "births": 12,
+            "share": 0.6
+          },
+          {
+            "name": "澪",
+            "births": 7,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2015",
+      "births": 2098,
+      "traditional": 98.3,
+      "modern": 1.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "葵",
+            "births": 28,
+            "share": 1.3
+          },
+          {
+            "name": "陽菜",
+            "births": 27,
+            "share": 1.3
+          },
+          {
+            "name": "大翔",
+            "births": 26,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "芽依",
+            "births": 16,
+            "share": 0.8
+          },
+          {
+            "name": "碧",
+            "births": 11,
+            "share": 0.5
+          },
+          {
+            "name": "澪",
+            "births": 8,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2016",
+      "births": 3884,
+      "traditional": 98.2,
+      "modern": 1.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "葵",
+            "births": 91,
+            "share": 2.3
+          },
+          {
+            "name": "さくら",
+            "births": 58,
+            "share": 1.5
+          },
+          {
+            "name": "大翔",
+            "births": 54,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "芽依",
+            "births": 26,
+            "share": 0.7
+          },
+          {
+            "name": "碧",
+            "births": 17,
+            "share": 0.4
+          },
+          {
+            "name": "紬",
+            "births": 14,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2017",
+      "births": 3496,
+      "traditional": 96.8,
+      "modern": 3.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "咲良",
+            "births": 45,
+            "share": 1.3
+          },
+          {
+            "name": "結菜",
+            "births": 45,
+            "share": 1.3
+          },
+          {
+            "name": "陽葵",
+            "births": 42,
+            "share": 1.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "芽依",
+            "births": 38,
+            "share": 1.1
+          },
+          {
+            "name": "紬",
+            "births": 34,
+            "share": 1.0
+          },
+          {
+            "name": "澪",
+            "births": 25,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2018",
+      "births": 4026,
+      "traditional": 96.9,
+      "modern": 3.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "蓮",
+            "births": 66,
+            "share": 1.6
+          },
+          {
+            "name": "結月",
+            "births": 56,
+            "share": 1.4
+          },
+          {
+            "name": "湊",
+            "births": 55,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "芽依",
+            "births": 40,
+            "share": 1.0
+          },
+          {
+            "name": "紬",
+            "births": 35,
+            "share": 0.9
+          },
+          {
+            "name": "澪",
+            "births": 31,
+            "share": 0.8
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2019",
+      "births": 3525,
+      "traditional": 96.9,
+      "modern": 3.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "凛",
+            "births": 67,
+            "share": 1.9
+          },
+          {
+            "name": "蓮",
+            "births": 62,
+            "share": 1.8
+          },
+          {
+            "name": "陽葵",
+            "births": 49,
+            "share": 1.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "紬",
+            "births": 38,
+            "share": 1.1
+          },
+          {
+            "name": "芽依",
+            "births": 32,
+            "share": 0.9
+          },
+          {
+            "name": "澪",
+            "births": 28,
+            "share": 0.8
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
     {
       "period": "2020",
       "births": 3658,
@@ -96,8 +530,8 @@
     {
       "period": "2021",
       "births": 3600,
-      "traditional": 75.0,
-      "modern": 25.0,
+      "traditional": 89.2,
+      "modern": 10.8,
       "regional": 0.0,
       "foreign": 0.0,
       "invented": 0.0,
@@ -147,8 +581,8 @@
     {
       "period": "2022",
       "births": 3527,
-      "traditional": 72.8,
-      "modern": 27.2,
+      "traditional": 87.5,
+      "modern": 12.5,
       "regional": 0.0,
       "foreign": 0.0,
       "invented": 0.0,
@@ -198,8 +632,8 @@
     {
       "period": "2023",
       "births": 2975,
-      "traditional": 67.5,
-      "modern": 32.5,
+      "traditional": 83.0,
+      "modern": 17.0,
       "regional": 0.0,
       "foreign": 0.0,
       "invented": 0.0,
@@ -249,8 +683,8 @@
     {
       "period": "2024",
       "births": 2885,
-      "traditional": 64.1,
-      "modern": 35.9,
+      "traditional": 80.6,
+      "modern": 19.4,
       "regional": 0.0,
       "foreign": 0.0,
       "invented": 0.0,
@@ -300,8 +734,8 @@
     {
       "period": "2025",
       "births": 2659,
-      "traditional": 58.9,
-      "modern": 41.1,
+      "traditional": 75.0,
+      "modern": 25.0,
       "regional": 0.0,
       "foreign": 0.0,
       "invented": 0.0,
@@ -319,9 +753,9 @@
             "share": 1.4
           },
           {
-            "name": "凪",
-            "births": 34,
-            "share": 1.3
+            "name": "藍",
+            "births": 37,
+            "share": 1.4
           }
         ],
         "modern": [
@@ -331,14 +765,14 @@
             "share": 2.0
           },
           {
-            "name": "藍",
-            "births": 37,
-            "share": 1.4
-          },
-          {
             "name": "碧",
             "births": 32,
             "share": 1.2
+          },
+          {
+            "name": "紬",
+            "births": 28,
+            "share": 1.1
           }
         ],
         "regional": [],
@@ -351,6 +785,435 @@
   ],
   "by_sex": {
     "girls": [
+      {
+        "period": "2011",
+        "births": 956,
+        "traditional": 99.2,
+        "modern": 0.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "結愛",
+              "births": 19,
+              "share": 2.0
+            },
+            {
+              "name": "陽菜",
+              "births": 19,
+              "share": 2.0
+            },
+            {
+              "name": "結衣",
+              "births": 18,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 8,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 898,
+        "traditional": 98.2,
+        "modern": 1.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "結衣",
+              "births": 22,
+              "share": 2.4
+            },
+            {
+              "name": "陽菜",
+              "births": 21,
+              "share": 2.3
+            },
+            {
+              "name": "結菜",
+              "births": 18,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 12,
+              "share": 1.3
+            },
+            {
+              "name": "澪",
+              "births": 4,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 1317,
+        "traditional": 98.8,
+        "modern": 1.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "結菜",
+              "births": 46,
+              "share": 3.5
+            },
+            {
+              "name": "葵",
+              "births": 40,
+              "share": 3.0
+            },
+            {
+              "name": "結衣",
+              "births": 30,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 16,
+              "share": 1.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 972,
+        "traditional": 96.9,
+        "modern": 3.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "陽菜",
+              "births": 26,
+              "share": 2.7
+            },
+            {
+              "name": "結菜",
+              "births": 25,
+              "share": 2.6
+            },
+            {
+              "name": "葵",
+              "births": 22,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 12,
+              "share": 1.2
+            },
+            {
+              "name": "澪",
+              "births": 7,
+              "share": 0.7
+            },
+            {
+              "name": "紬",
+              "births": 7,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 1015,
+        "traditional": 97.6,
+        "modern": 2.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "葵",
+              "births": 28,
+              "share": 2.8
+            },
+            {
+              "name": "陽菜",
+              "births": 27,
+              "share": 2.7
+            },
+            {
+              "name": "結衣",
+              "births": 24,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 16,
+              "share": 1.6
+            },
+            {
+              "name": "澪",
+              "births": 8,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 1997,
+        "traditional": 97.3,
+        "modern": 2.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "葵",
+              "births": 62,
+              "share": 3.1
+            },
+            {
+              "name": "さくら",
+              "births": 58,
+              "share": 2.9
+            },
+            {
+              "name": "陽菜",
+              "births": 48,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 26,
+              "share": 1.3
+            },
+            {
+              "name": "紬",
+              "births": 14,
+              "share": 0.7
+            },
+            {
+              "name": "澪",
+              "births": 13,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 1816,
+        "traditional": 94.7,
+        "modern": 5.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "咲良",
+              "births": 45,
+              "share": 2.5
+            },
+            {
+              "name": "結菜",
+              "births": 45,
+              "share": 2.5
+            },
+            {
+              "name": "陽葵",
+              "births": 42,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 38,
+              "share": 2.1
+            },
+            {
+              "name": "紬",
+              "births": 34,
+              "share": 1.9
+            },
+            {
+              "name": "澪",
+              "births": 25,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 1994,
+        "traditional": 94.7,
+        "modern": 5.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "結月",
+              "births": 56,
+              "share": 2.8
+            },
+            {
+              "name": "結愛",
+              "births": 48,
+              "share": 2.4
+            },
+            {
+              "name": "結菜",
+              "births": 46,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "芽依",
+              "births": 40,
+              "share": 2.0
+            },
+            {
+              "name": "紬",
+              "births": 35,
+              "share": 1.8
+            },
+            {
+              "name": "澪",
+              "births": 31,
+              "share": 1.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 1914,
+        "traditional": 94.9,
+        "modern": 5.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "凛",
+              "births": 67,
+              "share": 3.5
+            },
+            {
+              "name": "陽葵",
+              "births": 49,
+              "share": 2.6
+            },
+            {
+              "name": "杏",
+              "births": 39,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "紬",
+              "births": 38,
+              "share": 2.0
+            },
+            {
+              "name": "芽依",
+              "births": 32,
+              "share": 1.7
+            },
+            {
+              "name": "澪",
+              "births": 28,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
       {
         "period": "2020",
         "births": 1739,
@@ -405,8 +1268,8 @@
       {
         "period": "2021",
         "births": 1840,
-        "traditional": 70.9,
-        "modern": 29.1,
+        "traditional": 85.7,
+        "modern": 14.3,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -456,8 +1319,8 @@
       {
         "period": "2022",
         "births": 1850,
-        "traditional": 67.4,
-        "modern": 32.6,
+        "traditional": 83.6,
+        "modern": 16.4,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -507,8 +1370,8 @@
       {
         "period": "2023",
         "births": 1546,
-        "traditional": 60.7,
-        "modern": 39.3,
+        "traditional": 78.5,
+        "modern": 21.5,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -558,8 +1421,8 @@
       {
         "period": "2024",
         "births": 1506,
-        "traditional": 59.5,
-        "modern": 40.5,
+        "traditional": 77.8,
+        "modern": 22.2,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -609,8 +1472,8 @@
       {
         "period": "2025",
         "births": 1355,
-        "traditional": 52.6,
-        "modern": 47.4,
+        "traditional": 69.5,
+        "modern": 30.5,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -623,14 +1486,14 @@
               "share": 2.4
             },
             {
+              "name": "茉白",
+              "births": 26,
+              "share": 1.9
+            },
+            {
               "name": "凛",
               "births": 24,
               "share": 1.8
-            },
-            {
-              "name": "陽菜",
-              "births": 22,
-              "share": 1.6
             }
           ],
           "modern": [
@@ -645,9 +1508,9 @@
               "share": 2.1
             },
             {
-              "name": "茉白",
-              "births": 26,
-              "share": 1.9
+              "name": "凪咲",
+              "births": 18,
+              "share": 1.3
             }
           ],
           "regional": [],
@@ -659,6 +1522,357 @@
       }
     ],
     "boys": [
+      {
+        "period": "2011",
+        "births": 807,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "大翔",
+              "births": 24,
+              "share": 3.0
+            },
+            {
+              "name": "蓮",
+              "births": 24,
+              "share": 3.0
+            },
+            {
+              "name": "颯太",
+              "births": 18,
+              "share": 2.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 766,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "蓮",
+              "births": 20,
+              "share": 2.6
+            },
+            {
+              "name": "颯太",
+              "births": 17,
+              "share": 2.2
+            },
+            {
+              "name": "大翔",
+              "births": 16,
+              "share": 2.1
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 1274,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "悠真",
+              "births": 39,
+              "share": 3.1
+            },
+            {
+              "name": "陽翔",
+              "births": 34,
+              "share": 2.7
+            },
+            {
+              "name": "蓮",
+              "births": 28,
+              "share": 2.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 979,
+        "traditional": 99.2,
+        "modern": 0.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "蓮",
+              "births": 34,
+              "share": 3.5
+            },
+            {
+              "name": "大翔",
+              "births": 27,
+              "share": 2.8
+            },
+            {
+              "name": "陽向",
+              "births": 22,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "碧",
+              "births": 8,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 1083,
+        "traditional": 99.0,
+        "modern": 1.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "大翔",
+              "births": 26,
+              "share": 2.4
+            },
+            {
+              "name": "悠真",
+              "births": 23,
+              "share": 2.1
+            },
+            {
+              "name": "蓮",
+              "births": 20,
+              "share": 1.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "碧",
+              "births": 11,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 1887,
+        "traditional": 99.1,
+        "modern": 0.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "大翔",
+              "births": 54,
+              "share": 2.9
+            },
+            {
+              "name": "蓮",
+              "births": 52,
+              "share": 2.8
+            },
+            {
+              "name": "悠真",
+              "births": 46,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "碧",
+              "births": 17,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 1680,
+        "traditional": 99.0,
+        "modern": 1.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "悠人",
+              "births": 37,
+              "share": 2.2
+            },
+            {
+              "name": "悠真",
+              "births": 37,
+              "share": 2.2
+            },
+            {
+              "name": "陽翔",
+              "births": 37,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "碧",
+              "births": 16,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 2032,
+        "traditional": 99.0,
+        "modern": 1.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "蓮",
+              "births": 66,
+              "share": 3.2
+            },
+            {
+              "name": "湊",
+              "births": 55,
+              "share": 2.7
+            },
+            {
+              "name": "大翔",
+              "births": 53,
+              "share": 2.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "碧",
+              "births": 20,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 1611,
+        "traditional": 99.3,
+        "modern": 0.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "蓮",
+              "births": 62,
+              "share": 3.8
+            },
+            {
+              "name": "新",
+              "births": 37,
+              "share": 2.3
+            },
+            {
+              "name": "陽翔",
+              "births": 37,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "碧",
+              "births": 12,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
       {
         "period": "2020",
         "births": 1919,
@@ -703,8 +1917,8 @@
       {
         "period": "2021",
         "births": 1760,
-        "traditional": 79.3,
-        "modern": 20.7,
+        "traditional": 93.0,
+        "modern": 7.0,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -734,14 +1948,14 @@
               "share": 1.4
             },
             {
-              "name": "律希",
+              "name": "心翔",
               "births": 13,
               "share": 0.7
             },
             {
-              "name": "心翔",
-              "births": 13,
-              "share": 0.7
+              "name": "凌久",
+              "births": 11,
+              "share": 0.6
             }
           ],
           "regional": [],
@@ -754,8 +1968,8 @@
       {
         "period": "2022",
         "births": 1677,
-        "traditional": 78.7,
-        "modern": 21.3,
+        "traditional": 91.8,
+        "modern": 8.2,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -785,14 +1999,14 @@
               "share": 2.1
             },
             {
-              "name": "蒼真",
-              "births": 22,
-              "share": 1.3
-            },
-            {
               "name": "凌久",
               "births": 16,
               "share": 1.0
+            },
+            {
+              "name": "凌空",
+              "births": 10,
+              "share": 0.6
             }
           ],
           "regional": [],
@@ -805,8 +2019,8 @@
       {
         "period": "2023",
         "births": 1429,
-        "traditional": 74.8,
-        "modern": 25.2,
+        "traditional": 87.9,
+        "modern": 12.1,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -836,14 +2050,14 @@
               "share": 2.5
             },
             {
-              "name": "想",
-              "births": 26,
-              "share": 1.8
-            },
-            {
               "name": "翠",
               "births": 20,
               "share": 1.4
+            },
+            {
+              "name": "湊音",
+              "births": 13,
+              "share": 0.9
             }
           ],
           "regional": [],
@@ -856,8 +2070,8 @@
       {
         "period": "2024",
         "births": 1379,
-        "traditional": 69.1,
-        "modern": 30.9,
+        "traditional": 83.8,
+        "modern": 16.2,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -907,8 +2121,8 @@
       {
         "period": "2025",
         "births": 1304,
-        "traditional": 65.5,
-        "modern": 34.5,
+        "traditional": 80.6,
+        "modern": 19.4,
         "regional": 0.0,
         "foreign": 0.0,
         "invented": 0.0,
@@ -938,14 +2152,14 @@
               "share": 1.9
             },
             {
-              "name": "藍",
-              "births": 23,
-              "share": 1.8
+              "name": "翠",
+              "births": 13,
+              "share": 1.0
             },
             {
-              "name": "想",
-              "births": 15,
-              "share": 1.2
+              "name": "千颯",
+              "births": 12,
+              "share": 0.9
             }
           ],
           "regional": [],
@@ -964,7 +2178,7 @@
       "regional"
     ],
     "opening": {
-      "period": "2020",
+      "period": "2011",
       "share": 100.0
     },
     "latest": {

@@ -6,7 +6,7 @@
   "coverage": "top 50",
   "continent": "south-america",
   "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not split girls and boys. The categories are a reading of the spellings, not an Arpen classification.",
-  "grain_note": "National top 50 of names registered in each year, 2020 to 2025, from one reading of the portal. 2015 to 2019 are a smaller pool and are left out. 2026 is not closed.",
+  "grain_note": "National top 50 of names registered in each year, 2015 to 2025, from one reading of the portal. 2015 to 2019 are a smaller pool. Years before 2015 are not a usable top. 2026 is not closed.",
   "vintage_note": "Traditional means at least 75 children in 2020, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Helena, Miguel, Gael, and Maria Cecilia are already in the 2020 top, so they are traditional. Ravi and Noah join later and are modern. The denominator is this top 50, not every birth.",
   "denominator": "Published counts of the national top 50, both sexes together, for registrations dated in that calendar year. Maria Cecilia is one name. The portal prints no accent. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. 2026 is left out because the year is not closed.",
   "sources": [
@@ -20,9 +20,9 @@
     }
   ],
   "methodology": [
-    "The counts are the national top 50 from the Portal da Transparência do Registro Civil, Arpen-Brasil. Each year is the same query: 1 January to 31 December, every region, accent distinction left as the portal returns it. The portal returns capitals and no accent. Maria Cecilia is one name.",
+    "The counts are the national top 50 from the Portal da Transparência do Registro Civil, Arpen-Brasil. Each year is the same query: 1 January to 31 December, every region, accent distinction left as the portal returns it. From 2015 to 2018 the portal keeps accents. From 2019 it prints none. Maria Cecilia is one name.",
     "The file is the reading of 23 December 2026. A registration filed late can still change an earlier year, so this is one snapshot, not a mix with the 22 December 2025 press top 10. In that snapshot Helena is 25,483 in 2020 and 30,387 in 2025. Ravi is 23,423 in 2025 and is not in the 2020 top.",
-    "2015 to 2019 print about half as many children in the same top 50. That earlier pool is left out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero. The portal does not split sex, so this series does not either.",
+    "2015 to 2019 are the same national top 50 and stay on the chart. In this reading the published top is 276,258 children in 2015 and 319,047 in 2019, then 660,256 in 2020. The portal keeps accents through 2018 and drops them in 2019. João and Joao fold to one category and stay separate spellings. Years before 2015 return a top whose counts are not this list, so they stay out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero. The portal does not split sex, so this series does not either.",
     "The bands are ruleset v1. The bar is 75, scaled to the 2020 published top. Every name in that top clears it, so Helena, Miguel, Gael, and Maria Cecilia are traditional. Ravi and Noah are absent in 2020 and clear the bar later, so they are modern. This top has no foreign list.",
     "The commonness test is run on the published top. There is no girls’ file and no boys’ file.",
     "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
@@ -38,6 +38,241 @@
   ],
   "ruleset": "v1",
   "series": [
+    {
+      "period": "2015",
+      "births": 276258,
+      "traditional": 94.4,
+      "modern": 5.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria Eduarda",
+            "births": 15359,
+            "share": 5.6
+          },
+          {
+            "name": "Maria Clara",
+            "births": 13408,
+            "share": 4.9
+          },
+          {
+            "name": "Pedro Henrique",
+            "births": 12578,
+            "share": 4.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "João Lucas",
+            "births": 12573,
+            "share": 4.6
+          },
+          {
+            "name": "Sofia",
+            "births": 3017,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2016",
+      "births": 266004,
+      "traditional": 96.8,
+      "modern": 3.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria Eduarda",
+            "births": 13087,
+            "share": 4.9
+          },
+          {
+            "name": "Miguel",
+            "births": 12248,
+            "share": 4.6
+          },
+          {
+            "name": "João Miguel",
+            "births": 11246,
+            "share": 4.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "João Lucas",
+            "births": 5375,
+            "share": 2.0
+          },
+          {
+            "name": "Sofia",
+            "births": 3028,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2017",
+      "births": 271085,
+      "traditional": 97.3,
+      "modern": 2.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Miguel",
+            "births": 12769,
+            "share": 4.7
+          },
+          {
+            "name": "Enzo Gabriel",
+            "births": 12556,
+            "share": 4.6
+          },
+          {
+            "name": "Maria Eduarda",
+            "births": 11556,
+            "share": 4.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "João Lucas",
+            "births": 4458,
+            "share": 1.6
+          },
+          {
+            "name": "Sofia",
+            "births": 2860,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2018",
+      "births": 417444,
+      "traditional": 97.0,
+      "modern": 3.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Enzo Gabriel",
+            "births": 18156,
+            "share": 4.3
+          },
+          {
+            "name": "Miguel",
+            "births": 17699,
+            "share": 4.2
+          },
+          {
+            "name": "Arthur",
+            "births": 17119,
+            "share": 4.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "João Lucas",
+            "births": 7213,
+            "share": 1.7
+          },
+          {
+            "name": "Maria Helena",
+            "births": 5477,
+            "share": 1.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2019",
+      "births": 319047,
+      "traditional": 95.1,
+      "modern": 4.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Enzo Gabriel",
+            "births": 16672,
+            "share": 5.2
+          },
+          {
+            "name": "Joao Miguel",
+            "births": 15082,
+            "share": 4.7
+          },
+          {
+            "name": "Maria Eduarda",
+            "births": 12063,
+            "share": 3.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Joao Lucas",
+            "births": 6557,
+            "share": 2.1
+          },
+          {
+            "name": "Maria Helena",
+            "births": 5674,
+            "share": 1.8
+          },
+          {
+            "name": "Anthony Gabriel",
+            "births": 3393,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
     {
       "period": "2020",
       "births": 660256,
@@ -340,7 +575,7 @@
       "regional"
     ],
     "opening": {
-      "period": "2020",
+      "period": "2015",
       "share": 100.0
     },
     "latest": {
