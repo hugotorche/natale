@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Name chart and Brazil's origins
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `f7a5e11`
+- **Shipped:** The chart of a chosen name is a line on a grid, with a dashed cursor and a tooltip that follows the pointer and hides when it leaves. The plot is the ranking height, `min(306px, 34vh)`. Other foreign stays one line, and the tooltip and the year card name each origin under 0.2 with its leading spelling. Brazil reads a short foreign list before the 2020 bar. In 2025 traditional is 60.0, modern 10.8, foreign 29.2, local 70.8, shift −29.2.
+- **Limits:** Helena, Miguel, Arthur, Alice, Theo, and Maria Cecilia stay in the local stock. Aurora stays modern. Switzerland stays 2000–2025. Brazil before 2015 stays out. Japan stays 2011–2025: the 2010 survey cannot be read, and the kanji best 100 has no foreign spelling. The Netherlands stay 2017–2025. Latvia stays 2012–2026. Poland stays 2000–2025. Croatia stays 2017–2025. Finland stays 2021–2025.
+
 ### Earlier years for Austria, Brazil, and Japan
 
 - **Date:** 2026-12-23
