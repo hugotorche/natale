@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `42f7966`
 - **Shipped:** Portugal is the IRN national top 20, 2017–2023, grade C, marked `top 20`. The office file did not download. The counts are a reprint of that top. The ranking shows the grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file.
 - **Limits:** 2024, 2025, and 2026 stop in November and are left out. The published top is not every birth. Eleven registers stay A. Norway and the official tops are B.
 
