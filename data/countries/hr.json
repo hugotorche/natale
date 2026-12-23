@@ -1,0 +1,1388 @@
+{
+  "iso2": "HR",
+  "name": "Croatia",
+  "granularity": "year",
+  "confidence": "A",
+  "coverage": "top 50",
+  "confidence_note": "Official civil register, Ministry of Justice, Public Administration and Digital Transformation. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not a ministry classification.",
+  "grain_note": "Annual national top 50, girls and boys, 2017–2025. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added.",
+  "vintage_note": "Traditional means at least 40 children in 2017, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is that national top 50, not every birth. A name already in the 2017 top stays traditional. A later arrival is modern. Liam, Sofia, Sofija, Oliver, Aurora, and Emili are modern. Noa is already in the 2017 top, so Noa stays traditional. Sofia and Sofija stay separate. Ema is in the top. Emma is not. This top 50 has no foreign list.",
+  "denominator": "Published counts in the ministry’s national top 50, both sexes. A name outside the top 50 is absent, not set to zero. The count of all births printed above the name table is not the denominator. The 2016 issue is a top 10 and is not used. A quarterly issue is not used, and the 2026 issue that stops on 30 June is not used. Counties are not added.",
+  "sources": [
+    {
+      "label": "Ministry of Justice, Public Administration and Digital Transformation, 50 most frequent names of newborns, 2017–2025",
+      "url": "https://mpudt.gov.hr/istaknute-teme-11/statisticki-prikaz/statisticki-prikaz-kroz-godine-po-brojevima/30554"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the ministry’s annual national top 50 of names given to newborns, girls and boys, from 2017 to 2025. The source is the birth register, Matica rođenih. The 2016 issue prints only the ten most frequent names and is left out. A quarterly issue is not used, and the 2026 issue that stops on 30 June is left out. A county is not added.",
+    "The denominator is the published top 50. A name that never reaches that list is absent, not set to zero. The total of all births is not the denominator. In 2017 the published top is 25,411 children. In 2025 it is 19,671.",
+    "The bands are ruleset v1. A name given to at least 40 children in 2017 is traditional. Luka, Mia, David, Noa, and Ema are. Every published name clears that floor, so a name that joins the top later is modern. Liam, Sofia, Sofija, Oliver, Aurora, and Emili are modern. Noa is already in the 2017 top, so Noa stays traditional.",
+    "The published top 50 does not contain a spelling the foreign list would keep. Liam, Sofia, and Oliver stay modern. They are not moved to foreign.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this file. Spellings are not merged: Sofia and Sofija stay as the file prints them. Ema is in the top. Emma is not.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2017",
+      "births": 25411,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 961,
+            "share": 3.8
+          },
+          {
+            "name": "Mia",
+            "births": 718,
+            "share": 2.8
+          },
+          {
+            "name": "David",
+            "births": 667,
+            "share": 2.6
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2018",
+      "births": 26883,
+      "traditional": 97.6,
+      "modern": 2.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 1158,
+            "share": 4.3
+          },
+          {
+            "name": "Mia",
+            "births": 791,
+            "share": 2.9
+          },
+          {
+            "name": "David",
+            "births": 759,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Sofia",
+            "births": 120,
+            "share": 0.4
+          },
+          {
+            "name": "Ella",
+            "births": 116,
+            "share": 0.4
+          },
+          {
+            "name": "Ela",
+            "births": 113,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2019",
+      "births": 22818,
+      "traditional": 95.9,
+      "modern": 4.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 931,
+            "share": 4.1
+          },
+          {
+            "name": "David",
+            "births": 590,
+            "share": 2.6
+          },
+          {
+            "name": "Mia",
+            "births": 580,
+            "share": 2.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Doris",
+            "births": 113,
+            "share": 0.5
+          },
+          {
+            "name": "Sofia",
+            "births": 113,
+            "share": 0.5
+          },
+          {
+            "name": "Emili",
+            "births": 94,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2020",
+      "births": 22344,
+      "traditional": 94.4,
+      "modern": 5.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 870,
+            "share": 3.9
+          },
+          {
+            "name": "David",
+            "births": 549,
+            "share": 2.5
+          },
+          {
+            "name": "Mia",
+            "births": 531,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emili",
+            "births": 145,
+            "share": 0.6
+          },
+          {
+            "name": "Sofia",
+            "births": 115,
+            "share": 0.5
+          },
+          {
+            "name": "Doris",
+            "births": 101,
+            "share": 0.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2021",
+      "births": 22572,
+      "traditional": 93.7,
+      "modern": 6.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 867,
+            "share": 3.8
+          },
+          {
+            "name": "David",
+            "births": 563,
+            "share": 2.5
+          },
+          {
+            "name": "Mia",
+            "births": 539,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Emili",
+            "births": 165,
+            "share": 0.7
+          },
+          {
+            "name": "Oliver",
+            "births": 152,
+            "share": 0.7
+          },
+          {
+            "name": "Sofia",
+            "births": 135,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2022",
+      "births": 20794,
+      "traditional": 91.9,
+      "modern": 8.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 774,
+            "share": 3.7
+          },
+          {
+            "name": "Jakov",
+            "births": 478,
+            "share": 2.3
+          },
+          {
+            "name": "David",
+            "births": 474,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Sofia",
+            "births": 159,
+            "share": 0.8
+          },
+          {
+            "name": "Liam",
+            "births": 145,
+            "share": 0.7
+          },
+          {
+            "name": "Emili",
+            "births": 130,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2023",
+      "births": 19791,
+      "traditional": 91.1,
+      "modern": 8.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 650,
+            "share": 3.3
+          },
+          {
+            "name": "Jakov",
+            "births": 488,
+            "share": 2.5
+          },
+          {
+            "name": "David",
+            "births": 453,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Sofia",
+            "births": 171,
+            "share": 0.9
+          },
+          {
+            "name": "Liam",
+            "births": 149,
+            "share": 0.8
+          },
+          {
+            "name": "Emili",
+            "births": 123,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2024",
+      "births": 19334,
+      "traditional": 90.3,
+      "modern": 9.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 603,
+            "share": 3.1
+          },
+          {
+            "name": "Jakov",
+            "births": 468,
+            "share": 2.4
+          },
+          {
+            "name": "Toma",
+            "births": 426,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Oliver",
+            "births": 147,
+            "share": 0.8
+          },
+          {
+            "name": "Sofia",
+            "births": 147,
+            "share": 0.8
+          },
+          {
+            "name": "Cvita",
+            "births": 139,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2025",
+      "births": 19671,
+      "traditional": 88.5,
+      "modern": 11.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Luka",
+            "births": 622,
+            "share": 3.2
+          },
+          {
+            "name": "Jakov",
+            "births": 514,
+            "share": 2.6
+          },
+          {
+            "name": "Toma",
+            "births": 441,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Sofia",
+            "births": 166,
+            "share": 0.8
+          },
+          {
+            "name": "Cvita",
+            "births": 143,
+            "share": 0.7
+          },
+          {
+            "name": "Liam",
+            "births": 143,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2017",
+        "births": 11207,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 718,
+              "share": 6.4
+            },
+            {
+              "name": "Lucija",
+              "births": 506,
+              "share": 4.5
+            },
+            {
+              "name": "Sara",
+              "births": 475,
+              "share": 4.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 11867,
+        "traditional": 96.2,
+        "modern": 3.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 791,
+              "share": 6.7
+            },
+            {
+              "name": "Sara",
+              "births": 532,
+              "share": 4.5
+            },
+            {
+              "name": "Lucija",
+              "births": 512,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 120,
+              "share": 1.0
+            },
+            {
+              "name": "Ella",
+              "births": 116,
+              "share": 1.0
+            },
+            {
+              "name": "Ela",
+              "births": 113,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 10072,
+        "traditional": 93.4,
+        "modern": 6.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 580,
+              "share": 5.8
+            },
+            {
+              "name": "Ema",
+              "births": 416,
+              "share": 4.1
+            },
+            {
+              "name": "Lucija",
+              "births": 396,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Doris",
+              "births": 113,
+              "share": 1.1
+            },
+            {
+              "name": "Sofia",
+              "births": 113,
+              "share": 1.1
+            },
+            {
+              "name": "Emili",
+              "births": 94,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 9896,
+        "traditional": 91.7,
+        "modern": 8.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 531,
+              "share": 5.4
+            },
+            {
+              "name": "Lucija",
+              "births": 412,
+              "share": 4.2
+            },
+            {
+              "name": "Sara",
+              "births": 397,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emili",
+              "births": 145,
+              "share": 1.5
+            },
+            {
+              "name": "Sofia",
+              "births": 115,
+              "share": 1.2
+            },
+            {
+              "name": "Doris",
+              "births": 101,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 9777,
+        "traditional": 90.1,
+        "modern": 9.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 539,
+              "share": 5.5
+            },
+            {
+              "name": "Lucija",
+              "births": 407,
+              "share": 4.2
+            },
+            {
+              "name": "Nika",
+              "births": 405,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emili",
+              "births": 165,
+              "share": 1.7
+            },
+            {
+              "name": "Sofia",
+              "births": 135,
+              "share": 1.4
+            },
+            {
+              "name": "Lota",
+              "births": 114,
+              "share": 1.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 9113,
+        "traditional": 87.7,
+        "modern": 12.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 452,
+              "share": 5.0
+            },
+            {
+              "name": "Lucija",
+              "births": 371,
+              "share": 4.1
+            },
+            {
+              "name": "Nika",
+              "births": 370,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 159,
+              "share": 1.7
+            },
+            {
+              "name": "Emili",
+              "births": 130,
+              "share": 1.4
+            },
+            {
+              "name": "Aurora",
+              "births": 98,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 8725,
+        "traditional": 86.6,
+        "modern": 13.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 422,
+              "share": 4.8
+            },
+            {
+              "name": "Nika",
+              "births": 380,
+              "share": 4.4
+            },
+            {
+              "name": "Rita",
+              "births": 357,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 171,
+              "share": 2.0
+            },
+            {
+              "name": "Emili",
+              "births": 123,
+              "share": 1.4
+            },
+            {
+              "name": "Iris",
+              "births": 114,
+              "share": 1.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 8339,
+        "traditional": 85.6,
+        "modern": 14.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Mia",
+              "births": 377,
+              "share": 4.5
+            },
+            {
+              "name": "Rita",
+              "births": 363,
+              "share": 4.4
+            },
+            {
+              "name": "Nika",
+              "births": 328,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 147,
+              "share": 1.8
+            },
+            {
+              "name": "Cvita",
+              "births": 139,
+              "share": 1.7
+            },
+            {
+              "name": "Maris",
+              "births": 116,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 8596,
+        "traditional": 81.2,
+        "modern": 18.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Nika",
+              "births": 372,
+              "share": 4.3
+            },
+            {
+              "name": "Mia",
+              "births": 355,
+              "share": 4.1
+            },
+            {
+              "name": "Rita",
+              "births": 353,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 166,
+              "share": 1.9
+            },
+            {
+              "name": "Cvita",
+              "births": 143,
+              "share": 1.7
+            },
+            {
+              "name": "Aria",
+              "births": 127,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2017",
+        "births": 14204,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 961,
+              "share": 6.8
+            },
+            {
+              "name": "David",
+              "births": 667,
+              "share": 4.7
+            },
+            {
+              "name": "Ivan",
+              "births": 625,
+              "share": 4.4
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 15016,
+        "traditional": 98.6,
+        "modern": 1.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 1158,
+              "share": 7.7
+            },
+            {
+              "name": "David",
+              "births": 759,
+              "share": 5.1
+            },
+            {
+              "name": "Ivan",
+              "births": 656,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Duje",
+              "births": 111,
+              "share": 0.7
+            },
+            {
+              "name": "Dino",
+              "births": 97,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 12746,
+        "traditional": 97.9,
+        "modern": 2.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 931,
+              "share": 7.3
+            },
+            {
+              "name": "David",
+              "births": 590,
+              "share": 4.6
+            },
+            {
+              "name": "Jakov",
+              "births": 521,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Oliver",
+              "births": 93,
+              "share": 0.7
+            },
+            {
+              "name": "Duje",
+              "births": 89,
+              "share": 0.7
+            },
+            {
+              "name": "Andrija",
+              "births": 83,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 12448,
+        "traditional": 96.5,
+        "modern": 3.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 870,
+              "share": 7.0
+            },
+            {
+              "name": "David",
+              "births": 549,
+              "share": 4.4
+            },
+            {
+              "name": "Jakov",
+              "births": 499,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Oliver",
+              "births": 98,
+              "share": 0.8
+            },
+            {
+              "name": "Liam",
+              "births": 95,
+              "share": 0.8
+            },
+            {
+              "name": "Maro",
+              "births": 84,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 12795,
+        "traditional": 96.4,
+        "modern": 3.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 867,
+              "share": 6.8
+            },
+            {
+              "name": "David",
+              "births": 563,
+              "share": 4.4
+            },
+            {
+              "name": "Jakov",
+              "births": 519,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Oliver",
+              "births": 152,
+              "share": 1.2
+            },
+            {
+              "name": "Liam",
+              "births": 117,
+              "share": 0.9
+            },
+            {
+              "name": "Maro",
+              "births": 100,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 11681,
+        "traditional": 95.1,
+        "modern": 4.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 774,
+              "share": 6.6
+            },
+            {
+              "name": "Jakov",
+              "births": 478,
+              "share": 4.1
+            },
+            {
+              "name": "David",
+              "births": 474,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Liam",
+              "births": 145,
+              "share": 1.2
+            },
+            {
+              "name": "Oliver",
+              "births": 122,
+              "share": 1.0
+            },
+            {
+              "name": "Duje",
+              "births": 106,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 11066,
+        "traditional": 94.6,
+        "modern": 5.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 650,
+              "share": 5.9
+            },
+            {
+              "name": "Jakov",
+              "births": 488,
+              "share": 4.4
+            },
+            {
+              "name": "David",
+              "births": 453,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Liam",
+              "births": 149,
+              "share": 1.3
+            },
+            {
+              "name": "Maro",
+              "births": 118,
+              "share": 1.1
+            },
+            {
+              "name": "Mauro",
+              "births": 116,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 10995,
+        "traditional": 93.8,
+        "modern": 6.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 603,
+              "share": 5.5
+            },
+            {
+              "name": "Jakov",
+              "births": 468,
+              "share": 4.3
+            },
+            {
+              "name": "Toma",
+              "births": 426,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Oliver",
+              "births": 147,
+              "share": 1.3
+            },
+            {
+              "name": "Liam",
+              "births": 125,
+              "share": 1.1
+            },
+            {
+              "name": "Mauro",
+              "births": 117,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 11075,
+        "traditional": 94.1,
+        "modern": 5.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Luka",
+              "births": 622,
+              "share": 5.6
+            },
+            {
+              "name": "Jakov",
+              "births": 514,
+              "share": 4.6
+            },
+            {
+              "name": "Toma",
+              "births": 441,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Liam",
+              "births": 143,
+              "share": 1.3
+            },
+            {
+              "name": "Oliver",
+              "births": 126,
+              "share": 1.1
+            },
+            {
+              "name": "Maro",
+              "births": 103,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2017",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

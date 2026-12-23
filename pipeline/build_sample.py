@@ -20,6 +20,7 @@ Slovakia: Interior Ministry top 50, 1980–2025. Counts of that top, not every b
 Hungary: Interior Ministry top 100 of first given names, birth years 2010–2025. Counts of that top, not every birth. The living-name stock and the second given name are not used.
 Finland: Digital and Population Data Services Agency, Finnish-speaking children, top 50 of first given names, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, which include a second given name, are not used.
 Czech Republic: Czech Statistical Office national top 100, births in 2025. Counts of that top, not every birth. The kraj file is not added. The 2022–2024 workbooks are ranks without a count and are not used.
+Croatia: Ministry of Justice, Public Administration and Digital Transformation, annual national top 50, 2017–2025. Counts of that top, not every birth. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -3339,6 +3340,241 @@ def build_czechia() -> dict:
     )
 
 
+HR_DIR = RAW / "croatia"
+HR_PAGE = (
+    "https://mpudt.gov.hr/istaknute-teme-11/statisticki-prikaz/"
+    "statisticki-prikaz-kroz-godine-po-brojevima/30554"
+)
+# One full calendar year per file. Broj 5 (2016) is a top 10 and is not listed.
+# Quarterly issues and the 2026 half-year (broj 39, through 30 June) are not listed.
+# The county table in the same PDF is not read. The all-birth total above the
+# name table is not the denominator.
+HR_FILES = (
+    (2017, "09", "https://mpudt.gov.hr/UserDocsImages/MURH-%20arhiva/Istaknute%20teme/Statisti%C4%8Dki%20prikaz%20%20Ministarstva%20uprave%20-%20broj%209.pdf"),
+    (2018, "13", "https://mpudt.gov.hr/UserDocsImages/MURH-%20arhiva/Istaknute%20teme/Statisti%C4%8Dki%20prikaz%20%20Ministarstva%20uprave%20-%20broj%2013.pdf"),
+    (2019, "17", "https://mpudt.gov.hr/UserDocsImages/MURH-%20arhiva/Istaknute%20teme/Statisti%C4%8Dki%20prikaz%20ministarstva%20uprave%20broj%2017.pdf"),
+    (2020, "20", "https://mpudt.gov.hr/UserDocsImages/dokumenti/Statisti%C4%8Dki%20prikaz/MPU_javna%20uprava%20vama%20na%20usluzi_statisticki%20prikaz%2020%20.pdf"),
+    (2021, "23", "https://mpudt.gov.hr/UserDocsImages/dokumenti/Statisti%C4%8Dki%20prikaz/Statisti%C4%8Dki%20prikaz%20Ministarstva%20pravosu%C4%91a%20i%20uprave%20-%20broj%2023..pdf"),
+    (2022, "27", "https://mpudt.gov.hr/UserDocsImages/dokumenti/Statisti%C4%8Dki%20prikaz/Statisti%C4%8Dki%20prikaz%20broj%2027n_veljaca%202023%20(1).pdf"),
+    (2023, "31", "https://mpudt.gov.hr/UserDocsImages/dokumenti/Statisti%C4%8Dki%20prikaz/statisticki%20prikaz%20broj%2031_o%C5%BEujak%202024.pdf"),
+    (2024, "35", "https://mpudt.gov.hr/UserDocsImages/dokumenti/Statisti%C4%8Dki%20prikaz/statisticki%20prikaz%20broj%2035_o%C5%BEujak%202025n.pdf"),
+    (2025, "38", "https://mpudt.gov.hr/UserDocsImages/dokumenti/Statisti%C4%8Dki%20prikaz/statisticki%20prikaz%20broj%2038_ozujak%202026.pdf"),
+)
+_HR_PAIR = re.compile(r"([A-ZČĆŽŠĐ][A-ZČĆŽŠĐa-zčćžšđ]*)\s+(\d{2,4})")
+HR_SUMS = {
+    2017: 25411,
+    2018: 26883,
+    2019: 22818,
+    2020: 22344,
+    2021: 22572,
+    2022: 20794,
+    2023: 19791,
+    2024: 19334,
+    2025: 19671,
+}
+
+
+def ensure_croatia() -> None:
+    HR_DIR.mkdir(parents=True, exist_ok=True)
+    for year, issue, url in HR_FILES:
+        dest = HR_DIR / f"{issue}.pdf"
+        if dest.exists() and dest.stat().st_size > 100_000 and dest.read_bytes().startswith(b"%PDF-"):
+            continue
+        body = read_https(url, 120, {"User-Agent": BROWSER})
+        if not body.startswith(b"%PDF-"):
+            raise SystemExit(f"HR {year} is not a PDF")
+        dest.write_bytes(body)
+
+
+def parse_croatia_year(path: Path, year: int) -> tuple[dict[str, int], dict[str, int]]:
+    from pypdf import PdfReader
+
+    reader = PdfReader(path)
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    start = text.rfind("Tablica 2.")
+    if start < 0:
+        raise SystemExit(f"HR {year} has no Tablica 2")
+    chunk = text[start:]
+    end = chunk.find("Izvor")
+    if end < 0:
+        raise SystemExit(f"HR {year} Tablica 2 has no source line")
+    chunk = chunk[:end]
+    if "Deset naj" in chunk:
+        raise SystemExit(f"HR {year} is a top 10, not the annual top 50")
+    if "50 naj" not in chunk or "31.12" not in chunk or str(year) not in chunk:
+        raise SystemExit(f"HR {year} is not the full-year top 50")
+    if "30.6" in chunk or "31.3" in chunk or "30.9" in chunk:
+        raise SystemExit(f"HR {year} looks like a partial year")
+    pairs = [
+        (show_name(name), int(count))
+        for name, count in _HR_PAIR.findall(chunk)
+        if name.upper() != "BROJ"
+    ]
+    if len(pairs) != 100:
+        raise SystemExit(f"HR {year} has {len(pairs)} name rows, not 100")
+    boys: dict[str, int] = {}
+    girls: dict[str, int] = {}
+    for index, (name, count) in enumerate(pairs):
+        target = boys if index % 2 == 0 else girls
+        if name in target:
+            raise SystemExit(f"HR {year} repeats {name}")
+        if count < 40:
+            raise SystemExit(f"HR {year} {name} is under the floor of 40")
+        target[name] = count
+    if len(boys) != 50 or len(girls) != 50:
+        raise SystemExit(f"HR {year} is {len(boys)}+{len(girls)}, not 50 and 50")
+    shared = set(boys) & set(girls)
+    if shared:
+        raise SystemExit(f"HR {year} shares a spelling across the sexes: {sorted(shared)[:5]}")
+    return girls, boys
+
+
+def parse_croatia() -> tuple[dict[int, dict[str, int]], dict[int, dict[str, int]]]:
+    girls: dict[int, dict[str, int]] = {}
+    boys: dict[int, dict[str, int]] = {}
+    for year, issue, _url in HR_FILES:
+        girls[year], boys[year] = parse_croatia_year(HR_DIR / f"{issue}.pdf", year)
+        total = sum(girls[year].values()) + sum(boys[year].values())
+        if total != HR_SUMS[year]:
+            raise SystemExit(f"HR {year} sum is {total}, not {HR_SUMS[year]}")
+    if boys[2017].get("Luka") != 961 or girls[2017].get("Mia") != 718:
+        raise SystemExit("HR 2017 is not the ministry top")
+    if boys[2018].get("Luka") != 1158 or girls[2018].get("Mia") != 791:
+        raise SystemExit("HR 2018 is not the ministry top")
+    if boys[2020].get("Luka") != 870 or boys[2021].get("Luka") != 867 or girls[2021].get("Mia") != 539:
+        raise SystemExit("HR 2020 or 2021 is not the ministry top")
+    if boys[2024].get("Luka") != 603 or girls[2024].get("Mia") != 377:
+        raise SystemExit("HR 2024 is not the ministry top")
+    if boys[2024].get("Jakov") != 468 or boys[2024].get("David") != 420:
+        raise SystemExit("HR 2024 Jakov or David is not the ministry top")
+    if boys[2025].get("Luka") != 622 or boys[2025].get("Jakov") != 514 or girls[2025].get("Nika") != 372:
+        raise SystemExit("HR 2025 is not the ministry top")
+    if girls[2025].get("Mia") != 355 or girls[2025].get("Ema") != 281:
+        raise SystemExit("HR 2025 Mia or Ema is not the ministry top")
+    if girls[2025].get("Sofia") != 166 or girls[2025].get("Sofija") != 127:
+        raise SystemExit("HR 2025 keeps Sofia and Sofija as published")
+    if boys[2025].get("Erik") != 72 or girls[2025].get("Bruna") != 94:
+        raise SystemExit("HR 2025 cutoff is not the ministry top")
+    liam = [boys[year].get("Liam") for year in range(2017, 2026)]
+    if liam != [None, None, None, 95, 117, 145, 149, 125, 143]:
+        raise SystemExit(f"HR Liam is {liam}")
+    noa = [boys[year].get("Noa") for year in range(2017, 2026)]
+    if noa != [347, 361, 331, 357, 337, 282, 279, 300, 339]:
+        raise SystemExit(f"HR Noa is {noa}")
+    if "Ema" not in girls[2017]:
+        raise SystemExit("HR 2017 Ema is missing, so Ema would not stay traditional")
+    for year in range(2017, 2026):
+        if "Emma" in girls[year] or "Emma" in boys[year]:
+            raise SystemExit(f"HR {year} prints Emma")
+        if girls[year].get("Sofia") and girls[year].get("Sofija") and fold("Sofia") == fold("Sofija"):
+            raise SystemExit("HR Sofia and Sofija folded together")
+    folded: dict[str, str] = {}
+    for sex_years in (girls, boys):
+        for rows in sex_years.values():
+            for name in rows:
+                key = fold(name)
+                previous = folded.get(key)
+                if previous and previous != name:
+                    raise SystemExit(f"HR fold collision {previous} / {name}")
+                folded[key] = name
+    return girls, boys
+
+
+def build_croatia() -> dict:
+    ensure_croatia()
+    girl_years, boy_years = parse_croatia()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(2017, 2026):
+        for name, count in girl_years[year].items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_years[year].items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    bar = common_bar(sum(window[2017].values()))
+    if bar != 40:
+        raise SystemExit(f"HR bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2017, bar, "HR", origin_of)
+    bands: dict[str, int] = {}
+    for cat in cat_of.values():
+        bands[cat] = bands.get(cat, 0) + 1
+    if bands != {"traditional": 100, "modern": 31} or origin_of:
+        raise SystemExit(f"HR categories are {bands}, origins {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "HR", window, girls, boys, cat_of, 2017, 2025,
+        {
+            "LUKA": "traditional",
+            "MIA": "traditional",
+            "DAVID": "traditional",
+            "NOA": "traditional",
+            "EMA": "traditional",
+            "LIAM": "modern",
+            "SOFIA": "modern",
+            "SOFIJA": "modern",
+            "OLIVER": "modern",
+            "AURORA": "modern",
+            "EMILI": "modern",
+        },
+        18_000, 28_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if by_period["2017"]["traditional"] != 100.0 or by_period["2017"]["modern"] != 0.0:
+        raise SystemExit(f"HR 2017 bands are not all traditional: {by_period['2017']}")
+    if by_period["2021"]["traditional"] != 93.7 or by_period["2021"]["modern"] != 6.3:
+        raise SystemExit(f"HR 2021 bands drifted: {by_period['2021']['traditional']} {by_period['2021']['modern']}")
+    if (
+        by_period["2025"]["births"] != 19671
+        or by_period["2025"]["traditional"] != 88.5
+        or by_period["2025"]["modern"] != 11.5
+        or by_period["2025"]["foreign"] != 0.0
+        or by_period["2025"]["unclassified"] != 0.0
+    ):
+        raise SystemExit(
+            "HR 2025 bands drifted: "
+            f"{by_period['2025']['births']} {by_period['2025']['traditional']} {by_period['2025']['modern']}"
+        )
+    print("HR unmatched pins checked")
+    print_snapshot("HR", rows, (2017, 2021, 2025))
+    return with_sex(
+        {
+            "iso2": "HR",
+            "name": "Croatia",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "top 50",
+            "confidence_note": "Official civil register, Ministry of Justice, Public Administration and Digital Transformation. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not a ministry classification.",
+            "grain_note": "Annual national top 50, girls and boys, 2017–2025. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added.",
+            "vintage_note": bar_sentence(bar, 2017) + " The denominator is that national top 50, not every birth. A name already in the 2017 top stays traditional. A later arrival is modern. Liam, Sofia, Sofija, Oliver, Aurora, and Emili are modern. Noa is already in the 2017 top, so Noa stays traditional. Sofia and Sofija stay separate. Ema is in the top. Emma is not. This top 50 has no foreign list.",
+            "denominator": "Published counts in the ministry’s national top 50, both sexes. A name outside the top 50 is absent, not set to zero. The count of all births printed above the name table is not the denominator. The 2016 issue is a top 10 and is not used. A quarterly issue is not used, and the 2026 issue that stops on 30 June is not used. Counties are not added.",
+            "sources": [
+                {
+                    "label": "Ministry of Justice, Public Administration and Digital Transformation, 50 most frequent names of newborns, 2017–2025",
+                    "url": HR_PAGE,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the ministry’s annual national top 50 of names given to newborns, girls and boys, from 2017 to 2025. The source is the birth register, Matica rođenih. The 2016 issue prints only the ten most frequent names and is left out. A quarterly issue is not used, and the 2026 issue that stops on 30 June is left out. A county is not added.",
+                "The denominator is the published top 50. A name that never reaches that list is absent, not set to zero. The total of all births is not the denominator. In 2017 the published top is 25,411 children. In 2025 it is 19,671.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2017 is traditional. Luka, Mia, David, Noa, and Ema are. Every published name clears that floor, so a name that joins the top later is modern. Liam, Sofia, Sofija, Oliver, Aurora, and Emili are modern. Noa is already in the 2017 top, so Noa stays traditional.",
+                "The published top 50 does not contain a spelling the foreign list would keep. Liam, Sofia, and Oliver stay modern. They are not moved to foreign.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this file. Spellings are not merged: Sofia and Sofija stay as the file prints them. Ema is in the top. Emma is not.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -3366,11 +3602,12 @@ def main() -> None:
     hungary = build_hungary()
     finland = build_finland()
     czechia = build_czechia()
+    croatia = build_croatia()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
-        czechia,
+        czechia, croatia,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
