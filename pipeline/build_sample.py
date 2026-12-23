@@ -782,6 +782,97 @@ def write_roster(
         encoding="utf-8",
     )
     print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size} bytes, {len(names)} names, {year})")
+    write_tracks(iso, window, girls, boys, cat_of, origin_of)
+
+
+def series_key(name: str) -> str:
+    """Published spelling. A slash label that only swaps order is one row."""
+    if "/" in name:
+        return "\t" + group_fold(name)
+    return name
+
+
+def write_tracks(
+    iso: str,
+    window: dict,
+    girls: dict,
+    boys: dict,
+    cat_of: dict[str, str],
+    origin_of: dict[str, str],
+) -> None:
+    """Yearly counts for names still printed in the latest year.
+
+    A year that does not print the name is omitted. It is not stored as zero.
+    """
+    years = sorted(int(year) for year in window)
+    if not years:
+        raise SystemExit(f"{iso} tracks have no year")
+
+    def accept(name: str, count: int) -> bool:
+        if count <= 0:
+            return False
+        folded = fold(name)
+        cat = cat_of.get(folded)
+        return bool(cat) and cat != "unclassified" and not residual(folded)
+
+    def collect(table: dict) -> tuple[list[int], dict]:
+        totals = []
+        kept: dict[str, dict] = {}
+        last = len(years) - 1
+        for index, year in enumerate(years):
+            seen: dict[str, int] = {}
+            total = 0
+            for name, count in table.get(year, {}).items():
+                count = int(count)
+                if not accept(name, count):
+                    continue
+                key = series_key(name)
+                if key in seen:
+                    if seen[key] != count:
+                        raise SystemExit(
+                            f"{iso} {year} {name!r} disagrees with the same row ({count} vs {seen[key]})"
+                        )
+                    continue
+                seen[key] = count
+                total += count
+                slot = kept.setdefault(key, {"counts": {}, "label": name, "cat": "", "origin": ""})
+                slot["counts"][index] = count
+                folded = fold(name)
+                cat = cat_of[folded]
+                slot["cat"] = cat
+                slot["origin"] = origin_of.get(folded, "") if cat == "foreign" else ""
+                if index == last:
+                    slot["label"] = name
+            totals.append(total)
+        return totals, kept
+
+    totals_g, girls_kept = collect(girls)
+    totals_b, boys_kept = collect(boys)
+    last = len(years) - 1
+    rows = []
+    for code, kept in (("g", girls_kept), ("b", boys_kept)):
+        for slot in kept.values():
+            if last not in slot["counts"]:
+                continue
+            trail = []
+            for index in sorted(slot["counts"]):
+                trail.extend((index, slot["counts"][index]))
+            rows.append([slot["label"], code, slot["cat"], slot["origin"], *trail])
+    if len(rows) < 2:
+        raise SystemExit(f"{iso} tracks have {len(rows)} names")
+    got_g = sum(item[-1] for item in rows if item[1] == "g")
+    got_b = sum(item[-1] for item in rows if item[1] == "b")
+    if got_g != totals_g[-1] or got_b != totals_b[-1]:
+        raise SystemExit(f"{iso} track totals {got_g}+{got_b} != {totals_g[-1]}+{totals_b[-1]}")
+    rows.sort(key=lambda item: (-item[-1], item[0], item[1]))
+    path = DATA / "tracks" / f"{iso.lower()}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"years": years, "g": totals_g, "b": totals_b, "rows": rows}
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size} bytes, {len(rows)} names, {years[0]}–{years[-1]})")
 
 
 def finish_register(

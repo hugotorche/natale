@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark, in the same serif. This cut is twenty-five registers. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: one suggestion from the latest published list, or the share of a typed name.
+The question sits beside the wordmark, in the same serif. This cut is twenty-five registers. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The origins chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: the top of the latest published list, and the change in share for a chosen name.
 
 ## In this cut
 
@@ -30,7 +30,7 @@ The question sits beside the wordmark, in the same serif. This cut is twenty-fiv
 - **Croatia.** Ministry of Justice, Public Administration and Digital Transformation, national top 50, 2017–2025. Annual. Confidence B. Marked `top 50`. The counts are that top. The 2016 top 10 and the quarterly issues are left out.
 - **Portugal.** IRN national top 20, 2017–2023. Annual. Confidence C. Marked `top 20`. The office file did not download. The counts are a reprint of that top. A list that stops in November is left out.
 
-All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart. The map and the ranking open a register. There is no second finder.
+All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens Origins. The map and the ranking open a register. There is no second finder.
 
 These registers publish a year. A quarter is not added. A missing period stays blank.
 

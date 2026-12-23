@@ -16,7 +16,7 @@
       <p class="tagline">What is your name?</p>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <a id="tab-chart" href="#/FR">Chart</a>
+      <a id="tab-chart" href="#/FR">Origins</a>
       <a id="tab-names" href="#/FR/names">Names</a>
       <a id="tab-sources" href="#/FR/sources">Sources</a>
     </nav>
@@ -70,6 +70,9 @@
       <p class="map-note" id="names-note"></p>
       <div class="names-controls" id="names-controls">
         <div class="sexes" id="names-sexes"></div>
+        <div id="name-top"></div>
+        <p class="name-result" id="name-result"></p>
+        <div class="name-evol" id="name-evol"></div>
         <label>Stock
           <select id="name-stock"></select>
         </label>
@@ -82,7 +85,6 @@
         </label>
         <button type="button" class="btn" id="name-suggest">Suggest</button>
       </div>
-      <p class="name-result" id="name-result"></p>
       <label id="name-look">Look up a name
         <input id="name-query" type="search" autocomplete="off" spellcheck="false" placeholder="James" enterkeyhint="search">
       </label>

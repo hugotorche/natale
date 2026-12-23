@@ -1,4 +1,4 @@
-"""Write data/rosters from the registers already parsed.
+"""Write data/rosters and data/tracks from the registers already parsed.
 
 Does not rewrite data/countries or data/index.json. Run main() in
 build_sample.py only when the series themselves should be rebuilt.

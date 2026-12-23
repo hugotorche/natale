@@ -59,6 +59,8 @@ const state = {
   yearTo: null,
   roster: null,
   rosterIso: null,
+  tracks: null,
+  tracksIso: null,
   nameStock: "local",
   nameBand: "common",
   namePick: null,
@@ -1102,6 +1104,146 @@ function paintResult(host, name, line) {
   host.append(document.createTextNode(line));
 }
 
+function indexTracks(raw) {
+  const byName = new Map();
+  for (const row of raw.rows || []) {
+    const name = row[0];
+    const sex = row[1];
+    let entry = byName.get(name);
+    if (!entry) {
+      entry = { g: new Map(), b: new Map() };
+      byName.set(name, entry);
+    }
+    const dest = sex === "g" ? entry.g : entry.b;
+    for (let i = 4; i < row.length; i += 2) dest.set(row[i], row[i + 1]);
+  }
+  return { years: raw.years || [], g: raw.g || [], b: raw.b || [], byName, missing: false };
+}
+
+function namePoints(name) {
+  const tracks = state.tracks;
+  if (!tracks || tracks.missing) return null;
+  const entry = tracks.byName.get(name);
+  if (!entry) return [];
+  const points = [];
+  for (let i = 0; i < tracks.years.length; i++) {
+    let count = 0;
+    let present = false;
+    if (state.sex !== "boys" && entry.g.has(i)) {
+      count += entry.g.get(i);
+      present = true;
+    }
+    if (state.sex !== "girls" && entry.b.has(i)) {
+      count += entry.b.get(i);
+      present = true;
+    }
+    if (!present) continue;
+    const total = (state.sex === "boys" ? 0 : tracks.g[i] || 0) + (state.sex === "girls" ? 0 : tracks.b[i] || 0);
+    if (!total) continue;
+    points.push({
+      year: tracks.years[i],
+      index: i,
+      count,
+      total,
+      share: Math.round((count * 1000) / total) / 10,
+    });
+  }
+  return points;
+}
+
+function evolutionLine(points) {
+  if (!points.length) return "This file does not print that name.";
+  if (points.length === 1) return points[0].year + " is the only year this file prints the name.";
+  const first = points[0];
+  const last = points[points.length - 1];
+  const delta = Math.round((last.share - first.share) * 10) / 10;
+  return (
+    first.year + " " + shareText(first.count, first.total) +
+    " → " + last.year + " " + shareText(last.count, last.total) +
+    " · " + formatShift(delta)
+  );
+}
+
+function sparkline(points) {
+  if (!points || points.length < 2 || !state.tracks) return null;
+  const span = state.tracks.years.length;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 100 36");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Share across the published years");
+  const max = Math.max(...points.map((point) => point.share), 0.1);
+  const xAt = (index) => (span <= 1 ? 0 : (index / (span - 1)) * 100);
+  const yAt = (share) => 32 - (share / max) * 28;
+  let path = "";
+  let previous = null;
+  for (const point of points) {
+    const command = !previous || point.index - previous.index > 1 ? "M" : "L";
+    path += command + xAt(point.index).toFixed(2) + " " + yAt(point.share).toFixed(2);
+    previous = point;
+  }
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  line.setAttribute("d", path);
+  line.setAttribute("fill", "none");
+  line.setAttribute("stroke", "#d4af5a");
+  line.setAttribute("stroke-width", "1.25");
+  line.setAttribute("vector-effect", "non-scaling-stroke");
+  svg.append(line);
+  return svg;
+}
+
+function paintEvolution(host, name) {
+  host.replaceChildren();
+  if (!name) return;
+  const points = namePoints(name);
+  const line = document.createElement("p");
+  if (points == null) line.textContent = "The yearly counts did not load.";
+  else line.textContent = evolutionLine(points);
+  host.append(line);
+  const drawn = points && points.length > 1 ? sparkline(points) : null;
+  if (drawn) host.append(drawn);
+}
+
+function renderTop(view) {
+  const host = $("name-top");
+  host.replaceChildren();
+  if (!view) return;
+  const shown = [...view.rows].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 10);
+  const kicker = document.createElement("p");
+  kicker.className = "kicker";
+  kicker.textContent = "Top " + shown.length + " · " + view.year;
+  const list = document.createElement("div");
+  list.setAttribute("role", "group");
+  list.setAttribute("aria-label", "Top " + shown.length + " in " + view.year);
+  shown.forEach((row, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "name-row";
+    button.setAttribute("aria-pressed", state.namePick && state.namePick.name === row.name ? "true" : "false");
+    const place = document.createElement("span");
+    place.className = "place";
+    place.textContent = String(index + 1);
+    const who = document.createElement("span");
+    who.textContent = row.name;
+    const pct = document.createElement("span");
+    pct.className = "pct";
+    pct.textContent = shareText(row.count, view.total);
+    button.append(place, who, pct);
+    button.addEventListener("click", () => selectName(row, view));
+    list.append(button);
+  });
+  host.append(kicker, list);
+}
+
+function selectName(row, view) {
+  const current = view || rosterView();
+  if (!current || !state.country) return;
+  state.namePick = row;
+  paintResult($("name-result"), row.name, placeLine(state.country, row, current.total, current.year));
+  paintEvolution($("name-evol"), row.name);
+  renderTop(current);
+}
+
 function fillStock(view) {
   const select = $("name-stock");
   const origins = new Set();
@@ -1154,6 +1296,8 @@ function suggestName() {
   if (!pool.length) {
     state.namePick = null;
     paintResult(host, "", "No name in this file sits in that band.");
+    $("name-evol").replaceChildren();
+    renderTop(view);
     return;
   }
   let total = 0;
@@ -1167,8 +1311,7 @@ function suggestName() {
       break;
     }
   }
-  state.namePick = pick;
-  paintResult(host, pick.name, placeLine(state.country, pick, view.total, view.year));
+  selectName(pick, view);
 }
 
 function lookupName() {
@@ -1196,6 +1339,10 @@ function lookupName() {
     const strong = document.createElement("strong");
     strong.textContent = row.name;
     block.append(strong, document.createTextNode(placeLine(state.country, row, view.total, view.year)));
+    const evol = document.createElement("span");
+    evol.className = "name-evol";
+    paintEvolution(evol, row.name);
+    block.append(evol);
     host.append(block);
   }
 }
@@ -1214,12 +1361,27 @@ async function ensureRoster() {
   return state.roster;
 }
 
+async function ensureTracks() {
+  const iso = state.iso;
+  if (state.tracks && state.tracksIso === iso) return state.tracks;
+  state.tracks = null;
+  state.tracksIso = iso;
+  try {
+    state.tracks = indexTracks(await loadJson("data/tracks/" + iso.toLowerCase() + ".json"));
+  } catch (error) {
+    state.tracks = { years: [], g: [], b: [], byName: new Map(), missing: true };
+  }
+  if (state.tracksIso !== iso) return null;
+  return state.tracks;
+}
+
 async function renderNames() {
   const country = state.country;
   const iso = state.iso;
   if (!country || state.view !== "names") return;
   $("names-name").textContent = country.name;
   const roster = await ensureRoster();
+  await ensureTracks();
   if (!roster || state.iso !== iso || state.view !== "names") return;
   const ready = Array.isArray(roster.names) && roster.names.length > 0;
   $("names-controls").hidden = !ready;
@@ -1228,35 +1390,40 @@ async function renderNames() {
   if (!ready) {
     $("names-note").textContent = "This register has no name list on the page.";
     $("names-foot").textContent = "";
+    $("name-top").replaceChildren();
     $("name-result").replaceChildren();
+    $("name-evol").replaceChildren();
     $("name-lookup").replaceChildren();
     return;
   }
   const view = rosterView();
   fillStock(view);
-  $("names-note").textContent = "One name from the " + view.year + " list. The country is the one selected on the map.";
-  $("names-foot").textContent = "The percentage is a share of " + listPhrase(country) + " in " + view.year + ", for the sex selected. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
+  $("names-note").textContent = "Top names in the " + view.year + " list. The country is the one selected on the map.";
+  $("names-foot").textContent = "The percentage is a share of " + listPhrase(country) + ", for the sex selected. The change runs from the first year that prints the name to the last. A year that leaves it out is not counted as zero. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
   if (state.namePick) {
     const still = view.rows.find((row) => row.name === state.namePick.name);
-    if (still) paintResult($("name-result"), still.name, placeLine(country, still, view.total, view.year));
-    else {
+    if (still) {
+      state.namePick = still;
+      paintResult($("name-result"), still.name, placeLine(country, still, view.total, view.year));
+      paintEvolution($("name-evol"), still.name);
+    } else {
       state.namePick = null;
       $("name-result").replaceChildren();
+      $("name-evol").replaceChildren();
     }
+  } else {
+    $("name-evol").replaceChildren();
   }
+  renderTop(view);
   lookupName();
 }
 
 function bindNames() {
   $("name-stock").addEventListener("change", () => {
     state.nameStock = $("name-stock").value;
-    state.namePick = null;
-    $("name-result").replaceChildren();
   });
   $("name-band").addEventListener("change", () => {
     state.nameBand = $("name-band").value;
-    state.namePick = null;
-    $("name-result").replaceChildren();
   });
   $("name-suggest").addEventListener("click", suggestName);
   $("name-query").addEventListener("input", lookupName);
@@ -1332,6 +1499,8 @@ async function show(iso) {
     state.namePick = null;
     state.roster = null;
     state.rosterIso = null;
+    state.tracks = null;
+    state.tracksIso = null;
   }
   state.iso = iso;
   $("status").textContent = "Loading " + iso + "…";
