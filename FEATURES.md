@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Name capitals
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `3d729d1`
+- **Shipped:** A given name printed in capitals is shown with a capital on each word. Spain’s Sofia and Italy’s Leonardo are no longer all capitals. A space, a hyphen, or a slash starts a new word.
+- **Limits:** a name that is already mixed keeps its spelling. Maria Cecília, Léo, and Mat(h)eo stay as printed. The stored file is unchanged, so a lookup still matches the published spelling.
+
 ### South America
 
 - **Date:** 2026-12-23
