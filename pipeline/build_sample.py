@@ -4387,6 +4387,26 @@ def build_brazil() -> dict:
     )
 
 
+def listed_on_page(payload: dict) -> bool:
+    """List a register when the pool is at least a top 50 and the file has more than one year.
+
+    A complete register counts. A floor such as ≥10 or ≥200 counts. A top 50 or a top 100 counts.
+    A top 10, a top 20, a top 5, or a single year stays in its country file and stays off the index.
+    """
+    years = {row["period"][:4] for row in payload["series"]}
+    if len(years) < 2:
+        return False
+    coverage = payload.get("coverage") or ""
+    if not coverage or coverage.startswith("≥"):
+        return True
+    if coverage.startswith("top "):
+        try:
+            return int(coverage.split()[1]) >= 50
+        except ValueError:
+            return False
+    return False
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -4463,9 +4483,11 @@ def main() -> None:
                 "foreign": payload["series"][-1]["foreign"],
                 "unclassified": payload["series"][-1]["unclassified"],
                 **({"coverage": payload["coverage"]} if payload.get("coverage") else {}),
+                **({"continent": payload["continent"]} if payload.get("continent") else {}),
                 "points": study_points(payload),
             }
             for payload in payloads
+            if listed_on_page(payload)
         ],
     }
     (DATA / "index.json").write_text(

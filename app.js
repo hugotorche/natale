@@ -415,7 +415,10 @@ function renderRank() {
   if (!rows.length) {
     const empty = document.createElement("p");
     empty.className = "rank-note";
-    empty.textContent = "No register publishes a year in this range.";
+    const onContinent = state.index.countries.some((country) => continentOf(country) === state.continent);
+    empty.textContent = onContinent
+      ? "No register publishes a year in this range."
+      : "No register here has a name pool of at least the top 50 across several years.";
     $("rank").replaceChildren(empty);
     return;
   }
@@ -491,10 +494,8 @@ function activeMap() {
 function renderContinents() {
   const host = $("continents");
   if (!host) return;
-  const hasSouth = state.index && state.index.countries.some((country) => continentOf(country) === "south-america");
-  host.hidden = !hasSouth;
+  host.hidden = false;
   host.replaceChildren();
-  if (!hasSouth) return;
   for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"]]) {
     const button = document.createElement("button");
     button.type = "button";
@@ -507,7 +508,7 @@ function renderContinents() {
 
 function chooseContinent(id) {
   const here = state.index.countries.find((country) => country.iso2 === state.iso);
-  if (continentOf(here) === id) {
+  if (here && continentOf(here) === id) {
     state.continent = id;
     renderMap();
     renderRank();
@@ -516,7 +517,12 @@ function chooseContinent(id) {
   const featured = id === "europe" ? state.index.featured : null;
   const next = state.index.countries.find((country) => country.iso2 === featured && continentOf(country) === id)
     || state.index.countries.find((country) => continentOf(country) === id);
-  if (!next) return;
+  if (!next) {
+    state.continent = id;
+    renderMap();
+    renderRank();
+    return;
+  }
   location.hash = escapeHash(next.iso2);
 }
 

@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark, in the same serif. This cut is twenty-seven registers. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The origins chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: the top of the latest published list, and the change in share for a chosen name.
+The question sits beside the wordmark, in the same serif. Europe and South America sit after that title. This cut lists twenty registers. A register is listed when the pool is at least a top 50 and the file covers more than one year. It is not every country on the map. The ranking shows the collection grade on every row. A is a complete annual register. B is an official list that is not complete. C was collected outside the office file. The page is static and is meant for GitHub Pages. The origins chart is one line per band. Sources sit on their own tab and use the width of the page. Names sits on a third tab: the top of the latest published list, and the change in share for a chosen name.
 
 ## In this cut
 
@@ -19,16 +19,15 @@ The question sits beside the wordmark, in the same serif. This cut is twenty-sev
 - **Latvia.** CSP, children under one year old in the resident population on 1 January, 2012–2026. Annual. Confidence A. The national row only. The year on the chart is that 1 January.
 - **Norway.** Statistics Norway, table 10467, 1990–2025. Annual. Confidence B. Marked `≥200`. The list is names already used by at least 200 people. Counts under 4 are left out. From 2021 the year is the year of naming, not the year of birth.
 - **Denmark.** Statistics Denmark, top names for newborns, 1985–2025. Annual. Confidence B. Marked `top 50`. 1985–1992 are the top 25. The counts are real, and they are not every birth. Before 1996 the list is Danish citizens only.
-- **Germany.** Gesellschaft für deutsche Sprache, first-name top 10, 2019–2025. Annual. Confidence B. Marked `top 10`. The figures are published percentages, not a headcount. Earlier years are a different list and are not on the chart. A Land is not added.
 - **Spain.** INE, national top 100 of newborns, 1996–2025. Annual. Confidence B. Marked `top 100`. The counts are that top. The workbook’s total of all births is not the denominator. Autonomous communities are not added.
 - **Italy.** ISTAT Conta nomi, national top 50, 1999–2025. Annual. Confidence B. Marked `top 50`. The counts are that top. The percentage of all births is not the denominator. A region is not added.
 - **Netherlands.** SVB, names given at least 10 times, 2017–2025. Annual. Confidence B. Marked `≥10`. The counts are that list. A name under 10 is absent. A province is not added.
 - **Slovakia.** Ministry of the Interior, national top 50, 1980–2025. Annual. Confidence B. Marked `top 50`. The counts are that top. The 2026 column stops on 9 December and is left out. A region is not added.
 - **Hungary.** Ministry of the Interior, national top 100 of first given names, 2010–2025. Annual. Confidence B. Marked `top 100`. The counts are that top. The second given name and the stock of living names are not used. A region is not added.
 - **Finland.** Digital and Population Data Services Agency, top 50 of first given names of Finnish-speaking children, 2021–2025. Annual. Confidence B. Marked `top 50`. The Swedish-speaking list, the other-language list, and a second given name are not added. The counts are that top.
-- **Czech Republic.** Czech Statistical Office, national top 100, 2025. Annual. Confidence B. Marked `top 100`. The counts are that top. A kraj is not added.
 - **Croatia.** Ministry of Justice, Public Administration and Digital Transformation, national top 50, 2017–2025. Annual. Confidence B. Marked `top 50`. The counts are that top. The 2016 top 10 and the quarterly issues are left out.
-- **Portugal.** IRN national top 20, 2017–2023. Annual. Confidence C. Marked `top 20`. The office file did not download. The counts are a reprint of that top. A list that stops in November is left out.
+
+Germany’s top 10, the Czech 2025 top 100, Portugal’s top 20, Luxembourg’s top 5, and the 2025 top 10s for Iceland, Bulgaria, Romania, and Brazil are kept and are not listed. South America stays on the switch. Nothing on that map is lit.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens Origins. The map and the ranking open a register. There is no second finder.
 

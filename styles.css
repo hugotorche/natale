@@ -63,6 +63,14 @@ body {
   color: #1a1408;
 }
 
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
 .brand {
   display: flex;
   align-items: baseline;
@@ -121,10 +129,19 @@ body {
   padding: 12px 14px 10px;
 }
 
-.map-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 13px; }
+.map-head { display: flex; align-items: center; height: 13px; }
 .map-head .kicker { margin: 0; line-height: 13px; }
-#continents { gap: 4px; flex-wrap: nowrap; }
-#continents button { min-height: 13px; height: 13px; padding: 0 7px; font-size: 10px; line-height: 13px; letter-spacing: 0.02em; white-space: nowrap; }
+#continents { gap: 6px; flex-wrap: nowrap; }
+#continents button {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 14px;
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 36px;
+  white-space: nowrap;
+}
 #map { display: block; width: 100%; height: auto; margin: 0 auto; }
 #rank, #readout {
   overflow: auto;
@@ -820,7 +837,7 @@ summary { cursor: pointer; }
   .name-plot { grid-template-rows: minmax(260px, 1fr) auto; }
   .name-canvas { min-height: 260px; }
   .name-or-word { margin-bottom: 0; }
-  .top, .rank-head, .brand { flex-direction: column; align-items: flex-start; }
+  .top, .rank-head, .brand, .mast { flex-direction: column; align-items: flex-start; }
   .tabs { align-self: flex-end; }
   .tagline { white-space: normal; }
   h1 { font-size: 32px; }
