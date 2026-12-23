@@ -48,6 +48,8 @@ const LOCAL = ["traditional", "modern", "regional"];
 const state = {
   index: null,
   europe: null,
+  southAmerica: null,
+  continent: "europe",
   country: null,
   iso: "FR",
   highlight: null,
@@ -396,6 +398,7 @@ function renderRank() {
   }
   const rows = [];
   for (const country of state.index.countries) {
+    if (continentOf(country) !== state.continent) continue;
     const points = studyPoints(country);
     if (!points.length) continue;
     const first = points[0];
@@ -475,22 +478,68 @@ function renderRank() {
   $("rank").replaceChildren(table);
 }
 
+function continentOf(country) {
+  return (country && country.continent) || "europe";
+}
+
+function activeMap() {
+  if (state.continent === "south-america") return state.southAmerica;
+  return state.europe;
+}
+
+function renderContinents() {
+  const host = $("continents");
+  if (!host) return;
+  const hasSouth = state.index && state.index.countries.some((country) => continentOf(country) === "south-america");
+  host.hidden = !hasSouth;
+  host.replaceChildren();
+  if (!hasSouth) return;
+  for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", state.continent === id ? "true" : "false");
+    button.addEventListener("click", () => chooseContinent(id));
+    host.append(button);
+  }
+}
+
+function chooseContinent(id) {
+  const here = state.index.countries.find((country) => country.iso2 === state.iso);
+  if (continentOf(here) === id) {
+    state.continent = id;
+    renderMap();
+    renderRank();
+    return;
+  }
+  const featured = id === "europe" ? state.index.featured : null;
+  const next = state.index.countries.find((country) => country.iso2 === featured && continentOf(country) === id)
+    || state.index.countries.find((country) => continentOf(country) === id);
+  if (!next) return;
+  location.hash = escapeHash(next.iso2);
+}
+
 function renderMap() {
   const svg = $("map");
   const note = $("map-note");
-  if (!state.europe) {
+  renderContinents();
+  const drawing = activeMap();
+  const kicker = $("map-kicker");
+  if (kicker) kicker.textContent = state.continent === "south-america" ? "South America" : "Europe";
+  svg.setAttribute("aria-label", (state.continent === "south-america" ? "South America" : "Europe") + ". Choose a register.");
+  if (!drawing) {
     note.textContent = "The map did not load. The ranking still opens a register.";
     return;
   }
   const ns = "http://www.w3.org/2000/svg";
-  svg.setAttribute("viewBox", state.europe.viewBox);
-  svg.setAttribute("preserveAspectRatio", "none");
-  const box = state.europe.viewBox.split(/[\s,]+/).map(Number);
+  svg.setAttribute("viewBox", drawing.viewBox);
+  svg.setAttribute("preserveAspectRatio", state.continent === "south-america" ? "xMidYMid meet" : "none");
+  const box = drawing.viewBox.split(/[\s,]+/).map(Number);
   if (box.length === 4 && box[2] > 0 && box[3] > 0) {
     svg.style.aspectRatio = box[2] + " / " + box[3];
   }
   svg.replaceChildren();
-  for (const shape of state.europe.shapes) {
+  for (const shape of drawing.shapes) {
     const iso = registerForShape(shape.id);
     const path = document.createElementNS(ns, "path");
     path.setAttribute("d", shape.d);
@@ -507,7 +556,7 @@ function renderMap() {
     }
     svg.append(path);
   }
-  note.textContent = state.europe.note || "";
+  note.textContent = drawing.note || "";
 }
 
 function setBadge(country) {
@@ -1459,6 +1508,8 @@ function renderCountry() {
   $("status").textContent = "";
   $("cname").textContent = country.name;
   setBadge(country);
+  const row = state.index.countries.find((country) => country.iso2 === state.iso);
+  state.continent = continentOf(row);
   state.highlight = null;
   state.sex = "all";
   state.yearIndex = Math.max(0, activeSeries().length - 1);
@@ -1569,6 +1620,11 @@ async function main() {
     state.europe = await loadJson("data/europe.json");
   } catch (error) {
     state.europe = null;
+  }
+  try {
+    state.southAmerica = await loadJson("data/south-america.json");
+  } catch (error) {
+    state.southAmerica = null;
   }
   renderYears();
   const route = readHash();

@@ -1,0 +1,177 @@
+{
+  "iso2": "BR",
+  "name": "Brazil",
+  "granularity": "year",
+  "confidence": "C",
+  "coverage": "top 10",
+  "confidence_note": "Grade C. The 22 December 2025 Arpen release of the national top 10 was printed with the same counts by CNN Brasil and Metrópoles. The portal file itself was not downloaded. This is not every birth. The categories are a reading of the spellings, not an Arpen classification.",
+  "grain_note": "National top 10 of names registered in 2025, girls and boys, from the 22 December 2025 release. A later reading of the live portal is not mixed in.",
+  "vintage_note": "Traditional means at least 40 children in 2025, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
+  "denominator": "Published counts of the 22 December 2025 national top 10, both sexes. Maria Cecília is one name. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. A later reading of the live portal is a different window.",
+  "sources": [
+    {
+      "label": "CNN Brasil, Arpen top names registered in 2025, 22 December 2025",
+      "url": "https://www.cnnbrasil.com.br/nacional/brasil/helena-e-ravi-lideram-ranking-de-nomes-mais-registrados-no-brasil-em-2025/"
+    },
+    {
+      "label": "Metrópoles, the same 22 December 2025 top with the same counts",
+      "url": "https://www.metropoles.com/brasil/helena-ravi-e-miguel-confira-nomes-mais-registrados-no-pais-em-2025"
+    },
+    {
+      "label": "Portal da Transparência do Registro Civil, the live counter, not this release",
+      "url": "https://transparencia.registrocivil.org.br/inicio"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the national top 10 of names registered for girls and for boys in 2025, as Arpen-Brasil’s 22 December 2025 release was printed by CNN Brasil. Helena is 28,271, Ravi is 21,982, and Miguel is 21,654. Metrópoles prints the same counts.",
+    "Maria Cecília is one name, 16,889. There is no separate Maria row in this top. Isis is the spelling CNN printed, without an accent. Heloísa, Maitê, and Cecília keep the accent that page printed.",
+    "The portal itself was not downloaded. A later reading of that live counter is higher, because registrations continue after the announcement. Those later figures are not mixed with this release. A state total is not added. The count of all births is not the denominator. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 332,393 children.",
+    "The bands are ruleset v1. The bar is 40. Every name in this top clears it. One year is the baseline, so Helena, Ravi, Miguel, and Noah are traditional. This top has no foreign name.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2025",
+      "births": 332393,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Helena",
+            "births": 28271,
+            "share": 8.5
+          },
+          {
+            "name": "Ravi",
+            "births": 21982,
+            "share": 6.6
+          },
+          {
+            "name": "Miguel",
+            "births": 21654,
+            "share": 6.5
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2025",
+        "births": 162502,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Helena",
+              "births": 28271,
+              "share": 17.4
+            },
+            {
+              "name": "Maitê",
+              "births": 20677,
+              "share": 12.7
+            },
+            {
+              "name": "Cecília",
+              "births": 20378,
+              "share": 12.5
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2025",
+        "births": 169891,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Ravi",
+              "births": 21982,
+              "share": 12.9
+            },
+            {
+              "name": "Miguel",
+              "births": 21654,
+              "share": 12.7
+            },
+            {
+              "name": "Heitor",
+              "births": 17751,
+              "share": 10.4
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

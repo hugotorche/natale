@@ -121,6 +121,10 @@ body {
   padding: 12px 14px 10px;
 }
 
+.map-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 13px; }
+.map-head .kicker { margin: 0; line-height: 13px; }
+#continents { gap: 4px; flex-wrap: nowrap; }
+#continents button { min-height: 13px; height: 13px; padding: 0 7px; font-size: 10px; line-height: 13px; letter-spacing: 0.02em; white-space: nowrap; }
 #map { display: block; width: 100%; height: auto; margin: 0 auto; }
 #rank, #readout {
   overflow: auto;

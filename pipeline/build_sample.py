@@ -4283,6 +4283,110 @@ def build_romania() -> dict:
     )
 
 
+BR_GIRLS_2025 = {
+    "Helena": 28271, "Maitê": 20677, "Cecília": 20378, "Maria Cecília": 16889,
+    "Aurora": 16506, "Alice": 14777, "Laura": 14487, "Antonella": 10436,
+    "Isis": 10378, "Heloísa": 9703,
+}
+BR_BOYS_2025 = {
+    "Ravi": 21982, "Miguel": 21654, "Heitor": 17751, "Arthur": 17514,
+    "Theo": 16766, "Gael": 16201, "Bernardo": 15395, "Davi": 14425,
+    "Noah": 14182, "Samuel": 14021,
+}
+
+
+def build_brazil() -> dict:
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    _fill_sex(window, girls, boys, folded_year, 2025, BR_GIRLS_2025, BR_BOYS_2025)
+    if girls[2025]["Helena"] != 28271 or boys[2025]["Ravi"] != 21982 or boys[2025]["Miguel"] != 21654:
+        raise SystemExit("BR 2025 leaders drifted")
+    if girls[2025]["Maria Cecília"] != 16889 or girls[2025]["Isis"] != 10378 or girls[2025]["Heloísa"] != 9703:
+        raise SystemExit("BR 2025 spellings drifted")
+    if "Maria" in window[2025]:
+        raise SystemExit("BR split Maria Cecília")
+    if len(BR_GIRLS_2025) != 10 or len(BR_BOYS_2025) != 10:
+        raise SystemExit("BR top is not 10 and 10")
+    if sum(girls[2025].values()) != 162502 or sum(boys[2025].values()) != 169891:
+        raise SystemExit("BR sex sums drifted")
+    if sum(window[2025].values()) != 332393:
+        raise SystemExit("BR published top drifted")
+    bar = common_bar(sum(window[2025].values()))
+    if bar != 40:
+        raise SystemExit(f"BR bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2025, bar, "BR", origin_of)
+    if origin_of or any(cat != "traditional" for cat in cat_of.values()):
+        raise SystemExit(f"BR categories drifted: {cat_of} {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "BR", window, girls, boys, cat_of, 2025, 2025,
+        {
+            "HELENA": "traditional",
+            "RAVI": "traditional",
+            "MIGUEL": "traditional",
+            "NOAH": "traditional",
+            "MARIA CECILIA": "traditional",
+        },
+        320_000, 350_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    leaders = [item["name"] for item in by_period["2025"]["leaders"]["traditional"]]
+    if leaders != ["Helena", "Ravi", "Miguel"]:
+        raise SystemExit(f"BR leaders drifted: {leaders}")
+    if (
+        by_period["2025"]["births"] != 332393
+        or by_period["2025"]["traditional"] != 100.0
+        or by_period["2025"]["modern"] != 0.0
+        or by_period["2025"]["foreign"] != 0.0
+        or by_period["2025"]["unclassified"] != 0.0
+    ):
+        raise SystemExit(f"BR 2025 drifted: {by_period['2025']}")
+    print("BR pins checked")
+    print_snapshot("BR", rows, (2025,))
+    return with_sex(
+        {
+            "iso2": "BR",
+            "name": "Brazil",
+            "granularity": "year",
+            "confidence": "C",
+            "coverage": "top 10",
+            "confidence_note": "Grade C. The 22 December 2025 Arpen release of the national top 10 was printed with the same counts by CNN Brasil and Metrópoles. The portal file itself was not downloaded. This is not every birth. The categories are a reading of the spellings, not an Arpen classification.",
+            "grain_note": "National top 10 of names registered in 2025, girls and boys, from the 22 December 2025 release. A later reading of the live portal is not mixed in.",
+            "vintage_note": bar_sentence(bar, 2025) + " Every name in this top clears the bar, and 2025 is the only year, so each one is traditional. The denominator is this top 10, not every birth.",
+            "denominator": "Published counts of the 22 December 2025 national top 10, both sexes. Maria Cecília is one name. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. A later reading of the live portal is a different window.",
+            "sources": [
+                {
+                    "label": "CNN Brasil, Arpen top names registered in 2025, 22 December 2025",
+                    "url": "https://www.cnnbrasil.com.br/nacional/brasil/helena-e-ravi-lideram-ranking-de-nomes-mais-registrados-no-brasil-em-2025/",
+                },
+                {
+                    "label": "Metrópoles, the same 22 December 2025 top with the same counts",
+                    "url": "https://www.metropoles.com/brasil/helena-ravi-e-miguel-confira-nomes-mais-registrados-no-pais-em-2025",
+                },
+                {
+                    "label": "Portal da Transparência do Registro Civil, the live counter, not this release",
+                    "url": "https://transparencia.registrocivil.org.br/inicio",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the national top 10 of names registered for girls and for boys in 2025, as Arpen-Brasil’s 22 December 2025 release was printed by CNN Brasil. Helena is 28,271, Ravi is 21,982, and Miguel is 21,654. Metrópoles prints the same counts.",
+                "Maria Cecília is one name, 16,889. There is no separate Maria row in this top. Isis is the spelling CNN printed, without an accent. Heloísa, Maitê, and Cecília keep the accent that page printed.",
+                "The portal itself was not downloaded. A later reading of that live counter is higher, because registrations continue after the announcement. Those later figures are not mixed with this release. A state total is not added. The count of all births is not the denominator. A name outside the top 10 is absent, not set to zero. In 2025 the published top is 332,393 children.",
+                f"The bands are ruleset v1. The bar is {bar}. Every name in this top clears it. One year is the baseline, so Helena, Ravi, Miguel, and Noah are traditional. This top has no foreign name.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -4316,11 +4420,12 @@ def main() -> None:
     iceland = build_iceland()
     bulgaria = build_bulgaria()
     romania = build_romania()
+    brazil = build_brazil()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
-        czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania,
+        czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

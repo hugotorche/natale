@@ -7,6 +7,7 @@ build_sample.py only when the series themselves should be rebuilt.
 import build_sample
 from build_sample import (
     build_austria,
+    build_brazil,
     build_bulgaria,
     build_croatia,
     build_czechia,
@@ -80,6 +81,7 @@ def main() -> None:
     build_iceland()
     build_bulgaria()
     build_romania()
+    build_brazil()
 
 
 if __name__ == "__main__":
