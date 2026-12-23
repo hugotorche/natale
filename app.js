@@ -472,6 +472,10 @@ function renderMap() {
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", state.europe.viewBox);
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  const box = state.europe.viewBox.split(/[\s,]+/).map(Number);
+  if (box.length === 4 && box[2] > 0 && box[3] > 0) {
+    svg.style.aspectRatio = box[2] + " / " + box[3];
+  }
   svg.replaceChildren();
   for (const shape of state.europe.shapes) {
     const iso = registerForShape(shape.id);

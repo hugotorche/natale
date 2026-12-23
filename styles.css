@@ -122,11 +122,18 @@ body {
 }
 
 #map { display: block; width: 100%; height: auto; margin: 0 auto; }
-#rank {
+#rank, #readout {
   overflow: auto;
-  max-height: 368px;
-  scrollbar-color: rgba(212, 175, 90, 0.45) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 90, 0.7) #101613;
 }
+#rank { max-height: 368px; }
+#rank::-webkit-scrollbar, #readout::-webkit-scrollbar { width: 8px; height: 8px; }
+#rank::-webkit-scrollbar-thumb, #readout::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 90, 0.62);
+  border-radius: 8px;
+}
+#rank::-webkit-scrollbar-track, #readout::-webkit-scrollbar-track { background: #101613; }
 
 #map path {
   fill: #17211d;
@@ -152,8 +159,9 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 280px;
-  min-width: min(280px, 100%);
+  flex: 0 0 auto;
+  width: min(260px, 100%);
+  max-width: 260px;
 }
 .year-read {
   font-family: ui-monospace, "SFMono-Regular", monospace;
@@ -164,9 +172,10 @@ body {
 .year-read:last-child { text-align: right; }
 .year-range {
   position: relative;
-  flex: 1 1 140px;
+  flex: 1 1 120px;
   height: 28px;
-  min-width: 120px;
+  min-width: 108px;
+  max-width: 148px;
   touch-action: none;
 }
 .year-range::before {
@@ -495,20 +504,24 @@ summary { cursor: pointer; }
 
 @media (min-width: 980px) {
   .board {
-    grid-template-columns: min(600px, calc(48vh + 28px)) minmax(0, 1fr);
-    grid-template-rows: min(306px, 34vh);
+    grid-template-columns: minmax(420px, min(50%, 720px)) minmax(0, 1fr);
+    grid-template-rows: auto;
     align-items: stretch;
   }
-  .map-card, .rank-card {
-    height: 100%;
+  .map-card {
+    display: flex;
+    flex-direction: column;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .rank-card {
     min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
-  .map-card { padding-right: 10px; padding-left: 10px; }
-  #map { flex: 1; width: 100%; height: 100%; min-height: 0; }
-  #rank { flex: 1; min-height: 0; max-height: 242px; overflow: auto; }
+  #map { flex: none; width: 100%; height: auto; }
+  #rank { flex: 1; min-height: 0; max-height: none; overflow: auto; }
   .rank-head { margin-bottom: 2px; }
   .sorts button { min-height: 26px; padding: 0 10px; }
   .year-range { height: 26px; }
@@ -526,8 +539,16 @@ summary { cursor: pointer; }
     overflow: hidden;
   }
   #score { flex: 0 0 auto; }
-  #readout { flex: 1; min-height: 0; overflow: auto; }
-  .legend { margin: 0 0 6px; gap: 6px; }
+  #readout { flex: 0 1 auto; min-height: 0; max-height: 340px; overflow: auto; }
+  #readout h2 {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #101613;
+  }
+  .plot { min-height: 260px; }
+  .legend { margin: 0 0 6px; gap: 4px; }
+  .swatch-btn { min-height: 28px; padding: 0 8px; font-size: 12px; }
   .source-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
@@ -537,46 +558,12 @@ summary { cursor: pointer; }
   .source-links { margin-top: 0; }
 }
 
-@media (min-width: 980px) and (min-height: 740px) {
-  body:has(#chart-view:not([hidden])) {
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  body:has(#chart-view:not([hidden])) .screen {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding-bottom: 12px;
-  }
-  body:has(#chart-view:not([hidden])) #chart-view,
-  body:has(#chart-view:not([hidden])) #view:not([hidden]) {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  body:has(#chart-view:not([hidden])) .stage {
-    flex: 1;
-    min-height: 0;
-  }
-  body:has(#chart-view:not([hidden])) .chart-card {
-    flex: 1;
-    min-height: 0;
-    height: auto;
-  }
-  body:has(#chart-view:not([hidden])) .plot {
-    flex: 1;
-    min-height: 0;
-  }
-  body:has(#chart-view:not([hidden])) .rail {
-    max-height: none;
-    height: auto;
-    min-height: 0;
-  }
+@media (max-width: 979px) {
+  .board { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .map-card, .rank-card { height: auto; display: block; overflow: visible; }
+  #map { height: auto; }
+  .rank-head { justify-content: flex-start; height: auto; }
+  #rank { max-height: 368px; }
 }
 
 @media (max-width: 700px) {

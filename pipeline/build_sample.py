@@ -18,6 +18,7 @@ Italy: ISTAT Conta nomi, national top 50, 1999–2025. Counts of that top, not e
 Netherlands: SVB, every name given at least 10 times, 2017–2025. Counts of that list, not every birth.
 Slovakia: Interior Ministry top 50, 1980–2025. Counts of that top, not every birth. The 2026 column stops on 9 December and is left out.
 Hungary: Interior Ministry top 100 of first given names, birth years 2010–2025. Counts of that top, not every birth. The living-name stock and the second given name are not used.
+Finland: Digital and Population Data Services Agency, Finnish-speaking children, top 50 of first given names, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, which include a second given name, are not used.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -3013,6 +3014,176 @@ def build_hungary() -> dict:
     )
 
 
+FI_DIR = RAW / "finland"
+FI_PAGE = "https://dvv.fi/suosituimmat-lasten-nimet"
+# The catalogue page is HTML. Each workbook is the year's published tops.
+# Only the Finnish-speaking sheet is read, and only its first-given-name columns.
+FI_FILES = (
+    (2021, "https://dvv.fi/documents/16079645/21810433/Etunimet+2021.xlsx/4ab2db23-8e9e-0438-e26a-768e233d26c0?t=1649741640124"),
+    (2022, "https://dvv.fi/documents/16079645/21810433/2022+suosituimmat+lasten+etunimet.xlsx/47b16d11-f4d6-3580-6ce6-5f6fc2b90fca?t=1681360853878"),
+    (2023, "https://dvv.fi/documents/16079645/208402458/Nimitilasto_2023.xlsx/34d8e7df-d586-29d0-0ad1-643e4eed22f5?t=1713175646195"),
+    (2024, "https://dvv.fi/documents/16079645/237889989/Vuonna%202024%20syntyneiden%20lasten%20suosituimmat%20etunimet.xlsx/5349a2aa-7963-b407-1dae-872242412506?t=1744316519060"),
+    (2025, "https://dvv.fi/documents/16079645/21810433/Suosituimmat%20lasten%20nimet%202025.xlsx/515140ce-67fb-0974-bf75-d3954901fee3?t=1777014514808"),
+)
+
+
+def ensure_finland() -> None:
+    FI_DIR.mkdir(parents=True, exist_ok=True)
+    for year, url in FI_FILES:
+        dest = FI_DIR / f"{year}.xlsx"
+        if dest.exists() and dest.stat().st_size > 8000 and dest.read_bytes().startswith(b"PK"):
+            continue
+        body = read_https(url, 60, {"User-Agent": BROWSER})
+        if not body.startswith(b"PK"):
+            raise SystemExit(f"FI {year} is not the workbook")
+        dest.write_bytes(body)
+
+
+def parse_finland(path: Path, year: int) -> tuple[dict[str, int], dict[str, int]]:
+    import openpyxl
+
+    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    if "Suomenkieliset" not in wb.sheetnames:
+        wb.close()
+        raise SystemExit(f"FI {year} has no Finnish-speaking sheet")
+    rows = [list(row) for row in wb["Suomenkieliset"].iter_rows(values_only=True)]
+    wb.close()
+    title = _hungary_text(rows[0][0]) if rows and rows[0] else ""
+    if f"Vuonna {year}" not in title or "suomenkielisten" not in title.lower():
+        raise SystemExit(f"FI {path.name} title is {title!r}, not Finnish-speaking {year}")
+    if len(rows) < 3 or _hungary_text(rows[1][9]) != "Ensimmäiset etunimet":
+        raise SystemExit(f"FI {year} has no first-given-name block")
+    girls: dict[str, int] = {}
+    boys: dict[str, int] = {}
+    ranks: list[int] = []
+    for row in rows:
+        if not row or not isinstance(row[0], int):
+            continue
+        rank = row[0]
+        if rank < 1 or rank > 50:
+            raise SystemExit(f"FI {year} rank {rank} is outside the top 50")
+        girl = _hungary_text(row[9])
+        boy = _hungary_text(row[13])
+        girl_count = _hungary_count(row[10])
+        boy_count = _hungary_count(row[14])
+        if not girl or not boy or girl_count is None or boy_count is None:
+            raise SystemExit(f"FI {year} rank {rank} is not a first-name count")
+        if girl_count < 1 or boy_count < 1:
+            raise SystemExit(f"FI {year} {girl}/{boy} is not a positive count")
+        if girl in girls or boy in boys:
+            raise SystemExit(f"FI {year} repeats {girl!r} or {boy!r}")
+        girls[girl] = girl_count
+        boys[boy] = boy_count
+        ranks.append(rank)
+    if ranks != list(range(1, 51)) or len(girls) != 50 or len(boys) != 50:
+        raise SystemExit(f"FI {year} is {len(girls)}+{len(boys)}, not the top 50")
+    totals = [
+        row for row in rows
+        if len(row) > 14 and _hungary_text(row[1]) == "Yhteensä"
+    ]
+    if len(totals) != 1:
+        raise SystemExit(f"FI {year} total row is missing")
+    if _hungary_count(totals[0][10]) != sum(girls.values()) or _hungary_count(totals[0][14]) != sum(boys.values()):
+        raise SystemExit(f"FI {year} first-name totals do not match the rows")
+    return girls, boys
+
+
+def build_finland() -> dict:
+    ensure_finland()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    girl_years: dict[int, dict[str, int]] = {}
+    boy_years: dict[int, dict[str, int]] = {}
+    for year, _url in FI_FILES:
+        girl_rows, boy_rows = parse_finland(FI_DIR / f"{year}.xlsx", year)
+        girl_years[year] = girl_rows
+        boy_years[year] = boy_rows
+        shared = set(girl_rows) & set(boy_rows)
+        if shared:
+            raise SystemExit(f"FI {year} uses one spelling for both sexes: {sorted(shared)[:5]}")
+        for name, count in girl_rows.items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_rows.items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    if girls_check(girl_years, 2021, "Olivia") != 312 or boys_check(boy_years, 2021, "Leo") != 397:
+        raise SystemExit("FI 2021 is not the first-name top")
+    if girls_check(girl_years, 2021, "Neela") != 92 or boys_check(boy_years, 2021, "Urho") != 116:
+        raise SystemExit("FI 2021 rank 50 is not the first-name top")
+    if girls_check(girl_years, 2023, "Aino") != 264 or boys_check(boy_years, 2023, "Eino") != 376:
+        raise SystemExit("FI 2023 is not the first-name top")
+    if girls_check(girl_years, 2025, "Olivia") != 262 or boys_check(boy_years, 2025, "Eino") != 375:
+        raise SystemExit("FI 2025 is not the first-name top")
+    if girls_check(girl_years, 2025, "Viivi") != 78 or boys_check(boy_years, 2025, "Jooa") != 95:
+        raise SystemExit("FI 2025 rank 50 is not the first-name top")
+    if sum(window[2021].values()) != 17901 or sum(window[2024].values()) != 14877 or sum(window[2025].values()) != 15446:
+        raise SystemExit(
+            f"FI sums are {sum(window[2021].values())}, {sum(window[2024].values())}, {sum(window[2025].values())}"
+        )
+    # The all-given-names block puts Maria and Olavi first because a second
+    # given name is counted. Those columns are not the first-name top.
+    if girl_years[2021].get("Maria") == 1294 or boy_years[2021].get("Olavi") == 1318:
+        raise SystemExit("FI 2021 used the all-given-names columns")
+    bar = common_bar(sum(window[2021].values()))
+    origin_of: dict[str, str] = {}
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 2021, bar, "FI", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "FI", window, girls, boys, cat_of, 2021, 2025,
+        {
+            "OLIVIA": "traditional",
+            "EINO": "traditional",
+            "LEO": "traditional",
+            "AURORA": "traditional",
+            "HUGO": "traditional",
+            "JASPER": "traditional",
+            "LEON": "modern",
+            "ALVA": "modern",
+            "LUUKAS": "modern",
+            "STELLA": "modern",
+        },
+        14_000, 20_000, origin_of,
+    )
+    print("FI unmatched pins checked")
+    print_snapshot("FI", rows, (2021, 2023, 2025))
+    return with_sex(
+        {
+            "iso2": "FI",
+            "name": "Finland",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "Finnish top 50",
+            "confidence_note": "Official population register, Digital and Population Data Services Agency. The file is the top 50 of first given names of Finnish-speaking children, not every birth. The categories are a reading of the spellings, not an agency classification.",
+            "grain_note": "Annual top 50 of first given names of Finnish-speaking children, girls and boys, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, including a second given name, are not used.",
+            "vintage_note": bar_sentence(bar, 2021) + " The denominator is that Finnish-speaking first-name top 50, not every birth. A name already in the 2021 top stays traditional. A later arrival is modern. This top has no foreign list.",
+            "denominator": "Published counts in the agency’s top 50 of first given names of Finnish-speaking children, both sexes. The neighbouring columns count every given name, including a second given name, and are not added. The Swedish-speaking top and the other-language top are separate lists and are not added. A name outside this top is absent, not set to zero. A city is not added. The stock of names among living citizens is not a birth series.",
+            "sources": [
+                {
+                    "label": "Digital and Population Data Services Agency, 50 most common first names of Finnish-speaking children, 2021–2025",
+                    "url": FI_PAGE,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the agency’s national top 50 of first given names of Finnish-speaking children, girls and boys, from 2021 to 2025. The workbook also publishes the same top for Swedish-speaking children and for children of another language, and a block of all given names in which a second given name is counted. Those lists are not added. A city table is not added. The 2020 release is three PDFs in the same split and is not on the chart. The open file of names among living citizens is not a birth series.",
+                "The denominator is the published Finnish-speaking first-name top 50. A name that never reaches that list is absent, not set to zero. The total of all births is not the denominator. In 2021 the published top is 17,901 children. In 2025 it is 15,446.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2021 is traditional. Olivia, Eino, and Leo are. Aurora, Hugo, and Jasper already clear that bar, so they stay traditional. A name that joins the top later is modern. Leon, Alva, and Luukas are modern. This top has no foreign list.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this file. Spellings are not merged.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -3038,10 +3209,11 @@ def main() -> None:
     netherlands = build_netherlands()
     slovakia = build_slovakia()
     hungary = build_hungary()
+    finland = build_finland()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
-        germany, denmark, spain, italy, netherlands, slovakia, hungary,
+        germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
