@@ -26,6 +26,8 @@ Luxembourg: STATEC brochure, national total column of the top 5, 2024–2025. A 
 Iceland: Registers Iceland, sexed top 10 of first given names, 2025. Counts come from the same page’s full list. The names that page does not sex stay off. The living-name stock is not used.
 Brazil: Portal da Transparência do Registro Civil, national top 50, 2015–2025, one reading on 23 December 2026. 2015–2019 are a smaller pool and stay on the chart. The vintage bar stays on 2020. Years before 2015 are not a usable top. 2026 is not closed. The portal does not split sex.
 Japan: Meiji Yasuda kanji best 100, boys and girls, survey years 2011–2025. A reading is not the count. pipeline/jp_readings.py writes the first printed reading for display. The list is the insurer’s customers, not every birth. 2010 cannot be read, so 2006–2009 stay off. The vintage bar stays on 2020. 2026 on the website is still being surveyed.
+Chile: Registro Civil, national top 100 of inscriptions by sex, 2018–2025. Counts of that top, not every birth. The vintage bar is 2018. 2026 is not in the names table.
+South Korea: Supreme Court family-registration statistics, national top 20 of each sex, 2008–2025. Counts of that top, not every birth. The row 기타 is everyone else and is left out. The vintage bar is 2008. 2026 is not closed.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -4859,11 +4861,502 @@ def build_japan() -> dict:
     )
 
 
+CL_DIR = RAW / "chile"
+CL_CSV = CL_DIR / "names.csv"
+CL_KEY = "4eb9b6d2-0449-4093-857e-56bfb1dd2fca"
+CL_QUERY = "https://wabi-chile-central-a-primary-api.analysis.windows.net/public/reports/querydata?synchronous=true"
+CL_TOTALS = {
+    2018: 167_509,
+    2019: 155_885,
+    2020: 140_466,
+    2021: 124_919,
+    2022: 131_037,
+    2023: 120_686,
+    2024: 109_783,
+    2025: 105_704,
+}
+
+KR_DIR = RAW / "korea"
+KR_QUERY = "https://stfamily.scourt.go.kr/ds/report/query.do"
+# Every sido code the court still publishes, including abolished offices.
+# One national query passes them together. Summing each code's own top would double-count.
+KR_SIDO = (
+    "11", "12", "26", "27", "28", "30", "31", "36", "41", "43", "44", "47", "48",
+    "50", "51", "52", "21", "22", "23", "24", "25", "29", "42", "45", "46",
+)
+KR_TOTALS = {
+    2008: 74_726,
+    2009: 75_990,
+    2010: 81_456,
+    2011: 83_729,
+    2012: 86_530,
+    2013: 81_445,
+    2014: 87_229,
+    2015: 87_074,
+    2016: 78_094,
+    2017: 69_234,
+    2018: 66_340,
+    2019: 61_993,
+    2020: 57_831,
+    2021: 58_241,
+    2022: 57_334,
+    2023: 52_213,
+    2024: 53_215,
+    2025: 58_985,
+}
+
+
+def decode_chile_names(payload: dict) -> list[tuple[int, str, str, int]]:
+    """Power BI repeats a column by setting its bit in R. C holds the rest.
+
+    A name is an index into the value dictionary, or the spelling itself
+    once that dictionary is full. The four columns are name, sex, year, count.
+    """
+    ds = payload["results"][0]["result"]["data"]["dsr"]["DS"][0]
+    rows_in = ds["PH"][0]["DM0"]
+    dictionaries = ds["ValueDicts"]
+    schema = rows_in[0].get("S") or []
+    if len(schema) != 4:
+        raise SystemExit("CL query does not have name, sex, year, and count")
+    dict_for = {index: col["DN"] for index, col in enumerate(schema) if col.get("DN")}
+    previous = None
+    rows = []
+    for item in rows_in:
+        cells = list(item["C"])
+        if "R" in item:
+            mask = item["R"]
+            values = []
+            cursor = 0
+            for column in range(4):
+                if mask & (1 << column):
+                    values.append(previous[column])
+                else:
+                    values.append(cells[cursor])
+                    cursor += 1
+            if cursor != len(cells):
+                raise SystemExit(f"CL row does not match its repeat mask: {item}")
+        else:
+            values = cells
+            if len(values) != 4:
+                raise SystemExit(f"CL row is short: {item}")
+        previous = values
+        name, sex, year, count = values
+        if isinstance(name, int):
+            name = dictionaries[dict_for[0]][name]
+        if isinstance(sex, int):
+            sex = dictionaries[dict_for[1]][sex]
+        if (
+            not isinstance(name, str)
+            or sex not in ("Femenino", "Masculino")
+            or not isinstance(year, int)
+            or not isinstance(count, int)
+            or count <= 0
+        ):
+            raise SystemExit(f"CL row is not a counted name: {values}")
+        rows.append((year, sex, name.strip(), count))
+    return rows
+
+
+def ensure_chile() -> None:
+    if CL_CSV.exists() and CL_CSV.stat().st_size > 10_000:
+        return
+    print("downloading Chile names")
+    query = {
+        "version": "1.0.0",
+        "queries": [{
+            "Query": {
+                "Commands": [{
+                    "SemanticQueryDataShapeCommand": {
+                        "Query": {
+                            "Version": 2,
+                            "From": [{"Name": "_", "Entity": "_Nombres mas Inscritos", "Type": 0}],
+                            "Select": [
+                                {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "Nombre"}, "Name": "Nombre"},
+                                {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "Sexo"}, "Name": "Sexo"},
+                                {"HierarchyLevel": {"Expression": {"Hierarchy": {"Expression": {"PropertyVariationSource": {"Expression": {"SourceRef": {"Source": "_"}}, "Name": "Variación", "Property": "Año"}}, "Hierarchy": "Jerarquía de fechas"}}, "Level": "Año"}, "Name": "Anio"},
+                                {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "Cantidad"}}, "Function": 0}, "Name": "Cantidad"},
+                            ],
+                            "OrderBy": [{"Direction": 2, "Expression": {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "Cantidad"}}, "Function": 0}}}],
+                        },
+                        "Binding": {
+                            "Primary": {"Groupings": [{"Projections": [0, 1, 2, 3]}]},
+                            "DataReduction": {"DataVolume": 4, "Primary": {"Window": {"Count": 100000}}},
+                            "Version": 1,
+                        },
+                        "ExecutionMetricsKind": 1,
+                    }
+                }]
+            },
+            "QueryId": "",
+            "ApplicationContext": {
+                "DatasetId": "209f77a0-c6b0-442e-94ab-52cdd52bc543",
+                "Sources": [{"ReportId": "e2459ac2-4d02-43d3-9ff8-79538dffc33b", "VisualId": "5686043ed87b9ea17786"}],
+            },
+        }],
+        "cancelQueries": [],
+        "modelId": 16361,
+    }
+    body = read_https(CL_QUERY, 90, {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "ActivityId": "11111111-1111-4111-8111-111111111111",
+        "RequestId": "44444444-4444-4444-8444-444444444444",
+        "X-PowerBI-ResourceKey": CL_KEY,
+        "User-Agent": BROWSER,
+    }, json.dumps(query).encode())
+    parsed = json.loads(body.decode("utf-8"))
+    if not isinstance(parsed, dict) or "results" not in parsed:
+        raise SystemExit("CL download is not the names table")
+    decoded = decode_chile_names(parsed)
+    CL_DIR.mkdir(parents=True, exist_ok=True)
+    with CL_CSV.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["year", "sex", "name", "count"])
+        for row in sorted(decoded):
+            writer.writerow(row)
+
+
+def load_chile() -> list[tuple[int, str, str, int]]:
+    ensure_chile()
+    rows = []
+    for record in csv.DictReader(CL_CSV.read_text(encoding="utf-8").splitlines()):
+        try:
+            year = int(record["year"])
+            count = int(record["count"])
+        except (KeyError, TypeError, ValueError):
+            raise SystemExit(f"CL row has no count: {record!r}")
+        sex = record.get("sex") or ""
+        name = (record.get("name") or "").strip()
+        if sex not in ("Femenino", "Masculino") or not name or count <= 0:
+            raise SystemExit(f"CL row is not a counted name: {record!r}")
+        rows.append((year, sex, name, count))
+    return rows
+
+
+def build_chile() -> dict:
+    """National top 100 of birth inscriptions, by sex, 2018–2025.
+
+    The counts are inscriptions at the civil registry, not INE births.
+    2026 is not in the names table. A region is not added.
+    """
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    seen = set()
+    for year, sex, name, count in load_chile():
+        key = (year, sex, name)
+        if key in seen:
+            raise SystemExit(f"CL {year} {sex} repeats {name}")
+        seen.add(key)
+        if year == 2026:
+            raise SystemExit("CL 2026 is open and is not stored")
+        target = girls if sex == "Femenino" else boys
+        target[year][name] += count
+        window[year][name] += count
+        folded_year[fold(name)][year] += count
+    for year in range(2018, 2026):
+        if len(girls[year]) != 100 or len(boys[year]) != 100:
+            raise SystemExit(
+                f"CL {year} kept {len(girls[year])} girls and {len(boys[year])} boys"
+            )
+        total = sum(window[year].values())
+        if total != CL_TOTALS[year] or girls[year] and boys[year] and total != (
+            sum(girls[year].values()) + sum(boys[year].values())
+        ):
+            raise SystemExit(f"CL {year} published top {total} drifted")
+    if (
+        girls[2018]["AGUSTINA"] != 3944
+        or boys[2018]["MATEO"] != 4536
+        or girls[2025]["EMMA"] != 2082
+        or boys[2025]["MATEO"] != 2416
+        or boys[2018]["LIAM"] != 652
+        or boys[2025]["LIAM"] != 2120
+        or boys[2019]["NOAH"] != 212
+        or "NOAH" in {fold(name) for name in window[2018]}
+    ):
+        raise SystemExit("CL leaders drifted")
+    if any(year < 2018 or year > 2025 for year in window):
+        raise SystemExit(f"CL years drifted: {sorted(window)}")
+    bar = common_bar(sum(window[2018].values()))
+    if bar != 40:
+        raise SystemExit(f"CL bar drifted to {bar}")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2018, bar, "CL", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "CL", window, girls, boys, cat_of, 2018, 2025,
+        {
+            "MATEO": "traditional",
+            "AGUSTINA": "traditional",
+            "EMMA": "traditional",
+            "LIAM": "traditional",
+            "SOFIA": "traditional",
+            "NOAH": "modern",
+        },
+        100_000, 180_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if (
+        by_period["2018"]["traditional"] != 100.0
+        or by_period["2018"]["modern"] != 0.0
+        or by_period["2018"]["foreign"] != 0.0
+        or round(by_period["2025"]["traditional"], 1) != 91.2
+        or round(by_period["2025"]["modern"], 1) != 8.8
+        or by_period["2025"]["foreign"] != 0.0
+        or by_period["2025"]["unclassified"] != 0.0
+    ):
+        raise SystemExit(f"CL bands drifted: {by_period['2018']} {by_period['2025']}")
+    print("CL pins checked")
+    print_snapshot("CL", rows, (2018, 2025))
+    return with_sex(
+        {
+            "iso2": "CL",
+            "name": "Chile",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 100",
+            "continent": "south-america",
+            "confidence_note": "Grade B. The national top 100 of each sex is the civil registry’s own file of birth inscriptions. It is not every birth, and it is not the INE birth count. The categories are a reading of the spellings, not a Registro Civil classification.",
+            "grain_note": "National top 100 of names inscribed for each sex, 2018 to 2025. The dataset’s period note runs to March 2026, and 2026 is not in the names table.",
+            "vintage_note": bar_sentence(bar, 2018) + " Mateo, Agustina, Emma, Sofía, and Liam are already in the 2018 top, so they are traditional. Noah joins in 2019 and is modern. Every published name clears the floor. The denominator is this top 100, not every inscription.",
+            "denominator": "Published counts of the national top 100 of each sex, added together, for inscriptions dated in that calendar year. These are inscriptions, not INE births. A name outside that top is absent, not set to zero. A region is not added. 2026 is left out because the names table does not contain it.",
+            "sources": [
+                {
+                    "label": "Registro Civil e Identificación, Catastro de nombres, top 100 by sex, 2018 to 2025",
+                    "url": "https://datos.gob.cl/dataset/catastro-de-nombres",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the national table Nombres más inscritos in the Registro Civil open-data file. Each year keeps the 100 most inscribed names for girls and the 100 for boys. The figure is the inscription, not a birth counted by INE. A later correction can still change an earlier year.",
+                "2018 to 2025 are the closed years in that table. The dataset describes the portal through March 2026, and the names table has no 2026 rows, so 2026 stays out. A region is not added. A name outside the top 100 is absent, not set to zero. Spellings stay in the capitals the table prints.",
+                f"The bands are ruleset v1. The bar is {bar}, scaled to the 2018 published top. Every name in the file clears it. Mateo, Agustina, Emma, Sofía, and Liam are in the 2018 top, so they are traditional. Noah is absent in 2018 and clears the bar in 2019, so Noah is modern. No foreign list is added in front of the bar.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. A spelling that the table prints for both sexes is counted once for each sex.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+def korea_params(start: int, end: int, gender: str | None) -> dict:
+    gender_value = ["_EMPTY_VALUE_"] if gender is None else [gender]
+    return {
+        "@MultiCandType": {"value": ["YY"], "type": "STRING", "defaultValue": ""},
+        "@MultiCandStDt": {"value": [str(start)], "type": "STRING", "defaultValue": ""},
+        "@MultiCandEdDt": {"value": [str(end)], "type": "STRING", "defaultValue": ""},
+        "@SidoCd": {
+            "value": list(KR_SIDO),
+            "type": "STRING",
+            "defaultValue": "[All]",
+            "whereClause": "C.SIDO_CD",
+        },
+        "@CggCd": {
+            "value": ["_EMPTY_VALUE_"],
+            "type": "STRING",
+            "defaultValue": "[All]",
+            "whereClause": "D.CGG_CD",
+        },
+        "@UmdCd": {
+            "value": ["_EMPTY_VALUE_"],
+            "type": "STRING",
+            "defaultValue": "[All]",
+            "whereClause": "E.UMD_CD",
+        },
+        "@GenderCd": {
+            "value": gender_value,
+            "type": "STRING",
+            "defaultValue": "[All]",
+            "whereClause": "F.GENDER_CD",
+        },
+    }
+
+
+def korea_fetch(start: int, end: int, gender: str | None) -> dict:
+    form = urllib_korea_form(start, end, gender)
+    body = read_https(KR_QUERY, 60, {
+        "User-Agent": BROWSER,
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Referer": "https://stfamily.scourt.go.kr/ds/report/view.do",
+        "X-Requested-With": "XMLHttpRequest",
+        "Origin": "https://stfamily.scourt.go.kr",
+    }, form)
+    parsed = json.loads(body.decode("utf-8"))
+    rows = parsed.get("data") if isinstance(parsed, dict) else None
+    if not isinstance(rows, list) or not rows or "이름" not in rows[0] or "건수" not in rows[0]:
+        raise SystemExit(f"KR {start} is not a name table")
+    return parsed
+
+
+def urllib_korea_form(start: int, end: int, gender: str | None) -> bytes:
+    import urllib.parse
+
+    fields = {
+        "pid": "1811",
+        "uid": "999999",
+        "dsid": "1261",
+        "dstype": "DS",
+        "mapid": "7cbe6546-89a8-4378-b7d6-16f4bcd93d36",
+        "sqlid": "1811-0",
+        "params": json.dumps(korea_params(start, end, gender), ensure_ascii=False, separators=(",", ":")),
+    }
+    return urllib.parse.urlencode(fields).encode()
+
+
+def ensure_korea() -> None:
+    KR_DIR.mkdir(parents=True, exist_ok=True)
+    missing = []
+    for year in range(2008, 2026):
+        for label, gender in (("boys", "1"), ("girls", "2")):
+            path = KR_DIR / f"{year}-{label}.json"
+            if not path.exists() or path.stat().st_size < 400:
+                missing.append((year, label, gender, path))
+    if not missing:
+        return
+    print("checking the Korea national file")
+    check = korea_fetch(2008, 2009, None)
+    minseo = [row for row in check["data"] if row.get("이름") == "민서"]
+    if len(minseo) != 1 or int(minseo[0]["건수"]) != 7368:
+        raise SystemExit("KR 2008–2009 national check failed")
+    for year, label, gender, path in missing:
+        print(f"downloading Korea {year} {label}")
+        parsed = korea_fetch(year, year, gender)
+        path.write_text(json.dumps(parsed, ensure_ascii=False), encoding="utf-8")
+
+
+def load_korea_sex(year: int, label: str) -> list[tuple[str, int]]:
+    payload = json.loads((KR_DIR / f"{year}-{label}.json").read_text(encoding="utf-8"))
+    rows = payload.get("data")
+    if not isinstance(rows, list):
+        raise SystemExit(f"KR {year} {label} is not a name table")
+    names = []
+    other = None
+    seen = set()
+    for row in rows:
+        name = str(row.get("이름") or "").strip()
+        try:
+            count = int(row["건수"])
+        except (KeyError, TypeError, ValueError):
+            raise SystemExit(f"KR {year} {label} row has no count: {row!r}")
+        if name == "기타":
+            other = count
+            continue
+        if not name or count <= 0 or name in seen:
+            raise SystemExit(f"KR {year} {label} dropped a row: {row!r}")
+        seen.add(name)
+        names.append((name, count))
+    if other is None or not 20 <= len(names) <= 25:
+        raise SystemExit(f"KR {year} {label} kept {len(names)} names")
+    if len(names) != 20:
+        print(f"KR {year} {label} kept a boundary tie: {len(names)} names")
+    return names
+
+
+def build_korea() -> dict:
+    """National top 20 of each sex, birth registrations, 2008–2025.
+
+    The court also prints a mixed top 20 and a two-year bucket. Neither is
+    stored as a year. The row 기타 is every other registration and is left out.
+    """
+    ensure_korea()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(2008, 2026):
+        for label, target in (("girls", girls), ("boys", boys)):
+            for name, count in load_korea_sex(year, label):
+                target[year][name] += count
+                window[year][name] += count
+                folded_year[fold(name)][year] += count
+        total = sum(window[year].values())
+        if total != KR_TOTALS[year]:
+            raise SystemExit(f"KR {year} published top {total} drifted")
+        if total != sum(girls[year].values()) + sum(boys[year].values()):
+            raise SystemExit(f"KR {year} sexes do not add up")
+    if (
+        boys[2008]["민준"] != 2619
+        or girls[2008]["서연"] != 3288
+        or boys[2025]["도윤"] != 2336
+        or girls[2025]["서아"] != 2016
+        or "도윤" in window[2008]
+        or "서아" in window[2008]
+    ):
+        raise SystemExit("KR leaders drifted")
+    bar = common_bar(sum(window[2008].values()))
+    if bar != 40:
+        raise SystemExit(f"KR bar drifted to {bar}")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2008, bar, "KR", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "KR", window, girls, boys, cat_of, 2008, 2025,
+        {
+            # fold() decomposes a hangul syllable, so the pin uses that key.
+            fold("민준"): "traditional",
+            fold("서연"): "traditional",
+            fold("도윤"): "modern",
+            fold("서아"): "modern",
+        },
+        50_000, 90_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if (
+        by_period["2008"]["traditional"] != 100.0
+        or by_period["2008"]["modern"] != 0.0
+        or by_period["2008"]["foreign"] != 0.0
+        or round(by_period["2025"]["traditional"], 1) != 16.0
+        or round(by_period["2025"]["modern"], 1) != 84.0
+        or by_period["2025"]["foreign"] != 0.0
+        or by_period["2025"]["unclassified"] != 0.0
+    ):
+        raise SystemExit(f"KR bands drifted: {by_period['2008']} {by_period['2025']}")
+    print("KR pins checked")
+    print_snapshot("KR", rows, (2008, 2025))
+    return with_sex(
+        {
+            "iso2": "KR",
+            "name": "South Korea",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 20",
+            "continent": "asia",
+            "confidence_note": "Grade B. The national top 20 of each sex is the Supreme Court’s own file of birth registrations. It is not every registration. The court also publishes a mixed top 20, and that cut is not this file. The categories are a reading of the spellings, not a court classification.",
+            "grain_note": "National top 20 of names registered for each sex, one calendar year at a time, 2008 to 2025. A two-year bucket is not split into two years. 2026 is not closed.",
+            "vintage_note": bar_sentence(bar, 2008) + " 민준 and 서연 are already in the 2008 top, so they are traditional. 도윤 joins in 2010 and 서아 joins in 2016, so both are modern. Every published name clears the floor. The denominator is this top, not every registration.",
+            "denominator": "Published counts of the national top 20 of each sex, added together, for registrations dated in that calendar year. The date is the registration, not the birth. The row 기타 is every other registration and is left out. The percentage beside a name is its share of that top 20. A name outside the top is absent, not set to zero. A province is not added. 2026 is left out because the year is not closed.",
+            "sources": [
+                {
+                    "label": "Supreme Court of Korea, electronic family registration, top birth-registration names by sex, 2008 to 2025",
+                    "url": "https://stfamily.scourt.go.kr/",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the court’s report of the most registered birth names, queried once for each closed year and once for each sex. Boys are code 1 and girls are code 2. The same report can show both sexes together. That mixed top is a different cut and is not stored. A query that covers two years is not split into two annual years.",
+                "Each query asks for every sido code the court still publishes, including offices that have since been abolished, and it does not filter a lower district. That is the national file. The tops of the provinces are not added up. The 2008–2009 mixed query still places 민서 first with 7,368 registrations, which is the published national figure, and that bucket is used only to check the query.",
+                "The last row of each table is 기타, the registrations outside the top 20. It is not a name and it is left out. The percentage on a name row is that name’s share of the top 20. A tie keeps both spellings inside the twenty and skips the next rank. It does not add a twenty-first name. 2026 is not a closed year and is left out. Spellings stay in hangul.",
+                f"The bands are ruleset v1. The bar is {bar}, scaled to the 2008 published top. Every name in the file clears it. 민준 and 서연 are in the 2008 top, so they are traditional. 도윤 is absent in 2008 and clears the bar in 2010, so 도윤 is modern. 서아 joins in 2016 and is modern. Hangul has no entry in the language list, so a name under the bar would stay in the local stock. None is under the bar.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. A spelling printed for both sexes is one name, and the two counts are added.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def listed_on_page(payload: dict) -> bool:
-    """List a register when the pool is at least a top 50 and the file has more than one year.
+    """List a register when the pool is deep enough and the file has more than one year.
 
     A complete register counts. A floor such as ≥10 or ≥200 counts. A top 50 or a top 100 counts.
-    A top 10, a top 20, a top 5, or a single year stays in its country file and stays off the index.
+    Europe keeps that bar: a top 10, a top 20, a top 5, or a single year stays off the index.
+    South America and Asia also list a top 10 or a top 20 when the file covers more than five years.
     """
     years = {row["period"][:4] for row in payload["series"]}
     if len(years) < 2:
@@ -4873,9 +5366,17 @@ def listed_on_page(payload: dict) -> bool:
         return True
     if coverage.startswith("top "):
         try:
-            return int(coverage.split()[1]) >= 50
+            depth = int(coverage.split()[1])
         except ValueError:
             return False
+        if depth >= 50:
+            return True
+        if (
+            depth >= 10
+            and len(years) > 5
+            and payload.get("continent") in {"south-america", "asia"}
+        ):
+            return True
     return False
 
 
@@ -4914,12 +5415,14 @@ def main() -> None:
     romania = build_romania()
     brazil = build_brazil()
     japan = build_japan()
+    chile = build_chile()
+    korea = build_korea()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
         czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
-        japan,
+        japan, chile, korea,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

@@ -422,7 +422,7 @@ function renderRank() {
     const onContinent = state.index.countries.some((country) => continentOf(country) === state.continent);
     empty.textContent = onContinent
       ? "No register publishes a year in this range."
-      : "No register here has a name pool of at least the top 50 across several years.";
+      : "No register here has a counted name pool across several years. Europe needs at least a top 50. South America and Asia also list a top 10 or a top 20 when it covers more than five years.";
     $("rank").replaceChildren(empty);
     return;
   }

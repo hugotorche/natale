@@ -1,7 +1,7 @@
 {
   "featured": "FR",
   "ruleset": "v1",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "sample": true,
   "grain_rule": "The grain is the year the register publishes.",
   "continuity_rule": "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country.",
@@ -4635,6 +4635,198 @@
           "y": 2025,
           "c": 100.0,
           "t": 75.0,
+          "f": 0.0
+        }
+      ]
+    },
+    {
+      "iso2": "CL",
+      "name": "Chile",
+      "confidence": "B",
+      "granularity": "year",
+      "from": "2018",
+      "to": "2025",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 91.2,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 100",
+      "continent": "south-america",
+      "points": [
+        {
+          "y": 2018,
+          "c": 100.0,
+          "t": 100.0,
+          "f": 0.0
+        },
+        {
+          "y": 2019,
+          "c": 100.0,
+          "t": 98.8,
+          "f": 0.0
+        },
+        {
+          "y": 2020,
+          "c": 100.0,
+          "t": 97.9,
+          "f": 0.0
+        },
+        {
+          "y": 2021,
+          "c": 100.0,
+          "t": 97.1,
+          "f": 0.0
+        },
+        {
+          "y": 2022,
+          "c": 100.0,
+          "t": 96.1,
+          "f": 0.0
+        },
+        {
+          "y": 2023,
+          "c": 100.0,
+          "t": 94.2,
+          "f": 0.0
+        },
+        {
+          "y": 2024,
+          "c": 100.0,
+          "t": 93.3,
+          "f": 0.0
+        },
+        {
+          "y": 2025,
+          "c": 100.0,
+          "t": 91.2,
+          "f": 0.0
+        }
+      ]
+    },
+    {
+      "iso2": "KR",
+      "name": "South Korea",
+      "confidence": "B",
+      "granularity": "year",
+      "from": "2008",
+      "to": "2025",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 16.0,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 20",
+      "continent": "asia",
+      "points": [
+        {
+          "y": 2008,
+          "c": 100.0,
+          "t": 100.0,
+          "f": 0.0
+        },
+        {
+          "y": 2009,
+          "c": 100.0,
+          "t": 91.3,
+          "f": 0.0
+        },
+        {
+          "y": 2010,
+          "c": 100.0,
+          "t": 85.3,
+          "f": 0.0
+        },
+        {
+          "y": 2011,
+          "c": 100.0,
+          "t": 75.5,
+          "f": 0.0
+        },
+        {
+          "y": 2012,
+          "c": 100.0,
+          "t": 72.5,
+          "f": 0.0
+        },
+        {
+          "y": 2013,
+          "c": 100.0,
+          "t": 64.6,
+          "f": 0.0
+        },
+        {
+          "y": 2014,
+          "c": 100.0,
+          "t": 62.8,
+          "f": 0.0
+        },
+        {
+          "y": 2015,
+          "c": 100.0,
+          "t": 54.4,
+          "f": 0.0
+        },
+        {
+          "y": 2016,
+          "c": 100.0,
+          "t": 46.2,
+          "f": 0.0
+        },
+        {
+          "y": 2017,
+          "c": 100.0,
+          "t": 38.6,
+          "f": 0.0
+        },
+        {
+          "y": 2018,
+          "c": 100.0,
+          "t": 34.8,
+          "f": 0.0
+        },
+        {
+          "y": 2019,
+          "c": 100.0,
+          "t": 33.6,
+          "f": 0.0
+        },
+        {
+          "y": 2020,
+          "c": 100.0,
+          "t": 30.1,
+          "f": 0.0
+        },
+        {
+          "y": 2021,
+          "c": 100.0,
+          "t": 24.3,
+          "f": 0.0
+        },
+        {
+          "y": 2022,
+          "c": 100.0,
+          "t": 21.4,
+          "f": 0.0
+        },
+        {
+          "y": 2023,
+          "c": 100.0,
+          "t": 17.5,
+          "f": 0.0
+        },
+        {
+          "y": 2024,
+          "c": 100.0,
+          "t": 16.9,
+          "f": 0.0
+        },
+        {
+          "y": 2025,
+          "c": 100.0,
+          "t": 16.0,
           "f": 0.0
         }
       ]
