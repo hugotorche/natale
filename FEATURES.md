@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Top names beside the suggestion
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `387c9da`
+- **Shipped:** On Names, the top 10 sits beside the suggestion. The list is only as wide as the rank, the name, and the share. On a narrow screen it stacks above the suggestion.
+- **Limits:** the share is still of that file. A year that leaves the name out is not counted as zero. The map, the ranking, and Sources are unchanged.
+
 ### Bulgaria and Romania
 
 - **Date:** 2026-12-23

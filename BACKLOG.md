@@ -18,6 +18,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-23: on Names, the top 10 sits beside the suggestion, only as wide as the rank, the name, and the share. On a narrow screen it stacks above. See `FEATURES.md`.
 - 2026-12-23: Bulgaria is on the chart, marked `top 10`, grade B, for 2025. Romania is on the chart, marked `top 10`, grade C, for 2025. A rank, a living stock, and two reprints that disagree stay off. See `FEATURES.md`.
 - 2026-12-23: the first tab is Origins. Names shows a top 10 and the change in share for a chosen name. A missing year is not zero. Ukraine stays off: OpenHeritage is a living-stock map, not a newborn series. See `FEATURES.md`.
 - 2026-12-23: Luxembourg and Iceland are on the chart, marked `top 5` and `top 10`, grade B. A missing count is not filled in. See `FEATURES.md`.
