@@ -2,7 +2,7 @@
   "iso2": "DK",
   "name": "Denmark",
   "granularity": "year",
-  "confidence": "A",
+  "confidence": "B",
   "coverage": "top 50",
   "confidence_note": "Official name statistics, Statistics Denmark, from the civil register. The file is the published top, not every birth. The categories are a reading of the spellings, not a DST classification.",
   "grain_note": "Annual top list. 1985–1992 are the top 25. From 1993 the list is the top 50. Spellings are grouped and shown with the most-used spelling. Before 1996 the list is Danish citizens only.",

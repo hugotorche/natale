@@ -2,7 +2,7 @@
   "iso2": "ES",
   "name": "Spain",
   "granularity": "year",
-  "confidence": "A",
+  "confidence": "B",
   "coverage": "top 100",
   "confidence_note": "Official birth statistics, INE. The file is the national top 100 for each sex, not every birth. The categories are a reading of the spellings, not an INE classification.",
   "grain_note": "Annual national top 100, girls and boys, 1996–2025. The regional sheets in the same workbook are not added.",

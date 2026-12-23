@@ -2,7 +2,7 @@
   "iso2": "NL",
   "name": "Netherlands",
   "granularity": "year",
-  "confidence": "A",
+  "confidence": "B",
   "coverage": "≥10",
   "confidence_note": "Official child-benefit register, SVB. The file is every name given at least 10 times, not every birth. The categories are a reading of the spellings, not an SVB classification.",
   "grain_note": "Annual national list, girls and boys, 2017–2025. A name given fewer than 10 times is absent. A province is not added.",

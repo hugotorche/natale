@@ -283,7 +283,18 @@ body {
   font-size: 13px;
   text-align: right;
 }
+.rank-key {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
 .rank-table .place { width: 2.4em; color: var(--gold); text-align: right; }
+.rank-table .grade { width: 2.4em; text-align: center; font-weight: 700; }
+.rank-table th.grade { text-align: center; }
+.grade-a { color: var(--pine); }
+.grade-b { color: var(--gold); }
+.grade-c { color: var(--foreign); }
 .rank-table th:nth-child(2), .rank-table td:nth-child(2) { text-align: left; }
 .rank-table a { color: var(--ink); text-decoration: none; }
 .rank-table tr[aria-current="true"] td { background: rgba(212, 175, 90, 0.12); }

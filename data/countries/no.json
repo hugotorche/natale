@@ -2,7 +2,7 @@
   "iso2": "NO",
   "name": "Norway",
   "granularity": "year",
-  "confidence": "A",
+  "confidence": "B",
   "coverage": "≥200",
   "confidence_note": "Official population statistics, Statistics Norway. The categories are a reading of the spellings, not an SSB classification.",
   "grain_note": "Annual table. Before 2021 the year is the year of birth. From 2021 it is the year the name was given. Counts under 4 are hidden and left out.",

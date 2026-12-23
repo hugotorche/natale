@@ -38,9 +38,9 @@ const ORIGIN_COLORS = {
 };
 
 const BADGE = {
-  A: "A · Official registry",
-  B: "B · Regional or press",
-  C: "C · Collected proxy",
+  A: "A · Complete annual register",
+  B: "B · Not the complete register",
+  C: "C · Collected outside the office file",
 };
 
 const LOCAL = ["traditional", "modern", "regional"];
@@ -413,10 +413,11 @@ function renderRank() {
   const table = document.createElement("table");
   table.className = "rank-table";
   const head = document.createElement("tr");
-  for (const [text, quiet] of [["#", false], ["Country", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true]]) {
+  for (const [text, quiet] of [["#", false], ["Country", false], ["Grade", false], ["Local", false], ["Shift", false], ["Traditional", true], ["Foreign", true]]) {
     const th = document.createElement("th");
     th.textContent = text;
     if (text === "#") th.className = "place";
+    else if (text === "Grade") th.className = "grade";
     else if (quiet) th.className = "quiet";
     head.append(th);
   }
@@ -442,6 +443,11 @@ function renderRank() {
       name.append(note);
     }
     tr.append(name);
+    const grade = document.createElement("td");
+    grade.className = "grade grade-" + String(country.confidence || "").toLowerCase();
+    grade.textContent = country.confidence || "";
+    grade.title = BADGE[country.confidence] || country.confidence || "";
+    tr.append(grade);
     const cells = [
       [formatPct(country.continuity), "local"],
       [formatShift(country.shift), ""],

@@ -2,7 +2,7 @@
   "iso2": "FI",
   "name": "Finland",
   "granularity": "year",
-  "confidence": "A",
+  "confidence": "B",
   "coverage": "top 50",
   "confidence_note": "Official population register, Digital and Population Data Services Agency. The file is the top 50 of first given names of Finnish-speaking children, not every birth. The categories are a reading of the spellings, not an agency classification.",
   "grain_note": "Annual top 50 of first given names of Finnish-speaking children, girls and boys, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, including a second given name, are not used.",

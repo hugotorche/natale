@@ -1,0 +1,1019 @@
+{
+  "iso2": "PT",
+  "name": "Portugal",
+  "granularity": "year",
+  "confidence": "C",
+  "coverage": "top 20",
+  "confidence_note": "Grade C. The IRN workbook did not download from this machine. These counts are the national top 20, girls and boys, as reprinted from that file for 2017–2023. Two reprints agree, and the 2023 leaders match the full-year figures carried by the press. This is not the office file, and it is not every birth. The categories are a reading of the spellings, not an IRN classification.",
+  "grain_note": "Annual national top 20, girls and boys, 2017–2023. The office file did not download. A press list that stops in November is left out.",
+  "vintage_note": "Traditional means at least 40 children in 2017, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is that national top 20, not every birth. A name already in the 2017 top stays traditional. Aurora, Olívia, Vicente, and Mateus join later and stay modern. Maria and Francisco are already in the 2017 top.",
+  "denominator": "Published counts in the IRN national top 20, both sexes, taken from a reprint because the workbook did not download. A name outside the top 20 is absent, not set to zero. A list that stops in November is not a year. Districts are not added.",
+  "sources": [
+    {
+      "label": "Namiiz, reprint of the IRN top 20, 2017–2023",
+      "url": "https://namiiz.com/top/portugal/2023"
+    },
+    {
+      "label": "Antroponimia.pt, the same top 20, used as a check",
+      "url": "https://antroponimia.pt/guias/nomes-populares-portugal/"
+    },
+    {
+      "label": "dados.gov.pt, IRN top 20 of boys. The file did not download",
+      "url": "https://dados.gov.pt/pt/datasets/nomesmasculino-2/"
+    },
+    {
+      "label": "dados.gov.pt, IRN top 20 of girls. The file did not download",
+      "url": "https://dados.gov.pt/pt/datasets/nomesfeminino-2/"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the IRN national top 20 of given names registered in Portugal, girls and boys, for each full year from 2017 to 2023. The justice host did not answer from this machine, and the dados.gov.pt proxy returned 502. The series is the reprint of that top on namiiz.com. The same counts for Maria, Francisco, Santiago, Afonso, Leonor, Matilde, and Alice match the lines on antroponimia.pt. In 2023 Maria is 5,299 and Francisco is 1,533, which is the full-year table, not the November press.",
+    "A press list that stops in November is not used. That window is a different count from the full-year top. 2024, 2025, and 2026 stay off. A district is not added. The number of all births is not the denominator.",
+    "The denominator is the published top 20. A name outside that list is absent, not set to zero. In 2017 the published top is 47,330 children. In 2023 it is 39,251.",
+    "The bands are ruleset v1. A name given to at least 40 children in 2017 is traditional. Every published name clears that floor. Maria, Francisco, Santiago, Afonso, Leonor, Matilde, and Alice are traditional. A name that joins the top later is modern. Aurora, Olívia, Vicente, and Mateus are modern. This top has no foreign name.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top. Spellings are not merged.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2017",
+      "births": 47330,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria",
+            "births": 5777,
+            "share": 12.2
+          },
+          {
+            "name": "Santiago",
+            "births": 1933,
+            "share": 4.1
+          },
+          {
+            "name": "Francisco",
+            "births": 1785,
+            "share": 3.8
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2018",
+      "births": 46279,
+      "traditional": 96.9,
+      "modern": 3.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria",
+            "births": 5724,
+            "share": 12.4
+          },
+          {
+            "name": "João",
+            "births": 1696,
+            "share": 3.7
+          },
+          {
+            "name": "Leonor",
+            "births": 1641,
+            "share": 3.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Vicente",
+            "births": 964,
+            "share": 2.1
+          },
+          {
+            "name": "Eva",
+            "births": 477,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2019",
+      "births": 45173,
+      "traditional": 94.6,
+      "modern": 5.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria",
+            "births": 5577,
+            "share": 12.3
+          },
+          {
+            "name": "Francisco",
+            "births": 1733,
+            "share": 3.8
+          },
+          {
+            "name": "João",
+            "births": 1655,
+            "share": 3.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Vicente",
+            "births": 1129,
+            "share": 2.5
+          },
+          {
+            "name": "Mateus",
+            "births": 858,
+            "share": 1.9
+          },
+          {
+            "name": "Mafalda",
+            "births": 460,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2020",
+      "births": 43012,
+      "traditional": 94.2,
+      "modern": 5.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria",
+            "births": 5291,
+            "share": 12.3
+          },
+          {
+            "name": "Francisco",
+            "births": 1529,
+            "share": 3.6
+          },
+          {
+            "name": "João",
+            "births": 1459,
+            "share": 3.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Vicente",
+            "births": 1027,
+            "share": 2.4
+          },
+          {
+            "name": "Mateus",
+            "births": 973,
+            "share": 2.3
+          },
+          {
+            "name": "Vitória",
+            "births": 498,
+            "share": 1.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2021",
+      "births": 39878,
+      "traditional": 93.9,
+      "modern": 6.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria",
+            "births": 5109,
+            "share": 12.8
+          },
+          {
+            "name": "Francisco",
+            "births": 1583,
+            "share": 4.0
+          },
+          {
+            "name": "João",
+            "births": 1397,
+            "share": 3.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Vicente",
+            "births": 945,
+            "share": 2.4
+          },
+          {
+            "name": "Mateus",
+            "births": 925,
+            "share": 2.3
+          },
+          {
+            "name": "Constança",
+            "births": 553,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2022",
+      "births": 40529,
+      "traditional": 90.7,
+      "modern": 9.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria",
+            "births": 5297,
+            "share": 13.1
+          },
+          {
+            "name": "Francisco",
+            "births": 1826,
+            "share": 4.5
+          },
+          {
+            "name": "Alice",
+            "births": 1345,
+            "share": 3.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Mateus",
+            "births": 973,
+            "share": 2.4
+          },
+          {
+            "name": "Vicente",
+            "births": 902,
+            "share": 2.2
+          },
+          {
+            "name": "Bernardo",
+            "births": 718,
+            "share": 1.8
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2023",
+      "births": 39251,
+      "traditional": 88.9,
+      "modern": 11.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Maria",
+            "births": 5299,
+            "share": 13.5
+          },
+          {
+            "name": "Francisco",
+            "births": 1533,
+            "share": 3.9
+          },
+          {
+            "name": "Afonso",
+            "births": 1286,
+            "share": 3.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Vicente",
+            "births": 1058,
+            "share": 2.7
+          },
+          {
+            "name": "Mateus",
+            "births": 908,
+            "share": 2.3
+          },
+          {
+            "name": "Bernardo",
+            "births": 795,
+            "share": 2.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2017",
+        "births": 23075,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria",
+              "births": 5777,
+              "share": 25.0
+            },
+            {
+              "name": "Leonor",
+              "births": 1682,
+              "share": 7.3
+            },
+            {
+              "name": "Matilde",
+              "births": 1664,
+              "share": 7.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 22737,
+        "traditional": 97.9,
+        "modern": 2.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria",
+              "births": 5724,
+              "share": 25.2
+            },
+            {
+              "name": "Leonor",
+              "births": 1641,
+              "share": 7.2
+            },
+            {
+              "name": "Matilde",
+              "births": 1598,
+              "share": 7.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Eva",
+              "births": 477,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 21890,
+        "traditional": 97.9,
+        "modern": 2.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria",
+              "births": 5577,
+              "share": 25.5
+            },
+            {
+              "name": "Leonor",
+              "births": 1558,
+              "share": 7.1
+            },
+            {
+              "name": "Matilde",
+              "births": 1478,
+              "share": 6.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mafalda",
+              "births": 460,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 20928,
+        "traditional": 97.6,
+        "modern": 2.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria",
+              "births": 5291,
+              "share": 25.3
+            },
+            {
+              "name": "Leonor",
+              "births": 1406,
+              "share": 6.7
+            },
+            {
+              "name": "Matilde",
+              "births": 1341,
+              "share": 6.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Vitória",
+              "births": 498,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 19565,
+        "traditional": 97.2,
+        "modern": 2.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria",
+              "births": 5109,
+              "share": 26.1
+            },
+            {
+              "name": "Leonor",
+              "births": 1282,
+              "share": 6.6
+            },
+            {
+              "name": "Matilde",
+              "births": 1274,
+              "share": 6.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Constança",
+              "births": 553,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 19805,
+        "traditional": 97.2,
+        "modern": 2.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria",
+              "births": 5297,
+              "share": 26.7
+            },
+            {
+              "name": "Alice",
+              "births": 1345,
+              "share": 6.8
+            },
+            {
+              "name": "Leonor",
+              "births": 1252,
+              "share": 6.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Constança",
+              "births": 551,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 19600,
+        "traditional": 92.0,
+        "modern": 8.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria",
+              "births": 5299,
+              "share": 27.0
+            },
+            {
+              "name": "Alice",
+              "births": 1249,
+              "share": 6.4
+            },
+            {
+              "name": "Leonor",
+              "births": 1228,
+              "share": 6.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Aurora",
+              "births": 643,
+              "share": 3.3
+            },
+            {
+              "name": "Constança",
+              "births": 496,
+              "share": 2.5
+            },
+            {
+              "name": "Olívia",
+              "births": 438,
+              "share": 2.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2017",
+        "births": 24255,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Santiago",
+              "births": 1933,
+              "share": 8.0
+            },
+            {
+              "name": "Francisco",
+              "births": 1785,
+              "share": 7.4
+            },
+            {
+              "name": "João",
+              "births": 1744,
+              "share": 7.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 23542,
+        "traditional": 95.9,
+        "modern": 4.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "João",
+              "births": 1696,
+              "share": 7.2
+            },
+            {
+              "name": "Francisco",
+              "births": 1635,
+              "share": 6.9
+            },
+            {
+              "name": "Santiago",
+              "births": 1612,
+              "share": 6.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Vicente",
+              "births": 964,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 23283,
+        "traditional": 91.5,
+        "modern": 8.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Francisco",
+              "births": 1733,
+              "share": 7.4
+            },
+            {
+              "name": "João",
+              "births": 1655,
+              "share": 7.1
+            },
+            {
+              "name": "Santiago",
+              "births": 1492,
+              "share": 6.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Vicente",
+              "births": 1129,
+              "share": 4.8
+            },
+            {
+              "name": "Mateus",
+              "births": 858,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 22084,
+        "traditional": 90.9,
+        "modern": 9.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Francisco",
+              "births": 1529,
+              "share": 6.9
+            },
+            {
+              "name": "João",
+              "births": 1459,
+              "share": 6.6
+            },
+            {
+              "name": "Afonso",
+              "births": 1417,
+              "share": 6.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Vicente",
+              "births": 1027,
+              "share": 4.7
+            },
+            {
+              "name": "Mateus",
+              "births": 973,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 20313,
+        "traditional": 90.8,
+        "modern": 9.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Francisco",
+              "births": 1583,
+              "share": 7.8
+            },
+            {
+              "name": "João",
+              "births": 1397,
+              "share": 6.9
+            },
+            {
+              "name": "Duarte",
+              "births": 1289,
+              "share": 6.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Vicente",
+              "births": 945,
+              "share": 4.7
+            },
+            {
+              "name": "Mateus",
+              "births": 925,
+              "share": 4.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 20724,
+        "traditional": 84.4,
+        "modern": 15.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Francisco",
+              "births": 1826,
+              "share": 8.8
+            },
+            {
+              "name": "Afonso",
+              "births": 1317,
+              "share": 6.4
+            },
+            {
+              "name": "João",
+              "births": 1310,
+              "share": 6.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Mateus",
+              "births": 973,
+              "share": 4.7
+            },
+            {
+              "name": "Vicente",
+              "births": 902,
+              "share": 4.4
+            },
+            {
+              "name": "Bernardo",
+              "births": 718,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 19651,
+        "traditional": 85.9,
+        "modern": 14.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Francisco",
+              "births": 1533,
+              "share": 7.8
+            },
+            {
+              "name": "Afonso",
+              "births": 1286,
+              "share": 6.5
+            },
+            {
+              "name": "Duarte",
+              "births": 1283,
+              "share": 6.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Vicente",
+              "births": 1058,
+              "share": 5.4
+            },
+            {
+              "name": "Mateus",
+              "births": 908,
+              "share": 4.6
+            },
+            {
+              "name": "Bernardo",
+              "births": 795,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2017",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2023",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

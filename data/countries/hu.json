@@ -2,7 +2,7 @@
   "iso2": "HU",
   "name": "Hungary",
   "granularity": "year",
-  "confidence": "A",
+  "confidence": "B",
   "coverage": "top 100",
   "confidence_note": "Official civil register, Ministry of the Interior. The file is the national top 100 of first given names, not every birth. The categories are a reading of the spellings, not a ministry classification.",
   "grain_note": "Annual national top 100 of first given names, girls and boys, 2010–2025. The workbook year is the 1 January snapshot, and the births are the previous year. The living-name stock and the second given name are not used.",

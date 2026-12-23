@@ -2,7 +2,7 @@
   "iso2": "CZ",
   "name": "Czech Republic",
   "granularity": "year",
-  "confidence": "A",
+  "confidence": "B",
   "coverage": "top 100",
   "confidence_note": "Official statistical office, Czech Statistical Office. The file is the national top 100 of children born in 2025, not every birth. The categories are a reading of the spellings, not an office classification.",
   "grain_note": "Annual national top 100 of children born in 2025, girls and boys. A tie at the last place is kept. The 2022–2024 workbooks are ranks without a count and are not on the chart.",

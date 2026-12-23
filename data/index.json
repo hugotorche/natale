@@ -2827,7 +2827,7 @@
     {
       "iso2": "NO",
       "name": "Norway",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "1990",
       "to": "2025",
@@ -3119,7 +3119,7 @@
     {
       "iso2": "DK",
       "name": "Denmark",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "1985",
       "to": "2025",
@@ -3382,7 +3382,7 @@
     {
       "iso2": "ES",
       "name": "Spain",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "1996",
       "to": "2025",
@@ -3579,7 +3579,7 @@
     {
       "iso2": "IT",
       "name": "Italy",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "1999",
       "to": "2025",
@@ -3758,7 +3758,7 @@
     {
       "iso2": "NL",
       "name": "Netherlands",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "2017",
       "to": "2025",
@@ -3829,7 +3829,7 @@
     {
       "iso2": "SK",
       "name": "Slovakia",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "1980",
       "to": "2025",
@@ -4122,7 +4122,7 @@
     {
       "iso2": "HU",
       "name": "Hungary",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "2010",
       "to": "2025",
@@ -4235,7 +4235,7 @@
     {
       "iso2": "FI",
       "name": "Finland",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "2021",
       "to": "2025",
@@ -4282,7 +4282,7 @@
     {
       "iso2": "CZ",
       "name": "Czech Republic",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "2025",
       "to": "2025",
@@ -4305,7 +4305,7 @@
     {
       "iso2": "HR",
       "name": "Croatia",
-      "confidence": "A",
+      "confidence": "B",
       "granularity": "year",
       "from": "2017",
       "to": "2025",
@@ -4369,6 +4369,65 @@
           "y": 2025,
           "c": 100.0,
           "t": 88.5,
+          "f": 0.0
+        }
+      ]
+    },
+    {
+      "iso2": "PT",
+      "name": "Portugal",
+      "confidence": "C",
+      "granularity": "year",
+      "from": "2017",
+      "to": "2023",
+      "continuity": 100.0,
+      "opening": 100.0,
+      "shift": 0.0,
+      "traditional": 88.9,
+      "foreign": 0.0,
+      "unclassified": 0.0,
+      "coverage": "top 20",
+      "points": [
+        {
+          "y": 2017,
+          "c": 100.0,
+          "t": 100.0,
+          "f": 0.0
+        },
+        {
+          "y": 2018,
+          "c": 100.0,
+          "t": 96.9,
+          "f": 0.0
+        },
+        {
+          "y": 2019,
+          "c": 100.0,
+          "t": 94.6,
+          "f": 0.0
+        },
+        {
+          "y": 2020,
+          "c": 100.0,
+          "t": 94.2,
+          "f": 0.0
+        },
+        {
+          "y": 2021,
+          "c": 100.0,
+          "t": 93.9,
+          "f": 0.0
+        },
+        {
+          "y": 2022,
+          "c": 100.0,
+          "t": 90.7,
+          "f": 0.0
+        },
+        {
+          "y": 2023,
+          "c": 100.0,
+          "t": 88.9,
           "f": 0.0
         }
       ]

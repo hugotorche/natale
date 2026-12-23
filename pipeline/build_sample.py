@@ -21,6 +21,7 @@ Hungary: Interior Ministry top 100 of first given names, birth years 2010–2025
 Finland: Digital and Population Data Services Agency, Finnish-speaking children, top 50 of first given names, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, which include a second given name, are not used.
 Czech Republic: Czech Statistical Office national top 100, births in 2025. Counts of that top, not every birth. The kraj file is not added. The 2022–2024 workbooks are ranks without a count and are not used.
 Croatia: Ministry of Justice, Public Administration and Digital Transformation, annual national top 50, 2017–2025. Counts of that top, not every birth. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added.
+Portugal: IRN national top 20, 2017–2023. The justice host and the open-data proxy did not return the workbook. The counts are that top as reprinted, not every birth. A November press list is not used.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -1918,7 +1919,7 @@ def build_norway(origin_of: dict[str, str]) -> dict:
             "iso2": "NO",
             "name": "Norway",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "≥200",
             "confidence_note": "Official population statistics, Statistics Norway. The categories are a reading of the spellings, not an SSB classification.",
             "grain_note": "Annual table. Before 2021 the year is the year of birth. From 2021 it is the year the name was given. Counts under 4 are hidden and left out.",
@@ -2046,7 +2047,7 @@ def build_denmark() -> dict:
             "iso2": "DK",
             "name": "Denmark",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 50",
             "confidence_note": "Official name statistics, Statistics Denmark, from the civil register. The file is the published top, not every birth. The categories are a reading of the spellings, not a DST classification.",
             "grain_note": "Annual top list. 1985–1992 are the top 25. From 1993 the list is the top 50. Spellings are grouped and shown with the most-used spelling. Before 1996 the list is Danish citizens only.",
@@ -2343,7 +2344,7 @@ def build_spain() -> dict:
             "iso2": "ES",
             "name": "Spain",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 100",
             "confidence_note": "Official birth statistics, INE. The file is the national top 100 for each sex, not every birth. The categories are a reading of the spellings, not an INE classification.",
             "grain_note": "Annual national top 100, girls and boys, 1996–2025. The regional sheets in the same workbook are not added.",
@@ -2467,7 +2468,7 @@ def build_italy() -> dict:
             "iso2": "IT",
             "name": "Italy",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 50",
             "confidence_note": "Official birth statistics, ISTAT. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not an ISTAT classification.",
             "grain_note": "Annual national top 50, girls and boys, 1999–2025. A region is not added.",
@@ -2600,7 +2601,7 @@ def build_netherlands() -> dict:
             "iso2": "NL",
             "name": "Netherlands",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "≥10",
             "confidence_note": "Official child-benefit register, SVB. The file is every name given at least 10 times, not every birth. The categories are a reading of the spellings, not an SVB classification.",
             "grain_note": "Annual national list, girls and boys, 2017–2025. A name given fewer than 10 times is absent. A province is not added.",
@@ -2742,7 +2743,7 @@ def build_slovakia() -> dict:
             "iso2": "SK",
             "name": "Slovakia",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 50",
             "confidence_note": "Official civil register, Ministry of the Interior. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not a ministry classification.",
             "grain_note": "Annual national top 50, girls and boys, 1980–2025. The 2026 column stops on 9 December and is left out. A region is not added.",
@@ -2987,7 +2988,7 @@ def build_hungary() -> dict:
             "iso2": "HU",
             "name": "Hungary",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 100",
             "confidence_note": "Official civil register, Ministry of the Interior. The file is the national top 100 of first given names, not every birth. The categories are a reading of the spellings, not a ministry classification.",
             "grain_note": "Annual national top 100 of first given names, girls and boys, 2010–2025. The workbook year is the 1 January snapshot, and the births are the previous year. The living-name stock and the second given name are not used.",
@@ -3158,7 +3159,7 @@ def build_finland() -> dict:
             "iso2": "FI",
             "name": "Finland",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 50",
             "confidence_note": "Official population register, Digital and Population Data Services Agency. The file is the top 50 of first given names of Finnish-speaking children, not every birth. The categories are a reading of the spellings, not an agency classification.",
             "grain_note": "Annual top 50 of first given names of Finnish-speaking children, girls and boys, 2021–2025. The Swedish-speaking list and the other-language list are not added. All given names, including a second given name, are not used.",
@@ -3311,7 +3312,7 @@ def build_czechia() -> dict:
             "iso2": "CZ",
             "name": "Czech Republic",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 100",
             "confidence_note": "Official statistical office, Czech Statistical Office. The file is the national top 100 of children born in 2025, not every birth. The categories are a reading of the spellings, not an office classification.",
             "grain_note": "Annual national top 100 of children born in 2025, girls and boys. A tie at the last place is kept. The 2022–2024 workbooks are ranks without a count and are not on the chart.",
@@ -3546,7 +3547,7 @@ def build_croatia() -> dict:
             "iso2": "HR",
             "name": "Croatia",
             "granularity": "year",
-            "confidence": "A",
+            "confidence": "B",
             "coverage": "top 50",
             "confidence_note": "Official civil register, Ministry of Justice, Public Administration and Digital Transformation. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not a ministry classification.",
             "grain_note": "Annual national top 50, girls and boys, 2017–2025. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added.",
@@ -3565,6 +3566,181 @@ def build_croatia() -> dict:
                 f"The bands are ruleset v1. A name given to at least {bar} children in 2017 is traditional. Luka, Mia, David, Noa, and Ema are. Every published name clears that floor, so a name that joins the top later is modern. Liam, Sofia, Sofija, Oliver, Aurora, and Emili are modern. Noa is already in the 2017 top, so Noa stays traditional.",
                 "The published top 50 does not contain a spelling the foreign list would keep. Liam, Sofia, and Oliver stay modern. They are not moved to foreign.",
                 "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this file. Spellings are not merged: Sofia and Sofija stay as the file prints them. Ema is in the top. Emma is not.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+PT_DIR = RAW / "portugal"
+PT_SUMS = {
+    2017: 47330,
+    2018: 46279,
+    2019: 45173,
+    2020: 43012,
+    2021: 39878,
+    2022: 40529,
+    2023: 39251,
+}
+
+
+def ensure_portugal() -> None:
+    """Keep the reprinted IRN top 20. The office file itself did not download."""
+    PT_DIR.mkdir(parents=True, exist_ok=True)
+    for year in range(2017, 2024):
+        dest = PT_DIR / f"{year}.html"
+        marker = f"Top names Portugal {year}".encode()
+        if (
+            dest.exists()
+            and dest.stat().st_size > 50_000
+            and marker in dest.read_bytes()
+            and b"Source: IRN" in dest.read_bytes()
+            and b"Girl names" in dest.read_bytes()
+        ):
+            continue
+        url = f"https://namiiz.com/top/portugal/{year}"
+        print(f"downloading {dest.name}")
+        body = read_marked(url, 60, marker)
+        if b"Source: IRN" not in body or b"Girl names" not in body:
+            raise SystemExit(f"PT {year} is not the reprinted top 20")
+        dest.write_bytes(body)
+
+
+def parse_portugal_year(html: str, year: int) -> tuple[dict[str, int], dict[str, int]]:
+    parsed: dict[str, dict[str, int]] = {}
+    for sex, sid in (("girls", "tp-f"), ("boys", "tp-m")):
+        start = html.find(f'id="{sid}"')
+        if start < 0:
+            raise SystemExit(f"PT {year} has no {sid} list")
+        end = html.find('id="tp-', start + 5)
+        chunk = html[start:end if end > 0 else None]
+        pairs = re.findall(
+            r'class="tp-name">([^<]+)</span>\s*<span class="tp-births">([0-9,]+)</span>',
+            chunk,
+        )
+        if len(pairs) != 20:
+            raise SystemExit(f"PT {year} {sex} has {len(pairs)} names, not 20")
+        counts: dict[str, int] = {}
+        for raw_name, raw_count in pairs:
+            name = show_name(raw_name)
+            count = int(raw_count.replace(",", ""))
+            if count <= 0 or not name or name in counts:
+                raise SystemExit(f"PT {year} bad row {raw_name} {raw_count}")
+            counts[name] = count
+        parsed[sex] = counts
+    if set(parsed["girls"]) & set(parsed["boys"]):
+        raise SystemExit(f"PT {year} shares a spelling across sexes")
+    total = sum(parsed["girls"].values()) + sum(parsed["boys"].values())
+    if total != PT_SUMS[year]:
+        raise SystemExit(f"PT {year} sums to {total}, not {PT_SUMS[year]}")
+    return parsed["girls"], parsed["boys"]
+
+
+def build_portugal() -> dict:
+    ensure_portugal()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(2017, 2024):
+        html = (PT_DIR / f"{year}.html").read_text(encoding="utf-8")
+        girl_year, boy_year = parse_portugal_year(html, year)
+        for name, count in girl_year.items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_year.items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    if girls[2023]["Maria"] != 5299 or boys[2023]["Francisco"] != 1533:
+        raise SystemExit("PT 2023 leaders drifted")
+    if boys[2017]["Santiago"] != 1933 or boys[2017]["Afonso"] != 1504:
+        raise SystemExit("PT 2017 pins drifted")
+    if boys[2022]["Francisco"] != 1826 or girls[2023]["Matilde"] != 1145:
+        raise SystemExit("PT Matilde or Francisco pin drifted")
+    bar = common_bar(sum(window[2017].values()))
+    if bar != 40:
+        raise SystemExit(f"PT bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2017, bar, "PT", origin_of)
+    bands: dict[str, int] = {}
+    for cat in cat_of.values():
+        bands[cat] = bands.get(cat, 0) + 1
+    if bands != {"traditional": 40, "modern": 10} or origin_of:
+        raise SystemExit(f"PT categories are {bands}, origins {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "PT", window, girls, boys, cat_of, 2017, 2023,
+        {
+            "MARIA": "traditional",
+            "FRANCISCO": "traditional",
+            "SANTIAGO": "traditional",
+            "AFONSO": "traditional",
+            "LEONOR": "traditional",
+            "MATILDE": "traditional",
+            "ALICE": "traditional",
+            "AURORA": "modern",
+            "OLIVIA": "modern",
+            "VICENTE": "modern",
+            "MATEUS": "modern",
+        },
+        35_000, 50_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if by_period["2017"]["births"] != 47330 or by_period["2017"]["traditional"] != 100.0:
+        raise SystemExit(f"PT 2017 drifted: {by_period['2017']['births']} {by_period['2017']['traditional']}")
+    if by_period["2020"]["traditional"] != 94.2 or by_period["2020"]["modern"] != 5.8:
+        raise SystemExit(f"PT 2020 bands drifted: {by_period['2020']['traditional']} {by_period['2020']['modern']}")
+    if (
+        by_period["2023"]["births"] != 39251
+        or by_period["2023"]["traditional"] != 88.9
+        or by_period["2023"]["modern"] != 11.1
+        or by_period["2023"]["foreign"] != 0.0
+        or by_period["2023"]["unclassified"] != 0.0
+    ):
+        raise SystemExit(f"PT 2023 drifted: {by_period['2023']}")
+    print("PT unmatched pins checked")
+    print_snapshot("PT", rows, (2017, 2020, 2023))
+    return with_sex(
+        {
+            "iso2": "PT",
+            "name": "Portugal",
+            "granularity": "year",
+            "confidence": "C",
+            "coverage": "top 20",
+            "confidence_note": "Grade C. The IRN workbook did not download from this machine. These counts are the national top 20, girls and boys, as reprinted from that file for 2017–2023. Two reprints agree, and the 2023 leaders match the full-year figures carried by the press. This is not the office file, and it is not every birth. The categories are a reading of the spellings, not an IRN classification.",
+            "grain_note": "Annual national top 20, girls and boys, 2017–2023. The office file did not download. A press list that stops in November is left out.",
+            "vintage_note": bar_sentence(bar, 2017) + " The denominator is that national top 20, not every birth. A name already in the 2017 top stays traditional. Aurora, Olívia, Vicente, and Mateus join later and stay modern. Maria and Francisco are already in the 2017 top.",
+            "denominator": "Published counts in the IRN national top 20, both sexes, taken from a reprint because the workbook did not download. A name outside the top 20 is absent, not set to zero. A list that stops in November is not a year. Districts are not added.",
+            "sources": [
+                {
+                    "label": "Namiiz, reprint of the IRN top 20, 2017–2023",
+                    "url": "https://namiiz.com/top/portugal/2023",
+                },
+                {
+                    "label": "Antroponimia.pt, the same top 20, used as a check",
+                    "url": "https://antroponimia.pt/guias/nomes-populares-portugal/",
+                },
+                {
+                    "label": "dados.gov.pt, IRN top 20 of boys. The file did not download",
+                    "url": "https://dados.gov.pt/pt/datasets/nomesmasculino-2/",
+                },
+                {
+                    "label": "dados.gov.pt, IRN top 20 of girls. The file did not download",
+                    "url": "https://dados.gov.pt/pt/datasets/nomesfeminino-2/",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the IRN national top 20 of given names registered in Portugal, girls and boys, for each full year from 2017 to 2023. The justice host did not answer from this machine, and the dados.gov.pt proxy returned 502. The series is the reprint of that top on namiiz.com. The same counts for Maria, Francisco, Santiago, Afonso, Leonor, Matilde, and Alice match the lines on antroponimia.pt. In 2023 Maria is 5,299 and Francisco is 1,533, which is the full-year table, not the November press.",
+                "A press list that stops in November is not used. That window is a different count from the full-year top. 2024, 2025, and 2026 stay off. A district is not added. The number of all births is not the denominator.",
+                "The denominator is the published top 20. A name outside that list is absent, not set to zero. In 2017 the published top is 47,330 children. In 2023 it is 39,251.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2017 is traditional. Every published name clears that floor. Maria, Francisco, Santiago, Afonso, Leonor, Matilde, and Alice are traditional. A name that joins the top later is modern. Aurora, Olívia, Vicente, and Mateus are modern. This top has no foreign name.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in this top. Spellings are not merged.",
             ],
             "categories": CATS,
             "ruleset": "v1",
@@ -3603,11 +3779,12 @@ def main() -> None:
     finland = build_finland()
     czechia = build_czechia()
     croatia = build_croatia()
+    portugal = build_portugal()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
-        czechia, croatia,
+        czechia, croatia, portugal,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
