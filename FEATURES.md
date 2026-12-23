@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `230c1eb`
 - **Shipped:** On the Sources tab the method uses the full width of the shell. The source links sit on one wrapping row above the text, so the paragraphs are shorter.
 - **Limits:** the every-year table still sits below the method, closed until it is opened.
 
