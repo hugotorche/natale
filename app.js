@@ -55,6 +55,8 @@ const state = {
   sex: "all",
   rank: "local",
   view: "chart",
+  yearFrom: null,
+  yearTo: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -79,11 +81,106 @@ function readQuery() {
   return null;
 }
 
-function activeSeries() {
+function sexSeries() {
   const extra = (state.country && state.country.by_sex) || {};
   if (state.sex === "girls" && extra.girls && extra.girls.length) return extra.girls;
   if (state.sex === "boys" && extra.boys && extra.boys.length) return extra.boys;
-  return state.country.series;
+  return state.country ? state.country.series : [];
+}
+
+function yearOf(period) {
+  const year = /^(\d{4})/.exec(String(period));
+  return year ? Number(year[1]) : null;
+}
+
+function inStudy(period) {
+  const year = yearOf(period);
+  if (year == null || state.yearFrom == null || state.yearTo == null) return true;
+  return year >= state.yearFrom && year <= state.yearTo;
+}
+
+function activeSeries() {
+  return sexSeries().filter((row) => inStudy(row.period));
+}
+
+function studyExtent() {
+  let min = null;
+  let max = null;
+  for (const country of (state.index && state.index.countries) || []) {
+    const from = Number(country.from);
+    const to = Number(country.to);
+    if (Number.isFinite(from)) min = min == null ? from : Math.min(min, from);
+    if (Number.isFinite(to)) max = max == null ? to : Math.max(max, to);
+  }
+  return { min, max };
+}
+
+function studyPoints(country) {
+  return (country.points || []).filter((point) => {
+    if (state.yearFrom != null && point.y < state.yearFrom) return false;
+    if (state.yearTo != null && point.y > state.yearTo) return false;
+    return true;
+  });
+}
+
+function renderYears() {
+  const host = $("years");
+  if (!host || !state.index) return;
+  const extent = studyExtent();
+  if (extent.min == null || extent.max == null) return;
+  if (state.yearFrom == null) state.yearFrom = extent.min;
+  if (state.yearTo == null) state.yearTo = extent.max;
+  host.replaceChildren();
+  const label = document.createElement("span");
+  label.className = "order-by";
+  label.textContent = "Years";
+  const from = document.createElement("select");
+  const to = document.createElement("select");
+  from.setAttribute("aria-label", "First year");
+  to.setAttribute("aria-label", "Last year");
+  for (let year = extent.min; year <= extent.max; year += 1) {
+    const start = document.createElement("option");
+    start.value = String(year);
+    start.textContent = String(year);
+    if (year === state.yearFrom) start.selected = true;
+    from.append(start);
+    const end = document.createElement("option");
+    end.value = String(year);
+    end.textContent = String(year);
+    if (year === state.yearTo) end.selected = true;
+    to.append(end);
+  }
+  const apply = () => {
+    let start = Number(from.value);
+    let end = Number(to.value);
+    if (start > end) {
+      if (document.activeElement === from) end = start;
+      else start = end;
+    }
+    const previous = activeSeries()[state.yearIndex];
+    state.yearFrom = start;
+    state.yearTo = end;
+    from.value = String(start);
+    to.value = String(end);
+    const series = activeSeries();
+    let index = series.length - 1;
+    if (previous) {
+      const kept = series.findIndex((row) => row.period === previous.period);
+      if (kept >= 0) index = kept;
+    }
+    state.yearIndex = series.length ? index : null;
+    $("tip").hidden = true;
+    if (state.country) {
+      drawChart();
+      renderLegend();
+      renderReadout(state.yearIndex == null ? 0 : state.yearIndex);
+      renderTable();
+    }
+    renderRank();
+  };
+  from.addEventListener("change", apply);
+  to.addEventListener("change", apply);
+  host.append(label, from, to);
 }
 
 function formatPeriod(period) {
@@ -265,7 +362,27 @@ function renderRank() {
     });
     host.append(button);
   }
-  const rows = state.index.countries.slice();
+  const rows = [];
+  for (const country of state.index.countries) {
+    const points = studyPoints(country);
+    if (!points.length) continue;
+    const first = points[0];
+    const last = points[points.length - 1];
+    rows.push({
+      ...country,
+      continuity: last.c,
+      shift: Math.round((last.c - first.c) * 10) / 10,
+      traditional: last.t,
+      foreign: last.f,
+    });
+  }
+  if (!rows.length) {
+    const empty = document.createElement("p");
+    empty.className = "rank-note";
+    empty.textContent = "No register publishes a year in this range.";
+    $("rank").replaceChildren(empty);
+    return;
+  }
   if (state.rank === "shift") rows.sort((a, b) => a.shift - b.shift || a.name.localeCompare(b.name));
   else if (state.rank === "traditional") rows.sort((a, b) => b.traditional - a.traditional || a.name.localeCompare(b.name));
   else if (state.rank === "foreign") rows.sort((a, b) => b.foreign - a.foreign || a.name.localeCompare(b.name));
@@ -406,6 +523,12 @@ function quarterTicks(series) {
 
 function drawChart() {
   const series = activeSeries();
+  if (!series.length) {
+    const svg = $("chart");
+    svg.replaceChildren();
+    svg.dataset.count = "0";
+    return;
+  }
   const lines = chartLines(series);
   const svg = $("chart");
   const plot = svg.parentElement;
@@ -565,6 +688,20 @@ function yearFromEvent(event) {
 
 function renderReadout(index) {
   const series = activeSeries();
+  if (!series.length) {
+    state.yearIndex = null;
+    $("readout").replaceChildren();
+    const host = $("score");
+    host.replaceChildren();
+    const title = document.createElement("h2");
+    title.textContent = "Continuity";
+    const meta = document.createElement("p");
+    meta.className = "score-meta";
+    meta.textContent = "No published year in this range.";
+    host.append(title, meta);
+    return;
+  }
+  index = Math.max(0, Math.min(series.length - 1, index == null ? series.length - 1 : index));
   const row = series[index];
   state.yearIndex = index;
   moveCursor(index);
@@ -723,8 +860,19 @@ function renderLegend() {
 }
 
 function renderTable() {
-  const table = document.createElement("table");
+  const summary = $("year-summary");
   const series = activeSeries();
+  const full = sexSeries();
+  if (summary) {
+    summary.textContent = series.length && full.length && series.length === full.length
+      ? "Every year"
+      : "Years " + state.yearFrom + "–" + state.yearTo;
+  }
+  const table = document.createElement("table");
+  if (!series.length) {
+    $("table").replaceChildren();
+    return;
+  }
   const keys = ORDER.filter((key) => key !== "unclassified" || series.some((row) => Number(row[key]) > 0));
   const head = document.createElement("tr");
   const yearTh = document.createElement("th");
@@ -817,11 +965,12 @@ function renderSex() {
     button.setAttribute("aria-pressed", state.sex === value ? "true" : "false");
     button.addEventListener("click", () => {
       if (state.sex === value) return;
-      const current = activeSeries()[state.yearIndex == null ? 0 : state.yearIndex];
+      const shown = activeSeries();
+      const current = shown[state.yearIndex == null ? shown.length - 1 : state.yearIndex];
       state.sex = value;
       const next = activeSeries();
-      const kept = next.findIndex((row) => row.period === current.period);
-      state.yearIndex = kept >= 0 ? kept : next.length - 1;
+      const kept = current ? next.findIndex((row) => row.period === current.period) : -1;
+      state.yearIndex = kept >= 0 ? kept : Math.max(0, next.length - 1);
       $("tip").hidden = true;
       drawChart();
       renderSex();
@@ -859,7 +1008,7 @@ function renderCountry() {
   setBadge(country);
   state.highlight = null;
   state.sex = "all";
-  state.yearIndex = country.series.length - 1;
+  state.yearIndex = Math.max(0, activeSeries().length - 1);
   $("tip").hidden = true;
   renderSex();
   drawChart();
@@ -958,6 +1107,7 @@ async function main() {
   } catch (error) {
     state.europe = null;
   }
+  renderYears();
   const route = readHash();
   const query = readQuery();
   if (route) {

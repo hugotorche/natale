@@ -13,6 +13,8 @@ Slovenia: SURS live-birth names, 1992–2025. A dash is under 5 and is left out.
 Latvia: CSP residents under one year old on 1 January, 2012–2026. The Latvia row only.
 Denmark: Statistics Denmark top list, 1985–2025. Counts, not every birth.
 Germany: GfdS first-name top 10, 2019–2025. Percentages, not a headcount.
+Spain: INE national top 100 of newborns, 1996–2025. Counts of that top, not every birth.
+Italy: ISTAT Conta nomi, national top 50, 1999–2025. Counts of that top, not every birth.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -1123,6 +1125,18 @@ def local_share(row: dict) -> float:
     return round(sum(row[band] for band in LOCAL_BANDS), 1)
 
 
+def study_points(payload: dict) -> list[dict]:
+    points = []
+    for row in payload["series"]:
+        points.append({
+            "y": int(str(row["period"])[:4]),
+            "c": local_share(row),
+            "t": row["traditional"],
+            "f": row["foreign"],
+        })
+    return points
+
+
 def attach_reading(payload: dict) -> dict:
     rows = payload["series"]
     opening = local_share(rows[0])
@@ -2211,6 +2225,270 @@ def build_germany() -> dict:
     )
 
 
+ES_DIR = RAW / "spain"
+ES_LATER_FOREIGN = {
+    "AMIRA": "Arabic",
+    "ANAS": "Arabic",
+    "AYA": "Arabic",
+    "IMRAN": "Arabic",
+    "LAYAN": "Arabic",
+    "MOHAMED": "Arabic",
+    "NOUR": "Arabic",
+    "OMAR": "Arabic",
+    "RAYAN": "Arabic",
+    "SALMA": "Arabic",
+    "YOUSSEF": "Arabic",
+    "YASMIN": "Persian",
+}
+
+
+def ensure_spain() -> None:
+    ES_DIR.mkdir(parents=True, exist_ok=True)
+    for year in range(1996, 2026):
+        download(
+            f"https://www.ine.es/daco/daco42/nombyapel/nomnac{year % 100:02d}.xlsx",
+            ES_DIR / f"{year}.xlsx",
+        )
+
+
+def parse_spain(path: Path, year: int) -> tuple[dict[str, int], dict[str, int]]:
+    import openpyxl
+
+    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    if str(year) not in wb.sheetnames[0]:
+        raise SystemExit(f"ES {year} workbook is {wb.sheetnames[0]!r}")
+    try:
+        sheet = next(name for name in wb.sheetnames if name.lower() == "total")
+    except StopIteration:
+        raise SystemExit(f"ES {year} has no national sheet")
+    girls: dict[str, int] = {}
+    boys: dict[str, int] = {}
+    started = False
+    for row in wb[sheet].iter_rows(values_only=True):
+        cells = list(row[:6])
+        while len(cells) < 6:
+            cells.append(None)
+        label = cells[0]
+        if isinstance(label, str) and label.strip().upper() == "TOTAL" and isinstance(cells[1], (int, float)):
+            started = True
+            continue
+        if not started:
+            continue
+        if not isinstance(label, str) or not label.strip():
+            break
+        boy = label.strip()
+        girl = cells[3].strip() if isinstance(cells[3], str) else ""
+        if not girl or not isinstance(cells[1], (int, float)) or not isinstance(cells[4], (int, float)):
+            raise SystemExit(f"ES {year} bad national row {cells[:6]!r}")
+        if boy in boys or girl in girls:
+            raise SystemExit(f"ES {year} repeats {boy!r} or {girl!r}")
+        if int(cells[1]) <= 0 or int(cells[4]) <= 0:
+            raise SystemExit(f"ES {year} {boy}/{girl} is not a positive count")
+        boys[boy] = int(cells[1])
+        girls[girl] = int(cells[4])
+    wb.close()
+    if len(boys) != 100 or len(girls) != 100:
+        raise SystemExit(f"ES {year} is {len(boys)}+{len(girls)}, not the national top 100")
+    return girls, boys
+
+
+def build_spain() -> dict:
+    ensure_spain()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(1996, 2026):
+        girl_rows, boy_rows = parse_spain(ES_DIR / f"{year}.xlsx", year)
+        for name, count in girl_rows.items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_rows.items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    bar = common_bar(sum(window[1996].values()))
+    origin_of = dict(ES_LATER_FOREIGN)
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 1996, bar, "ES", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "ES", window, girls, boys, cat_of, 1996, 2025,
+        {
+            "MARIA": "traditional",
+            "LUCIA": "traditional",
+            "DANIEL": "traditional",
+            "MATEO": "modern",
+            "HUGO": "modern",
+            "SOFIA": "traditional",
+            "LIAM": "modern",
+            "NOAH": "modern",
+            "LUCA": "modern",
+            "MOHAMED": "foreign",
+            "AYA": "foreign",
+            "YASMIN": "foreign",
+        },
+        40_000, 320_000, origin_of,
+    )
+    print("ES unmatched pins checked")
+    print_snapshot("ES", rows, (1996, 2000, 2010, 2025))
+    return with_sex(
+        {
+            "iso2": "ES",
+            "name": "Spain",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "top 100",
+            "confidence_note": "Official birth statistics, INE. The file is the national top 100 for each sex, not every birth. The categories are a reading of the spellings, not an INE classification.",
+            "grain_note": "Annual national top 100, girls and boys, 1996–2025. The regional sheets in the same workbook are not added.",
+            "vintage_note": bar_sentence(bar, 1996) + " The denominator is that national top 100, not every birth. A name already in the 1996 top stays traditional. A later arrival that is not on the foreign list is modern.",
+            "denominator": "Published counts in the INE national top 100, both sexes. The workbook also prints the total of all births. That total is not the denominator. A name outside the top 100 is absent, not set to zero. Autonomous communities are not added.",
+            "sources": [
+                {
+                    "label": "INE, 100 most frequent names of newborns, national total, 1996–2025",
+                    "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177009&menu=resultados&idp=1254735572981",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the INE national top 100 of names given to newborns, girls and boys, from 1996 to 2025. Each year is the sheet marked Total in that year’s workbook. The regional sheets are not added.",
+                "The same sheet prints a total of all births. The chart does not use it. The denominator is the published top 100. A name that never reaches that list is absent, not set to zero.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 1996 is traditional. María, Lucía, Daniel, and Sofía are. Every published name clears that floor, so a name that joins the top later is modern unless it is on the foreign list. Mateo, Hugo, Liam, Noah, and Luca are modern. Names already in the 1996 top stay traditional even when a language list would call the spelling Arabic or another language.",
+                "The foreign list is the later spellings the language reading calls Arabic or Persian. The bar would otherwise call them modern and hide them in the local share. Mohamed, Aya, and Yasmin are on it. Liam, Noah, and Luca are not.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. Spellings are not merged: Sofia stays as the file prints it.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows, boy_rows,
+    )
+
+
+IT_DIR = RAW / "italy"
+IT_URL = "https://www.istat.it/wp-content/themes/EGPbs5-child/contanomi/nati/index2022.php"
+
+
+def _istat_payload(query: str):
+    body = read_https(
+        IT_URL + "?" + query,
+        90,
+        {"User-Agent": "natale-sample/0.1"},
+    )
+    text = body.decode("utf-8")
+    start = text.find("(")
+    end = text.rfind(")")
+    if start < 0 or not text[:start].startswith("callback") or end <= start:
+        raise SystemExit("ISTAT name service did not return the ranking")
+    return json.loads(text[start + 1 : end])
+
+
+def ensure_italy() -> None:
+    IT_DIR.mkdir(parents=True, exist_ok=True)
+    published = _istat_payload("type=years&callback=callbackY")
+    if published[:1] != [1999] or published[-1:] != [2025] or published != list(range(1999, 2026)):
+        raise SystemExit(f"ISTAT years are {published[:1]}…{published[-1:]}, not 1999–2025")
+    for year in range(1999, 2026):
+        dest = IT_DIR / f"{year}.json"
+        if dest.exists() and dest.stat().st_size > 200:
+            continue
+        payload = _istat_payload(f"type=list&limit=50&year={year}&callback=callback")
+        dest.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def parse_italy(path: Path, year: int) -> tuple[dict[str, int], dict[str, int]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("years") != [year]:
+        raise SystemExit(f"IT {year} file is years {data.get('years')!r}")
+    sexes = {"0": ("m", {}), "1": ("f", {})}
+    for key, (gender, bucket) in sexes.items():
+        rows = data.get(key)
+        if not isinstance(rows, list):
+            raise SystemExit(f"IT {year} has no {gender} list")
+        for row in rows:
+            if row.get("year") != year or row.get("gender") != gender:
+                raise SystemExit(f"IT {year} row is not {gender} {year}: {row!r}")
+            name = row.get("name")
+            count = row.get("count")
+            if not isinstance(name, str) or not name.strip() or not isinstance(count, int) or count <= 0:
+                raise SystemExit(f"IT {year} bad count {row!r}")
+            name = name.strip()
+            if name in bucket:
+                raise SystemExit(f"IT {year} repeats {name}")
+            bucket[name] = count
+        if len(bucket) != 50:
+            raise SystemExit(f"IT {year} {gender} is {len(bucket)}, not the top 50")
+    return sexes["1"][1], sexes["0"][1]
+
+
+def build_italy() -> dict:
+    ensure_italy()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(1999, 2026):
+        girl_rows, boy_rows = parse_italy(IT_DIR / f"{year}.json", year)
+        for name, count in girl_rows.items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_rows.items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    bar = common_bar(sum(window[1999].values()))
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 1999, bar, "IT", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "IT", window, girls, boys, cat_of, 1999, 2025,
+        {
+            "FRANCESCO": "traditional",
+            "GIULIA": "traditional",
+            "SOFIA": "traditional",
+            "LEONARDO": "traditional",
+            "EMMA": "modern",
+            "LIAM": "modern",
+            "NOAH": "modern",
+            "CHLOE": "modern",
+        },
+        140_000, 380_000, origin_of,
+    )
+    print("IT unmatched pins checked")
+    print_snapshot("IT", rows, (1999, 2010, 2025))
+    return with_sex(
+        {
+            "iso2": "IT",
+            "name": "Italy",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "top 50",
+            "confidence_note": "Official birth statistics, ISTAT. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not an ISTAT classification.",
+            "grain_note": "Annual national top 50, girls and boys, 1999–2025. A region is not added.",
+            "vintage_note": bar_sentence(bar, 1999) + " The denominator is that national top 50, not every birth. A name already in the 1999 top stays traditional. A later arrival is modern. This top 50 has no foreign list.",
+            "denominator": "Published counts in the ISTAT national top 50, both sexes. The service also prints a percentage of all births of that sex. That percentage is not the denominator. A name outside the top 50 is absent, not set to zero. Regions are not added.",
+            "sources": [
+                {
+                    "label": "ISTAT, Conta nomi, 50 most frequent names of newborns, 1999–2025",
+                    "url": "https://www.istat.it/dati/calcolatori/contanomi/",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the ISTAT national top 50 of names given to newborns, girls and boys, from 1999 to 2025. They come from the Conta nomi service of the survey of children registered at birth. A region is not added.",
+                "The same service prints each name as a percentage of all births of that sex. The chart does not use that percentage. The denominator is the published top 50. A name that never reaches that list is absent, not set to zero.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 1999 is traditional. Francesco, Giulia, Sofia, and Leonardo are. Every published name clears that floor, so a name that joins the top later is modern. Emma, Liam, Noah, and Chloe are modern.",
+                "The published top 50 does not contain a spelling the foreign list would keep. Liam, Noah, and Chloe stay modern. They are not moved to foreign.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. Spellings are not merged.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows, boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -2231,10 +2509,12 @@ def main() -> None:
     norway = build_norway({})
     germany = build_germany()
     denmark = build_denmark()
+    spain = build_spain()
+    italy = build_italy()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
-        germany, denmark,
+        germany, denmark, spain, italy,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
@@ -2272,6 +2552,7 @@ def main() -> None:
                 "foreign": payload["series"][-1]["foreign"],
                 "unclassified": payload["series"][-1]["unclassified"],
                 **({"coverage": payload["coverage"]} if payload.get("coverage") else {}),
+                "points": study_points(payload),
             }
             for payload in payloads
         ],

@@ -143,6 +143,19 @@ body {
 
 .rank-head { justify-content: space-between; margin-bottom: 8px; }
 
+.years { display: flex; align-items: center; gap: 6px; }
+.years select {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  min-height: 32px;
+  padding: 0 8px;
+}
+.years option { background: #0c100e; color: var(--ink); }
+
 .sorts button, .sexes button, .swatch-btn, .btn, .country {
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -414,6 +427,7 @@ summary { cursor: pointer; }
   #rank { flex: 1; min-height: 0; overflow: auto; }
   .rank-head { margin-bottom: 2px; }
   .sorts button { min-height: 26px; padding: 0 10px; }
+  .years select { min-height: 26px; padding: 0 8px; }
   .rank-table td:nth-child(2) { width: 34%; }
   .rank-table th, .rank-table td { padding: 0 8px; line-height: 1.35; }
   .stage {

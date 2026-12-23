@@ -1,0 +1,4102 @@
+{
+  "iso2": "IT",
+  "name": "Italy",
+  "granularity": "year",
+  "confidence": "A",
+  "coverage": "top 50",
+  "confidence_note": "Official birth statistics, ISTAT. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not an ISTAT classification.",
+  "grain_note": "Annual national top 50, girls and boys, 1999–2025. A region is not added.",
+  "vintage_note": "Traditional means at least 40 children in 1999, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is that national top 50, not every birth. A name already in the 1999 top stays traditional. A later arrival is modern. This top 50 has no foreign list.",
+  "denominator": "Published counts in the ISTAT national top 50, both sexes. The service also prints a percentage of all births of that sex. That percentage is not the denominator. A name outside the top 50 is absent, not set to zero. Regions are not added.",
+  "sources": [
+    {
+      "label": "ISTAT, Conta nomi, 50 most frequent names of newborns, 1999–2025",
+      "url": "https://www.istat.it/dati/calcolatori/contanomi/"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the ISTAT national top 50 of names given to newborns, girls and boys, from 1999 to 2025. They come from the Conta nomi service of the survey of children registered at birth. A region is not added.",
+    "The same service prints each name as a percentage of all births of that sex. The chart does not use that percentage. The denominator is the published top 50. A name that never reaches that list is absent, not set to zero.",
+    "The bands are ruleset v1. A name given to at least 40 children in 1999 is traditional. Francesco, Giulia, Sofia, and Leonardo are. Every published name clears that floor, so a name that joins the top later is modern. Emma, Liam, Noah, and Chloe are modern.",
+    "The published top 50 does not contain a spelling the foreign list would keep. Liam, Noah, and Chloe stay modern. They are not moved to foreign.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. Spellings are not merged.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "1999",
+      "births": 318816,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "ANDREA",
+            "births": 10336,
+            "share": 3.2
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 9494,
+            "share": 3.0
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9000,
+            "share": 2.8
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2000",
+      "births": 330121,
+      "traditional": 98.9,
+      "modern": 1.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "ANDREA",
+            "births": 10595,
+            "share": 3.2
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 10387,
+            "share": 3.1
+          },
+          {
+            "name": "MATTEO",
+            "births": 9810,
+            "share": 3.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "LUDOVICA",
+            "births": 1237,
+            "share": 0.4
+          },
+          {
+            "name": "MATILDE",
+            "births": 1207,
+            "share": 0.4
+          },
+          {
+            "name": "NICCOLO",
+            "births": 1141,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2001",
+      "births": 321805,
+      "traditional": 98.8,
+      "modern": 1.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 10283,
+            "share": 3.2
+          },
+          {
+            "name": "ANDREA",
+            "births": 9731,
+            "share": 3.0
+          },
+          {
+            "name": "MATTEO",
+            "births": 9651,
+            "share": 3.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "MATILDE",
+            "births": 1373,
+            "share": 0.4
+          },
+          {
+            "name": "LUDOVICA",
+            "births": 1364,
+            "share": 0.4
+          },
+          {
+            "name": "NICCOLO",
+            "births": 1242,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2002",
+      "births": 317599,
+      "traditional": 98.3,
+      "modern": 1.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 10284,
+            "share": 3.2
+          },
+          {
+            "name": "ANDREA",
+            "births": 9467,
+            "share": 3.0
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9230,
+            "share": 2.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "MATILDE",
+            "births": 1730,
+            "share": 0.5
+          },
+          {
+            "name": "LUDOVICA",
+            "births": 1323,
+            "share": 0.4
+          },
+          {
+            "name": "FRANCESCO PIO",
+            "births": 1171,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2003",
+      "births": 320901,
+      "traditional": 97.6,
+      "modern": 2.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "GIULIA",
+            "births": 11148,
+            "share": 3.5
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 10368,
+            "share": 3.2
+          },
+          {
+            "name": "ANDREA",
+            "births": 9475,
+            "share": 3.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "MATILDE",
+            "births": 1807,
+            "share": 0.6
+          },
+          {
+            "name": "LUDOVICA",
+            "births": 1298,
+            "share": 0.4
+          },
+          {
+            "name": "EMMA",
+            "births": 1148,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2004",
+      "births": 328906,
+      "traditional": 96.4,
+      "modern": 3.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "GIULIA",
+            "births": 12246,
+            "share": 3.7
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 10412,
+            "share": 3.2
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9544,
+            "share": 2.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 1925,
+            "share": 0.6
+          },
+          {
+            "name": "MATILDE",
+            "births": 1858,
+            "share": 0.6
+          },
+          {
+            "name": "VITTORIA",
+            "births": 1578,
+            "share": 0.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2005",
+      "births": 319188,
+      "traditional": 94.6,
+      "modern": 5.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "GIULIA",
+            "births": 10846,
+            "share": 3.4
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 10183,
+            "share": 3.2
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9386,
+            "share": 2.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 2550,
+            "share": 0.8
+          },
+          {
+            "name": "DIEGO",
+            "births": 2305,
+            "share": 0.7
+          },
+          {
+            "name": "MATILDE",
+            "births": 1887,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2006",
+      "births": 323207,
+      "traditional": 93.1,
+      "modern": 6.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "GIULIA",
+            "births": 10233,
+            "share": 3.2
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 10004,
+            "share": 3.1
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9399,
+            "share": 2.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 2787,
+            "share": 0.9
+          },
+          {
+            "name": "DIEGO",
+            "births": 2124,
+            "share": 0.7
+          },
+          {
+            "name": "MATILDE",
+            "births": 2077,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2007",
+      "births": 322591,
+      "traditional": 92.1,
+      "modern": 7.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 10048,
+            "share": 3.1
+          },
+          {
+            "name": "GIULIA",
+            "births": 9671,
+            "share": 3.0
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9319,
+            "share": 2.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 2992,
+            "share": 0.9
+          },
+          {
+            "name": "MATILDE",
+            "births": 2848,
+            "share": 0.9
+          },
+          {
+            "name": "DIEGO",
+            "births": 2167,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2008",
+      "births": 325646,
+      "traditional": 91.4,
+      "modern": 8.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 10156,
+            "share": 3.1
+          },
+          {
+            "name": "GIULIA",
+            "births": 9624,
+            "share": 3.0
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9247,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 3166,
+            "share": 1.0
+          },
+          {
+            "name": "MATILDE",
+            "births": 3052,
+            "share": 0.9
+          },
+          {
+            "name": "DIEGO",
+            "births": 2192,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2009",
+      "births": 316413,
+      "traditional": 91.0,
+      "modern": 9.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 9259,
+            "share": 2.9
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 9142,
+            "share": 2.9
+          },
+          {
+            "name": "GIULIA",
+            "births": 8999,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 3487,
+            "share": 1.1
+          },
+          {
+            "name": "MATILDE",
+            "births": 3107,
+            "share": 1.0
+          },
+          {
+            "name": "DIEGO",
+            "births": 2473,
+            "share": 0.8
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2010",
+      "births": 306238,
+      "traditional": 89.0,
+      "modern": 11.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 8949,
+            "share": 2.9
+          },
+          {
+            "name": "SOFIA",
+            "births": 8922,
+            "share": 2.9
+          },
+          {
+            "name": "GIULIA",
+            "births": 8550,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 4154,
+            "share": 1.4
+          },
+          {
+            "name": "DIEGO",
+            "births": 3084,
+            "share": 1.0
+          },
+          {
+            "name": "MATILDE",
+            "births": 3070,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2011",
+      "births": 293718,
+      "traditional": 86.4,
+      "modern": 13.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "SOFIA",
+            "births": 8531,
+            "share": 2.9
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 8505,
+            "share": 2.9
+          },
+          {
+            "name": "GIULIA",
+            "births": 8328,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 4759,
+            "share": 1.6
+          },
+          {
+            "name": "NICOLO'",
+            "births": 2956,
+            "share": 1.0
+          },
+          {
+            "name": "VIOLA",
+            "births": 2866,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2012",
+      "births": 286211,
+      "traditional": 85.0,
+      "modern": 15.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "SOFIA",
+            "births": 8266,
+            "share": 2.9
+          },
+          {
+            "name": "GIULIA",
+            "births": 8194,
+            "share": 2.9
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 7978,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 4971,
+            "share": 1.7
+          },
+          {
+            "name": "VIOLA",
+            "births": 3071,
+            "share": 1.1
+          },
+          {
+            "name": "DIEGO",
+            "births": 2850,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2013",
+      "births": 271924,
+      "traditional": 84.1,
+      "modern": 15.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 10553,
+            "share": 3.9
+          },
+          {
+            "name": "SOFIA",
+            "births": 7987,
+            "share": 2.9
+          },
+          {
+            "name": "GIULIA",
+            "births": 7313,
+            "share": 2.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 4538,
+            "share": 1.7
+          },
+          {
+            "name": "GINEVRA",
+            "births": 2941,
+            "share": 1.1
+          },
+          {
+            "name": "DIEGO",
+            "births": 2923,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2014",
+      "births": 268006,
+      "traditional": 83.4,
+      "modern": 16.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 10316,
+            "share": 3.8
+          },
+          {
+            "name": "SOFIA",
+            "births": 7353,
+            "share": 2.7
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 6940,
+            "share": 2.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 3971,
+            "share": 1.5
+          },
+          {
+            "name": "DIEGO",
+            "births": 3000,
+            "share": 1.1
+          },
+          {
+            "name": "GINEVRA",
+            "births": 2930,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2015",
+      "births": 256964,
+      "traditional": 82.3,
+      "modern": 17.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 8763,
+            "share": 3.4
+          },
+          {
+            "name": "SOFIA",
+            "births": 7191,
+            "share": 2.8
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 6708,
+            "share": 2.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 3690,
+            "share": 1.4
+          },
+          {
+            "name": "GINEVRA",
+            "births": 2940,
+            "share": 1.1
+          },
+          {
+            "name": "DIEGO",
+            "births": 2899,
+            "share": 1.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2016",
+      "births": 247799,
+      "traditional": 79.8,
+      "modern": 20.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 7850,
+            "share": 3.2
+          },
+          {
+            "name": "SOFIA",
+            "births": 7616,
+            "share": 3.1
+          },
+          {
+            "name": "ALESSANDRO",
+            "births": 6664,
+            "share": 2.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "EMMA",
+            "births": 3814,
+            "share": 1.5
+          },
+          {
+            "name": "GINEVRA",
+            "births": 3256,
+            "share": 1.3
+          },
+          {
+            "name": "DIEGO",
+            "births": 3008,
+            "share": 1.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2017",
+      "births": 238073,
+      "traditional": 78.8,
+      "modern": 21.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "FRANCESCO",
+            "births": 7209,
+            "share": 3.0
+          },
+          {
+            "name": "SOFIA",
+            "births": 7173,
+            "share": 3.0
+          },
+          {
+            "name": "LEONARDO",
+            "births": 6622,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 3564,
+            "share": 1.5
+          },
+          {
+            "name": "EMMA",
+            "births": 3525,
+            "share": 1.5
+          },
+          {
+            "name": "DIEGO",
+            "births": 2942,
+            "share": 1.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2018",
+      "births": 229936,
+      "traditional": 77.7,
+      "modern": 22.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 7690,
+            "share": 3.3
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 6519,
+            "share": 2.8
+          },
+          {
+            "name": "SOFIA",
+            "births": 6400,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 3688,
+            "share": 1.6
+          },
+          {
+            "name": "EMMA",
+            "births": 3481,
+            "share": 1.5
+          },
+          {
+            "name": "NICOLO'",
+            "births": 2998,
+            "share": 1.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2019",
+      "births": 217401,
+      "traditional": 76.1,
+      "modern": 23.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 7786,
+            "share": 3.6
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 5946,
+            "share": 2.7
+          },
+          {
+            "name": "SOFIA",
+            "births": 5851,
+            "share": 2.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 3721,
+            "share": 1.7
+          },
+          {
+            "name": "EMMA",
+            "births": 3245,
+            "share": 1.5
+          },
+          {
+            "name": "NICOLO'",
+            "births": 2925,
+            "share": 1.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2020",
+      "births": 208284,
+      "traditional": 73.4,
+      "modern": 26.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 8604,
+            "share": 4.1
+          },
+          {
+            "name": "SOFIA",
+            "births": 5604,
+            "share": 2.7
+          },
+          {
+            "name": "FRANCESCO",
+            "births": 5422,
+            "share": 2.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 3657,
+            "share": 1.8
+          },
+          {
+            "name": "EMMA",
+            "births": 3069,
+            "share": 1.5
+          },
+          {
+            "name": "DIEGO",
+            "births": 2878,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2021",
+      "births": 206516,
+      "traditional": 71.0,
+      "modern": 29.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 8448,
+            "share": 4.1
+          },
+          {
+            "name": "SOFIA",
+            "births": 5578,
+            "share": 2.7
+          },
+          {
+            "name": "AURORA",
+            "births": 4991,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 3803,
+            "share": 1.8
+          },
+          {
+            "name": "VITTORIA",
+            "births": 3202,
+            "share": 1.6
+          },
+          {
+            "name": "DIEGO",
+            "births": 2946,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2022",
+      "births": 200806,
+      "traditional": 69.5,
+      "modern": 30.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 7888,
+            "share": 3.9
+          },
+          {
+            "name": "SOFIA",
+            "births": 5465,
+            "share": 2.7
+          },
+          {
+            "name": "AURORA",
+            "births": 4900,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 3846,
+            "share": 1.9
+          },
+          {
+            "name": "VITTORIA",
+            "births": 3814,
+            "share": 1.9
+          },
+          {
+            "name": "LUDOVICA",
+            "births": 3103,
+            "share": 1.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2023",
+      "births": 192558,
+      "traditional": 67.7,
+      "modern": 32.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 7096,
+            "share": 3.7
+          },
+          {
+            "name": "EDOARDO",
+            "births": 5603,
+            "share": 2.9
+          },
+          {
+            "name": "SOFIA",
+            "births": 4971,
+            "share": 2.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 4274,
+            "share": 2.2
+          },
+          {
+            "name": "VITTORIA",
+            "births": 4194,
+            "share": 2.2
+          },
+          {
+            "name": "LUDOVICA",
+            "births": 3157,
+            "share": 1.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2024",
+      "births": 184793,
+      "traditional": 65.3,
+      "modern": 34.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 6580,
+            "share": 3.6
+          },
+          {
+            "name": "EDOARDO",
+            "births": 5819,
+            "share": 3.1
+          },
+          {
+            "name": "SOFIA",
+            "births": 4636,
+            "share": 2.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 4153,
+            "share": 2.2
+          },
+          {
+            "name": "VITTORIA",
+            "births": 3893,
+            "share": 2.1
+          },
+          {
+            "name": "LUDOVICA",
+            "births": 3064,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2025",
+      "births": 175054,
+      "traditional": 63.9,
+      "modern": 36.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LEONARDO",
+            "births": 5895,
+            "share": 3.4
+          },
+          {
+            "name": "EDOARDO",
+            "births": 5485,
+            "share": 3.1
+          },
+          {
+            "name": "SOFIA",
+            "births": 4389,
+            "share": 2.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "GINEVRA",
+            "births": 3686,
+            "share": 2.1
+          },
+          {
+            "name": "VITTORIA",
+            "births": 3626,
+            "share": 2.1
+          },
+          {
+            "name": "MATILDE",
+            "births": 3006,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "1999",
+        "births": 141156,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTINA",
+              "births": 8773,
+              "share": 6.2
+            },
+            {
+              "name": "ALESSIA",
+              "births": 8491,
+              "share": 6.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 8411,
+              "share": 6.0
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2000",
+        "births": 145664,
+        "traditional": 98.3,
+        "modern": 1.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALESSIA",
+              "births": 9315,
+              "share": 6.4
+            },
+            {
+              "name": "CHIARA",
+              "births": 8671,
+              "share": 6.0
+            },
+            {
+              "name": "MARTINA",
+              "births": 8623,
+              "share": 5.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "LUDOVICA",
+              "births": 1237,
+              "share": 0.8
+            },
+            {
+              "name": "MATILDE",
+              "births": 1207,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2001",
+        "births": 143466,
+        "traditional": 98.1,
+        "modern": 1.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SARA",
+              "births": 8254,
+              "share": 5.8
+            },
+            {
+              "name": "CHIARA",
+              "births": 8211,
+              "share": 5.7
+            },
+            {
+              "name": "ALESSIA",
+              "births": 8147,
+              "share": 5.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "MATILDE",
+              "births": 1373,
+              "share": 1.0
+            },
+            {
+              "name": "LUDOVICA",
+              "births": 1364,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2002",
+        "births": 142288,
+        "traditional": 97.1,
+        "modern": 2.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTINA",
+              "births": 9173,
+              "share": 6.4
+            },
+            {
+              "name": "GIULIA",
+              "births": 8812,
+              "share": 6.2
+            },
+            {
+              "name": "SARA",
+              "births": 8053,
+              "share": 5.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "MATILDE",
+              "births": 1730,
+              "share": 1.2
+            },
+            {
+              "name": "LUDOVICA",
+              "births": 1323,
+              "share": 0.9
+            },
+            {
+              "name": "ANGELICA",
+              "births": 1074,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2003",
+        "births": 143594,
+        "traditional": 96.2,
+        "modern": 3.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "GIULIA",
+              "births": 11148,
+              "share": 7.8
+            },
+            {
+              "name": "MARTINA",
+              "births": 8993,
+              "share": 6.3
+            },
+            {
+              "name": "CHIARA",
+              "births": 7534,
+              "share": 5.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "MATILDE",
+              "births": 1807,
+              "share": 1.3
+            },
+            {
+              "name": "LUDOVICA",
+              "births": 1298,
+              "share": 0.9
+            },
+            {
+              "name": "EMMA",
+              "births": 1148,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2004",
+        "births": 148529,
+        "traditional": 95.6,
+        "modern": 4.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "GIULIA",
+              "births": 12246,
+              "share": 8.2
+            },
+            {
+              "name": "MARTINA",
+              "births": 8528,
+              "share": 5.7
+            },
+            {
+              "name": "CHIARA",
+              "births": 7545,
+              "share": 5.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 1925,
+              "share": 1.3
+            },
+            {
+              "name": "MATILDE",
+              "births": 1858,
+              "share": 1.3
+            },
+            {
+              "name": "VITTORIA",
+              "births": 1578,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2005",
+        "births": 142695,
+        "traditional": 92.3,
+        "modern": 7.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "GIULIA",
+              "births": 10846,
+              "share": 7.6
+            },
+            {
+              "name": "MARTINA",
+              "births": 7604,
+              "share": 5.3
+            },
+            {
+              "name": "SARA",
+              "births": 7445,
+              "share": 5.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 2550,
+              "share": 1.8
+            },
+            {
+              "name": "MATILDE",
+              "births": 1887,
+              "share": 1.3
+            },
+            {
+              "name": "VITTORIA",
+              "births": 1449,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2006",
+        "births": 145251,
+        "traditional": 89.3,
+        "modern": 10.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "GIULIA",
+              "births": 10233,
+              "share": 7.0
+            },
+            {
+              "name": "SARA",
+              "births": 7316,
+              "share": 5.0
+            },
+            {
+              "name": "SOFIA",
+              "births": 7263,
+              "share": 5.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 2787,
+              "share": 1.9
+            },
+            {
+              "name": "MATILDE",
+              "births": 2077,
+              "share": 1.4
+            },
+            {
+              "name": "ANGELICA",
+              "births": 2065,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2007",
+        "births": 145679,
+        "traditional": 87.3,
+        "modern": 12.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "GIULIA",
+              "births": 9671,
+              "share": 6.6
+            },
+            {
+              "name": "SOFIA",
+              "births": 8424,
+              "share": 5.8
+            },
+            {
+              "name": "MARTINA",
+              "births": 7733,
+              "share": 5.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 2992,
+              "share": 2.1
+            },
+            {
+              "name": "MATILDE",
+              "births": 2848,
+              "share": 2.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 2000,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2008",
+        "births": 147056,
+        "traditional": 86.3,
+        "modern": 13.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "GIULIA",
+              "births": 9624,
+              "share": 6.5
+            },
+            {
+              "name": "SOFIA",
+              "births": 8973,
+              "share": 6.1
+            },
+            {
+              "name": "MARTINA",
+              "births": 7327,
+              "share": 5.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 3166,
+              "share": 2.2
+            },
+            {
+              "name": "MATILDE",
+              "births": 3052,
+              "share": 2.1
+            },
+            {
+              "name": "VITTORIA",
+              "births": 2082,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2009",
+        "births": 142958,
+        "traditional": 85.8,
+        "modern": 14.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "GIULIA",
+              "births": 8999,
+              "share": 6.3
+            },
+            {
+              "name": "SOFIA",
+              "births": 8854,
+              "share": 6.2
+            },
+            {
+              "name": "MARTINA",
+              "births": 6981,
+              "share": 4.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 3487,
+              "share": 2.4
+            },
+            {
+              "name": "MATILDE",
+              "births": 3107,
+              "share": 2.2
+            },
+            {
+              "name": "VIOLA",
+              "births": 2101,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2010",
+        "births": 137965,
+        "traditional": 83.9,
+        "modern": 16.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 8922,
+              "share": 6.5
+            },
+            {
+              "name": "GIULIA",
+              "births": 8550,
+              "share": 6.2
+            },
+            {
+              "name": "SARA",
+              "births": 6102,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 4154,
+              "share": 3.0
+            },
+            {
+              "name": "MATILDE",
+              "births": 3070,
+              "share": 2.2
+            },
+            {
+              "name": "VIOLA",
+              "births": 2444,
+              "share": 1.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2011",
+        "births": 132482,
+        "traditional": 80.4,
+        "modern": 19.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 8531,
+              "share": 6.4
+            },
+            {
+              "name": "GIULIA",
+              "births": 8328,
+              "share": 6.3
+            },
+            {
+              "name": "MARTINA",
+              "births": 5692,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 4759,
+              "share": 3.6
+            },
+            {
+              "name": "VIOLA",
+              "births": 2866,
+              "share": 2.2
+            },
+            {
+              "name": "MATILDE",
+              "births": 2801,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 129175,
+        "traditional": 78.0,
+        "modern": 22.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 8266,
+              "share": 6.4
+            },
+            {
+              "name": "GIULIA",
+              "births": 8194,
+              "share": 6.3
+            },
+            {
+              "name": "GIORGIA",
+              "births": 5326,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 4971,
+              "share": 3.8
+            },
+            {
+              "name": "VIOLA",
+              "births": 3071,
+              "share": 2.4
+            },
+            {
+              "name": "GINEVRA",
+              "births": 2742,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 122307,
+        "traditional": 77.2,
+        "modern": 22.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 7987,
+              "share": 6.5
+            },
+            {
+              "name": "GIULIA",
+              "births": 7313,
+              "share": 6.0
+            },
+            {
+              "name": "AURORA",
+              "births": 4772,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 4538,
+              "share": 3.7
+            },
+            {
+              "name": "GINEVRA",
+              "births": 2941,
+              "share": 2.4
+            },
+            {
+              "name": "VIOLA",
+              "births": 2854,
+              "share": 2.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 120572,
+        "traditional": 76.3,
+        "modern": 23.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 7353,
+              "share": 6.1
+            },
+            {
+              "name": "GIULIA",
+              "births": 6729,
+              "share": 5.6
+            },
+            {
+              "name": "AURORA",
+              "births": 5709,
+              "share": 4.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 3971,
+              "share": 3.3
+            },
+            {
+              "name": "GINEVRA",
+              "births": 2930,
+              "share": 2.4
+            },
+            {
+              "name": "MATILDE",
+              "births": 2567,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 115649,
+        "traditional": 74.7,
+        "modern": 25.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 7191,
+              "share": 6.2
+            },
+            {
+              "name": "AURORA",
+              "births": 6687,
+              "share": 5.8
+            },
+            {
+              "name": "GIULIA",
+              "births": 6222,
+              "share": 5.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 3690,
+              "share": 3.2
+            },
+            {
+              "name": "GINEVRA",
+              "births": 2940,
+              "share": 2.5
+            },
+            {
+              "name": "VITTORIA",
+              "births": 2431,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 112080,
+        "traditional": 71.7,
+        "modern": 28.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 7616,
+              "share": 6.8
+            },
+            {
+              "name": "AURORA",
+              "births": 6466,
+              "share": 5.8
+            },
+            {
+              "name": "GIULIA",
+              "births": 6093,
+              "share": 5.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "EMMA",
+              "births": 3814,
+              "share": 3.4
+            },
+            {
+              "name": "GINEVRA",
+              "births": 3256,
+              "share": 2.9
+            },
+            {
+              "name": "MATILDE",
+              "births": 2425,
+              "share": 2.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 107416,
+        "traditional": 69.8,
+        "modern": 30.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 7173,
+              "share": 6.7
+            },
+            {
+              "name": "GIULIA",
+              "births": 6143,
+              "share": 5.7
+            },
+            {
+              "name": "AURORA",
+              "births": 5808,
+              "share": 5.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 3564,
+              "share": 3.3
+            },
+            {
+              "name": "EMMA",
+              "births": 3525,
+              "share": 3.3
+            },
+            {
+              "name": "LUDOVICA",
+              "births": 2500,
+              "share": 2.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 103756,
+        "traditional": 68.1,
+        "modern": 31.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 6400,
+              "share": 6.2
+            },
+            {
+              "name": "GIULIA",
+              "births": 5917,
+              "share": 5.7
+            },
+            {
+              "name": "AURORA",
+              "births": 5862,
+              "share": 5.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 3688,
+              "share": 3.6
+            },
+            {
+              "name": "EMMA",
+              "births": 3481,
+              "share": 3.4
+            },
+            {
+              "name": "VITTORIA",
+              "births": 2585,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 98947,
+        "traditional": 66.1,
+        "modern": 33.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 5851,
+              "share": 5.9
+            },
+            {
+              "name": "AURORA",
+              "births": 5467,
+              "share": 5.5
+            },
+            {
+              "name": "GIULIA",
+              "births": 5356,
+              "share": 5.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 3721,
+              "share": 3.8
+            },
+            {
+              "name": "EMMA",
+              "births": 3245,
+              "share": 3.3
+            },
+            {
+              "name": "VITTORIA",
+              "births": 2713,
+              "share": 2.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 94145,
+        "traditional": 62.4,
+        "modern": 37.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 5604,
+              "share": 6.0
+            },
+            {
+              "name": "GIULIA",
+              "births": 5012,
+              "share": 5.3
+            },
+            {
+              "name": "AURORA",
+              "births": 4987,
+              "share": 5.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 3657,
+              "share": 3.9
+            },
+            {
+              "name": "EMMA",
+              "births": 3069,
+              "share": 3.3
+            },
+            {
+              "name": "VITTORIA",
+              "births": 2677,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 93967,
+        "traditional": 60.5,
+        "modern": 39.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 5578,
+              "share": 5.9
+            },
+            {
+              "name": "AURORA",
+              "births": 4991,
+              "share": 5.3
+            },
+            {
+              "name": "GIULIA",
+              "births": 4616,
+              "share": 4.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 3803,
+              "share": 4.0
+            },
+            {
+              "name": "VITTORIA",
+              "births": 3202,
+              "share": 3.4
+            },
+            {
+              "name": "EMMA",
+              "births": 2876,
+              "share": 3.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 90185,
+        "traditional": 57.7,
+        "modern": 42.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 5465,
+              "share": 6.1
+            },
+            {
+              "name": "AURORA",
+              "births": 4900,
+              "share": 5.4
+            },
+            {
+              "name": "GIULIA",
+              "births": 4198,
+              "share": 4.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 3846,
+              "share": 4.3
+            },
+            {
+              "name": "VITTORIA",
+              "births": 3814,
+              "share": 4.2
+            },
+            {
+              "name": "LUDOVICA",
+              "births": 3103,
+              "share": 3.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 86872,
+        "traditional": 54.3,
+        "modern": 45.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 4971,
+              "share": 5.7
+            },
+            {
+              "name": "AURORA",
+              "births": 4648,
+              "share": 5.4
+            },
+            {
+              "name": "GIULIA",
+              "births": 3732,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 4274,
+              "share": 4.9
+            },
+            {
+              "name": "VITTORIA",
+              "births": 4194,
+              "share": 4.8
+            },
+            {
+              "name": "LUDOVICA",
+              "births": 3157,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 83911,
+        "traditional": 51.3,
+        "modern": 48.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 4636,
+              "share": 5.5
+            },
+            {
+              "name": "AURORA",
+              "births": 4265,
+              "share": 5.1
+            },
+            {
+              "name": "GIULIA",
+              "births": 3397,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 4153,
+              "share": 4.9
+            },
+            {
+              "name": "VITTORIA",
+              "births": 3893,
+              "share": 4.6
+            },
+            {
+              "name": "LUDOVICA",
+              "births": 3064,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 79532,
+        "traditional": 50.9,
+        "modern": 49.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 4389,
+              "share": 5.5
+            },
+            {
+              "name": "AURORA",
+              "births": 3956,
+              "share": 5.0
+            },
+            {
+              "name": "BEATRICE",
+              "births": 3325,
+              "share": 4.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "GINEVRA",
+              "births": 3686,
+              "share": 4.6
+            },
+            {
+              "name": "VITTORIA",
+              "births": 3626,
+              "share": 4.6
+            },
+            {
+              "name": "MATILDE",
+              "births": 3006,
+              "share": 3.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "1999",
+        "births": 177660,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ANDREA",
+              "births": 10336,
+              "share": 5.8
+            },
+            {
+              "name": "FRANCESCO",
+              "births": 9494,
+              "share": 5.3
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9000,
+              "share": 5.1
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2000",
+        "births": 184457,
+        "traditional": 99.4,
+        "modern": 0.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ANDREA",
+              "births": 10595,
+              "share": 5.7
+            },
+            {
+              "name": "FRANCESCO",
+              "births": 10387,
+              "share": 5.6
+            },
+            {
+              "name": "MATTEO",
+              "births": 9810,
+              "share": 5.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "NICCOLO",
+              "births": 1141,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2001",
+        "births": 178339,
+        "traditional": 99.3,
+        "modern": 0.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10283,
+              "share": 5.8
+            },
+            {
+              "name": "ANDREA",
+              "births": 9731,
+              "share": 5.5
+            },
+            {
+              "name": "MATTEO",
+              "births": 9651,
+              "share": 5.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "NICCOLO",
+              "births": 1242,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2002",
+        "births": 175311,
+        "traditional": 99.3,
+        "modern": 0.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10284,
+              "share": 5.9
+            },
+            {
+              "name": "ANDREA",
+              "births": 9467,
+              "share": 5.4
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9230,
+              "share": 5.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "FRANCESCO PIO",
+              "births": 1171,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2003",
+        "births": 177307,
+        "traditional": 98.8,
+        "modern": 1.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10368,
+              "share": 5.8
+            },
+            {
+              "name": "ANDREA",
+              "births": 9475,
+              "share": 5.3
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9124,
+              "share": 5.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 1106,
+              "share": 0.6
+            },
+            {
+              "name": "NICCOLO",
+              "births": 1092,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2004",
+        "births": 180377,
+        "traditional": 97.2,
+        "modern": 2.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10412,
+              "share": 5.8
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9544,
+              "share": 5.3
+            },
+            {
+              "name": "ANDREA",
+              "births": 9173,
+              "share": 5.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "THOMAS",
+              "births": 1364,
+              "share": 0.8
+            },
+            {
+              "name": "VALERIO",
+              "births": 1279,
+              "share": 0.7
+            },
+            {
+              "name": "DIEGO",
+              "births": 1229,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2005",
+        "births": 176493,
+        "traditional": 96.5,
+        "modern": 3.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10183,
+              "share": 5.8
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9386,
+              "share": 5.3
+            },
+            {
+              "name": "ANDREA",
+              "births": 8732,
+              "share": 4.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2305,
+              "share": 1.3
+            },
+            {
+              "name": "THOMAS",
+              "births": 1422,
+              "share": 0.8
+            },
+            {
+              "name": "DANIEL",
+              "births": 1257,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2006",
+        "births": 177956,
+        "traditional": 96.1,
+        "modern": 3.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10004,
+              "share": 5.6
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9399,
+              "share": 5.3
+            },
+            {
+              "name": "ANDREA",
+              "births": 8808,
+              "share": 4.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2124,
+              "share": 1.2
+            },
+            {
+              "name": "THOMAS",
+              "births": 1370,
+              "share": 0.8
+            },
+            {
+              "name": "DANIEL",
+              "births": 1192,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2007",
+        "births": 176912,
+        "traditional": 96.0,
+        "modern": 4.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10048,
+              "share": 5.7
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9319,
+              "share": 5.3
+            },
+            {
+              "name": "ANDREA",
+              "births": 8353,
+              "share": 4.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2167,
+              "share": 1.2
+            },
+            {
+              "name": "DANIEL",
+              "births": 1300,
+              "share": 0.7
+            },
+            {
+              "name": "THOMAS",
+              "births": 1247,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2008",
+        "births": 178590,
+        "traditional": 95.7,
+        "modern": 4.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10156,
+              "share": 5.7
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9247,
+              "share": 5.2
+            },
+            {
+              "name": "ANDREA",
+              "births": 8597,
+              "share": 4.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2192,
+              "share": 1.2
+            },
+            {
+              "name": "THOMAS",
+              "births": 1677,
+              "share": 0.9
+            },
+            {
+              "name": "DANIEL",
+              "births": 1348,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2009",
+        "births": 173455,
+        "traditional": 95.3,
+        "modern": 4.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 9259,
+              "share": 5.3
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 9142,
+              "share": 5.3
+            },
+            {
+              "name": "MATTEO",
+              "births": 8112,
+              "share": 4.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2473,
+              "share": 1.4
+            },
+            {
+              "name": "THOMAS",
+              "births": 1586,
+              "share": 0.9
+            },
+            {
+              "name": "GIULIO",
+              "births": 1444,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2010",
+        "births": 168273,
+        "traditional": 93.2,
+        "modern": 6.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 8949,
+              "share": 5.3
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 8462,
+              "share": 5.0
+            },
+            {
+              "name": "ANDREA",
+              "births": 8023,
+              "share": 4.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 3084,
+              "share": 1.8
+            },
+            {
+              "name": "GABRIEL",
+              "births": 1722,
+              "share": 1.0
+            },
+            {
+              "name": "GIULIO",
+              "births": 1465,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2011",
+        "births": 161236,
+        "traditional": 91.3,
+        "modern": 8.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 8505,
+              "share": 5.3
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 8084,
+              "share": 5.0
+            },
+            {
+              "name": "ANDREA",
+              "births": 8058,
+              "share": 5.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "NICOLO'",
+              "births": 2956,
+              "share": 1.8
+            },
+            {
+              "name": "DIEGO",
+              "births": 2845,
+              "share": 1.8
+            },
+            {
+              "name": "GABRIEL",
+              "births": 1767,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 157036,
+        "traditional": 90.8,
+        "modern": 9.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 7978,
+              "share": 5.1
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 7925,
+              "share": 5.0
+            },
+            {
+              "name": "ANDREA",
+              "births": 7674,
+              "share": 4.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2850,
+              "share": 1.8
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2671,
+              "share": 1.7
+            },
+            {
+              "name": "GABRIEL",
+              "births": 2411,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 149617,
+        "traditional": 89.8,
+        "modern": 10.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10553,
+              "share": 7.1
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 7235,
+              "share": 4.8
+            },
+            {
+              "name": "ANDREA",
+              "births": 6777,
+              "share": 4.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2923,
+              "share": 2.0
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2629,
+              "share": 1.8
+            },
+            {
+              "name": "GABRIEL",
+              "births": 2031,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 147434,
+        "traditional": 89.1,
+        "modern": 10.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 10316,
+              "share": 7.0
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 6940,
+              "share": 4.7
+            },
+            {
+              "name": "LORENZO",
+              "births": 6665,
+              "share": 4.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 3000,
+              "share": 2.0
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2579,
+              "share": 1.7
+            },
+            {
+              "name": "GABRIEL",
+              "births": 2336,
+              "share": 1.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 141315,
+        "traditional": 88.6,
+        "modern": 11.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 8763,
+              "share": 6.2
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 6708,
+              "share": 4.7
+            },
+            {
+              "name": "MATTIA",
+              "births": 6402,
+              "share": 4.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2899,
+              "share": 2.1
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2638,
+              "share": 1.9
+            },
+            {
+              "name": "GABRIEL",
+              "births": 2150,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 135719,
+        "traditional": 86.5,
+        "modern": 13.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 7850,
+              "share": 5.8
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 6664,
+              "share": 4.9
+            },
+            {
+              "name": "LEONARDO",
+              "births": 6505,
+              "share": 4.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 3008,
+              "share": 2.2
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2732,
+              "share": 2.0
+            },
+            {
+              "name": "GABRIEL",
+              "births": 2015,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 130657,
+        "traditional": 86.1,
+        "modern": 13.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "FRANCESCO",
+              "births": 7209,
+              "share": 5.5
+            },
+            {
+              "name": "LEONARDO",
+              "births": 6622,
+              "share": 5.1
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 5987,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2942,
+              "share": 2.3
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2705,
+              "share": 2.1
+            },
+            {
+              "name": "GABRIEL",
+              "births": 1895,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 126180,
+        "traditional": 85.5,
+        "modern": 14.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 7690,
+              "share": 6.1
+            },
+            {
+              "name": "FRANCESCO",
+              "births": 6519,
+              "share": 5.2
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 5660,
+              "share": 4.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "NICOLO'",
+              "births": 2998,
+              "share": 2.4
+            },
+            {
+              "name": "DIEGO",
+              "births": 2885,
+              "share": 2.3
+            },
+            {
+              "name": "GABRIEL",
+              "births": 1747,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 118454,
+        "traditional": 84.5,
+        "modern": 15.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 7786,
+              "share": 6.6
+            },
+            {
+              "name": "FRANCESCO",
+              "births": 5946,
+              "share": 5.0
+            },
+            {
+              "name": "LORENZO",
+              "births": 5264,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "NICOLO'",
+              "births": 2925,
+              "share": 2.5
+            },
+            {
+              "name": "DIEGO",
+              "births": 2753,
+              "share": 2.3
+            },
+            {
+              "name": "GIULIO",
+              "births": 1567,
+              "share": 1.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 114139,
+        "traditional": 82.5,
+        "modern": 17.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 8604,
+              "share": 7.5
+            },
+            {
+              "name": "FRANCESCO",
+              "births": 5422,
+              "share": 4.8
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 5009,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2878,
+              "share": 2.5
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2868,
+              "share": 2.5
+            },
+            {
+              "name": "ENEA",
+              "births": 1665,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 112549,
+        "traditional": 79.8,
+        "modern": 20.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 8448,
+              "share": 7.5
+            },
+            {
+              "name": "ALESSANDRO",
+              "births": 4975,
+              "share": 4.4
+            },
+            {
+              "name": "TOMMASO",
+              "births": 4973,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2946,
+              "share": 2.6
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2847,
+              "share": 2.5
+            },
+            {
+              "name": "ENEA",
+              "births": 1963,
+              "share": 1.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 110621,
+        "traditional": 79.1,
+        "modern": 20.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 7888,
+              "share": 7.1
+            },
+            {
+              "name": "FRANCESCO",
+              "births": 4823,
+              "share": 4.4
+            },
+            {
+              "name": "TOMMASO",
+              "births": 4795,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2824,
+              "share": 2.6
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2747,
+              "share": 2.5
+            },
+            {
+              "name": "ENEA",
+              "births": 2314,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 105686,
+        "traditional": 78.7,
+        "modern": 21.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 7096,
+              "share": 6.7
+            },
+            {
+              "name": "EDOARDO",
+              "births": 5603,
+              "share": 5.3
+            },
+            {
+              "name": "TOMMASO",
+              "births": 4687,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2722,
+              "share": 2.6
+            },
+            {
+              "name": "ENEA",
+              "births": 2564,
+              "share": 2.4
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2444,
+              "share": 2.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 100882,
+        "traditional": 77.0,
+        "modern": 23.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 6580,
+              "share": 6.5
+            },
+            {
+              "name": "EDOARDO",
+              "births": 5819,
+              "share": 5.8
+            },
+            {
+              "name": "TOMMASO",
+              "births": 4389,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2645,
+              "share": 2.6
+            },
+            {
+              "name": "ENEA",
+              "births": 2460,
+              "share": 2.4
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2187,
+              "share": 2.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 95522,
+        "traditional": 74.8,
+        "modern": 25.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LEONARDO",
+              "births": 5895,
+              "share": 6.2
+            },
+            {
+              "name": "EDOARDO",
+              "births": 5485,
+              "share": 5.7
+            },
+            {
+              "name": "TOMMASO",
+              "births": 4237,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "DIEGO",
+              "births": 2493,
+              "share": 2.6
+            },
+            {
+              "name": "ENEA",
+              "births": 2454,
+              "share": 2.6
+            },
+            {
+              "name": "NICOLO'",
+              "births": 2301,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "1999",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

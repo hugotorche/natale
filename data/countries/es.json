@@ -1,0 +1,7272 @@
+{
+  "iso2": "ES",
+  "name": "Spain",
+  "granularity": "year",
+  "confidence": "A",
+  "coverage": "top 100",
+  "confidence_note": "Official birth statistics, INE. The file is the national top 100 for each sex, not every birth. The categories are a reading of the spellings, not an INE classification.",
+  "grain_note": "Annual national top 100, girls and boys, 1996–2025. The regional sheets in the same workbook are not added.",
+  "vintage_note": "Traditional means at least 40 children in 1996, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is that national top 100, not every birth. A name already in the 1996 top stays traditional. A later arrival that is not on the foreign list is modern.",
+  "denominator": "Published counts in the INE national top 100, both sexes. The workbook also prints the total of all births. That total is not the denominator. A name outside the top 100 is absent, not set to zero. Autonomous communities are not added.",
+  "sources": [
+    {
+      "label": "INE, 100 most frequent names of newborns, national total, 1996–2025",
+      "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177009&menu=resultados&idp=1254735572981"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the INE national top 100 of names given to newborns, girls and boys, from 1996 to 2025. Each year is the sheet marked Total in that year’s workbook. The regional sheets are not added.",
+    "The same sheet prints a total of all births. The chart does not use it. The denominator is the published top 100. A name that never reaches that list is absent, not set to zero.",
+    "The bands are ruleset v1. A name given to at least 40 children in 1996 is traditional. María, Lucía, Daniel, and Sofía are. Every published name clears that floor, so a name that joins the top later is modern unless it is on the foreign list. Mateo, Hugo, Liam, Noah, and Luca are modern. Names already in the 1996 top stay traditional even when a language list would call the spelling Arabic or another language.",
+    "The foreign list is the later spellings the language reading calls Arabic or Persian. The bar would otherwise call them modern and hide them in the local share. Mohamed, Aya, and Yasmin are on it. Liam, Noah, and Luca are not.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. Spellings are not merged: Sofia stays as the file prints it.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "1996",
+      "births": 254638,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "MARIA",
+            "births": 7859,
+            "share": 3.1
+          },
+          {
+            "name": "LAURA",
+            "births": 5767,
+            "share": 2.3
+          },
+          {
+            "name": "DANIEL",
+            "births": 5646,
+            "share": 2.2
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1997",
+      "births": 259695,
+      "traditional": 98.9,
+      "modern": 1.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "MARIA",
+            "births": 8592,
+            "share": 3.3
+          },
+          {
+            "name": "LAURA",
+            "births": 6029,
+            "share": 2.3
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 5435,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "AROA",
+            "births": 397,
+            "share": 0.2
+          },
+          {
+            "name": "CARLOTA",
+            "births": 397,
+            "share": 0.2
+          },
+          {
+            "name": "JOSE CARLOS",
+            "births": 368,
+            "share": 0.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1998",
+      "births": 254987,
+      "traditional": 98.0,
+      "modern": 2.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "MARIA",
+            "births": 9126,
+            "share": 3.6
+          },
+          {
+            "name": "LAURA",
+            "births": 6370,
+            "share": 2.5
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 5877,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "CARLOTA",
+            "births": 471,
+            "share": 0.2
+          },
+          {
+            "name": "UNAI",
+            "births": 384,
+            "share": 0.2
+          },
+          {
+            "name": "CESAR",
+            "births": 382,
+            "share": 0.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1999",
+      "births": 265131,
+      "traditional": 98.0,
+      "modern": 2.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "MARIA",
+            "births": 9290,
+            "share": 3.5
+          },
+          {
+            "name": "LAURA",
+            "births": 6748,
+            "share": 2.5
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 6417,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "CARLOTA",
+            "births": 563,
+            "share": 0.2
+          },
+          {
+            "name": "ADRIANA",
+            "births": 446,
+            "share": 0.2
+          },
+          {
+            "name": "AITANA",
+            "births": 426,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2000",
+      "births": 277106,
+      "traditional": 97.3,
+      "modern": 2.6,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "MARIA",
+            "births": 10081,
+            "share": 3.6
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 6942,
+            "share": 2.5
+          },
+          {
+            "name": "LAURA",
+            "births": 6298,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "CARLOTA",
+            "births": 682,
+            "share": 0.2
+          },
+          {
+            "name": "AITANA",
+            "births": 565,
+            "share": 0.2
+          },
+          {
+            "name": "AROA",
+            "births": 535,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 386,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 386,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 386,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2001",
+      "births": 276704,
+      "traditional": 96.5,
+      "modern": 3.4,
+      "regional": 0.0,
+      "foreign": 0.1,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "MARIA",
+            "births": 9276,
+            "share": 3.4
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 7446,
+            "share": 2.7
+          },
+          {
+            "name": "PAULA",
+            "births": 6473,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "CARLOTA",
+            "births": 774,
+            "share": 0.3
+          },
+          {
+            "name": "HUGO",
+            "births": 601,
+            "share": 0.2
+          },
+          {
+            "name": "AITANA",
+            "births": 597,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 398,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 398,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 398,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2002",
+      "births": 280827,
+      "traditional": 94.5,
+      "modern": 5.2,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "MARIA",
+            "births": 9037,
+            "share": 3.2
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 8147,
+            "share": 2.9
+          },
+          {
+            "name": "LUCIA",
+            "births": 7863,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 973,
+            "share": 0.3
+          },
+          {
+            "name": "CARLOTA",
+            "births": 861,
+            "share": 0.3
+          },
+          {
+            "name": "ADRIANA",
+            "births": 811,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 480,
+            "share": 0.2
+          },
+          {
+            "name": "SALMA",
+            "births": 346,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 826,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 480,
+              "share": 0.2
+            },
+            {
+              "name": "SALMA",
+              "births": 346,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2003",
+      "births": 292967,
+      "traditional": 92.3,
+      "modern": 7.4,
+      "regional": 0.0,
+      "foreign": 0.3,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 9443,
+            "share": 3.2
+          },
+          {
+            "name": "MARIA",
+            "births": 9131,
+            "share": 3.1
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 7869,
+            "share": 2.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3223,
+            "share": 1.1
+          },
+          {
+            "name": "LUCAS",
+            "births": 981,
+            "share": 0.3
+          },
+          {
+            "name": "CARLOTA",
+            "births": 891,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 551,
+            "share": 0.2
+          },
+          {
+            "name": "SALMA",
+            "births": 414,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 965,
+          "share": 0.3,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 551,
+              "share": 0.2
+            },
+            {
+              "name": "SALMA",
+              "births": 414,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2004",
+      "births": 295140,
+      "traditional": 90.4,
+      "modern": 9.2,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 10569,
+            "share": 3.6
+          },
+          {
+            "name": "MARIA",
+            "births": 8040,
+            "share": 2.7
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 7503,
+            "share": 2.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3138,
+            "share": 1.1
+          },
+          {
+            "name": "DANIELA",
+            "births": 1202,
+            "share": 0.4
+          },
+          {
+            "name": "LUCAS",
+            "births": 1083,
+            "share": 0.4
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 648,
+            "share": 0.2
+          },
+          {
+            "name": "SALMA",
+            "births": 400,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 1048,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 648,
+              "share": 0.2
+            },
+            {
+              "name": "SALMA",
+              "births": 400,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2005",
+      "births": 299011,
+      "traditional": 88.8,
+      "modern": 10.8,
+      "regional": 0.0,
+      "foreign": 0.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 10358,
+            "share": 3.5
+          },
+          {
+            "name": "MARIA",
+            "births": 7983,
+            "share": 2.7
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 7312,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3102,
+            "share": 1.0
+          },
+          {
+            "name": "DANIELA",
+            "births": 1717,
+            "share": 0.6
+          },
+          {
+            "name": "AITANA",
+            "births": 1462,
+            "share": 0.5
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 657,
+            "share": 0.2
+          },
+          {
+            "name": "SALMA",
+            "births": 450,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 1107,
+          "share": 0.4,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 657,
+              "share": 0.2
+            },
+            {
+              "name": "SALMA",
+              "births": 450,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2006",
+      "births": 305307,
+      "traditional": 86.1,
+      "modern": 13.3,
+      "regional": 0.0,
+      "foreign": 0.6,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 9174,
+            "share": 3.0
+          },
+          {
+            "name": "MARIA",
+            "births": 7503,
+            "share": 2.5
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 7306,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3898,
+            "share": 1.3
+          },
+          {
+            "name": "DANIELA",
+            "births": 2233,
+            "share": 0.7
+          },
+          {
+            "name": "AITANA",
+            "births": 1808,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 822,
+            "share": 0.3
+          },
+          {
+            "name": "SALMA",
+            "births": 508,
+            "share": 0.2
+          },
+          {
+            "name": "AYA",
+            "births": 427,
+            "share": 0.1
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 1757,
+          "share": 0.6,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 822,
+              "share": 0.3
+            },
+            {
+              "name": "SALMA",
+              "births": 508,
+              "share": 0.2
+            },
+            {
+              "name": "AYA",
+              "births": 427,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2007",
+      "births": 302907,
+      "traditional": 83.5,
+      "modern": 15.8,
+      "regional": 0.0,
+      "foreign": 0.7,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 8229,
+            "share": 2.7
+          },
+          {
+            "name": "MARIA",
+            "births": 6957,
+            "share": 2.3
+          },
+          {
+            "name": "DANIEL",
+            "births": 6782,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 4353,
+            "share": 1.4
+          },
+          {
+            "name": "DANIELA",
+            "births": 2528,
+            "share": 0.8
+          },
+          {
+            "name": "LUCAS",
+            "births": 1957,
+            "share": 0.6
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 978,
+            "share": 0.3
+          },
+          {
+            "name": "SALMA",
+            "births": 519,
+            "share": 0.2
+          },
+          {
+            "name": "AYA",
+            "births": 516,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2013,
+          "share": 0.7,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 978,
+              "share": 0.3
+            },
+            {
+              "name": "SALMA",
+              "births": 519,
+              "share": 0.2
+            },
+            {
+              "name": "AYA",
+              "births": 516,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2008",
+      "births": 312856,
+      "traditional": 82.1,
+      "modern": 17.1,
+      "regional": 0.0,
+      "foreign": 0.8,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 7993,
+            "share": 2.6
+          },
+          {
+            "name": "MARIA",
+            "births": 6845,
+            "share": 2.2
+          },
+          {
+            "name": "PAULA",
+            "births": 6798,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 5168,
+            "share": 1.7
+          },
+          {
+            "name": "DANIELA",
+            "births": 2952,
+            "share": 0.9
+          },
+          {
+            "name": "LUCAS",
+            "births": 2181,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 1118,
+            "share": 0.4
+          },
+          {
+            "name": "SALMA",
+            "births": 657,
+            "share": 0.2
+          },
+          {
+            "name": "AYA",
+            "births": 592,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2367,
+          "share": 0.8,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 1118,
+              "share": 0.4
+            },
+            {
+              "name": "SALMA",
+              "births": 657,
+              "share": 0.2
+            },
+            {
+              "name": "AYA",
+              "births": 592,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2009",
+      "births": 298414,
+      "traditional": 79.5,
+      "modern": 19.3,
+      "regional": 0.0,
+      "foreign": 1.2,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 6895,
+            "share": 2.3
+          },
+          {
+            "name": "PAULA",
+            "births": 6577,
+            "share": 2.2
+          },
+          {
+            "name": "DANIEL",
+            "births": 6262,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 5225,
+            "share": 1.8
+          },
+          {
+            "name": "DANIELA",
+            "births": 4301,
+            "share": 1.4
+          },
+          {
+            "name": "MARTINA",
+            "births": 2361,
+            "share": 0.8
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 1111,
+            "share": 0.4
+          },
+          {
+            "name": "RAYAN",
+            "births": 722,
+            "share": 0.2
+          },
+          {
+            "name": "AYA",
+            "births": 719,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 3618,
+          "share": 1.2,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 1111,
+              "share": 0.4
+            },
+            {
+              "name": "RAYAN",
+              "births": 722,
+              "share": 0.2
+            },
+            {
+              "name": "AYA",
+              "births": 719,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2010",
+      "births": 292234,
+      "traditional": 76.8,
+      "modern": 21.9,
+      "regional": 0.0,
+      "foreign": 1.3,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 6640,
+            "share": 2.3
+          },
+          {
+            "name": "DANIEL",
+            "births": 6034,
+            "share": 2.1
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 6032,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 5140,
+            "share": 1.8
+          },
+          {
+            "name": "DANIELA",
+            "births": 4694,
+            "share": 1.6
+          },
+          {
+            "name": "MARTINA",
+            "births": 2886,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 1083,
+            "share": 0.4
+          },
+          {
+            "name": "RAYAN",
+            "births": 823,
+            "share": 0.3
+          },
+          {
+            "name": "AYA",
+            "births": 699,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 3670,
+          "share": 1.3,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 1083,
+              "share": 0.4
+            },
+            {
+              "name": "RAYAN",
+              "births": 823,
+              "share": 0.3
+            },
+            {
+              "name": "AYA",
+              "births": 699,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2011",
+      "births": 284847,
+      "traditional": 75.0,
+      "modern": 23.9,
+      "regional": 0.0,
+      "foreign": 1.1,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 6175,
+            "share": 2.2
+          },
+          {
+            "name": "DANIEL",
+            "births": 5881,
+            "share": 2.1
+          },
+          {
+            "name": "ALEJANDRO",
+            "births": 5855,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 4898,
+            "share": 1.7
+          },
+          {
+            "name": "DANIELA",
+            "births": 4284,
+            "share": 1.5
+          },
+          {
+            "name": "MARTINA",
+            "births": 3332,
+            "share": 1.2
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 943,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 719,
+            "share": 0.3
+          },
+          {
+            "name": "AYA",
+            "births": 578,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 3202,
+          "share": 1.1,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 943,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 719,
+              "share": 0.3
+            },
+            {
+              "name": "AYA",
+              "births": 578,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2012",
+      "births": 274781,
+      "traditional": 72.6,
+      "modern": 26.3,
+      "regional": 0.0,
+      "foreign": 1.1,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 5576,
+            "share": 2.0
+          },
+          {
+            "name": "DANIEL",
+            "births": 5487,
+            "share": 2.0
+          },
+          {
+            "name": "MARIA",
+            "births": 5161,
+            "share": 1.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 5366,
+            "share": 2.0
+          },
+          {
+            "name": "DANIELA",
+            "births": 4144,
+            "share": 1.5
+          },
+          {
+            "name": "MARTINA",
+            "births": 3521,
+            "share": 1.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 846,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 691,
+            "share": 0.3
+          },
+          {
+            "name": "AYA",
+            "births": 525,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2959,
+          "share": 1.1,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 846,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 691,
+              "share": 0.3
+            },
+            {
+              "name": "AYA",
+              "births": 525,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2013",
+      "births": 256305,
+      "traditional": 69.7,
+      "modern": 29.2,
+      "regional": 0.0,
+      "foreign": 1.1,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 5221,
+            "share": 2.0
+          },
+          {
+            "name": "MARIA",
+            "births": 4943,
+            "share": 1.9
+          },
+          {
+            "name": "DANIEL",
+            "births": 4928,
+            "share": 1.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 5376,
+            "share": 2.1
+          },
+          {
+            "name": "DANIELA",
+            "births": 3821,
+            "share": 1.5
+          },
+          {
+            "name": "MARTINA",
+            "births": 3619,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 776,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 648,
+            "share": 0.3
+          },
+          {
+            "name": "OMAR",
+            "births": 465,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2799,
+          "share": 1.1,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 776,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 648,
+              "share": 0.3
+            },
+            {
+              "name": "OMAR",
+              "births": 465,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2014",
+      "births": 257484,
+      "traditional": 67.4,
+      "modern": 31.7,
+      "regional": 0.0,
+      "foreign": 0.9,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 5184,
+            "share": 2.0
+          },
+          {
+            "name": "MARIA",
+            "births": 4971,
+            "share": 1.9
+          },
+          {
+            "name": "DANIEL",
+            "births": 4867,
+            "share": 1.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 5141,
+            "share": 2.0
+          },
+          {
+            "name": "MARTINA",
+            "births": 4400,
+            "share": 1.7
+          },
+          {
+            "name": "DANIELA",
+            "births": 3803,
+            "share": 1.5
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 760,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 653,
+            "share": 0.3
+          },
+          {
+            "name": "SALMA",
+            "births": 448,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2251,
+          "share": 0.9,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 760,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 653,
+              "share": 0.3
+            },
+            {
+              "name": "SALMA",
+              "births": 448,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2015",
+      "births": 252198,
+      "traditional": 64.4,
+      "modern": 34.4,
+      "regional": 0.0,
+      "foreign": 1.2,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 5258,
+            "share": 2.1
+          },
+          {
+            "name": "DANIEL",
+            "births": 4595,
+            "share": 1.8
+          },
+          {
+            "name": "MARIA",
+            "births": 4541,
+            "share": 1.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 5167,
+            "share": 2.0
+          },
+          {
+            "name": "MARTINA",
+            "births": 4463,
+            "share": 1.8
+          },
+          {
+            "name": "DANIELA",
+            "births": 3403,
+            "share": 1.3
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 777,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 578,
+            "share": 0.2
+          },
+          {
+            "name": "YOUSSEF",
+            "births": 478,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 3009,
+          "share": 1.2,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 777,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 578,
+              "share": 0.2
+            },
+            {
+              "name": "YOUSSEF",
+              "births": 478,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2016",
+      "births": 243525,
+      "traditional": 63.1,
+      "modern": 35.5,
+      "regional": 0.0,
+      "foreign": 1.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 4925,
+            "share": 2.0
+          },
+          {
+            "name": "MARIA",
+            "births": 4296,
+            "share": 1.8
+          },
+          {
+            "name": "MARTIN",
+            "births": 4255,
+            "share": 1.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 4901,
+            "share": 2.0
+          },
+          {
+            "name": "MARTINA",
+            "births": 4328,
+            "share": 1.8
+          },
+          {
+            "name": "LUCAS",
+            "births": 3741,
+            "share": 1.5
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 794,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 627,
+            "share": 0.3
+          },
+          {
+            "name": "YOUSSEF",
+            "births": 447,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 3359,
+          "share": 1.4,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 794,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 627,
+              "share": 0.3
+            },
+            {
+              "name": "YOUSSEF",
+              "births": 447,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2017",
+      "births": 229462,
+      "traditional": 59.4,
+      "modern": 38.8,
+      "regional": 0.0,
+      "foreign": 1.8,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 4423,
+            "share": 1.9
+          },
+          {
+            "name": "SOFIA",
+            "births": 4221,
+            "share": 1.8
+          },
+          {
+            "name": "MARIA",
+            "births": 3890,
+            "share": 1.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "LUCAS",
+            "births": 4217,
+            "share": 1.8
+          },
+          {
+            "name": "HUGO",
+            "births": 4160,
+            "share": 1.8
+          },
+          {
+            "name": "MARTINA",
+            "births": 3829,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 740,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 588,
+            "share": 0.3
+          },
+          {
+            "name": "YOUSSEF",
+            "births": 480,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 4076,
+          "share": 1.8,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 740,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 588,
+              "share": 0.3
+            },
+            {
+              "name": "YOUSSEF",
+              "births": 480,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2018",
+      "births": 213261,
+      "traditional": 58.0,
+      "modern": 40.0,
+      "regional": 0.0,
+      "foreign": 2.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 4037,
+            "share": 1.9
+          },
+          {
+            "name": "SOFIA",
+            "births": 3732,
+            "share": 1.7
+          },
+          {
+            "name": "MARIA",
+            "births": 3561,
+            "share": 1.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3832,
+            "share": 1.8
+          },
+          {
+            "name": "LUCAS",
+            "births": 3633,
+            "share": 1.7
+          },
+          {
+            "name": "MARTINA",
+            "births": 3559,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 750,
+            "share": 0.4
+          },
+          {
+            "name": "AMIRA",
+            "births": 514,
+            "share": 0.2
+          },
+          {
+            "name": "RAYAN",
+            "births": 495,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 4015,
+          "share": 1.9,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 750,
+              "share": 0.4
+            },
+            {
+              "name": "AMIRA",
+              "births": 514,
+              "share": 0.2
+            },
+            {
+              "name": "RAYAN",
+              "births": 495,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 308,
+          "share": 0.1,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 308,
+              "share": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2019",
+      "births": 202133,
+      "traditional": 56.0,
+      "modern": 41.9,
+      "regional": 0.0,
+      "foreign": 2.1,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 3628,
+            "share": 1.8
+          },
+          {
+            "name": "SOFIA",
+            "births": 3516,
+            "share": 1.7
+          },
+          {
+            "name": "MARTIN",
+            "births": 3264,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3544,
+            "share": 1.8
+          },
+          {
+            "name": "LUCAS",
+            "births": 3197,
+            "share": 1.6
+          },
+          {
+            "name": "MARTINA",
+            "births": 3181,
+            "share": 1.6
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 686,
+            "share": 0.3
+          },
+          {
+            "name": "AMIRA",
+            "births": 609,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 542,
+            "share": 0.3
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 4027,
+          "share": 1.9,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 686,
+              "share": 0.3
+            },
+            {
+              "name": "AMIRA",
+              "births": 609,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 542,
+              "share": 0.3
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 309,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 309,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2020",
+      "births": 187735,
+      "traditional": 54.4,
+      "modern": 43.8,
+      "regional": 0.0,
+      "foreign": 1.8,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 3432,
+            "share": 1.8
+          },
+          {
+            "name": "SOFIA",
+            "births": 3190,
+            "share": 1.7
+          },
+          {
+            "name": "MARTIN",
+            "births": 3144,
+            "share": 1.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3313,
+            "share": 1.8
+          },
+          {
+            "name": "MATEO",
+            "births": 3248,
+            "share": 1.7
+          },
+          {
+            "name": "MARTINA",
+            "births": 3042,
+            "share": 1.6
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "AMIRA",
+            "births": 643,
+            "share": 0.3
+          },
+          {
+            "name": "MOHAMED",
+            "births": 592,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 444,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 3010,
+          "share": 1.6,
+          "leaders": [
+            {
+              "name": "AMIRA",
+              "births": 643,
+              "share": 0.3
+            },
+            {
+              "name": "MOHAMED",
+              "births": 592,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 444,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 326,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 326,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2021",
+      "births": 187647,
+      "traditional": 53.2,
+      "modern": 45.4,
+      "regional": 0.0,
+      "foreign": 1.4,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 3643,
+            "share": 1.9
+          },
+          {
+            "name": "MARTIN",
+            "births": 3459,
+            "share": 1.8
+          },
+          {
+            "name": "SOFIA",
+            "births": 2998,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3339,
+            "share": 1.8
+          },
+          {
+            "name": "MATEO",
+            "births": 3270,
+            "share": 1.7
+          },
+          {
+            "name": "MARTINA",
+            "births": 3042,
+            "share": 1.6
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 612,
+            "share": 0.3
+          },
+          {
+            "name": "AMIRA",
+            "births": 580,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 429,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2268,
+          "share": 1.2,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 612,
+              "share": 0.3
+            },
+            {
+              "name": "AMIRA",
+              "births": 580,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 429,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 301,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 301,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2022",
+      "births": 179278,
+      "traditional": 51.7,
+      "modern": 46.5,
+      "regional": 0.0,
+      "foreign": 1.8,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 3539,
+            "share": 2.0
+          },
+          {
+            "name": "MARTIN",
+            "births": 3224,
+            "share": 1.8
+          },
+          {
+            "name": "SOFIA",
+            "births": 2899,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "MATEO",
+            "births": 3132,
+            "share": 1.7
+          },
+          {
+            "name": "HUGO",
+            "births": 3074,
+            "share": 1.7
+          },
+          {
+            "name": "LEO",
+            "births": 2752,
+            "share": 1.5
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "MOHAMED",
+            "births": 639,
+            "share": 0.4
+          },
+          {
+            "name": "RAYAN",
+            "births": 638,
+            "share": 0.4
+          },
+          {
+            "name": "AMIRA",
+            "births": 595,
+            "share": 0.3
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2860,
+          "share": 1.6,
+          "leaders": [
+            {
+              "name": "MOHAMED",
+              "births": 639,
+              "share": 0.4
+            },
+            {
+              "name": "RAYAN",
+              "births": 638,
+              "share": 0.4
+            },
+            {
+              "name": "AMIRA",
+              "births": 595,
+              "share": 0.3
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 283,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 283,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2023",
+      "births": 170530,
+      "traditional": 50.7,
+      "modern": 47.7,
+      "regional": 0.0,
+      "foreign": 1.6,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "LUCIA",
+            "births": 3076,
+            "share": 1.8
+          },
+          {
+            "name": "SOFIA",
+            "births": 2990,
+            "share": 1.8
+          },
+          {
+            "name": "MARTIN",
+            "births": 2917,
+            "share": 1.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "HUGO",
+            "births": 3126,
+            "share": 1.8
+          },
+          {
+            "name": "MATEO",
+            "births": 3100,
+            "share": 1.8
+          },
+          {
+            "name": "LEO",
+            "births": 2542,
+            "share": 1.5
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "AMIRA",
+            "births": 608,
+            "share": 0.4
+          },
+          {
+            "name": "MOHAMED",
+            "births": 582,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 439,
+            "share": 0.3
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2515,
+          "share": 1.4,
+          "leaders": [
+            {
+              "name": "AMIRA",
+              "births": 608,
+              "share": 0.4
+            },
+            {
+              "name": "MOHAMED",
+              "births": 582,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 439,
+              "share": 0.3
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 292,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 292,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2024",
+      "births": 166309,
+      "traditional": 50.3,
+      "modern": 48.0,
+      "regional": 0.0,
+      "foreign": 1.7,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "SOFIA",
+            "births": 3325,
+            "share": 2.0
+          },
+          {
+            "name": "LUCIA",
+            "births": 2830,
+            "share": 1.7
+          },
+          {
+            "name": "MARTIN",
+            "births": 2693,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "MATEO",
+            "births": 3289,
+            "share": 2.0
+          },
+          {
+            "name": "HUGO",
+            "births": 2734,
+            "share": 1.6
+          },
+          {
+            "name": "LEO",
+            "births": 2550,
+            "share": 1.5
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "AMIRA",
+            "births": 601,
+            "share": 0.4
+          },
+          {
+            "name": "MOHAMED",
+            "births": 500,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 362,
+            "share": 0.2
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2432,
+          "share": 1.5,
+          "leaders": [
+            {
+              "name": "AMIRA",
+              "births": 601,
+              "share": 0.4
+            },
+            {
+              "name": "MOHAMED",
+              "births": 500,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 362,
+              "share": 0.2
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 329,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 329,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "period": "2025",
+      "births": 166079,
+      "traditional": 50.3,
+      "modern": 48.0,
+      "regional": 0.0,
+      "foreign": 1.7,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "SOFIA",
+            "births": 3569,
+            "share": 2.1
+          },
+          {
+            "name": "LUCIA",
+            "births": 2771,
+            "share": 1.7
+          },
+          {
+            "name": "MARTIN",
+            "births": 2620,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "MATEO",
+            "births": 3142,
+            "share": 1.9
+          },
+          {
+            "name": "HUGO",
+            "births": 2653,
+            "share": 1.6
+          },
+          {
+            "name": "LEO",
+            "births": 2318,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [
+          {
+            "name": "AMIRA",
+            "births": 602,
+            "share": 0.4
+          },
+          {
+            "name": "MOHAMED",
+            "births": 494,
+            "share": 0.3
+          },
+          {
+            "name": "RAYAN",
+            "births": 416,
+            "share": 0.3
+          }
+        ],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": [
+        {
+          "origin": "Arabic",
+          "births": 2565,
+          "share": 1.5,
+          "leaders": [
+            {
+              "name": "AMIRA",
+              "births": 602,
+              "share": 0.4
+            },
+            {
+              "name": "MOHAMED",
+              "births": 494,
+              "share": 0.3
+            },
+            {
+              "name": "RAYAN",
+              "births": 416,
+              "share": 0.3
+            }
+          ]
+        },
+        {
+          "origin": "Persian",
+          "births": 325,
+          "share": 0.2,
+          "leaders": [
+            {
+              "name": "YASMIN",
+              "births": 325,
+              "share": 0.2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "1996",
+        "births": 120680,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARIA",
+              "births": 7859,
+              "share": 6.5
+            },
+            {
+              "name": "LAURA",
+              "births": 5767,
+              "share": 4.8
+            },
+            {
+              "name": "MARTA",
+              "births": 4608,
+              "share": 3.8
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1997",
+        "births": 123016,
+        "traditional": 98.8,
+        "modern": 1.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARIA",
+              "births": 8592,
+              "share": 7.0
+            },
+            {
+              "name": "LAURA",
+              "births": 6029,
+              "share": 4.9
+            },
+            {
+              "name": "ANDREA",
+              "births": 5251,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "AROA",
+              "births": 397,
+              "share": 0.3
+            },
+            {
+              "name": "CARLOTA",
+              "births": 397,
+              "share": 0.3
+            },
+            {
+              "name": "CARMEN MARIA",
+              "births": 361,
+              "share": 0.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1998",
+        "births": 120160,
+        "traditional": 97.3,
+        "modern": 2.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARIA",
+              "births": 9126,
+              "share": 7.6
+            },
+            {
+              "name": "LAURA",
+              "births": 6370,
+              "share": 5.3
+            },
+            {
+              "name": "ANDREA",
+              "births": 5054,
+              "share": 4.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "CARLOTA",
+              "births": 471,
+              "share": 0.4
+            },
+            {
+              "name": "AROA",
+              "births": 379,
+              "share": 0.3
+            },
+            {
+              "name": "MARIA CARM",
+              "births": 365,
+              "share": 0.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1999",
+        "births": 126075,
+        "traditional": 97.2,
+        "modern": 2.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARIA",
+              "births": 9290,
+              "share": 7.4
+            },
+            {
+              "name": "LAURA",
+              "births": 6748,
+              "share": 5.4
+            },
+            {
+              "name": "PAULA",
+              "births": 5522,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "CARLOTA",
+              "births": 563,
+              "share": 0.4
+            },
+            {
+              "name": "ADRIANA",
+              "births": 446,
+              "share": 0.4
+            },
+            {
+              "name": "AITANA",
+              "births": 426,
+              "share": 0.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2000",
+        "births": 131210,
+        "traditional": 95.9,
+        "modern": 4.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARIA",
+              "births": 10081,
+              "share": 7.7
+            },
+            {
+              "name": "LAURA",
+              "births": 6298,
+              "share": 4.8
+            },
+            {
+              "name": "PAULA",
+              "births": 6281,
+              "share": 4.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "CARLOTA",
+              "births": 682,
+              "share": 0.5
+            },
+            {
+              "name": "AITANA",
+              "births": 565,
+              "share": 0.4
+            },
+            {
+              "name": "AROA",
+              "births": 535,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2001",
+        "births": 131728,
+        "traditional": 94.8,
+        "modern": 5.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARIA",
+              "births": 9276,
+              "share": 7.0
+            },
+            {
+              "name": "PAULA",
+              "births": 6473,
+              "share": 4.9
+            },
+            {
+              "name": "LAURA",
+              "births": 5797,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "CARLOTA",
+              "births": 774,
+              "share": 0.6
+            },
+            {
+              "name": "AITANA",
+              "births": 597,
+              "share": 0.5
+            },
+            {
+              "name": "ZAIRA",
+              "births": 575,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2002",
+        "births": 132627,
+        "traditional": 91.6,
+        "modern": 8.1,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARIA",
+              "births": 9037,
+              "share": 6.8
+            },
+            {
+              "name": "LUCIA",
+              "births": 7863,
+              "share": 5.9
+            },
+            {
+              "name": "PAULA",
+              "births": 6066,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "CARLOTA",
+              "births": 861,
+              "share": 0.6
+            },
+            {
+              "name": "ADRIANA",
+              "births": 811,
+              "share": 0.6
+            },
+            {
+              "name": "AITANA",
+              "births": 682,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 346,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 346,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 346,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2003",
+        "births": 138699,
+        "traditional": 89.7,
+        "modern": 10.0,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 9443,
+              "share": 6.8
+            },
+            {
+              "name": "MARIA",
+              "births": 9131,
+              "share": 6.6
+            },
+            {
+              "name": "PAULA",
+              "births": 7331,
+              "share": 5.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "CARLOTA",
+              "births": 891,
+              "share": 0.6
+            },
+            {
+              "name": "DANIELA",
+              "births": 871,
+              "share": 0.6
+            },
+            {
+              "name": "ADRIANA",
+              "births": 777,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 414,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 414,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 414,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2004",
+        "births": 139345,
+        "traditional": 86.8,
+        "modern": 12.9,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 10569,
+              "share": 7.6
+            },
+            {
+              "name": "MARIA",
+              "births": 8040,
+              "share": 5.8
+            },
+            {
+              "name": "PAULA",
+              "births": 7293,
+              "share": 5.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 1202,
+              "share": 0.9
+            },
+            {
+              "name": "ADRIANA",
+              "births": 995,
+              "share": 0.7
+            },
+            {
+              "name": "AITANA",
+              "births": 909,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 400,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 400,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 400,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2005",
+        "births": 142148,
+        "traditional": 84.8,
+        "modern": 14.9,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 10358,
+              "share": 7.3
+            },
+            {
+              "name": "MARIA",
+              "births": 7983,
+              "share": 5.6
+            },
+            {
+              "name": "PAULA",
+              "births": 6831,
+              "share": 4.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 1717,
+              "share": 1.2
+            },
+            {
+              "name": "AITANA",
+              "births": 1462,
+              "share": 1.0
+            },
+            {
+              "name": "CANDELA",
+              "births": 1180,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 450,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 450,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 450,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2006",
+        "births": 144424,
+        "traditional": 81.8,
+        "modern": 17.6,
+        "regional": 0.0,
+        "foreign": 0.6,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 9174,
+              "share": 6.4
+            },
+            {
+              "name": "MARIA",
+              "births": 7503,
+              "share": 5.2
+            },
+            {
+              "name": "PAULA",
+              "births": 6322,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 2233,
+              "share": 1.5
+            },
+            {
+              "name": "AITANA",
+              "births": 1808,
+              "share": 1.3
+            },
+            {
+              "name": "ADRIANA",
+              "births": 1349,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 508,
+              "share": 0.4
+            },
+            {
+              "name": "AYA",
+              "births": 427,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 935,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 508,
+                "share": 0.4
+              },
+              {
+                "name": "AYA",
+                "births": 427,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2007",
+        "births": 144067,
+        "traditional": 78.3,
+        "modern": 21.0,
+        "regional": 0.0,
+        "foreign": 0.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 8229,
+              "share": 5.7
+            },
+            {
+              "name": "MARIA",
+              "births": 6957,
+              "share": 4.8
+            },
+            {
+              "name": "PAULA",
+              "births": 6447,
+              "share": 4.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 2528,
+              "share": 1.8
+            },
+            {
+              "name": "AITANA",
+              "births": 1804,
+              "share": 1.3
+            },
+            {
+              "name": "MARTINA",
+              "births": 1640,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 519,
+              "share": 0.4
+            },
+            {
+              "name": "AYA",
+              "births": 516,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1035,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 519,
+                "share": 0.4
+              },
+              {
+                "name": "AYA",
+                "births": 516,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2008",
+        "births": 148061,
+        "traditional": 77.0,
+        "modern": 22.2,
+        "regional": 0.0,
+        "foreign": 0.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 7993,
+              "share": 5.4
+            },
+            {
+              "name": "MARIA",
+              "births": 6845,
+              "share": 4.6
+            },
+            {
+              "name": "PAULA",
+              "births": 6798,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 2952,
+              "share": 2.0
+            },
+            {
+              "name": "MARTINA",
+              "births": 2120,
+              "share": 1.4
+            },
+            {
+              "name": "AITANA",
+              "births": 1819,
+              "share": 1.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 657,
+              "share": 0.4
+            },
+            {
+              "name": "AYA",
+              "births": 592,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1249,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 657,
+                "share": 0.4
+              },
+              {
+                "name": "AYA",
+                "births": 592,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2009",
+        "births": 141146,
+        "traditional": 73.3,
+        "modern": 25.8,
+        "regional": 0.0,
+        "foreign": 0.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 6895,
+              "share": 4.9
+            },
+            {
+              "name": "PAULA",
+              "births": 6577,
+              "share": 4.7
+            },
+            {
+              "name": "MARIA",
+              "births": 6147,
+              "share": 4.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 4301,
+              "share": 3.0
+            },
+            {
+              "name": "MARTINA",
+              "births": 2361,
+              "share": 1.7
+            },
+            {
+              "name": "AITANA",
+              "births": 2166,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AYA",
+              "births": 719,
+              "share": 0.5
+            },
+            {
+              "name": "SALMA",
+              "births": 570,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1289,
+            "share": 0.9,
+            "leaders": [
+              {
+                "name": "AYA",
+                "births": 719,
+                "share": 0.5
+              },
+              {
+                "name": "SALMA",
+                "births": 570,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2010",
+        "births": 138542,
+        "traditional": 70.5,
+        "modern": 28.6,
+        "regional": 0.0,
+        "foreign": 0.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 6640,
+              "share": 4.8
+            },
+            {
+              "name": "PAULA",
+              "births": 5878,
+              "share": 4.2
+            },
+            {
+              "name": "MARIA",
+              "births": 5790,
+              "share": 4.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 4694,
+              "share": 3.4
+            },
+            {
+              "name": "MARTINA",
+              "births": 2886,
+              "share": 2.1
+            },
+            {
+              "name": "ADRIANA",
+              "births": 2351,
+              "share": 1.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AYA",
+              "births": 699,
+              "share": 0.5
+            },
+            {
+              "name": "SALMA",
+              "births": 535,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1234,
+            "share": 0.9,
+            "leaders": [
+              {
+                "name": "AYA",
+                "births": 699,
+                "share": 0.5
+              },
+              {
+                "name": "SALMA",
+                "births": 535,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2011",
+        "births": 135529,
+        "traditional": 67.9,
+        "modern": 31.3,
+        "regional": 0.0,
+        "foreign": 0.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 6175,
+              "share": 4.6
+            },
+            {
+              "name": "PAULA",
+              "births": 5480,
+              "share": 4.0
+            },
+            {
+              "name": "MARIA",
+              "births": 5348,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 4284,
+              "share": 3.2
+            },
+            {
+              "name": "MARTINA",
+              "births": 3332,
+              "share": 2.5
+            },
+            {
+              "name": "VALERIA",
+              "births": 2577,
+              "share": 1.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AYA",
+              "births": 578,
+              "share": 0.4
+            },
+            {
+              "name": "SALMA",
+              "births": 512,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1090,
+            "share": 0.8,
+            "leaders": [
+              {
+                "name": "AYA",
+                "births": 578,
+                "share": 0.4
+              },
+              {
+                "name": "SALMA",
+                "births": 512,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2012",
+        "births": 131585,
+        "traditional": 65.2,
+        "modern": 34.1,
+        "regional": 0.0,
+        "foreign": 0.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 5576,
+              "share": 4.2
+            },
+            {
+              "name": "MARIA",
+              "births": 5161,
+              "share": 3.9
+            },
+            {
+              "name": "PAULA",
+              "births": 4724,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 4144,
+              "share": 3.1
+            },
+            {
+              "name": "MARTINA",
+              "births": 3521,
+              "share": 2.7
+            },
+            {
+              "name": "VALERIA",
+              "births": 3174,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AYA",
+              "births": 525,
+              "share": 0.4
+            },
+            {
+              "name": "SALMA",
+              "births": 439,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 964,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "AYA",
+                "births": 525,
+                "share": 0.4
+              },
+              {
+                "name": "SALMA",
+                "births": 439,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2013",
+        "births": 123350,
+        "traditional": 62.4,
+        "modern": 36.9,
+        "regional": 0.0,
+        "foreign": 0.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 5221,
+              "share": 4.2
+            },
+            {
+              "name": "MARIA",
+              "births": 4943,
+              "share": 4.0
+            },
+            {
+              "name": "PAULA",
+              "births": 4363,
+              "share": 3.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "DANIELA",
+              "births": 3821,
+              "share": 3.1
+            },
+            {
+              "name": "MARTINA",
+              "births": 3619,
+              "share": 2.9
+            },
+            {
+              "name": "VALERIA",
+              "births": 3219,
+              "share": 2.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AYA",
+              "births": 457,
+              "share": 0.4
+            },
+            {
+              "name": "SALMA",
+              "births": 453,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 910,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "AYA",
+                "births": 457,
+                "share": 0.4
+              },
+              {
+                "name": "SALMA",
+                "births": 453,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2014",
+        "births": 123561,
+        "traditional": 59.4,
+        "modern": 39.9,
+        "regional": 0.0,
+        "foreign": 0.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 5184,
+              "share": 4.2
+            },
+            {
+              "name": "MARIA",
+              "births": 4971,
+              "share": 4.0
+            },
+            {
+              "name": "PAULA",
+              "births": 4223,
+              "share": 3.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 4400,
+              "share": 3.6
+            },
+            {
+              "name": "DANIELA",
+              "births": 3803,
+              "share": 3.1
+            },
+            {
+              "name": "VALERIA",
+              "births": 3259,
+              "share": 2.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "SALMA",
+              "births": 448,
+              "share": 0.4
+            },
+            {
+              "name": "AYA",
+              "births": 390,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 838,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "SALMA",
+                "births": 448,
+                "share": 0.4
+              },
+              {
+                "name": "AYA",
+                "births": 390,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2015",
+        "births": 121455,
+        "traditional": 56.8,
+        "modern": 42.6,
+        "regional": 0.0,
+        "foreign": 0.6,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 5258,
+              "share": 4.3
+            },
+            {
+              "name": "MARIA",
+              "births": 4541,
+              "share": 3.7
+            },
+            {
+              "name": "PAULA",
+              "births": 3861,
+              "share": 3.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 4463,
+              "share": 3.7
+            },
+            {
+              "name": "DANIELA",
+              "births": 3403,
+              "share": 2.8
+            },
+            {
+              "name": "VALERIA",
+              "births": 2930,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AYA",
+              "births": 392,
+              "share": 0.3
+            },
+            {
+              "name": "SALMA",
+              "births": 384,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 776,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "AYA",
+                "births": 392,
+                "share": 0.3
+              },
+              {
+                "name": "SALMA",
+                "births": 384,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2016",
+        "births": 117548,
+        "traditional": 56.1,
+        "modern": 43.0,
+        "regional": 0.0,
+        "foreign": 0.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 4925,
+              "share": 4.2
+            },
+            {
+              "name": "MARIA",
+              "births": 4296,
+              "share": 3.7
+            },
+            {
+              "name": "SOFIA",
+              "births": 4210,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 4328,
+              "share": 3.7
+            },
+            {
+              "name": "DANIELA",
+              "births": 3167,
+              "share": 2.7
+            },
+            {
+              "name": "VALERIA",
+              "births": 3122,
+              "share": 2.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 376,
+              "share": 0.3
+            },
+            {
+              "name": "AYA",
+              "births": 366,
+              "share": 0.3
+            },
+            {
+              "name": "SALMA",
+              "births": 353,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1095,
+            "share": 0.9,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 376,
+                "share": 0.3
+              },
+              {
+                "name": "AYA",
+                "births": 366,
+                "share": 0.3
+              },
+              {
+                "name": "SALMA",
+                "births": 353,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2017",
+        "births": 110638,
+        "traditional": 53.1,
+        "modern": 45.5,
+        "regional": 0.0,
+        "foreign": 1.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 4423,
+              "share": 4.0
+            },
+            {
+              "name": "SOFIA",
+              "births": 4221,
+              "share": 3.8
+            },
+            {
+              "name": "MARIA",
+              "births": 3890,
+              "share": 3.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 3829,
+              "share": 3.5
+            },
+            {
+              "name": "DANIELA",
+              "births": 2974,
+              "share": 2.7
+            },
+            {
+              "name": "VALERIA",
+              "births": 2862,
+              "share": 2.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 452,
+              "share": 0.4
+            },
+            {
+              "name": "AYA",
+              "births": 372,
+              "share": 0.3
+            },
+            {
+              "name": "SALMA",
+              "births": 372,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1528,
+            "share": 1.4,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 452,
+                "share": 0.4
+              },
+              {
+                "name": "AYA",
+                "births": 372,
+                "share": 0.3
+              },
+              {
+                "name": "SALMA",
+                "births": 372,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2018",
+        "births": 102740,
+        "traditional": 51.8,
+        "modern": 46.4,
+        "regional": 0.0,
+        "foreign": 1.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 4037,
+              "share": 3.9
+            },
+            {
+              "name": "SOFIA",
+              "births": 3732,
+              "share": 3.6
+            },
+            {
+              "name": "MARIA",
+              "births": 3561,
+              "share": 3.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 3559,
+              "share": 3.5
+            },
+            {
+              "name": "EMMA",
+              "births": 2632,
+              "share": 2.6
+            },
+            {
+              "name": "VALERIA",
+              "births": 2539,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 514,
+              "share": 0.5
+            },
+            {
+              "name": "NOUR",
+              "births": 396,
+              "share": 0.4
+            },
+            {
+              "name": "AYA",
+              "births": 327,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1564,
+            "share": 1.5,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 514,
+                "share": 0.5
+              },
+              {
+                "name": "NOUR",
+                "births": 396,
+                "share": 0.4
+              },
+              {
+                "name": "AYA",
+                "births": 327,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 308,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 308,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2019",
+        "births": 97385,
+        "traditional": 49.9,
+        "modern": 48.1,
+        "regional": 0.0,
+        "foreign": 2.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 3628,
+              "share": 3.7
+            },
+            {
+              "name": "SOFIA",
+              "births": 3516,
+              "share": 3.6
+            },
+            {
+              "name": "MARIA",
+              "births": 3176,
+              "share": 3.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 3181,
+              "share": 3.3
+            },
+            {
+              "name": "EMMA",
+              "births": 2367,
+              "share": 2.4
+            },
+            {
+              "name": "DANIELA",
+              "births": 2326,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 609,
+              "share": 0.6
+            },
+            {
+              "name": "NOUR",
+              "births": 466,
+              "share": 0.5
+            },
+            {
+              "name": "YASMIN",
+              "births": 309,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1663,
+            "share": 1.7,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 609,
+                "share": 0.6
+              },
+              {
+                "name": "NOUR",
+                "births": 466,
+                "share": 0.5
+              },
+              {
+                "name": "AYA",
+                "births": 298,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 309,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 309,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2020",
+        "births": 91154,
+        "traditional": 48.4,
+        "modern": 50.2,
+        "regional": 0.0,
+        "foreign": 1.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 3432,
+              "share": 3.8
+            },
+            {
+              "name": "SOFIA",
+              "births": 3190,
+              "share": 3.5
+            },
+            {
+              "name": "MARIA",
+              "births": 2839,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 3042,
+              "share": 3.3
+            },
+            {
+              "name": "VALERIA",
+              "births": 2167,
+              "share": 2.4
+            },
+            {
+              "name": "EMMA",
+              "births": 2119,
+              "share": 2.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 643,
+              "share": 0.7
+            },
+            {
+              "name": "NOUR",
+              "births": 344,
+              "share": 0.4
+            },
+            {
+              "name": "YASMIN",
+              "births": 326,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 987,
+            "share": 1.0,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 643,
+                "share": 0.7
+              },
+              {
+                "name": "NOUR",
+                "births": 344,
+                "share": 0.4
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 326,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 326,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2021",
+        "births": 89990,
+        "traditional": 46.7,
+        "modern": 52.0,
+        "regional": 0.0,
+        "foreign": 1.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 3643,
+              "share": 4.0
+            },
+            {
+              "name": "SOFIA",
+              "births": 2998,
+              "share": 3.3
+            },
+            {
+              "name": "MARIA",
+              "births": 2702,
+              "share": 3.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 3042,
+              "share": 3.4
+            },
+            {
+              "name": "VALERIA",
+              "births": 2390,
+              "share": 2.7
+            },
+            {
+              "name": "EMMA",
+              "births": 2033,
+              "share": 2.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 580,
+              "share": 0.6
+            },
+            {
+              "name": "NOUR",
+              "births": 315,
+              "share": 0.4
+            },
+            {
+              "name": "YASMIN",
+              "births": 301,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 895,
+            "share": 1.0,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 580,
+                "share": 0.6
+              },
+              {
+                "name": "NOUR",
+                "births": 315,
+                "share": 0.4
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 301,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 301,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2022",
+        "births": 86120,
+        "traditional": 45.1,
+        "modern": 53.1,
+        "regional": 0.0,
+        "foreign": 1.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 3539,
+              "share": 4.1
+            },
+            {
+              "name": "SOFIA",
+              "births": 2899,
+              "share": 3.4
+            },
+            {
+              "name": "MARIA",
+              "births": 2443,
+              "share": 2.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 2651,
+              "share": 3.1
+            },
+            {
+              "name": "VALERIA",
+              "births": 2580,
+              "share": 3.0
+            },
+            {
+              "name": "EMMA",
+              "births": 1864,
+              "share": 2.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 595,
+              "share": 0.7
+            },
+            {
+              "name": "NOUR",
+              "births": 340,
+              "share": 0.4
+            },
+            {
+              "name": "LAYAN",
+              "births": 318,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1253,
+            "share": 1.5,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 595,
+                "share": 0.7
+              },
+              {
+                "name": "NOUR",
+                "births": 340,
+                "share": 0.4
+              },
+              {
+                "name": "LAYAN",
+                "births": 318,
+                "share": 0.4
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 283,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 283,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2023",
+        "births": 81822,
+        "traditional": 44.4,
+        "modern": 53.4,
+        "regional": 0.0,
+        "foreign": 2.2,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "LUCIA",
+              "births": 3076,
+              "share": 3.8
+            },
+            {
+              "name": "SOFIA",
+              "births": 2990,
+              "share": 3.7
+            },
+            {
+              "name": "MARIA",
+              "births": 2242,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 2507,
+              "share": 3.1
+            },
+            {
+              "name": "VALERIA",
+              "births": 2047,
+              "share": 2.5
+            },
+            {
+              "name": "OLIVIA",
+              "births": 1838,
+              "share": 2.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 608,
+              "share": 0.7
+            },
+            {
+              "name": "NOUR",
+              "births": 341,
+              "share": 0.4
+            },
+            {
+              "name": "YASMIN",
+              "births": 292,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1494,
+            "share": 1.8,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 608,
+                "share": 0.7
+              },
+              {
+                "name": "NOUR",
+                "births": 341,
+                "share": 0.4
+              },
+              {
+                "name": "LAYAN",
+                "births": 273,
+                "share": 0.3
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 292,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 292,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2024",
+        "births": 79673,
+        "traditional": 44.1,
+        "modern": 53.5,
+        "regional": 0.0,
+        "foreign": 2.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 3325,
+              "share": 4.2
+            },
+            {
+              "name": "LUCIA",
+              "births": 2830,
+              "share": 3.6
+            },
+            {
+              "name": "MARIA",
+              "births": 2189,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 2364,
+              "share": 3.0
+            },
+            {
+              "name": "VEGA",
+              "births": 2129,
+              "share": 2.7
+            },
+            {
+              "name": "OLIVIA",
+              "births": 1896,
+              "share": 2.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 601,
+              "share": 0.8
+            },
+            {
+              "name": "NOUR",
+              "births": 354,
+              "share": 0.4
+            },
+            {
+              "name": "YASMIN",
+              "births": 329,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1570,
+            "share": 2.0,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 601,
+                "share": 0.8
+              },
+              {
+                "name": "NOUR",
+                "births": 354,
+                "share": 0.4
+              },
+              {
+                "name": "AYA",
+                "births": 326,
+                "share": 0.4
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 329,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 329,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2025",
+        "births": 79927,
+        "traditional": 44.0,
+        "modern": 53.5,
+        "regional": 0.0,
+        "foreign": 2.5,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "SOFIA",
+              "births": 3569,
+              "share": 4.5
+            },
+            {
+              "name": "LUCIA",
+              "births": 2771,
+              "share": 3.5
+            },
+            {
+              "name": "JULIA",
+              "births": 2287,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "MARTINA",
+              "births": 2286,
+              "share": 2.9
+            },
+            {
+              "name": "OLIVIA",
+              "births": 2018,
+              "share": 2.5
+            },
+            {
+              "name": "VEGA",
+              "births": 2013,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "AMIRA",
+              "births": 602,
+              "share": 0.8
+            },
+            {
+              "name": "LAYAN",
+              "births": 404,
+              "share": 0.5
+            },
+            {
+              "name": "NOUR",
+              "births": 361,
+              "share": 0.5
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1655,
+            "share": 2.1,
+            "leaders": [
+              {
+                "name": "AMIRA",
+                "births": 602,
+                "share": 0.8
+              },
+              {
+                "name": "LAYAN",
+                "births": 404,
+                "share": 0.5
+              },
+              {
+                "name": "NOUR",
+                "births": 361,
+                "share": 0.5
+              }
+            ]
+          },
+          {
+            "origin": "Persian",
+            "births": 325,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "YASMIN",
+                "births": 325,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "boys": [
+      {
+        "period": "1996",
+        "births": 133958,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 5646,
+              "share": 4.2
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 5567,
+              "share": 4.2
+            },
+            {
+              "name": "DAVID",
+              "births": 5374,
+              "share": 4.0
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1997",
+        "births": 136679,
+        "traditional": 99.0,
+        "modern": 1.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 5435,
+              "share": 4.0
+            },
+            {
+              "name": "DANIEL",
+              "births": 5379,
+              "share": 3.9
+            },
+            {
+              "name": "DAVID",
+              "births": 5343,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "JOSE CARLOS",
+              "births": 368,
+              "share": 0.3
+            },
+            {
+              "name": "UNAI",
+              "births": 355,
+              "share": 0.3
+            },
+            {
+              "name": "JUAN FRANCISCO",
+              "births": 348,
+              "share": 0.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1998",
+        "births": 134827,
+        "traditional": 98.7,
+        "modern": 1.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 5877,
+              "share": 4.4
+            },
+            {
+              "name": "DANIEL",
+              "births": 5209,
+              "share": 3.9
+            },
+            {
+              "name": "DAVID",
+              "births": 5108,
+              "share": 3.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "UNAI",
+              "births": 384,
+              "share": 0.3
+            },
+            {
+              "name": "CESAR",
+              "births": 382,
+              "share": 0.3
+            },
+            {
+              "name": "JOSE CARLOS",
+              "births": 353,
+              "share": 0.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1999",
+        "births": 139056,
+        "traditional": 98.9,
+        "modern": 1.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 6417,
+              "share": 4.6
+            },
+            {
+              "name": "DAVID",
+              "births": 5548,
+              "share": 4.0
+            },
+            {
+              "name": "DANIEL",
+              "births": 5481,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "CESAR",
+              "births": 425,
+              "share": 0.3
+            },
+            {
+              "name": "UNAI",
+              "births": 423,
+              "share": 0.3
+            },
+            {
+              "name": "HUGO",
+              "births": 409,
+              "share": 0.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2000",
+        "births": 145896,
+        "traditional": 98.4,
+        "modern": 1.3,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 6942,
+              "share": 4.8
+            },
+            {
+              "name": "DAVID",
+              "births": 5728,
+              "share": 3.9
+            },
+            {
+              "name": "DANIEL",
+              "births": 5693,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "LUCAS",
+              "births": 513,
+              "share": 0.4
+            },
+            {
+              "name": "HUGO",
+              "births": 502,
+              "share": 0.3
+            },
+            {
+              "name": "UNAI",
+              "births": 439,
+              "share": 0.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 386,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 386,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 386,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2001",
+        "births": 144976,
+        "traditional": 98.0,
+        "modern": 1.7,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 7446,
+              "share": 5.1
+            },
+            {
+              "name": "PABLO",
+              "births": 5707,
+              "share": 3.9
+            },
+            {
+              "name": "DANIEL",
+              "births": 5342,
+              "share": 3.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 601,
+              "share": 0.4
+            },
+            {
+              "name": "UNAI",
+              "births": 564,
+              "share": 0.4
+            },
+            {
+              "name": "LUCAS",
+              "births": 562,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 398,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 398,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 398,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2002",
+        "births": 148200,
+        "traditional": 97.2,
+        "modern": 2.5,
+        "regional": 0.0,
+        "foreign": 0.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 8147,
+              "share": 5.5
+            },
+            {
+              "name": "PABLO",
+              "births": 5930,
+              "share": 4.0
+            },
+            {
+              "name": "DANIEL",
+              "births": 5700,
+              "share": 3.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 973,
+              "share": 0.7
+            },
+            {
+              "name": "LUCAS",
+              "births": 661,
+              "share": 0.4
+            },
+            {
+              "name": "UNAI",
+              "births": 588,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 480,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 480,
+            "share": 0.3,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 480,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2003",
+        "births": 154268,
+        "traditional": 94.5,
+        "modern": 5.1,
+        "regional": 0.0,
+        "foreign": 0.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 7869,
+              "share": 5.1
+            },
+            {
+              "name": "DANIEL",
+              "births": 6265,
+              "share": 4.1
+            },
+            {
+              "name": "PABLO",
+              "births": 6225,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3223,
+              "share": 2.1
+            },
+            {
+              "name": "LUCAS",
+              "births": 981,
+              "share": 0.6
+            },
+            {
+              "name": "UNAI",
+              "births": 719,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 551,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 551,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 551,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2004",
+        "births": 155795,
+        "traditional": 93.7,
+        "modern": 5.9,
+        "regional": 0.0,
+        "foreign": 0.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 7503,
+              "share": 4.8
+            },
+            {
+              "name": "DAVID",
+              "births": 6370,
+              "share": 4.1
+            },
+            {
+              "name": "DANIEL",
+              "births": 6171,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3138,
+              "share": 2.0
+            },
+            {
+              "name": "LUCAS",
+              "births": 1083,
+              "share": 0.7
+            },
+            {
+              "name": "IZAN",
+              "births": 849,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 648,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 648,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 648,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2005",
+        "births": 156863,
+        "traditional": 92.5,
+        "modern": 7.1,
+        "regional": 0.0,
+        "foreign": 0.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 7312,
+              "share": 4.7
+            },
+            {
+              "name": "DANIEL",
+              "births": 6579,
+              "share": 4.2
+            },
+            {
+              "name": "PABLO",
+              "births": 6413,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3102,
+              "share": 2.0
+            },
+            {
+              "name": "IZAN",
+              "births": 1211,
+              "share": 0.8
+            },
+            {
+              "name": "LUCAS",
+              "births": 1025,
+              "share": 0.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 657,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 657,
+            "share": 0.4,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 657,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2006",
+        "births": 160883,
+        "traditional": 90.1,
+        "modern": 9.4,
+        "regional": 0.0,
+        "foreign": 0.5,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "ALEJANDRO",
+              "births": 7306,
+              "share": 4.5
+            },
+            {
+              "name": "DANIEL",
+              "births": 6616,
+              "share": 4.1
+            },
+            {
+              "name": "PABLO",
+              "births": 6261,
+              "share": 3.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3898,
+              "share": 2.4
+            },
+            {
+              "name": "IZAN",
+              "births": 1478,
+              "share": 0.9
+            },
+            {
+              "name": "LUCAS",
+              "births": 1477,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 822,
+              "share": 0.5
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 822,
+            "share": 0.5,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 822,
+                "share": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2007",
+        "births": 158840,
+        "traditional": 88.4,
+        "modern": 11.0,
+        "regional": 0.0,
+        "foreign": 0.6,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 6782,
+              "share": 4.3
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 6760,
+              "share": 4.3
+            },
+            {
+              "name": "PABLO",
+              "births": 5638,
+              "share": 3.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 4353,
+              "share": 2.7
+            },
+            {
+              "name": "LUCAS",
+              "births": 1957,
+              "share": 1.2
+            },
+            {
+              "name": "IZAN",
+              "births": 1535,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 978,
+              "share": 0.6
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 978,
+            "share": 0.6,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 978,
+                "share": 0.6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2008",
+        "births": 164795,
+        "traditional": 86.9,
+        "modern": 12.4,
+        "regional": 0.0,
+        "foreign": 0.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 6573,
+              "share": 4.0
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 6467,
+              "share": 3.9
+            },
+            {
+              "name": "PABLO",
+              "births": 5907,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 5168,
+              "share": 3.1
+            },
+            {
+              "name": "LUCAS",
+              "births": 2181,
+              "share": 1.3
+            },
+            {
+              "name": "IZAN",
+              "births": 1737,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 1118,
+              "share": 0.7
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1118,
+            "share": 0.7,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 1118,
+                "share": 0.7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2009",
+        "births": 157268,
+        "traditional": 85.0,
+        "modern": 13.5,
+        "regional": 0.0,
+        "foreign": 1.5,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 6262,
+              "share": 4.0
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 5940,
+              "share": 3.8
+            },
+            {
+              "name": "PABLO",
+              "births": 5722,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 5225,
+              "share": 3.3
+            },
+            {
+              "name": "LUCAS",
+              "births": 2298,
+              "share": 1.5
+            },
+            {
+              "name": "IZAN",
+              "births": 1813,
+              "share": 1.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 1111,
+              "share": 0.7
+            },
+            {
+              "name": "RAYAN",
+              "births": 722,
+              "share": 0.5
+            },
+            {
+              "name": "OMAR",
+              "births": 496,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2329,
+            "share": 1.5,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 1111,
+                "share": 0.7
+              },
+              {
+                "name": "RAYAN",
+                "births": 722,
+                "share": 0.5
+              },
+              {
+                "name": "OMAR",
+                "births": 496,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2010",
+        "births": 153692,
+        "traditional": 82.6,
+        "modern": 15.8,
+        "regional": 0.0,
+        "foreign": 1.6,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 6034,
+              "share": 3.9
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 6032,
+              "share": 3.9
+            },
+            {
+              "name": "PABLO",
+              "births": 5255,
+              "share": 3.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 5140,
+              "share": 3.3
+            },
+            {
+              "name": "LUCAS",
+              "births": 2275,
+              "share": 1.5
+            },
+            {
+              "name": "IZAN",
+              "births": 1937,
+              "share": 1.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 1083,
+              "share": 0.7
+            },
+            {
+              "name": "RAYAN",
+              "births": 823,
+              "share": 0.5
+            },
+            {
+              "name": "OMAR",
+              "births": 530,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2436,
+            "share": 1.6,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 1083,
+                "share": 0.7
+              },
+              {
+                "name": "RAYAN",
+                "births": 823,
+                "share": 0.5
+              },
+              {
+                "name": "OMAR",
+                "births": 530,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2011",
+        "births": 149318,
+        "traditional": 81.4,
+        "modern": 17.2,
+        "regional": 0.0,
+        "foreign": 1.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 5881,
+              "share": 3.9
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 5855,
+              "share": 3.9
+            },
+            {
+              "name": "PABLO",
+              "births": 5014,
+              "share": 3.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 4898,
+              "share": 3.3
+            },
+            {
+              "name": "LUCAS",
+              "births": 2133,
+              "share": 1.4
+            },
+            {
+              "name": "IZAN",
+              "births": 1818,
+              "share": 1.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 943,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 719,
+              "share": 0.5
+            },
+            {
+              "name": "OMAR",
+              "births": 450,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2112,
+            "share": 1.4,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 943,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 719,
+                "share": 0.5
+              },
+              {
+                "name": "OMAR",
+                "births": 450,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2012",
+        "births": 143196,
+        "traditional": 79.5,
+        "modern": 19.1,
+        "regional": 0.0,
+        "foreign": 1.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 5487,
+              "share": 3.8
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 5061,
+              "share": 3.5
+            },
+            {
+              "name": "PABLO",
+              "births": 4959,
+              "share": 3.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 5366,
+              "share": 3.7
+            },
+            {
+              "name": "LUCAS",
+              "births": 2350,
+              "share": 1.6
+            },
+            {
+              "name": "IZAN",
+              "births": 1802,
+              "share": 1.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 846,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 691,
+              "share": 0.5
+            },
+            {
+              "name": "OMAR",
+              "births": 458,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1995,
+            "share": 1.4,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 846,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 691,
+                "share": 0.5
+              },
+              {
+                "name": "OMAR",
+                "births": 458,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2013",
+        "births": 132955,
+        "traditional": 76.5,
+        "modern": 22.1,
+        "regional": 0.0,
+        "foreign": 1.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 4928,
+              "share": 3.7
+            },
+            {
+              "name": "PABLO",
+              "births": 4659,
+              "share": 3.5
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 4352,
+              "share": 3.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 5376,
+              "share": 4.0
+            },
+            {
+              "name": "LUCAS",
+              "births": 2562,
+              "share": 1.9
+            },
+            {
+              "name": "IZAN",
+              "births": 1977,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 776,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 648,
+              "share": 0.5
+            },
+            {
+              "name": "OMAR",
+              "births": 465,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1889,
+            "share": 1.4,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 776,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 648,
+                "share": 0.5
+              },
+              {
+                "name": "OMAR",
+                "births": 465,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2014",
+        "births": 133923,
+        "traditional": 74.7,
+        "modern": 24.2,
+        "regional": 0.0,
+        "foreign": 1.1,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 4867,
+              "share": 3.6
+            },
+            {
+              "name": "PABLO",
+              "births": 4502,
+              "share": 3.4
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 4132,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 5141,
+              "share": 3.8
+            },
+            {
+              "name": "LUCAS",
+              "births": 2451,
+              "share": 1.8
+            },
+            {
+              "name": "LEO",
+              "births": 2167,
+              "share": 1.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 760,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 653,
+              "share": 0.5
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1413,
+            "share": 1.1,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 760,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 653,
+                "share": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2015",
+        "births": 130743,
+        "traditional": 71.5,
+        "modern": 26.8,
+        "regional": 0.0,
+        "foreign": 1.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "DANIEL",
+              "births": 4595,
+              "share": 3.5
+            },
+            {
+              "name": "PABLO",
+              "births": 4210,
+              "share": 3.2
+            },
+            {
+              "name": "MARTIN",
+              "births": 4099,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 5167,
+              "share": 4.0
+            },
+            {
+              "name": "LUCAS",
+              "births": 2912,
+              "share": 2.2
+            },
+            {
+              "name": "LEO",
+              "births": 2450,
+              "share": 1.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 777,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 578,
+              "share": 0.4
+            },
+            {
+              "name": "YOUSSEF",
+              "births": 478,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2233,
+            "share": 1.7,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 777,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 578,
+                "share": 0.4
+              },
+              {
+                "name": "YOUSSEF",
+                "births": 478,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2016",
+        "births": 125977,
+        "traditional": 69.7,
+        "modern": 28.5,
+        "regional": 0.0,
+        "foreign": 1.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 4255,
+              "share": 3.4
+            },
+            {
+              "name": "DANIEL",
+              "births": 4215,
+              "share": 3.3
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 3788,
+              "share": 3.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 4901,
+              "share": 3.9
+            },
+            {
+              "name": "LUCAS",
+              "births": 3741,
+              "share": 3.0
+            },
+            {
+              "name": "MATEO",
+              "births": 2856,
+              "share": 2.3
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 794,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 627,
+              "share": 0.5
+            },
+            {
+              "name": "YOUSSEF",
+              "births": 447,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2264,
+            "share": 1.8,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 794,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 627,
+                "share": 0.5
+              },
+              {
+                "name": "YOUSSEF",
+                "births": 447,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2017",
+        "births": 118824,
+        "traditional": 65.3,
+        "modern": 32.6,
+        "regional": 0.0,
+        "foreign": 2.1,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 3848,
+              "share": 3.2
+            },
+            {
+              "name": "DANIEL",
+              "births": 3727,
+              "share": 3.1
+            },
+            {
+              "name": "PABLO",
+              "births": 3431,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "LUCAS",
+              "births": 4217,
+              "share": 3.5
+            },
+            {
+              "name": "HUGO",
+              "births": 4160,
+              "share": 3.5
+            },
+            {
+              "name": "MATEO",
+              "births": 3126,
+              "share": 2.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 740,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 588,
+              "share": 0.5
+            },
+            {
+              "name": "YOUSSEF",
+              "births": 480,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2548,
+            "share": 2.1,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 740,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 588,
+                "share": 0.5
+              },
+              {
+                "name": "YOUSSEF",
+                "births": 480,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2018",
+        "births": 110521,
+        "traditional": 63.7,
+        "modern": 34.1,
+        "regional": 0.0,
+        "foreign": 2.2,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 3349,
+              "share": 3.0
+            },
+            {
+              "name": "DANIEL",
+              "births": 3243,
+              "share": 2.9
+            },
+            {
+              "name": "PABLO",
+              "births": 3157,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3832,
+              "share": 3.5
+            },
+            {
+              "name": "LUCAS",
+              "births": 3633,
+              "share": 3.3
+            },
+            {
+              "name": "MATEO",
+              "births": 3116,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 750,
+              "share": 0.7
+            },
+            {
+              "name": "RAYAN",
+              "births": 495,
+              "share": 0.4
+            },
+            {
+              "name": "IMRAN",
+              "births": 404,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2451,
+            "share": 2.2,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 750,
+                "share": 0.7
+              },
+              {
+                "name": "RAYAN",
+                "births": 495,
+                "share": 0.4
+              },
+              {
+                "name": "IMRAN",
+                "births": 404,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2019",
+        "births": 104748,
+        "traditional": 61.6,
+        "modern": 36.1,
+        "regional": 0.0,
+        "foreign": 2.3,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 3264,
+              "share": 3.1
+            },
+            {
+              "name": "DANIEL",
+              "births": 2969,
+              "share": 2.8
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 2950,
+              "share": 2.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3544,
+              "share": 3.4
+            },
+            {
+              "name": "LUCAS",
+              "births": 3197,
+              "share": 3.1
+            },
+            {
+              "name": "MATEO",
+              "births": 3167,
+              "share": 3.0
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 686,
+              "share": 0.7
+            },
+            {
+              "name": "RAYAN",
+              "births": 542,
+              "share": 0.5
+            },
+            {
+              "name": "IMRAN",
+              "births": 395,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2364,
+            "share": 2.3,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 686,
+                "share": 0.7
+              },
+              {
+                "name": "RAYAN",
+                "births": 542,
+                "share": 0.5
+              },
+              {
+                "name": "IMRAN",
+                "births": 395,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2020",
+        "births": 96581,
+        "traditional": 60.0,
+        "modern": 37.9,
+        "regional": 0.0,
+        "foreign": 2.1,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 3144,
+              "share": 3.3
+            },
+            {
+              "name": "DANIEL",
+              "births": 2592,
+              "share": 2.7
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 2525,
+              "share": 2.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3313,
+              "share": 3.4
+            },
+            {
+              "name": "MATEO",
+              "births": 3248,
+              "share": 3.4
+            },
+            {
+              "name": "LUCAS",
+              "births": 3024,
+              "share": 3.1
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 592,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 444,
+              "share": 0.5
+            },
+            {
+              "name": "IMRAN",
+              "births": 330,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 2023,
+            "share": 2.1,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 592,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 444,
+                "share": 0.5
+              },
+              {
+                "name": "IMRAN",
+                "births": 330,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2021",
+        "births": 97657,
+        "traditional": 59.3,
+        "modern": 39.3,
+        "regional": 0.0,
+        "foreign": 1.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 3459,
+              "share": 3.5
+            },
+            {
+              "name": "MANUEL",
+              "births": 2618,
+              "share": 2.7
+            },
+            {
+              "name": "DANIEL",
+              "births": 2520,
+              "share": 2.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3339,
+              "share": 3.4
+            },
+            {
+              "name": "MATEO",
+              "births": 3270,
+              "share": 3.3
+            },
+            {
+              "name": "LEO",
+              "births": 2838,
+              "share": 2.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 612,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 429,
+              "share": 0.4
+            },
+            {
+              "name": "YOUSSEF",
+              "births": 332,
+              "share": 0.3
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1373,
+            "share": 1.4,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 612,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 429,
+                "share": 0.4
+              },
+              {
+                "name": "YOUSSEF",
+                "births": 332,
+                "share": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2022",
+        "births": 93158,
+        "traditional": 57.9,
+        "modern": 40.4,
+        "regional": 0.0,
+        "foreign": 1.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 3224,
+              "share": 3.5
+            },
+            {
+              "name": "MANUEL",
+              "births": 2491,
+              "share": 2.7
+            },
+            {
+              "name": "ALEJANDRO",
+              "births": 2281,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "MATEO",
+              "births": 3132,
+              "share": 3.4
+            },
+            {
+              "name": "HUGO",
+              "births": 3074,
+              "share": 3.3
+            },
+            {
+              "name": "LEO",
+              "births": 2752,
+              "share": 3.0
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 639,
+              "share": 0.7
+            },
+            {
+              "name": "RAYAN",
+              "births": 638,
+              "share": 0.7
+            },
+            {
+              "name": "IMRAN",
+              "births": 330,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1607,
+            "share": 1.7,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 639,
+                "share": 0.7
+              },
+              {
+                "name": "RAYAN",
+                "births": 638,
+                "share": 0.7
+              },
+              {
+                "name": "IMRAN",
+                "births": 330,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2023",
+        "births": 88708,
+        "traditional": 56.4,
+        "modern": 42.4,
+        "regional": 0.0,
+        "foreign": 1.2,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 2917,
+              "share": 3.3
+            },
+            {
+              "name": "MANUEL",
+              "births": 2339,
+              "share": 2.6
+            },
+            {
+              "name": "PABLO",
+              "births": 2224,
+              "share": 2.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "HUGO",
+              "births": 3126,
+              "share": 3.5
+            },
+            {
+              "name": "MATEO",
+              "births": 3100,
+              "share": 3.5
+            },
+            {
+              "name": "LEO",
+              "births": 2542,
+              "share": 2.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 582,
+              "share": 0.7
+            },
+            {
+              "name": "RAYAN",
+              "births": 439,
+              "share": 0.5
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 1021,
+            "share": 1.2,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 582,
+                "share": 0.7
+              },
+              {
+                "name": "RAYAN",
+                "births": 439,
+                "share": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2024",
+        "births": 86636,
+        "traditional": 56.0,
+        "modern": 43.0,
+        "regional": 0.0,
+        "foreign": 1.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 2693,
+              "share": 3.1
+            },
+            {
+              "name": "MANUEL",
+              "births": 2411,
+              "share": 2.8
+            },
+            {
+              "name": "PABLO",
+              "births": 2158,
+              "share": 2.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "MATEO",
+              "births": 3289,
+              "share": 3.8
+            },
+            {
+              "name": "HUGO",
+              "births": 2734,
+              "share": 3.2
+            },
+            {
+              "name": "LEO",
+              "births": 2550,
+              "share": 2.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 500,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 362,
+              "share": 0.4
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 862,
+            "share": 1.0,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 500,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 362,
+                "share": 0.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2025",
+        "births": 86152,
+        "traditional": 56.1,
+        "modern": 42.8,
+        "regional": 0.0,
+        "foreign": 1.1,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "MARTIN",
+              "births": 2620,
+              "share": 3.0
+            },
+            {
+              "name": "MANUEL",
+              "births": 2289,
+              "share": 2.7
+            },
+            {
+              "name": "PABLO",
+              "births": 2129,
+              "share": 2.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "MATEO",
+              "births": 3142,
+              "share": 3.6
+            },
+            {
+              "name": "HUGO",
+              "births": 2653,
+              "share": 3.1
+            },
+            {
+              "name": "LEO",
+              "births": 2318,
+              "share": 2.7
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "MOHAMED",
+              "births": 494,
+              "share": 0.6
+            },
+            {
+              "name": "RAYAN",
+              "births": 416,
+              "share": 0.5
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Arabic",
+            "births": 910,
+            "share": 1.1,
+            "leaders": [
+              {
+                "name": "MOHAMED",
+                "births": 494,
+                "share": 0.6
+              },
+              {
+                "name": "RAYAN",
+                "births": 416,
+                "share": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "1996",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 98.3
+    },
+    "shift": -1.7
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}
