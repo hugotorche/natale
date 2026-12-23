@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Name chart
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:** `8347150`
+- **Shipped:** The name chart fills the height of the top 10. A year slider replaces the sentence about the list. It moves the share line and a mark on the chart. Suggest and Look up sit on one row, and either one writes into the same name.
+- **Limits:** the top 10 stays the latest published year. Earlier years in the file are not a full ranking. A year that leaves the name out is not drawn as zero.
+
 ### Name capitals
 
 - **Date:** 2026-12-23
