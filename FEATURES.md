@@ -8,7 +8,7 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 - **Date:** 2026-12-23
 - **Status:** shipped
-- **Commit:**
+- **Commit:** `a7197b0`
 - **Shipped:** Croatia is the ministry’s annual national top 50 of names given to newborns, 2017–2025, confidence A, marked `top 50`. The 2016 issue is a top 10 and is left out. A quarterly issue and the 2026 half-year are not used. A county is not added. The all-birth total above the name table is not the denominator.
 - **Limits:** the file is not every birth. Sofia and Sofija stay separate spellings. Ema is in the top. Emma is not. This top has no foreign name, so the local share stays 100. Belgium’s national workbook is still a challenge page. Greece publishes birth counts and a census stock, not a newborn name series.
 
