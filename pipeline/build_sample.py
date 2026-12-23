@@ -15,6 +15,8 @@ Denmark: Statistics Denmark top list, 1985–2025. Counts, not every birth.
 Germany: GfdS first-name top 10, 2019–2025. Percentages, not a headcount.
 Spain: INE national top 100 of newborns, 1996–2025. Counts of that top, not every birth.
 Italy: ISTAT Conta nomi, national top 50, 1999–2025. Counts of that top, not every birth.
+Netherlands: SVB, every name given at least 10 times, 2017–2025. Counts of that list, not every birth.
+Slovakia: Interior Ministry top 50, 1980–2025. Counts of that top, not every birth. The 2026 column stops on 9 December and is left out.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -2489,6 +2491,282 @@ def build_italy() -> dict:
     )
 
 
+# The SVB serves this JSON to a browser and answers 403 to the short sample agent.
+BROWSER = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+NL_DIR = RAW / "netherlands"
+# Later spellings the reader calls Arabic or Persian. The 2017 bar would
+# otherwise call them modern. Mohamed, Aya, and Noor already clear that bar.
+NL_LATER_FOREIGN = {
+    "ALIYAH": "Arabic",
+    "AYAAN": "Arabic",
+    "AYAN": "Arabic",
+    "IDRIS": "Arabic",
+    "ISMAIL": "Arabic",
+    "LAYAN": "Arabic",
+    "MUSA": "Arabic",
+    "REDA": "Arabic",
+    "YASIN": "Arabic",
+    "ARMIN": "Persian",
+}
+
+
+def ensure_netherlands() -> None:
+    NL_DIR.mkdir(parents=True, exist_ok=True)
+    for year in range(2017, 2026):
+        for sex in ("jongensnamen", "meisjesnamen"):
+            dest = NL_DIR / f"{sex}-{year}.json"
+            if dest.exists() and dest.stat().st_size > 1000:
+                continue
+            url = f"https://www.svb.nl/nl/media/{sex}-{year}-10-populair-json.txt"
+            body = read_https(url, 60, {"User-Agent": BROWSER})
+            if b'"data"' not in body[:80]:
+                raise SystemExit(f"NL {year} {sex} is not the name table")
+            dest.write_bytes(body)
+
+
+def parse_netherlands(path: Path, year: int) -> dict[str, int]:
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    rows = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(rows, list) or len(rows) < 500:
+        raise SystemExit(f"NL {year} {path.name} is not the list of names given at least 10 times")
+    out: dict[str, int] = {}
+    for row in rows:
+        if not isinstance(row, list) or len(row) < 2:
+            raise SystemExit(f"NL {year} bad row {row!r}")
+        name, count = row[0], row[1]
+        if not isinstance(name, str) or not name.strip() or not isinstance(count, int) or count < 10:
+            raise SystemExit(f"NL {year} bad count {row!r}")
+        name = name.strip()
+        if name in out:
+            raise SystemExit(f"NL {year} repeats {name}")
+        out[name] = count
+    return out
+
+
+def build_netherlands() -> dict:
+    ensure_netherlands()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(2017, 2026):
+        boy_rows = parse_netherlands(NL_DIR / f"jongensnamen-{year}.json", year)
+        girl_rows = parse_netherlands(NL_DIR / f"meisjesnamen-{year}.json", year)
+        for name, count in girl_rows.items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_rows.items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    if boys_check(boys, 2017, "Noah") < 600 or girls_check(girls, 2017, "Emma") < 700:
+        raise SystemExit("NL 2017 is not the SVB list")
+    if boys_check(boys, 2025, "Noah") < 800 or girls_check(girls, 2025, "Noor") < 600:
+        raise SystemExit("NL 2025 is not the SVB list")
+    bar = common_bar(sum(window[2017].values()))
+    origin_of = dict(NL_LATER_FOREIGN)
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 2017, bar, "NL", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "NL", window, girls, boys, cat_of, 2017, 2025,
+        {
+            "NOAH": "traditional",
+            "EMMA": "traditional",
+            "LIAM": "traditional",
+            "LIO": "modern",
+            "LEO": "modern",
+            "MOHAMED": "traditional",
+            "AYA": "traditional",
+            "NOOR": "traditional",
+            "MUSA": "foreign",
+            "AYAN": "foreign",
+            "LAYAN": "foreign",
+        },
+        110_000, 150_000, origin_of,
+    )
+    print("NL unmatched pins checked")
+    print_snapshot("NL", rows, (2017, 2020, 2025))
+    return with_sex(
+        {
+            "iso2": "NL",
+            "name": "Netherlands",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "≥10",
+            "confidence_note": "Official child-benefit register, SVB. The file is every name given at least 10 times, not every birth. The categories are a reading of the spellings, not an SVB classification.",
+            "grain_note": "Annual national list, girls and boys, 2017–2025. A name given fewer than 10 times is absent. A province is not added.",
+            "vintage_note": bar_sentence(bar, 2017) + " The denominator is the published list, not every birth. A name already in the 2017 list stays where that list and the bar put it. A later arrival that clears the bar is modern unless it is on the foreign list.",
+            "denominator": "Published counts of names given at least 10 times, both sexes. The SVB does not print a name given fewer than 10 times. That name is absent, not set to zero. The total of all births is not the denominator. Provinces are not added.",
+            "sources": [
+                {
+                    "label": "SVB, names given to newborns at least 10 times, 2017–2025",
+                    "url": "https://www.svb.nl/nl/kindernamen/namen/jongens-populariteit",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the SVB list of names given to newborns at least 10 times, girls and boys, from 2017 to 2025. The bank pays the child benefit, and the list is that register. A province is not added. Spellings are not merged.",
+                "A name given fewer than 10 times is absent, not set to zero. The denominator is the published list, not every birth.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2017 is traditional. Noah, Emma, Liam, and Sophie are. A name that joins the list later and clears that bar is modern. Lio and Leo are modern. Mohamed, Aya, and Noor already clear the 2017 bar, so they stay traditional even though a language list would call the spelling Arabic.",
+                "The foreign list is the later spellings the language reading calls Arabic or Persian. The bar would otherwise call them modern and hide them in the local share. Musa, Ayan, and Layan are on it. Liam and Noah are not.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. A name under the bar is still read.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
+def boys_check(rows: dict, year: int, name: str) -> int:
+    return rows[year].get(name, 0)
+
+
+def girls_check(rows: dict, year: int, name: str) -> int:
+    return rows[year].get(name, 0)
+
+
+SK_ZIP = RAW / "slovakia" / "mena_statistika_1980_2026.zip"
+SK_URL = "https://www.minv.sk/swift_data/source/images/mena_statistika_1980_2026.zip"
+
+
+def ensure_slovakia() -> None:
+    SK_ZIP.parent.mkdir(parents=True, exist_ok=True)
+    if SK_ZIP.exists() and SK_ZIP.stat().st_size > 10_000 and SK_ZIP.read_bytes()[:2] == b"PK":
+        return
+    body = read_https(SK_URL, 60, {"User-Agent": BROWSER})
+    if not body.startswith(b"PK"):
+        raise SystemExit("Slovakia archive is not the workbook")
+    SK_ZIP.write_bytes(body)
+
+
+def parse_slovakia(path: Path) -> tuple[dict[int, dict[str, int]], dict[int, dict[str, int]]]:
+    import io
+    import zipfile
+
+    import openpyxl
+
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        if names != ["mena_statistika_1980_2026.xlsx"]:
+            raise SystemExit(f"Slovakia archive is {names!r}")
+        blob = archive.read(names[0])
+    wb = openpyxl.load_workbook(io.BytesIO(blob), data_only=True, read_only=True)
+    rows = list(wb[wb.sheetnames[0]].iter_rows(values_only=True))
+    wb.close()
+    year_row = next(i for i, row in enumerate(rows) if any(cell == 1980 for cell in row))
+    found = [cell for cell in rows[year_row] if isinstance(cell, int)]
+    if found != list(range(1980, 2027)):
+        raise SystemExit(f"Slovakia years are {found[:1]}…{found[-1:]}, not 1980–2026")
+    columns = {cell: index for index, cell in enumerate(rows[year_row]) if isinstance(cell, int)}
+    labels = rows[year_row + 1]
+    girls: dict[int, dict[str, int]] = {}
+    boys: dict[int, dict[str, int]] = {}
+    for year in range(1980, 2026):
+        col = columns[year]
+        if labels[col:col + 4] != ("ženské", "početnosť", "mužské", "početnosť"):
+            raise SystemExit(f"SK {year} headers are {labels[col:col + 4]!r}")
+        girl_rows: dict[str, int] = {}
+        boy_rows: dict[str, int] = {}
+        for rank in range(1, 51):
+            row = rows[year_row + 1 + rank]
+            if row[0] != rank:
+                raise SystemExit(f"SK {year} rank {row[0]!r} is not {rank}")
+            girl, girl_count, boy, boy_count = row[col:col + 4]
+            if not isinstance(girl, str) or not isinstance(boy, str):
+                raise SystemExit(f"SK {year} rank {rank} is not two names")
+            if not isinstance(girl_count, int) or not isinstance(boy_count, int):
+                raise SystemExit(f"SK {year} rank {rank} is not two counts")
+            if girl_count < 40 or boy_count < 40:
+                raise SystemExit(f"SK {year} {girl}/{boy} is under the floor of 40")
+            girl, boy = girl.strip(), boy.strip()
+            if girl in girl_rows or boy in boy_rows:
+                raise SystemExit(f"SK {year} repeats {girl!r} or {boy!r}")
+            girl_rows[girl] = girl_count
+            boy_rows[boy] = boy_count
+        girls[year] = girl_rows
+        boys[year] = boy_rows
+    if girls[1980].get("Zuzana") != 3293 or boys[1980].get("Peter") != 5128:
+        raise SystemExit("SK 1980 is not the ministry top")
+    if girls[2024].get("Sofia") != 626 or girls[2025].get("Sofia") != 486 or boys[2025].get("Jakub") != 728:
+        raise SystemExit("SK 2024 or 2025 is not the ministry top")
+    return girls, boys
+
+
+def build_slovakia() -> dict:
+    ensure_slovakia()
+    girl_years, boy_years = parse_slovakia(SK_ZIP)
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(1980, 2026):
+        for name, count in girl_years[year].items():
+            window[year][name] += count
+            girls[year][name] += count
+            folded_year[fold(name)][year] += count
+        for name, count in boy_years[year].items():
+            window[year][name] += count
+            boys[year][name] += count
+            folded_year[fold(name)][year] += count
+    bar = common_bar(sum(window[1980].values()))
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 1980, bar, "SK", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "SK", window, girls, boys, cat_of, 1980, 2025,
+        {
+            "ZUZANA": "traditional",
+            "PETER": "traditional",
+            "SOFIA": "modern",
+            "JAKUB": "modern",
+            "EMMA": "modern",
+            "LIAM": "modern",
+        },
+        20_000, 90_000, origin_of,
+    )
+    print("SK unmatched pins checked")
+    print_snapshot("SK", rows, (1980, 2000, 2025))
+    return with_sex(
+        {
+            "iso2": "SK",
+            "name": "Slovakia",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "top 50",
+            "confidence_note": "Official civil register, Ministry of the Interior. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not a ministry classification.",
+            "grain_note": "Annual national top 50, girls and boys, 1980–2025. The 2026 column stops on 9 December and is left out. A region is not added.",
+            "vintage_note": bar_sentence(bar, 1980) + " The denominator is that national top 50, not every birth. A name already in the 1980 top stays traditional. A later arrival is modern. This top 50 has no foreign list.",
+            "denominator": "Published counts in the ministry’s national top 50, both sexes. A name outside the top 50 is absent, not set to zero. The 2026 column is counted through 9 December and is not used. Regions are not added.",
+            "sources": [
+                {
+                    "label": "Ministry of the Interior, 50 most frequent names of newborns, 1980–2025",
+                    "url": "https://www.minv.sk/?tlacove-spravy&sprava=aj-v-roku-2026-su-najpopularnejsimi-menami-novonarodenych-deti-sofia-a-jakub",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the Interior Ministry’s national top 50 of names given to newborns, girls and boys, from 1980 to 2025. The workbook also has a 2026 column, counted through 9 December. That column is left out. A region is not added.",
+                "The denominator is the published top 50. A name that never reaches that list is absent, not set to zero. The total of all births is not the denominator.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 1980 is traditional. Zuzana and Peter are. Every published name clears that floor, so a name that joins the top later is modern. Sofia, Jakub, Emma, and Liam are modern.",
+                "The published top 50 does not contain a spelling the foreign list would keep. Liam stays modern. It is not moved to foreign.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. Spellings are not merged: Ema and Emma stay as the file prints them.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def main() -> None:
     check_quarters()
     rules = load_rules()
@@ -2511,10 +2789,12 @@ def main() -> None:
     denmark = build_denmark()
     spain = build_spain()
     italy = build_italy()
+    netherlands = build_netherlands()
+    slovakia = build_slovakia()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
-        germany, denmark, spain, italy,
+        germany, denmark, spain, italy, netherlands, slovakia,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

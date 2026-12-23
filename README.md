@@ -2,7 +2,7 @@
 
 What is your name?
 
-The question sits beside the wordmark, in the same serif. This cut is sixteen registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
+The question sits beside the wordmark, in the same serif. This cut is eighteen registers. It is not every country on the map. The page is static and is meant for GitHub Pages. The chart is one line per band. Sources sit on their own tab and use the width of the page.
 
 ## In this cut
 
@@ -22,6 +22,8 @@ The question sits beside the wordmark, in the same serif. This cut is sixteen re
 - **Germany.** Gesellschaft für deutsche Sprache, first-name top 10, 2019–2025. Annual. Confidence B. Marked `top 10`. The figures are published percentages, not a headcount. Earlier years are a different list and are not on the chart. A Land is not added.
 - **Spain.** INE, national top 100 of newborns, 1996–2025. Annual. Confidence A. Marked `top 100`. The counts are that top. The workbook’s total of all births is not the denominator. Autonomous communities are not added.
 - **Italy.** ISTAT Conta nomi, national top 50, 1999–2025. Annual. Confidence A. Marked `top 50`. The counts are that top. The percentage of all births is not the denominator. A region is not added.
+- **Netherlands.** SVB, names given at least 10 times, 2017–2025. Annual. Confidence A. Marked `≥10`. The counts are that list. A name under 10 is absent. A province is not added.
+- **Slovakia.** Ministry of the Interior, national top 50, 1980–2025. Annual. Confidence A. Marked `top 50`. The counts are that top. The 2026 column stops on 9 December and is left out. A region is not added.
 
 All, girls, and boys use the same categories. The link is the country, `#/FR` or `#/FR/sources`. `?country=FR` opens the chart. The map and the ranking open a register. There is no second finder.
 

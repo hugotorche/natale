@@ -1,0 +1,7024 @@
+{
+  "iso2": "SK",
+  "name": "Slovakia",
+  "granularity": "year",
+  "confidence": "A",
+  "coverage": "top 50",
+  "confidence_note": "Official civil register, Ministry of the Interior. The file is the national top 50 for each sex, not every birth. The categories are a reading of the spellings, not a ministry classification.",
+  "grain_note": "Annual national top 50, girls and boys, 1980–2025. The 2026 column stops on 9 December and is left out. A region is not added.",
+  "vintage_note": "Traditional means at least 40 children in 1980, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. The denominator is that national top 50, not every birth. A name already in the 1980 top stays traditional. A later arrival is modern. This top 50 has no foreign list.",
+  "denominator": "Published counts in the ministry’s national top 50, both sexes. A name outside the top 50 is absent, not set to zero. The 2026 column is counted through 9 December and is not used. Regions are not added.",
+  "sources": [
+    {
+      "label": "Ministry of the Interior, 50 most frequent names of newborns, 1980–2025",
+      "url": "https://www.minv.sk/?tlacove-spravy&sprava=aj-v-roku-2026-su-najpopularnejsimi-menami-novonarodenych-deti-sofia-a-jakub"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the Interior Ministry’s national top 50 of names given to newborns, girls and boys, from 1980 to 2025. The workbook also has a 2026 column, counted through 9 December. That column is left out. A region is not added.",
+    "The denominator is the published top 50. A name that never reaches that list is absent, not set to zero. The total of all births is not the denominator.",
+    "The bands are ruleset v1. A name given to at least 40 children in 1980 is traditional. Zuzana and Peter are. Every published name clears that floor, so a name that joins the top later is modern. Sofia, Jakub, Emma, and Liam are modern.",
+    "The published top 50 does not contain a spelling the foreign list would keep. Liam stays modern. It is not moved to foreign.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. Spellings are not merged: Ema and Emma stay as the file prints them.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "1980",
+      "births": 78577,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 5128,
+            "share": 6.5
+          },
+          {
+            "name": "Zuzana",
+            "births": 3293,
+            "share": 4.2
+          },
+          {
+            "name": "Martin",
+            "births": 3070,
+            "share": 3.9
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1981",
+      "births": 77480,
+      "traditional": 99.2,
+      "modern": 0.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 4882,
+            "share": 6.3
+          },
+          {
+            "name": "Zuzana",
+            "births": 3202,
+            "share": 4.1
+          },
+          {
+            "name": "Martin",
+            "births": 3183,
+            "share": 4.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 252,
+            "share": 0.3
+          },
+          {
+            "name": "Elena",
+            "births": 179,
+            "share": 0.2
+          },
+          {
+            "name": "Magdaléna",
+            "births": 175,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1982",
+      "births": 77358,
+      "traditional": 98.9,
+      "modern": 1.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 4829,
+            "share": 6.2
+          },
+          {
+            "name": "Martin",
+            "births": 3147,
+            "share": 4.1
+          },
+          {
+            "name": "Zuzana",
+            "births": 3033,
+            "share": 3.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 358,
+            "share": 0.5
+          },
+          {
+            "name": "Emília",
+            "births": 170,
+            "share": 0.2
+          },
+          {
+            "name": "Magdaléna",
+            "births": 170,
+            "share": 0.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1983",
+      "births": 77131,
+      "traditional": 98.2,
+      "modern": 1.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 4673,
+            "share": 6.1
+          },
+          {
+            "name": "Martin",
+            "births": 3085,
+            "share": 4.0
+          },
+          {
+            "name": "Zuzana",
+            "births": 3000,
+            "share": 3.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 393,
+            "share": 0.5
+          },
+          {
+            "name": "Magdaléna",
+            "births": 222,
+            "share": 0.3
+          },
+          {
+            "name": "Dávid",
+            "births": 213,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1984",
+      "births": 76438,
+      "traditional": 97.6,
+      "modern": 2.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 4272,
+            "share": 5.6
+          },
+          {
+            "name": "Zuzana",
+            "births": 3015,
+            "share": 3.9
+          },
+          {
+            "name": "Martin",
+            "births": 3007,
+            "share": 3.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 475,
+            "share": 0.6
+          },
+          {
+            "name": "Dávid",
+            "births": 237,
+            "share": 0.3
+          },
+          {
+            "name": "Dominika",
+            "births": 219,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1985",
+      "births": 75823,
+      "traditional": 96.7,
+      "modern": 3.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 4153,
+            "share": 5.5
+          },
+          {
+            "name": "Martin",
+            "births": 3029,
+            "share": 4.0
+          },
+          {
+            "name": "Zuzana",
+            "births": 2797,
+            "share": 3.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 523,
+            "share": 0.7
+          },
+          {
+            "name": "Dávid",
+            "births": 287,
+            "share": 0.4
+          },
+          {
+            "name": "Dominika",
+            "births": 254,
+            "share": 0.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1986",
+      "births": 72764,
+      "traditional": 95.1,
+      "modern": 4.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 3830,
+            "share": 5.3
+          },
+          {
+            "name": "Martin",
+            "births": 2830,
+            "share": 3.9
+          },
+          {
+            "name": "Michal",
+            "births": 2708,
+            "share": 3.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 574,
+            "share": 0.8
+          },
+          {
+            "name": "Simona",
+            "births": 406,
+            "share": 0.6
+          },
+          {
+            "name": "Dominika",
+            "births": 380,
+            "share": 0.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1987",
+      "births": 69838,
+      "traditional": 93.6,
+      "modern": 6.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 3247,
+            "share": 4.6
+          },
+          {
+            "name": "Martin",
+            "births": 2652,
+            "share": 3.8
+          },
+          {
+            "name": "Tomáš",
+            "births": 2645,
+            "share": 3.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 664,
+            "share": 1.0
+          },
+          {
+            "name": "Dominika",
+            "births": 506,
+            "share": 0.7
+          },
+          {
+            "name": "Simona",
+            "births": 477,
+            "share": 0.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1988",
+      "births": 69323,
+      "traditional": 90.9,
+      "modern": 9.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Peter",
+            "births": 3115,
+            "share": 4.5
+          },
+          {
+            "name": "Tomáš",
+            "births": 2794,
+            "share": 4.0
+          },
+          {
+            "name": "Martin",
+            "births": 2643,
+            "share": 3.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 718,
+            "share": 1.0
+          },
+          {
+            "name": "Simona",
+            "births": 655,
+            "share": 0.9
+          },
+          {
+            "name": "Dominika",
+            "births": 651,
+            "share": 0.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1989",
+      "births": 66572,
+      "traditional": 89.2,
+      "modern": 10.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Tomáš",
+            "births": 2727,
+            "share": 4.1
+          },
+          {
+            "name": "Peter",
+            "births": 2714,
+            "share": 4.1
+          },
+          {
+            "name": "Martin",
+            "births": 2566,
+            "share": 3.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Matej",
+            "births": 754,
+            "share": 1.1
+          },
+          {
+            "name": "Simona",
+            "births": 724,
+            "share": 1.1
+          },
+          {
+            "name": "Jakub",
+            "births": 691,
+            "share": 1.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1990",
+      "births": 66514,
+      "traditional": 85.9,
+      "modern": 14.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Tomáš",
+            "births": 2714,
+            "share": 4.1
+          },
+          {
+            "name": "Martin",
+            "births": 2553,
+            "share": 3.8
+          },
+          {
+            "name": "Peter",
+            "births": 2527,
+            "share": 3.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1026,
+            "share": 1.5
+          },
+          {
+            "name": "Matej",
+            "births": 948,
+            "share": 1.4
+          },
+          {
+            "name": "Simona",
+            "births": 883,
+            "share": 1.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1991",
+      "births": 65235,
+      "traditional": 83.3,
+      "modern": 16.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Tomáš",
+            "births": 2558,
+            "share": 3.9
+          },
+          {
+            "name": "Martin",
+            "births": 2468,
+            "share": 3.8
+          },
+          {
+            "name": "Peter",
+            "births": 2243,
+            "share": 3.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Dominika",
+            "births": 1287,
+            "share": 2.0
+          },
+          {
+            "name": "Jakub",
+            "births": 1040,
+            "share": 1.6
+          },
+          {
+            "name": "Simona",
+            "births": 944,
+            "share": 1.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1992",
+      "births": 61527,
+      "traditional": 80.2,
+      "modern": 19.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 2219,
+            "share": 3.6
+          },
+          {
+            "name": "Tomáš",
+            "births": 2213,
+            "share": 3.6
+          },
+          {
+            "name": "Michal",
+            "births": 1964,
+            "share": 3.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Dominika",
+            "births": 1271,
+            "share": 2.1
+          },
+          {
+            "name": "Simona",
+            "births": 1181,
+            "share": 1.9
+          },
+          {
+            "name": "Jakub",
+            "births": 1055,
+            "share": 1.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1993",
+      "births": 60090,
+      "traditional": 77.9,
+      "modern": 22.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 2172,
+            "share": 3.6
+          },
+          {
+            "name": "Tomáš",
+            "births": 2018,
+            "share": 3.4
+          },
+          {
+            "name": "Michal",
+            "births": 1825,
+            "share": 3.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "Dominika",
+            "births": 1336,
+            "share": 2.2
+          },
+          {
+            "name": "Jakub",
+            "births": 1188,
+            "share": 2.0
+          },
+          {
+            "name": "Nikola",
+            "births": 1156,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1994",
+      "births": 53672,
+      "traditional": 75.6,
+      "modern": 24.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1959,
+            "share": 3.6
+          },
+          {
+            "name": "Tomáš",
+            "births": 1664,
+            "share": 3.1
+          },
+          {
+            "name": "Peter",
+            "births": 1513,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Dominika",
+            "births": 1184,
+            "share": 2.2
+          },
+          {
+            "name": "Jakub",
+            "births": 1175,
+            "share": 2.2
+          },
+          {
+            "name": "Simona",
+            "births": 1078,
+            "share": 2.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1995",
+      "births": 49216,
+      "traditional": 73.4,
+      "modern": 26.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1667,
+            "share": 3.4
+          },
+          {
+            "name": "Tomáš",
+            "births": 1466,
+            "share": 3.0
+          },
+          {
+            "name": "Patrik",
+            "births": 1353,
+            "share": 2.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Dominika",
+            "births": 1118,
+            "share": 2.3
+          },
+          {
+            "name": "Jakub",
+            "births": 1031,
+            "share": 2.1
+          },
+          {
+            "name": "Simona",
+            "births": 950,
+            "share": 1.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1996",
+      "births": 47639,
+      "traditional": 70.7,
+      "modern": 29.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1589,
+            "share": 3.3
+          },
+          {
+            "name": "Kristína",
+            "births": 1395,
+            "share": 2.9
+          },
+          {
+            "name": "Tomáš",
+            "births": 1346,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1166,
+            "share": 2.4
+          },
+          {
+            "name": "Dominika",
+            "births": 996,
+            "share": 2.1
+          },
+          {
+            "name": "Nikola",
+            "births": 964,
+            "share": 2.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1997",
+      "births": 46279,
+      "traditional": 68.4,
+      "modern": 31.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1476,
+            "share": 3.2
+          },
+          {
+            "name": "Kristína",
+            "births": 1407,
+            "share": 3.0
+          },
+          {
+            "name": "Patrik",
+            "births": 1279,
+            "share": 2.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1028,
+            "share": 2.2
+          },
+          {
+            "name": "Dominika",
+            "births": 992,
+            "share": 2.1
+          },
+          {
+            "name": "Simona",
+            "births": 944,
+            "share": 2.0
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1998",
+      "births": 44449,
+      "traditional": 65.9,
+      "modern": 34.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1398,
+            "share": 3.1
+          },
+          {
+            "name": "Kristína",
+            "births": 1382,
+            "share": 3.1
+          },
+          {
+            "name": "Patrik",
+            "births": 1157,
+            "share": 2.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Adam",
+            "births": 994,
+            "share": 2.2
+          },
+          {
+            "name": "Jakub",
+            "births": 984,
+            "share": 2.2
+          },
+          {
+            "name": "Dominika",
+            "births": 913,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "1999",
+      "births": 42723,
+      "traditional": 63.4,
+      "modern": 36.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1340,
+            "share": 3.1
+          },
+          {
+            "name": "Patrik",
+            "births": 1134,
+            "share": 2.7
+          },
+          {
+            "name": "Tomáš",
+            "births": 1062,
+            "share": 2.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Adam",
+            "births": 988,
+            "share": 2.3
+          },
+          {
+            "name": "Jakub",
+            "births": 893,
+            "share": 2.1
+          },
+          {
+            "name": "Dominika",
+            "births": 891,
+            "share": 2.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2000",
+      "births": 41312,
+      "traditional": 61.2,
+      "modern": 38.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1288,
+            "share": 3.1
+          },
+          {
+            "name": "Patrik",
+            "births": 1220,
+            "share": 3.0
+          },
+          {
+            "name": "Kristína",
+            "births": 1072,
+            "share": 2.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 986,
+            "share": 2.4
+          },
+          {
+            "name": "Samuel",
+            "births": 920,
+            "share": 2.2
+          },
+          {
+            "name": "Viktória",
+            "births": 892,
+            "share": 2.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2001",
+      "births": 38390,
+      "traditional": 58.6,
+      "modern": 41.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1163,
+            "share": 3.0
+          },
+          {
+            "name": "Patrik",
+            "births": 1085,
+            "share": 2.8
+          },
+          {
+            "name": "Kristína",
+            "births": 1028,
+            "share": 2.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1053,
+            "share": 2.7
+          },
+          {
+            "name": "Natália",
+            "births": 937,
+            "share": 2.4
+          },
+          {
+            "name": "Viktória",
+            "births": 935,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2002",
+      "births": 37513,
+      "traditional": 54.6,
+      "modern": 45.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1119,
+            "share": 3.0
+          },
+          {
+            "name": "Patrik",
+            "births": 999,
+            "share": 2.7
+          },
+          {
+            "name": "Kristína",
+            "births": 915,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Viktória",
+            "births": 1092,
+            "share": 2.9
+          },
+          {
+            "name": "Samuel",
+            "births": 1089,
+            "share": 2.9
+          },
+          {
+            "name": "Jakub",
+            "births": 979,
+            "share": 2.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2003",
+      "births": 37880,
+      "traditional": 53.4,
+      "modern": 46.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1076,
+            "share": 2.8
+          },
+          {
+            "name": "Patrik",
+            "births": 924,
+            "share": 2.4
+          },
+          {
+            "name": "Tomáš",
+            "births": 907,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1202,
+            "share": 3.2
+          },
+          {
+            "name": "Jakub",
+            "births": 986,
+            "share": 2.6
+          },
+          {
+            "name": "Viktória",
+            "births": 980,
+            "share": 2.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2004",
+      "births": 39185,
+      "traditional": 50.6,
+      "modern": 49.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1184,
+            "share": 3.0
+          },
+          {
+            "name": "Tomáš",
+            "births": 902,
+            "share": 2.3
+          },
+          {
+            "name": "Patrik",
+            "births": 824,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1301,
+            "share": 3.3
+          },
+          {
+            "name": "Jakub",
+            "births": 1017,
+            "share": 2.6
+          },
+          {
+            "name": "Viktória",
+            "births": 891,
+            "share": 2.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2005",
+      "births": 39598,
+      "traditional": 47.3,
+      "modern": 52.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1066,
+            "share": 2.7
+          },
+          {
+            "name": "Tomáš",
+            "births": 984,
+            "share": 2.5
+          },
+          {
+            "name": "Patrik",
+            "births": 813,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1546,
+            "share": 3.9
+          },
+          {
+            "name": "Jakub",
+            "births": 1061,
+            "share": 2.7
+          },
+          {
+            "name": "Adam",
+            "births": 940,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2006",
+      "births": 38815,
+      "traditional": 46.3,
+      "modern": 53.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1044,
+            "share": 2.7
+          },
+          {
+            "name": "Tomáš",
+            "births": 910,
+            "share": 2.3
+          },
+          {
+            "name": "Patrik",
+            "births": 819,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1456,
+            "share": 3.8
+          },
+          {
+            "name": "Jakub",
+            "births": 1091,
+            "share": 2.8
+          },
+          {
+            "name": "Adam",
+            "births": 957,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2007",
+      "births": 38991,
+      "traditional": 44.4,
+      "modern": 55.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1032,
+            "share": 2.6
+          },
+          {
+            "name": "Tomáš",
+            "births": 985,
+            "share": 2.5
+          },
+          {
+            "name": "Patrik",
+            "births": 789,
+            "share": 2.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1351,
+            "share": 3.5
+          },
+          {
+            "name": "Jakub",
+            "births": 1303,
+            "share": 3.3
+          },
+          {
+            "name": "Adam",
+            "births": 980,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2008",
+      "births": 41029,
+      "traditional": 42.2,
+      "modern": 57.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1074,
+            "share": 2.6
+          },
+          {
+            "name": "Tomáš",
+            "births": 1010,
+            "share": 2.5
+          },
+          {
+            "name": "Michal",
+            "births": 851,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1421,
+            "share": 3.5
+          },
+          {
+            "name": "Jakub",
+            "births": 1288,
+            "share": 3.1
+          },
+          {
+            "name": "Adam",
+            "births": 1026,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2009",
+      "births": 42974,
+      "traditional": 41.0,
+      "modern": 59.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 1115,
+            "share": 2.6
+          },
+          {
+            "name": "Tomáš",
+            "births": 1020,
+            "share": 2.4
+          },
+          {
+            "name": "Michal",
+            "births": 913,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Samuel",
+            "births": 1353,
+            "share": 3.1
+          },
+          {
+            "name": "Jakub",
+            "births": 1329,
+            "share": 3.1
+          },
+          {
+            "name": "Adam",
+            "births": 1020,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2010",
+      "births": 42379,
+      "traditional": 38.8,
+      "modern": 61.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Tomáš",
+            "births": 1009,
+            "share": 2.4
+          },
+          {
+            "name": "Martin",
+            "births": 990,
+            "share": 2.3
+          },
+          {
+            "name": "Lukáš",
+            "births": 979,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1316,
+            "share": 3.1
+          },
+          {
+            "name": "Samuel",
+            "births": 1280,
+            "share": 3.0
+          },
+          {
+            "name": "Sofia",
+            "births": 1060,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2011",
+      "births": 41483,
+      "traditional": 39.5,
+      "modern": 60.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Tomáš",
+            "births": 1013,
+            "share": 2.4
+          },
+          {
+            "name": "Martin",
+            "births": 1002,
+            "share": 2.4
+          },
+          {
+            "name": "Lukáš",
+            "births": 984,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1241,
+            "share": 3.0
+          },
+          {
+            "name": "Samuel",
+            "births": 1234,
+            "share": 3.0
+          },
+          {
+            "name": "Sofia",
+            "births": 1111,
+            "share": 2.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2012",
+      "births": 41910,
+      "traditional": 38.5,
+      "modern": 61.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Lukáš",
+            "births": 1028,
+            "share": 2.5
+          },
+          {
+            "name": "Martin",
+            "births": 1019,
+            "share": 2.4
+          },
+          {
+            "name": "Tomáš",
+            "births": 1008,
+            "share": 2.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1282,
+            "share": 3.1
+          },
+          {
+            "name": "Samuel",
+            "births": 1215,
+            "share": 2.9
+          },
+          {
+            "name": "Adam",
+            "births": 1074,
+            "share": 2.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2013",
+      "births": 41189,
+      "traditional": 38.1,
+      "modern": 61.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Martin",
+            "births": 984,
+            "share": 2.4
+          },
+          {
+            "name": "Lukáš",
+            "births": 972,
+            "share": 2.4
+          },
+          {
+            "name": "Tomáš",
+            "births": 963,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1258,
+            "share": 3.1
+          },
+          {
+            "name": "Samuel",
+            "births": 1179,
+            "share": 2.9
+          },
+          {
+            "name": "Adam",
+            "births": 1164,
+            "share": 2.8
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2014",
+      "births": 40991,
+      "traditional": 37.4,
+      "modern": 62.6,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Tomáš",
+            "births": 977,
+            "share": 2.4
+          },
+          {
+            "name": "Michal",
+            "births": 967,
+            "share": 2.4
+          },
+          {
+            "name": "Martin",
+            "births": 914,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Adam",
+            "births": 1201,
+            "share": 2.9
+          },
+          {
+            "name": "Jakub",
+            "births": 1197,
+            "share": 2.9
+          },
+          {
+            "name": "Samuel",
+            "births": 990,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2015",
+      "births": 41491,
+      "traditional": 36.6,
+      "modern": 63.4,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 998,
+            "share": 2.4
+          },
+          {
+            "name": "Tomáš",
+            "births": 978,
+            "share": 2.4
+          },
+          {
+            "name": "Martin",
+            "births": 965,
+            "share": 2.3
+          }
+        ],
+        "modern": [
+          {
+            "name": "Adam",
+            "births": 1245,
+            "share": 3.0
+          },
+          {
+            "name": "Jakub",
+            "births": 1193,
+            "share": 2.9
+          },
+          {
+            "name": "Samuel",
+            "births": 1022,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2016",
+      "births": 42937,
+      "traditional": 36.2,
+      "modern": 63.8,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Tomáš",
+            "births": 1065,
+            "share": 2.5
+          },
+          {
+            "name": "Michal",
+            "births": 1037,
+            "share": 2.4
+          },
+          {
+            "name": "Martin",
+            "births": 946,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1311,
+            "share": 3.1
+          },
+          {
+            "name": "Adam",
+            "births": 1135,
+            "share": 2.6
+          },
+          {
+            "name": "Samuel",
+            "births": 1056,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2017",
+      "births": 43291,
+      "traditional": 34.5,
+      "modern": 65.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 1033,
+            "share": 2.4
+          },
+          {
+            "name": "Tomáš",
+            "births": 980,
+            "share": 2.3
+          },
+          {
+            "name": "Martin",
+            "births": 949,
+            "share": 2.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1289,
+            "share": 3.0
+          },
+          {
+            "name": "Adam",
+            "births": 1111,
+            "share": 2.6
+          },
+          {
+            "name": "Samuel",
+            "births": 1083,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2018",
+      "births": 42629,
+      "traditional": 33.9,
+      "modern": 66.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 1060,
+            "share": 2.5
+          },
+          {
+            "name": "Tomáš",
+            "births": 962,
+            "share": 2.3
+          },
+          {
+            "name": "Martin",
+            "births": 867,
+            "share": 2.0
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1453,
+            "share": 3.4
+          },
+          {
+            "name": "Adam",
+            "births": 1121,
+            "share": 2.6
+          },
+          {
+            "name": "Samuel",
+            "births": 1059,
+            "share": 2.5
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2019",
+      "births": 41875,
+      "traditional": 34.1,
+      "modern": 65.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 980,
+            "share": 2.3
+          },
+          {
+            "name": "Tomáš",
+            "births": 934,
+            "share": 2.2
+          },
+          {
+            "name": "Martin",
+            "births": 877,
+            "share": 2.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1392,
+            "share": 3.3
+          },
+          {
+            "name": "Adam",
+            "births": 1113,
+            "share": 2.7
+          },
+          {
+            "name": "Samuel",
+            "births": 1014,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2020",
+      "births": 40579,
+      "traditional": 32.3,
+      "modern": 67.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 972,
+            "share": 2.4
+          },
+          {
+            "name": "Tomáš",
+            "births": 886,
+            "share": 2.2
+          },
+          {
+            "name": "Martin",
+            "births": 755,
+            "share": 1.9
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1355,
+            "share": 3.3
+          },
+          {
+            "name": "Samuel",
+            "births": 1028,
+            "share": 2.5
+          },
+          {
+            "name": "Adam",
+            "births": 937,
+            "share": 2.3
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2021",
+      "births": 39768,
+      "traditional": 29.8,
+      "modern": 70.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 844,
+            "share": 2.1
+          },
+          {
+            "name": "Tomáš",
+            "births": 791,
+            "share": 2.0
+          },
+          {
+            "name": "Martin",
+            "births": 668,
+            "share": 1.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1382,
+            "share": 3.5
+          },
+          {
+            "name": "Samuel",
+            "births": 1069,
+            "share": 2.7
+          },
+          {
+            "name": "Adam",
+            "births": 1035,
+            "share": 2.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2022",
+      "births": 36583,
+      "traditional": 28.5,
+      "modern": 71.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 851,
+            "share": 2.3
+          },
+          {
+            "name": "Tomáš",
+            "births": 705,
+            "share": 1.9
+          },
+          {
+            "name": "Martin",
+            "births": 663,
+            "share": 1.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 1236,
+            "share": 3.4
+          },
+          {
+            "name": "Samuel",
+            "births": 1002,
+            "share": 2.7
+          },
+          {
+            "name": "Adam",
+            "births": 956,
+            "share": 2.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2023",
+      "births": 33226,
+      "traditional": 27.1,
+      "modern": 72.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 728,
+            "share": 2.2
+          },
+          {
+            "name": "Tomáš",
+            "births": 651,
+            "share": 2.0
+          },
+          {
+            "name": "Martin",
+            "births": 522,
+            "share": 1.6
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 995,
+            "share": 3.0
+          },
+          {
+            "name": "Samuel",
+            "births": 870,
+            "share": 2.6
+          },
+          {
+            "name": "Adam",
+            "births": 862,
+            "share": 2.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2024",
+      "births": 30635,
+      "traditional": 25.5,
+      "modern": 74.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 637,
+            "share": 2.1
+          },
+          {
+            "name": "Tomáš",
+            "births": 610,
+            "share": 2.0
+          },
+          {
+            "name": "Martin",
+            "births": 472,
+            "share": 1.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 905,
+            "share": 3.0
+          },
+          {
+            "name": "Samuel",
+            "births": 803,
+            "share": 2.6
+          },
+          {
+            "name": "Adam",
+            "births": 745,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2025",
+      "births": 25101,
+      "traditional": 23.3,
+      "modern": 76.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Michal",
+            "births": 488,
+            "share": 1.9
+          },
+          {
+            "name": "Tomáš",
+            "births": 466,
+            "share": 1.9
+          },
+          {
+            "name": "Lukáš",
+            "births": 379,
+            "share": 1.5
+          }
+        ],
+        "modern": [
+          {
+            "name": "Jakub",
+            "births": 728,
+            "share": 2.9
+          },
+          {
+            "name": "Samuel",
+            "births": 613,
+            "share": 2.4
+          },
+          {
+            "name": "Oliver",
+            "births": 596,
+            "share": 2.4
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "1980",
+        "births": 36427,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 3293,
+              "share": 9.0
+            },
+            {
+              "name": "Katarína",
+              "births": 3060,
+              "share": 8.4
+            },
+            {
+              "name": "Jana",
+              "births": 2793,
+              "share": 7.7
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1981",
+        "births": 36394,
+        "traditional": 99.0,
+        "modern": 1.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 3202,
+              "share": 8.8
+            },
+            {
+              "name": "Katarína",
+              "births": 2994,
+              "share": 8.2
+            },
+            {
+              "name": "Jana",
+              "births": 2796,
+              "share": 7.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Elena",
+              "births": 179,
+              "share": 0.5
+            },
+            {
+              "name": "Magdaléna",
+              "births": 175,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1982",
+        "births": 36060,
+        "traditional": 98.6,
+        "modern": 1.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 3033,
+              "share": 8.4
+            },
+            {
+              "name": "Katarína",
+              "births": 2884,
+              "share": 8.0
+            },
+            {
+              "name": "Jana",
+              "births": 2861,
+              "share": 7.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Emília",
+              "births": 170,
+              "share": 0.5
+            },
+            {
+              "name": "Magdaléna",
+              "births": 170,
+              "share": 0.5
+            },
+            {
+              "name": "Diana",
+              "births": 156,
+              "share": 0.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1983",
+        "births": 35944,
+        "traditional": 97.8,
+        "modern": 2.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 3000,
+              "share": 8.3
+            },
+            {
+              "name": "Katarína",
+              "births": 2875,
+              "share": 8.0
+            },
+            {
+              "name": "Jana",
+              "births": 2814,
+              "share": 7.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Magdaléna",
+              "births": 222,
+              "share": 0.6
+            },
+            {
+              "name": "Simona",
+              "births": 194,
+              "share": 0.5
+            },
+            {
+              "name": "Dominika",
+              "births": 185,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1984",
+        "births": 35769,
+        "traditional": 97.3,
+        "modern": 2.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 3015,
+              "share": 8.4
+            },
+            {
+              "name": "Jana",
+              "births": 2840,
+              "share": 7.9
+            },
+            {
+              "name": "Katarína",
+              "births": 2733,
+              "share": 7.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 219,
+              "share": 0.6
+            },
+            {
+              "name": "Magdaléna",
+              "births": 207,
+              "share": 0.6
+            },
+            {
+              "name": "Simona",
+              "births": 190,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1985",
+        "births": 35416,
+        "traditional": 95.8,
+        "modern": 4.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 2797,
+              "share": 7.9
+            },
+            {
+              "name": "Jana",
+              "births": 2777,
+              "share": 7.8
+            },
+            {
+              "name": "Katarína",
+              "births": 2487,
+              "share": 7.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 254,
+              "share": 0.7
+            },
+            {
+              "name": "Simona",
+              "births": 250,
+              "share": 0.7
+            },
+            {
+              "name": "Miriama",
+              "births": 213,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1986",
+        "births": 33901,
+        "traditional": 93.8,
+        "modern": 6.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 2645,
+              "share": 7.8
+            },
+            {
+              "name": "Jana",
+              "births": 2409,
+              "share": 7.1
+            },
+            {
+              "name": "Katarína",
+              "births": 2292,
+              "share": 6.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Simona",
+              "births": 406,
+              "share": 1.2
+            },
+            {
+              "name": "Dominika",
+              "births": 380,
+              "share": 1.1
+            },
+            {
+              "name": "Miriama",
+              "births": 209,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1987",
+        "births": 32737,
+        "traditional": 92.4,
+        "modern": 7.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Lucia",
+              "births": 2378,
+              "share": 7.3
+            },
+            {
+              "name": "Zuzana",
+              "births": 2373,
+              "share": 7.2
+            },
+            {
+              "name": "Jana",
+              "births": 2169,
+              "share": 6.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 506,
+              "share": 1.5
+            },
+            {
+              "name": "Simona",
+              "births": 477,
+              "share": 1.5
+            },
+            {
+              "name": "Miriama",
+              "births": 255,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1988",
+        "births": 32430,
+        "traditional": 90.5,
+        "modern": 9.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Zuzana",
+              "births": 2218,
+              "share": 6.8
+            },
+            {
+              "name": "Lucia",
+              "births": 2165,
+              "share": 6.7
+            },
+            {
+              "name": "Jana",
+              "births": 1947,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Simona",
+              "births": 655,
+              "share": 2.0
+            },
+            {
+              "name": "Dominika",
+              "births": 651,
+              "share": 2.0
+            },
+            {
+              "name": "Natália",
+              "births": 259,
+              "share": 0.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1989",
+        "births": 30964,
+        "traditional": 88.7,
+        "modern": 11.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Lucia",
+              "births": 1916,
+              "share": 6.2
+            },
+            {
+              "name": "Zuzana",
+              "births": 1910,
+              "share": 6.2
+            },
+            {
+              "name": "Veronika",
+              "births": 1861,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Simona",
+              "births": 724,
+              "share": 2.3
+            },
+            {
+              "name": "Dominika",
+              "births": 659,
+              "share": 2.1
+            },
+            {
+              "name": "Nikola",
+              "births": 337,
+              "share": 1.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1990",
+        "births": 30929,
+        "traditional": 85.0,
+        "modern": 15.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Veronika",
+              "births": 2171,
+              "share": 7.0
+            },
+            {
+              "name": "Zuzana",
+              "births": 1868,
+              "share": 6.0
+            },
+            {
+              "name": "Lucia",
+              "births": 1791,
+              "share": 5.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Simona",
+              "births": 883,
+              "share": 2.9
+            },
+            {
+              "name": "Dominika",
+              "births": 792,
+              "share": 2.6
+            },
+            {
+              "name": "Natália",
+              "births": 472,
+              "share": 1.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1991",
+        "births": 30623,
+        "traditional": 81.1,
+        "modern": 18.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Veronika",
+              "births": 1968,
+              "share": 6.4
+            },
+            {
+              "name": "Lucia",
+              "births": 1666,
+              "share": 5.4
+            },
+            {
+              "name": "Zuzana",
+              "births": 1609,
+              "share": 5.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 1287,
+              "share": 4.2
+            },
+            {
+              "name": "Simona",
+              "births": 944,
+              "share": 3.1
+            },
+            {
+              "name": "Nikola",
+              "births": 620,
+              "share": 2.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1992",
+        "births": 28928,
+        "traditional": 77.1,
+        "modern": 22.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Veronika",
+              "births": 1744,
+              "share": 6.0
+            },
+            {
+              "name": "Lucia",
+              "births": 1477,
+              "share": 5.1
+            },
+            {
+              "name": "Zuzana",
+              "births": 1385,
+              "share": 4.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 1271,
+              "share": 4.4
+            },
+            {
+              "name": "Simona",
+              "births": 1181,
+              "share": 4.1
+            },
+            {
+              "name": "Nikola",
+              "births": 1008,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1993",
+        "births": 27980,
+        "traditional": 74.4,
+        "modern": 25.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Veronika",
+              "births": 1562,
+              "share": 5.6
+            },
+            {
+              "name": "Lucia",
+              "births": 1355,
+              "share": 4.8
+            },
+            {
+              "name": "Michaela",
+              "births": 1309,
+              "share": 4.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 1336,
+              "share": 4.8
+            },
+            {
+              "name": "Nikola",
+              "births": 1156,
+              "share": 4.1
+            },
+            {
+              "name": "Simona",
+              "births": 1120,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1994",
+        "births": 25119,
+        "traditional": 73.3,
+        "modern": 26.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Veronika",
+              "births": 1342,
+              "share": 5.3
+            },
+            {
+              "name": "Michaela",
+              "births": 1229,
+              "share": 4.9
+            },
+            {
+              "name": "Lucia",
+              "births": 1152,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 1184,
+              "share": 4.7
+            },
+            {
+              "name": "Simona",
+              "births": 1078,
+              "share": 4.3
+            },
+            {
+              "name": "Nikola",
+              "births": 1030,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1995",
+        "births": 22986,
+        "traditional": 70.7,
+        "modern": 29.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Veronika",
+              "births": 1200,
+              "share": 5.2
+            },
+            {
+              "name": "Kristína",
+              "births": 1083,
+              "share": 4.7
+            },
+            {
+              "name": "Michaela",
+              "births": 1079,
+              "share": 4.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 1118,
+              "share": 4.9
+            },
+            {
+              "name": "Simona",
+              "births": 950,
+              "share": 4.1
+            },
+            {
+              "name": "Nikola",
+              "births": 932,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1996",
+        "births": 21914,
+        "traditional": 68.2,
+        "modern": 31.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 1395,
+              "share": 6.4
+            },
+            {
+              "name": "Veronika",
+              "births": 1073,
+              "share": 4.9
+            },
+            {
+              "name": "Michaela",
+              "births": 1049,
+              "share": 4.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 996,
+              "share": 4.5
+            },
+            {
+              "name": "Nikola",
+              "births": 964,
+              "share": 4.4
+            },
+            {
+              "name": "Simona",
+              "births": 917,
+              "share": 4.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1997",
+        "births": 21318,
+        "traditional": 65.8,
+        "modern": 34.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 1407,
+              "share": 6.6
+            },
+            {
+              "name": "Veronika",
+              "births": 983,
+              "share": 4.6
+            },
+            {
+              "name": "Michaela",
+              "births": 960,
+              "share": 4.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 992,
+              "share": 4.7
+            },
+            {
+              "name": "Simona",
+              "births": 944,
+              "share": 4.4
+            },
+            {
+              "name": "Nikola",
+              "births": 855,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1998",
+        "births": 20366,
+        "traditional": 62.9,
+        "modern": 37.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 1382,
+              "share": 6.8
+            },
+            {
+              "name": "Veronika",
+              "births": 852,
+              "share": 4.2
+            },
+            {
+              "name": "Michaela",
+              "births": 827,
+              "share": 4.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 913,
+              "share": 4.5
+            },
+            {
+              "name": "Simona",
+              "births": 849,
+              "share": 4.2
+            },
+            {
+              "name": "Nikola",
+              "births": 809,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1999",
+        "births": 19551,
+        "traditional": 61.0,
+        "modern": 39.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 1061,
+              "share": 5.4
+            },
+            {
+              "name": "Veronika",
+              "births": 767,
+              "share": 3.9
+            },
+            {
+              "name": "Michaela",
+              "births": 720,
+              "share": 3.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Dominika",
+              "births": 891,
+              "share": 4.6
+            },
+            {
+              "name": "Simona",
+              "births": 863,
+              "share": 4.4
+            },
+            {
+              "name": "Nikola",
+              "births": 806,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2000",
+        "births": 18796,
+        "traditional": 59.5,
+        "modern": 40.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 1072,
+              "share": 5.7
+            },
+            {
+              "name": "Veronika",
+              "births": 759,
+              "share": 4.0
+            },
+            {
+              "name": "Katarína",
+              "births": 651,
+              "share": 3.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 892,
+              "share": 4.7
+            },
+            {
+              "name": "Natália",
+              "births": 775,
+              "share": 4.1
+            },
+            {
+              "name": "Simona",
+              "births": 767,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2001",
+        "births": 17288,
+        "traditional": 55.7,
+        "modern": 44.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 1028,
+              "share": 5.9
+            },
+            {
+              "name": "Veronika",
+              "births": 633,
+              "share": 3.7
+            },
+            {
+              "name": "Lucia",
+              "births": 631,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Natália",
+              "births": 937,
+              "share": 5.4
+            },
+            {
+              "name": "Viktória",
+              "births": 935,
+              "share": 5.4
+            },
+            {
+              "name": "Simona",
+              "births": 646,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2002",
+        "births": 16925,
+        "traditional": 50.1,
+        "modern": 49.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 915,
+              "share": 5.4
+            },
+            {
+              "name": "Veronika",
+              "births": 624,
+              "share": 3.7
+            },
+            {
+              "name": "Lucia",
+              "births": 566,
+              "share": 3.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 1092,
+              "share": 6.5
+            },
+            {
+              "name": "Natália",
+              "births": 963,
+              "share": 5.7
+            },
+            {
+              "name": "Simona",
+              "births": 636,
+              "share": 3.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2003",
+        "births": 16991,
+        "traditional": 47.7,
+        "modern": 52.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 866,
+              "share": 5.1
+            },
+            {
+              "name": "Veronika",
+              "births": 573,
+              "share": 3.4
+            },
+            {
+              "name": "Michaela",
+              "births": 528,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 980,
+              "share": 5.8
+            },
+            {
+              "name": "Natália",
+              "births": 847,
+              "share": 5.0
+            },
+            {
+              "name": "Simona",
+              "births": 609,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2004",
+        "births": 17536,
+        "traditional": 44.8,
+        "modern": 55.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 760,
+              "share": 4.3
+            },
+            {
+              "name": "Veronika",
+              "births": 547,
+              "share": 3.1
+            },
+            {
+              "name": "Lucia",
+              "births": 538,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 891,
+              "share": 5.1
+            },
+            {
+              "name": "Natália",
+              "births": 872,
+              "share": 5.0
+            },
+            {
+              "name": "Ema",
+              "births": 630,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2005",
+        "births": 17705,
+        "traditional": 41.0,
+        "modern": 59.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 659,
+              "share": 3.7
+            },
+            {
+              "name": "Michaela",
+              "births": 588,
+              "share": 3.3
+            },
+            {
+              "name": "Veronika",
+              "births": 547,
+              "share": 3.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 842,
+              "share": 4.8
+            },
+            {
+              "name": "Natália",
+              "births": 727,
+              "share": 4.1
+            },
+            {
+              "name": "Ema",
+              "births": 639,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2006",
+        "births": 17291,
+        "traditional": 40.1,
+        "modern": 59.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Alexandra",
+              "births": 757,
+              "share": 4.4
+            },
+            {
+              "name": "Kristína",
+              "births": 647,
+              "share": 3.7
+            },
+            {
+              "name": "Michaela",
+              "births": 566,
+              "share": 3.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 782,
+              "share": 4.5
+            },
+            {
+              "name": "Sofia",
+              "births": 709,
+              "share": 4.1
+            },
+            {
+              "name": "Natália",
+              "births": 673,
+              "share": 3.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2007",
+        "births": 17307,
+        "traditional": 38.3,
+        "modern": 61.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Alexandra",
+              "births": 629,
+              "share": 3.6
+            },
+            {
+              "name": "Kristína",
+              "births": 594,
+              "share": 3.4
+            },
+            {
+              "name": "Veronika",
+              "births": 547,
+              "share": 3.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 857,
+              "share": 5.0
+            },
+            {
+              "name": "Sofia",
+              "births": 818,
+              "share": 4.7
+            },
+            {
+              "name": "Natália",
+              "births": 799,
+              "share": 4.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2008",
+        "births": 18313,
+        "traditional": 33.9,
+        "modern": 66.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 638,
+              "share": 3.5
+            },
+            {
+              "name": "Alexandra",
+              "births": 625,
+              "share": 3.4
+            },
+            {
+              "name": "Michaela",
+              "births": 531,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Viktória",
+              "births": 1008,
+              "share": 5.5
+            },
+            {
+              "name": "Natália",
+              "births": 915,
+              "share": 5.0
+            },
+            {
+              "name": "Sofia",
+              "births": 840,
+              "share": 4.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2009",
+        "births": 19121,
+        "traditional": 32.1,
+        "modern": 67.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michaela",
+              "births": 631,
+              "share": 3.3
+            },
+            {
+              "name": "Alexandra",
+              "births": 614,
+              "share": 3.2
+            },
+            {
+              "name": "Kristína",
+              "births": 578,
+              "share": 3.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 948,
+              "share": 5.0
+            },
+            {
+              "name": "Viktória",
+              "births": 946,
+              "share": 4.9
+            },
+            {
+              "name": "Natália",
+              "births": 927,
+              "share": 4.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2010",
+        "births": 19264,
+        "traditional": 29.6,
+        "modern": 70.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 620,
+              "share": 3.2
+            },
+            {
+              "name": "Alexandra",
+              "births": 577,
+              "share": 3.0
+            },
+            {
+              "name": "Lucia",
+              "births": 559,
+              "share": 2.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 1060,
+              "share": 5.5
+            },
+            {
+              "name": "Viktória",
+              "births": 913,
+              "share": 4.7
+            },
+            {
+              "name": "Natália",
+              "births": 905,
+              "share": 4.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2011",
+        "births": 18541,
+        "traditional": 30.5,
+        "modern": 69.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 587,
+              "share": 3.2
+            },
+            {
+              "name": "Michaela",
+              "births": 558,
+              "share": 3.0
+            },
+            {
+              "name": "Lucia",
+              "births": 512,
+              "share": 2.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 1111,
+              "share": 6.0
+            },
+            {
+              "name": "Viktória",
+              "births": 817,
+              "share": 4.4
+            },
+            {
+              "name": "Natália",
+              "births": 754,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 18504,
+        "traditional": 28.1,
+        "modern": 71.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michaela",
+              "births": 578,
+              "share": 3.1
+            },
+            {
+              "name": "Kristína",
+              "births": 546,
+              "share": 3.0
+            },
+            {
+              "name": "Alexandra",
+              "births": 484,
+              "share": 2.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 1005,
+              "share": 5.4
+            },
+            {
+              "name": "Nela",
+              "births": 826,
+              "share": 4.5
+            },
+            {
+              "name": "Natália",
+              "births": 825,
+              "share": 4.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 18323,
+        "traditional": 28.0,
+        "modern": 72.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michaela",
+              "births": 553,
+              "share": 3.0
+            },
+            {
+              "name": "Kristína",
+              "births": 523,
+              "share": 2.9
+            },
+            {
+              "name": "Alexandra",
+              "births": 439,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 960,
+              "share": 5.2
+            },
+            {
+              "name": "Nina",
+              "births": 856,
+              "share": 4.7
+            },
+            {
+              "name": "Natália",
+              "births": 804,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 18304,
+        "traditional": 28.3,
+        "modern": 71.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michaela",
+              "births": 541,
+              "share": 3.0
+            },
+            {
+              "name": "Kristína",
+              "births": 522,
+              "share": 2.9
+            },
+            {
+              "name": "Alexandra",
+              "births": 436,
+              "share": 2.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 913,
+              "share": 5.0
+            },
+            {
+              "name": "Ema",
+              "births": 804,
+              "share": 4.4
+            },
+            {
+              "name": "Nina",
+              "births": 802,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 18346,
+        "traditional": 26.7,
+        "modern": 73.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 570,
+              "share": 3.1
+            },
+            {
+              "name": "Michaela",
+              "births": 499,
+              "share": 2.7
+            },
+            {
+              "name": "Lucia",
+              "births": 398,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 980,
+              "share": 5.3
+            },
+            {
+              "name": "Nina",
+              "births": 799,
+              "share": 4.4
+            },
+            {
+              "name": "Ema",
+              "births": 758,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 19101,
+        "traditional": 25.1,
+        "modern": 74.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 586,
+              "share": 3.1
+            },
+            {
+              "name": "Michaela",
+              "births": 507,
+              "share": 2.7
+            },
+            {
+              "name": "Anna",
+              "births": 380,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 946,
+              "share": 5.0
+            },
+            {
+              "name": "Nina",
+              "births": 817,
+              "share": 4.3
+            },
+            {
+              "name": "Natália",
+              "births": 792,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 19333,
+        "traditional": 24.7,
+        "modern": 75.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Kristína",
+              "births": 543,
+              "share": 2.8
+            },
+            {
+              "name": "Michaela",
+              "births": 498,
+              "share": 2.6
+            },
+            {
+              "name": "Anna",
+              "births": 446,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 1051,
+              "share": 5.4
+            },
+            {
+              "name": "Nina",
+              "births": 788,
+              "share": 4.1
+            },
+            {
+              "name": "Natália",
+              "births": 764,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 18776,
+        "traditional": 23.2,
+        "modern": 76.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Anna",
+              "births": 492,
+              "share": 2.6
+            },
+            {
+              "name": "Kristína",
+              "births": 490,
+              "share": 2.6
+            },
+            {
+              "name": "Michaela",
+              "births": 479,
+              "share": 2.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 910,
+              "share": 4.8
+            },
+            {
+              "name": "Ema",
+              "births": 809,
+              "share": 4.3
+            },
+            {
+              "name": "Nina",
+              "births": 780,
+              "share": 4.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 18697,
+        "traditional": 23.2,
+        "modern": 76.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michaela",
+              "births": 483,
+              "share": 2.6
+            },
+            {
+              "name": "Kristína",
+              "births": 470,
+              "share": 2.5
+            },
+            {
+              "name": "Anna",
+              "births": 439,
+              "share": 2.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 881,
+              "share": 4.7
+            },
+            {
+              "name": "Nina",
+              "births": 821,
+              "share": 4.4
+            },
+            {
+              "name": "Ema",
+              "births": 779,
+              "share": 4.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 18212,
+        "traditional": 22.0,
+        "modern": 78.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Anna",
+              "births": 474,
+              "share": 2.6
+            },
+            {
+              "name": "Michaela",
+              "births": 423,
+              "share": 2.3
+            },
+            {
+              "name": "Júlia",
+              "births": 396,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 828,
+              "share": 4.5
+            },
+            {
+              "name": "Ema",
+              "births": 826,
+              "share": 4.5
+            },
+            {
+              "name": "Nina",
+              "births": 744,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 17850,
+        "traditional": 20.1,
+        "modern": 79.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Anna",
+              "births": 443,
+              "share": 2.5
+            },
+            {
+              "name": "Kristína",
+              "births": 419,
+              "share": 2.3
+            },
+            {
+              "name": "Michaela",
+              "births": 398,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nina",
+              "births": 750,
+              "share": 4.2
+            },
+            {
+              "name": "Sofia",
+              "births": 746,
+              "share": 4.2
+            },
+            {
+              "name": "Ema",
+              "births": 737,
+              "share": 4.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 15979,
+        "traditional": 18.3,
+        "modern": 81.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Anna",
+              "births": 395,
+              "share": 2.5
+            },
+            {
+              "name": "Júlia",
+              "births": 368,
+              "share": 2.3
+            },
+            {
+              "name": "Michaela",
+              "births": 348,
+              "share": 2.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 723,
+              "share": 4.5
+            },
+            {
+              "name": "Eliška",
+              "births": 696,
+              "share": 4.4
+            },
+            {
+              "name": "Ema",
+              "births": 622,
+              "share": 3.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 14518,
+        "traditional": 17.6,
+        "modern": 82.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Anna",
+              "births": 376,
+              "share": 2.6
+            },
+            {
+              "name": "Júlia",
+              "births": 305,
+              "share": 2.1
+            },
+            {
+              "name": "Michaela",
+              "births": 288,
+              "share": 2.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 686,
+              "share": 4.7
+            },
+            {
+              "name": "Eliška",
+              "births": 601,
+              "share": 4.1
+            },
+            {
+              "name": "Viktória",
+              "births": 575,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 13405,
+        "traditional": 16.9,
+        "modern": 83.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Anna",
+              "births": 322,
+              "share": 2.4
+            },
+            {
+              "name": "Júlia",
+              "births": 285,
+              "share": 2.1
+            },
+            {
+              "name": "Kristína",
+              "births": 252,
+              "share": 1.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 626,
+              "share": 4.7
+            },
+            {
+              "name": "Eliška",
+              "births": 567,
+              "share": 4.2
+            },
+            {
+              "name": "Nina",
+              "births": 559,
+              "share": 4.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 10946,
+        "traditional": 14.2,
+        "modern": 85.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Anna",
+              "births": 265,
+              "share": 2.4
+            },
+            {
+              "name": "Júlia",
+              "births": 226,
+              "share": 2.1
+            },
+            {
+              "name": "Kristína",
+              "births": 189,
+              "share": 1.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 486,
+              "share": 4.4
+            },
+            {
+              "name": "Eliška",
+              "births": 471,
+              "share": 4.3
+            },
+            {
+              "name": "Ema",
+              "births": 432,
+              "share": 3.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "1980",
+        "births": 42150,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 5128,
+              "share": 12.2
+            },
+            {
+              "name": "Martin",
+              "births": 3070,
+              "share": 7.3
+            },
+            {
+              "name": "Ján",
+              "births": 2399,
+              "share": 5.7
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1981",
+        "births": 41086,
+        "traditional": 99.4,
+        "modern": 0.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 4882,
+              "share": 11.9
+            },
+            {
+              "name": "Martin",
+              "births": 3183,
+              "share": 7.7
+            },
+            {
+              "name": "Michal",
+              "births": 2346,
+              "share": 5.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 252,
+              "share": 0.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1982",
+        "births": 41298,
+        "traditional": 99.1,
+        "modern": 0.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 4829,
+              "share": 11.7
+            },
+            {
+              "name": "Martin",
+              "births": 3147,
+              "share": 7.6
+            },
+            {
+              "name": "Michal",
+              "births": 2564,
+              "share": 6.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 358,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1983",
+        "births": 41187,
+        "traditional": 98.5,
+        "modern": 1.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 4673,
+              "share": 11.3
+            },
+            {
+              "name": "Martin",
+              "births": 3085,
+              "share": 7.5
+            },
+            {
+              "name": "Michal",
+              "births": 2687,
+              "share": 6.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 393,
+              "share": 1.0
+            },
+            {
+              "name": "Dávid",
+              "births": 213,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1984",
+        "births": 40669,
+        "traditional": 97.8,
+        "modern": 2.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 4272,
+              "share": 10.5
+            },
+            {
+              "name": "Martin",
+              "births": 3007,
+              "share": 7.4
+            },
+            {
+              "name": "Michal",
+              "births": 2866,
+              "share": 7.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 475,
+              "share": 1.2
+            },
+            {
+              "name": "Dávid",
+              "births": 237,
+              "share": 0.6
+            },
+            {
+              "name": "Zdenko",
+              "births": 199,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1985",
+        "births": 40407,
+        "traditional": 97.5,
+        "modern": 2.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 4153,
+              "share": 10.3
+            },
+            {
+              "name": "Martin",
+              "births": 3029,
+              "share": 7.5
+            },
+            {
+              "name": "Tomáš",
+              "births": 2714,
+              "share": 6.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 523,
+              "share": 1.3
+            },
+            {
+              "name": "Dávid",
+              "births": 287,
+              "share": 0.7
+            },
+            {
+              "name": "Jakub",
+              "births": 188,
+              "share": 0.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1986",
+        "births": 38863,
+        "traditional": 96.2,
+        "modern": 3.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 3830,
+              "share": 9.9
+            },
+            {
+              "name": "Martin",
+              "births": 2830,
+              "share": 7.3
+            },
+            {
+              "name": "Michal",
+              "births": 2708,
+              "share": 7.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 574,
+              "share": 1.5
+            },
+            {
+              "name": "Jakub",
+              "births": 362,
+              "share": 0.9
+            },
+            {
+              "name": "Dávid",
+              "births": 345,
+              "share": 0.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1987",
+        "births": 37101,
+        "traditional": 94.8,
+        "modern": 5.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 3247,
+              "share": 8.8
+            },
+            {
+              "name": "Martin",
+              "births": 2652,
+              "share": 7.1
+            },
+            {
+              "name": "Tomáš",
+              "births": 2645,
+              "share": 7.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 664,
+              "share": 1.8
+            },
+            {
+              "name": "Dávid",
+              "births": 407,
+              "share": 1.1
+            },
+            {
+              "name": "Jakub",
+              "births": 384,
+              "share": 1.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1988",
+        "births": 36893,
+        "traditional": 91.3,
+        "modern": 8.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Peter",
+              "births": 3115,
+              "share": 8.4
+            },
+            {
+              "name": "Tomáš",
+              "births": 2794,
+              "share": 7.6
+            },
+            {
+              "name": "Martin",
+              "births": 2643,
+              "share": 7.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 718,
+              "share": 1.9
+            },
+            {
+              "name": "Jakub",
+              "births": 578,
+              "share": 1.6
+            },
+            {
+              "name": "Dávid",
+              "births": 454,
+              "share": 1.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1989",
+        "births": 35608,
+        "traditional": 89.5,
+        "modern": 10.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Tomáš",
+              "births": 2727,
+              "share": 7.7
+            },
+            {
+              "name": "Peter",
+              "births": 2714,
+              "share": 7.6
+            },
+            {
+              "name": "Martin",
+              "births": 2566,
+              "share": 7.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Matej",
+              "births": 754,
+              "share": 2.1
+            },
+            {
+              "name": "Jakub",
+              "births": 691,
+              "share": 1.9
+            },
+            {
+              "name": "Maroš",
+              "births": 502,
+              "share": 1.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1990",
+        "births": 35585,
+        "traditional": 86.6,
+        "modern": 13.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Tomáš",
+              "births": 2714,
+              "share": 7.6
+            },
+            {
+              "name": "Martin",
+              "births": 2553,
+              "share": 7.2
+            },
+            {
+              "name": "Peter",
+              "births": 2527,
+              "share": 7.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1026,
+              "share": 2.9
+            },
+            {
+              "name": "Matej",
+              "births": 948,
+              "share": 2.7
+            },
+            {
+              "name": "Dávid",
+              "births": 626,
+              "share": 1.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1991",
+        "births": 34612,
+        "traditional": 85.3,
+        "modern": 14.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Tomáš",
+              "births": 2558,
+              "share": 7.4
+            },
+            {
+              "name": "Martin",
+              "births": 2468,
+              "share": 7.1
+            },
+            {
+              "name": "Peter",
+              "births": 2243,
+              "share": 6.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1040,
+              "share": 3.0
+            },
+            {
+              "name": "Dávid",
+              "births": 874,
+              "share": 2.5
+            },
+            {
+              "name": "Matej",
+              "births": 861,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1992",
+        "births": 32599,
+        "traditional": 83.0,
+        "modern": 17.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 2219,
+              "share": 6.8
+            },
+            {
+              "name": "Tomáš",
+              "births": 2213,
+              "share": 6.8
+            },
+            {
+              "name": "Michal",
+              "births": 1964,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1055,
+              "share": 3.2
+            },
+            {
+              "name": "Dávid",
+              "births": 906,
+              "share": 2.8
+            },
+            {
+              "name": "Matej",
+              "births": 835,
+              "share": 2.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1993",
+        "births": 32110,
+        "traditional": 80.9,
+        "modern": 19.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 2172,
+              "share": 6.8
+            },
+            {
+              "name": "Tomáš",
+              "births": 2018,
+              "share": 6.3
+            },
+            {
+              "name": "Michal",
+              "births": 1825,
+              "share": 5.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1188,
+              "share": 3.7
+            },
+            {
+              "name": "Dávid",
+              "births": 951,
+              "share": 3.0
+            },
+            {
+              "name": "Matej",
+              "births": 794,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1994",
+        "births": 28553,
+        "traditional": 77.7,
+        "modern": 22.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1959,
+              "share": 6.9
+            },
+            {
+              "name": "Tomáš",
+              "births": 1664,
+              "share": 5.8
+            },
+            {
+              "name": "Peter",
+              "births": 1513,
+              "share": 5.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1175,
+              "share": 4.1
+            },
+            {
+              "name": "Dávid",
+              "births": 933,
+              "share": 3.3
+            },
+            {
+              "name": "Matej",
+              "births": 763,
+              "share": 2.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1995",
+        "births": 26230,
+        "traditional": 75.7,
+        "modern": 24.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1667,
+              "share": 6.4
+            },
+            {
+              "name": "Tomáš",
+              "births": 1466,
+              "share": 5.6
+            },
+            {
+              "name": "Patrik",
+              "births": 1353,
+              "share": 5.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1031,
+              "share": 3.9
+            },
+            {
+              "name": "Dávid",
+              "births": 934,
+              "share": 3.6
+            },
+            {
+              "name": "Dominik",
+              "births": 666,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1996",
+        "births": 25725,
+        "traditional": 72.9,
+        "modern": 27.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1589,
+              "share": 6.2
+            },
+            {
+              "name": "Tomáš",
+              "births": 1346,
+              "share": 5.2
+            },
+            {
+              "name": "Patrik",
+              "births": 1333,
+              "share": 5.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1166,
+              "share": 4.5
+            },
+            {
+              "name": "Dávid",
+              "births": 909,
+              "share": 3.5
+            },
+            {
+              "name": "Dominik",
+              "births": 682,
+              "share": 2.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1997",
+        "births": 24961,
+        "traditional": 70.6,
+        "modern": 29.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1476,
+              "share": 5.9
+            },
+            {
+              "name": "Patrik",
+              "births": 1279,
+              "share": 5.1
+            },
+            {
+              "name": "Tomáš",
+              "births": 1160,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1028,
+              "share": 4.1
+            },
+            {
+              "name": "Dávid",
+              "births": 932,
+              "share": 3.7
+            },
+            {
+              "name": "Adam",
+              "births": 833,
+              "share": 3.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1998",
+        "births": 24083,
+        "traditional": 68.4,
+        "modern": 31.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1398,
+              "share": 5.8
+            },
+            {
+              "name": "Patrik",
+              "births": 1157,
+              "share": 4.8
+            },
+            {
+              "name": "Tomáš",
+              "births": 1096,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Adam",
+              "births": 994,
+              "share": 4.1
+            },
+            {
+              "name": "Jakub",
+              "births": 984,
+              "share": 4.1
+            },
+            {
+              "name": "Dávid",
+              "births": 900,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "1999",
+        "births": 23172,
+        "traditional": 65.5,
+        "modern": 34.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1340,
+              "share": 5.8
+            },
+            {
+              "name": "Patrik",
+              "births": 1134,
+              "share": 4.9
+            },
+            {
+              "name": "Tomáš",
+              "births": 1062,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Adam",
+              "births": 988,
+              "share": 4.3
+            },
+            {
+              "name": "Jakub",
+              "births": 893,
+              "share": 3.9
+            },
+            {
+              "name": "Dávid",
+              "births": 863,
+              "share": 3.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2000",
+        "births": 22516,
+        "traditional": 62.6,
+        "modern": 37.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1288,
+              "share": 5.7
+            },
+            {
+              "name": "Patrik",
+              "births": 1220,
+              "share": 5.4
+            },
+            {
+              "name": "Tomáš",
+              "births": 962,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 986,
+              "share": 4.4
+            },
+            {
+              "name": "Samuel",
+              "births": 920,
+              "share": 4.1
+            },
+            {
+              "name": "Adam",
+              "births": 887,
+              "share": 3.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2001",
+        "births": 21102,
+        "traditional": 60.9,
+        "modern": 39.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1163,
+              "share": 5.5
+            },
+            {
+              "name": "Patrik",
+              "births": 1085,
+              "share": 5.1
+            },
+            {
+              "name": "Tomáš",
+              "births": 977,
+              "share": 4.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1053,
+              "share": 5.0
+            },
+            {
+              "name": "Jakub",
+              "births": 879,
+              "share": 4.2
+            },
+            {
+              "name": "Adam",
+              "births": 846,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2002",
+        "births": 20588,
+        "traditional": 58.2,
+        "modern": 41.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1119,
+              "share": 5.4
+            },
+            {
+              "name": "Patrik",
+              "births": 999,
+              "share": 4.9
+            },
+            {
+              "name": "Tomáš",
+              "births": 885,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1089,
+              "share": 5.3
+            },
+            {
+              "name": "Jakub",
+              "births": 979,
+              "share": 4.8
+            },
+            {
+              "name": "Adam",
+              "births": 888,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2003",
+        "births": 20889,
+        "traditional": 58.0,
+        "modern": 42.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1076,
+              "share": 5.2
+            },
+            {
+              "name": "Patrik",
+              "births": 924,
+              "share": 4.4
+            },
+            {
+              "name": "Tomáš",
+              "births": 907,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1202,
+              "share": 5.8
+            },
+            {
+              "name": "Jakub",
+              "births": 986,
+              "share": 4.7
+            },
+            {
+              "name": "Adam",
+              "births": 784,
+              "share": 3.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2004",
+        "births": 21649,
+        "traditional": 55.2,
+        "modern": 44.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1184,
+              "share": 5.5
+            },
+            {
+              "name": "Tomáš",
+              "births": 902,
+              "share": 4.2
+            },
+            {
+              "name": "Patrik",
+              "births": 824,
+              "share": 3.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1301,
+              "share": 6.0
+            },
+            {
+              "name": "Jakub",
+              "births": 1017,
+              "share": 4.7
+            },
+            {
+              "name": "Adam",
+              "births": 874,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2005",
+        "births": 21893,
+        "traditional": 52.4,
+        "modern": 47.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1066,
+              "share": 4.9
+            },
+            {
+              "name": "Tomáš",
+              "births": 984,
+              "share": 4.5
+            },
+            {
+              "name": "Patrik",
+              "births": 813,
+              "share": 3.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1546,
+              "share": 7.1
+            },
+            {
+              "name": "Jakub",
+              "births": 1061,
+              "share": 4.8
+            },
+            {
+              "name": "Adam",
+              "births": 940,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2006",
+        "births": 21524,
+        "traditional": 51.2,
+        "modern": 48.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1044,
+              "share": 4.9
+            },
+            {
+              "name": "Tomáš",
+              "births": 910,
+              "share": 4.2
+            },
+            {
+              "name": "Patrik",
+              "births": 819,
+              "share": 3.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1456,
+              "share": 6.8
+            },
+            {
+              "name": "Jakub",
+              "births": 1091,
+              "share": 5.1
+            },
+            {
+              "name": "Adam",
+              "births": 957,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2007",
+        "births": 21684,
+        "traditional": 49.3,
+        "modern": 50.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1032,
+              "share": 4.8
+            },
+            {
+              "name": "Tomáš",
+              "births": 985,
+              "share": 4.5
+            },
+            {
+              "name": "Patrik",
+              "births": 789,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1351,
+              "share": 6.2
+            },
+            {
+              "name": "Jakub",
+              "births": 1303,
+              "share": 6.0
+            },
+            {
+              "name": "Adam",
+              "births": 980,
+              "share": 4.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2008",
+        "births": 22716,
+        "traditional": 48.9,
+        "modern": 51.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1074,
+              "share": 4.7
+            },
+            {
+              "name": "Tomáš",
+              "births": 1010,
+              "share": 4.4
+            },
+            {
+              "name": "Michal",
+              "births": 851,
+              "share": 3.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1421,
+              "share": 6.3
+            },
+            {
+              "name": "Jakub",
+              "births": 1288,
+              "share": 5.7
+            },
+            {
+              "name": "Adam",
+              "births": 1026,
+              "share": 4.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2009",
+        "births": 23853,
+        "traditional": 48.1,
+        "modern": 51.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 1115,
+              "share": 4.7
+            },
+            {
+              "name": "Tomáš",
+              "births": 1020,
+              "share": 4.3
+            },
+            {
+              "name": "Michal",
+              "births": 913,
+              "share": 3.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Samuel",
+              "births": 1353,
+              "share": 5.7
+            },
+            {
+              "name": "Jakub",
+              "births": 1329,
+              "share": 5.6
+            },
+            {
+              "name": "Adam",
+              "births": 1020,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2010",
+        "births": 23115,
+        "traditional": 46.4,
+        "modern": 53.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Tomáš",
+              "births": 1009,
+              "share": 4.4
+            },
+            {
+              "name": "Martin",
+              "births": 990,
+              "share": 4.3
+            },
+            {
+              "name": "Lukáš",
+              "births": 979,
+              "share": 4.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1316,
+              "share": 5.7
+            },
+            {
+              "name": "Samuel",
+              "births": 1280,
+              "share": 5.5
+            },
+            {
+              "name": "Filip",
+              "births": 975,
+              "share": 4.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2011",
+        "births": 22942,
+        "traditional": 46.8,
+        "modern": 53.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Tomáš",
+              "births": 1013,
+              "share": 4.4
+            },
+            {
+              "name": "Martin",
+              "births": 1002,
+              "share": 4.4
+            },
+            {
+              "name": "Lukáš",
+              "births": 984,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1241,
+              "share": 5.4
+            },
+            {
+              "name": "Samuel",
+              "births": 1234,
+              "share": 5.4
+            },
+            {
+              "name": "Adam",
+              "births": 920,
+              "share": 4.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2012",
+        "births": 23406,
+        "traditional": 46.7,
+        "modern": 53.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Lukáš",
+              "births": 1028,
+              "share": 4.4
+            },
+            {
+              "name": "Martin",
+              "births": 1019,
+              "share": 4.4
+            },
+            {
+              "name": "Tomáš",
+              "births": 1008,
+              "share": 4.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1282,
+              "share": 5.5
+            },
+            {
+              "name": "Samuel",
+              "births": 1215,
+              "share": 5.2
+            },
+            {
+              "name": "Adam",
+              "births": 1074,
+              "share": 4.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2013",
+        "births": 22866,
+        "traditional": 46.1,
+        "modern": 53.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Martin",
+              "births": 984,
+              "share": 4.3
+            },
+            {
+              "name": "Lukáš",
+              "births": 972,
+              "share": 4.3
+            },
+            {
+              "name": "Tomáš",
+              "births": 963,
+              "share": 4.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1258,
+              "share": 5.5
+            },
+            {
+              "name": "Samuel",
+              "births": 1179,
+              "share": 5.2
+            },
+            {
+              "name": "Adam",
+              "births": 1164,
+              "share": 5.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2014",
+        "births": 22687,
+        "traditional": 44.7,
+        "modern": 55.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Tomáš",
+              "births": 977,
+              "share": 4.3
+            },
+            {
+              "name": "Michal",
+              "births": 967,
+              "share": 4.3
+            },
+            {
+              "name": "Martin",
+              "births": 914,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Adam",
+              "births": 1201,
+              "share": 5.3
+            },
+            {
+              "name": "Jakub",
+              "births": 1197,
+              "share": 5.3
+            },
+            {
+              "name": "Samuel",
+              "births": 990,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2015",
+        "births": 23145,
+        "traditional": 44.5,
+        "modern": 55.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 998,
+              "share": 4.3
+            },
+            {
+              "name": "Tomáš",
+              "births": 978,
+              "share": 4.2
+            },
+            {
+              "name": "Martin",
+              "births": 965,
+              "share": 4.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Adam",
+              "births": 1245,
+              "share": 5.4
+            },
+            {
+              "name": "Jakub",
+              "births": 1193,
+              "share": 5.2
+            },
+            {
+              "name": "Samuel",
+              "births": 1022,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 23836,
+        "traditional": 45.1,
+        "modern": 54.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Tomáš",
+              "births": 1065,
+              "share": 4.5
+            },
+            {
+              "name": "Michal",
+              "births": 1037,
+              "share": 4.4
+            },
+            {
+              "name": "Martin",
+              "births": 946,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1311,
+              "share": 5.5
+            },
+            {
+              "name": "Adam",
+              "births": 1135,
+              "share": 4.8
+            },
+            {
+              "name": "Samuel",
+              "births": 1056,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 23958,
+        "traditional": 42.4,
+        "modern": 57.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 1033,
+              "share": 4.3
+            },
+            {
+              "name": "Tomáš",
+              "births": 980,
+              "share": 4.1
+            },
+            {
+              "name": "Martin",
+              "births": 949,
+              "share": 4.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1289,
+              "share": 5.4
+            },
+            {
+              "name": "Adam",
+              "births": 1111,
+              "share": 4.6
+            },
+            {
+              "name": "Samuel",
+              "births": 1083,
+              "share": 4.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 23853,
+        "traditional": 42.4,
+        "modern": 57.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 1060,
+              "share": 4.4
+            },
+            {
+              "name": "Tomáš",
+              "births": 962,
+              "share": 4.0
+            },
+            {
+              "name": "Martin",
+              "births": 867,
+              "share": 3.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1453,
+              "share": 6.1
+            },
+            {
+              "name": "Adam",
+              "births": 1121,
+              "share": 4.7
+            },
+            {
+              "name": "Samuel",
+              "births": 1059,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 23178,
+        "traditional": 42.8,
+        "modern": 57.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 980,
+              "share": 4.2
+            },
+            {
+              "name": "Tomáš",
+              "births": 934,
+              "share": 4.0
+            },
+            {
+              "name": "Martin",
+              "births": 877,
+              "share": 3.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1392,
+              "share": 6.0
+            },
+            {
+              "name": "Adam",
+              "births": 1113,
+              "share": 4.8
+            },
+            {
+              "name": "Samuel",
+              "births": 1014,
+              "share": 4.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 22367,
+        "traditional": 40.7,
+        "modern": 59.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 972,
+              "share": 4.3
+            },
+            {
+              "name": "Tomáš",
+              "births": 886,
+              "share": 4.0
+            },
+            {
+              "name": "Martin",
+              "births": 755,
+              "share": 3.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1355,
+              "share": 6.1
+            },
+            {
+              "name": "Samuel",
+              "births": 1028,
+              "share": 4.6
+            },
+            {
+              "name": "Adam",
+              "births": 937,
+              "share": 4.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 21918,
+        "traditional": 37.8,
+        "modern": 62.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 844,
+              "share": 3.9
+            },
+            {
+              "name": "Tomáš",
+              "births": 791,
+              "share": 3.6
+            },
+            {
+              "name": "Martin",
+              "births": 668,
+              "share": 3.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1382,
+              "share": 6.3
+            },
+            {
+              "name": "Samuel",
+              "births": 1069,
+              "share": 4.9
+            },
+            {
+              "name": "Adam",
+              "births": 1035,
+              "share": 4.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 20604,
+        "traditional": 36.5,
+        "modern": 63.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 851,
+              "share": 4.1
+            },
+            {
+              "name": "Tomáš",
+              "births": 705,
+              "share": 3.4
+            },
+            {
+              "name": "Martin",
+              "births": 663,
+              "share": 3.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 1236,
+              "share": 6.0
+            },
+            {
+              "name": "Samuel",
+              "births": 1002,
+              "share": 4.9
+            },
+            {
+              "name": "Adam",
+              "births": 956,
+              "share": 4.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 18708,
+        "traditional": 34.4,
+        "modern": 65.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 728,
+              "share": 3.9
+            },
+            {
+              "name": "Tomáš",
+              "births": 651,
+              "share": 3.5
+            },
+            {
+              "name": "Martin",
+              "births": 522,
+              "share": 2.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 995,
+              "share": 5.3
+            },
+            {
+              "name": "Samuel",
+              "births": 870,
+              "share": 4.7
+            },
+            {
+              "name": "Adam",
+              "births": 862,
+              "share": 4.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 17230,
+        "traditional": 32.3,
+        "modern": 67.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 637,
+              "share": 3.7
+            },
+            {
+              "name": "Tomáš",
+              "births": 610,
+              "share": 3.5
+            },
+            {
+              "name": "Martin",
+              "births": 472,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 905,
+              "share": 5.3
+            },
+            {
+              "name": "Samuel",
+              "births": 803,
+              "share": 4.7
+            },
+            {
+              "name": "Adam",
+              "births": 745,
+              "share": 4.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2025",
+        "births": 14155,
+        "traditional": 30.3,
+        "modern": 69.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Michal",
+              "births": 488,
+              "share": 3.4
+            },
+            {
+              "name": "Tomáš",
+              "births": 466,
+              "share": 3.3
+            },
+            {
+              "name": "Lukáš",
+              "births": 379,
+              "share": 2.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Jakub",
+              "births": 728,
+              "share": 5.1
+            },
+            {
+              "name": "Samuel",
+              "births": 613,
+              "share": 4.3
+            },
+            {
+              "name": "Oliver",
+              "births": 596,
+              "share": 4.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "1980",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2025",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

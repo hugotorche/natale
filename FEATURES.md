@@ -4,6 +4,14 @@ The journal starts with the sample page. There is no earlier release to reconstr
 
 ## Shipped
 
+### Netherlands and Slovakia
+
+- **Date:** 2026-12-23
+- **Status:** shipped
+- **Commit:**
+- **Shipped:** The Netherlands is the SVB list of names given at least 10 times, 2017–2025, confidence A, marked `≥10`. Slovakia is the Interior Ministry top 50, 1980–2025, confidence A, marked `top 50`. The 2026 column stops on 9 December and is left out. Both use the published counts. A province or a region is not added.
+- **Limits:** neither file is every birth. Slovakia’s published top has no foreign name, so its local share stays 100. The Dutch list starts in 2017. Belgium’s workbook is still a challenge page. Portugal’s file host did not answer.
+
 ### Year span, Spain, and Italy
 
 - **Date:** 2026-12-23
