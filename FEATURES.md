@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Ecuador
+
+- **Date:** 2026-12-25
+- **Status:** shipped
+- **Commit:** `a003fc2`
+- **Shipped:** Ecuador is INEC’s file of first given names on birth inscriptions, 1900–2025, grade B. The dead stay in. The year is the inscription. In 2025 traditional is 2.2, modern 97.4, foreign 0.4, and local 99.6. The year card wraps each small foreign origin, and the chart redraws when the year changes.
+- **Limits:** 2026 is not in the file. This is not every birth. From 1900 to 2024 the spelling is the legal name at the close of 2024. From 2025 it is the name as inscribed. Pedro had 38 inscriptions in 1900, so Pedro is modern. A canton is not added. China, Taiwan, Mongolia, and Uruguay stay off.
+
 ### Belgium
 
 - **Date:** 2026-12-25
