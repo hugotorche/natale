@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Africa waits for five registers
+
+- **Date:** 2026-12-25
+- **Status:** shipped
+- **Commit:** `64369ca`
+- **Shipped:** The page lists twenty-seven registers. Africa stays off the header until five African registers are listed. South Africa’s file remains on disk and is no longer listed. A direct link says it is not in this sample and does not open the Africa map.
+- **Limits:** Rwanda’s 2024 and 2025 vital-statistics tables print a top 20 with counts, and the table header says surname. Two years is not enough, and a surname is not the series. Tunisia’s 2021 and 2022 communiqué is ranks without an office headcount. Egypt’s published name figure is a stock of residents. Mauritius, Namibia, and Seychelles publish birth counts, not given names. Commercial lists were not used. Europe, South America, and Asia are unchanged.
+
 ### South Africa
 
 - **Date:** 2026-12-25
