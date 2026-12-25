@@ -39,6 +39,7 @@ LOCAL = {
     "CL": {"Spanish", "European"},
     "AR": {"Spanish", "European"},
     "EC": {"Spanish", "European"},
+    "ZA": {"English", "Afrikaans", "Zulu", "Xhosa", "Ndebele", "Swati", "Sotho", "Tswana", "Venda", "Tsonga", "European"},
     "JP": {"Japanese", "European"},
     "KR": {"Korean", "European"},
     "NL": {"Dutch", "European"},

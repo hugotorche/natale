@@ -1,0 +1,1221 @@
+{
+  "iso2": "ZA",
+  "name": "South Africa",
+  "granularity": "year",
+  "confidence": "B",
+  "coverage": "top 10",
+  "continent": "africa",
+  "confidence_note": "Grade B. Statistics South Africa publishes the national top 10 of first forenames for girls and for boys. It is not every birth. The categories are a reading of the spellings, not a Statistics South Africa classification.",
+  "grain_note": "National top 10 of first forenames on recorded live births, girls and boys, 2017–2024. The year includes some births registered late. A second forename is not included. A surname is not included.",
+  "vintage_note": "Traditional means at least 40 children in 2017, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Enzokuhle, Lethabo, Melokuhle, and Junior clear that bar in 2017, so they are traditional. Onalerona, Nkazimulo, and Olwemihla join the top later and are modern. The denominator is this top 10, not every birth.",
+  "denominator": "Published counts in the national top 10 of first forenames, both sexes. A second forename is not added. A surname is not added. A name outside that top is absent, not set to zero. The count of all recorded births is not the denominator. A province is not added.",
+  "sources": [
+    {
+      "label": "Statistics South Africa, Recorded live births (P0305), 2017–2024",
+      "url": "https://www.statssa.gov.za/?page_id=1854&PPN=P0305"
+    },
+    {
+      "label": "Ruleset v1",
+      "url": "https://github.com/hugotorche/natale/blob/main/pipeline/ruleset_v1.json"
+    }
+  ],
+  "methodology": [
+    "The counts are the national top 10 of first forenames in Statistics South Africa’s Recorded live births (P0305), girls and boys, for 2017–2024. The same table prints a second forename and a surname. Those columns are not used. Precious, Princess, and Dlamini stay out. Junior is in the first-name column and stays in.",
+    "The 2017 release says the earlier releases counted a forename without saying whether it was the first or the middle name. 2014, 2015, and 2016 stay out. The year is the year of that recorded-live-births release. It includes some births from an earlier year that were registered late. It is not every birth. 2025 was not opened. A province table is not added to the national table.",
+    "The denominator is this published top, not every recorded birth. In 2017 the published top is 43,907 children. In 2024 it is 36,472. A name outside the top 10 is absent, not set to zero. A spelling given to girls and to boys is added once for the year and kept separate on Girls and Boys.",
+    "The bands are ruleset v1. The bar is 40. Enzokuhle had 2,832 boys and Lethabo 2,824 in 2017, so both are traditional. Junior is in that top and is traditional. Onalerona, Nkazimulo, Okuhle, Leano, and Olwemihla are not in the 2017 top, so they are modern. English, Afrikaans, and the Nguni and Sotho languages of the country stay local. In 2017 traditional is 100.0. In 2024 traditional is 41.7 and modern is 58.3. Foreign is 0.",
+    "Girls and boys use the same categories. The commonness test is run on both sexes together. Lethabo, Melokuhle, and Omphile are in both tops and stay one spelling. A province is not drawn.",
+    "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
+    "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
+  ],
+  "categories": [
+    "traditional",
+    "modern",
+    "regional",
+    "foreign",
+    "invented",
+    "unclassified"
+  ],
+  "ruleset": "v1",
+  "series": [
+    {
+      "period": "2017",
+      "births": 43907,
+      "traditional": 100.0,
+      "modern": 0.0,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Enzokuhle",
+            "births": 5419,
+            "share": 12.3
+          },
+          {
+            "name": "Lethabo",
+            "births": 5067,
+            "share": 11.5
+          },
+          {
+            "name": "Melokuhle",
+            "births": 4943,
+            "share": 11.3
+          }
+        ],
+        "modern": [],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2018",
+      "births": 49095,
+      "traditional": 87.8,
+      "modern": 12.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Enzokuhle",
+            "births": 7875,
+            "share": 16.0
+          },
+          {
+            "name": "Melokuhle",
+            "births": 5899,
+            "share": 12.0
+          },
+          {
+            "name": "Lethabo",
+            "births": 5501,
+            "share": 11.2
+          }
+        ],
+        "modern": [
+          {
+            "name": "Okuhle",
+            "births": 2389,
+            "share": 4.9
+          },
+          {
+            "name": "Onthatile",
+            "births": 1810,
+            "share": 3.7
+          },
+          {
+            "name": "Thato",
+            "births": 1808,
+            "share": 3.7
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2019",
+      "births": 49893,
+      "traditional": 78.9,
+      "modern": 21.1,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Enzokuhle",
+            "births": 7124,
+            "share": 14.3
+          },
+          {
+            "name": "Melokuhle",
+            "births": 6325,
+            "share": 12.7
+          },
+          {
+            "name": "Lethabo",
+            "births": 5558,
+            "share": 11.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lethokuhle",
+            "births": 4248,
+            "share": 8.5
+          },
+          {
+            "name": "Okuhle",
+            "births": 2313,
+            "share": 4.6
+          },
+          {
+            "name": "Lisakhanya",
+            "births": 2077,
+            "share": 4.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2020",
+      "births": 50435,
+      "traditional": 72.5,
+      "modern": 27.5,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Melokuhle",
+            "births": 7534,
+            "share": 14.9
+          },
+          {
+            "name": "Lethabo",
+            "births": 5458,
+            "share": 10.8
+          },
+          {
+            "name": "Enzokuhle",
+            "births": 5241,
+            "share": 10.4
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lethokuhle",
+            "births": 4418,
+            "share": 8.8
+          },
+          {
+            "name": "Banele",
+            "births": 2793,
+            "share": 5.5
+          },
+          {
+            "name": "Lisakhanya",
+            "births": 2327,
+            "share": 4.6
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2021",
+      "births": 45444,
+      "traditional": 60.3,
+      "modern": 39.7,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Melokuhle",
+            "births": 6403,
+            "share": 14.1
+          },
+          {
+            "name": "Lethabo",
+            "births": 5549,
+            "share": 12.2
+          },
+          {
+            "name": "Omphile",
+            "births": 4398,
+            "share": 9.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Lethokuhle",
+            "births": 4025,
+            "share": 8.9
+          },
+          {
+            "name": "Iminathi",
+            "births": 2387,
+            "share": 5.3
+          },
+          {
+            "name": "Lisakhanya",
+            "births": 2369,
+            "share": 5.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2022",
+      "births": 44329,
+      "traditional": 59.8,
+      "modern": 40.2,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Melokuhle",
+            "births": 5390,
+            "share": 12.2
+          },
+          {
+            "name": "Lethabo",
+            "births": 5357,
+            "share": 12.1
+          },
+          {
+            "name": "Omphile",
+            "births": 4013,
+            "share": 9.1
+          }
+        ],
+        "modern": [
+          {
+            "name": "Onalerona",
+            "births": 3459,
+            "share": 7.8
+          },
+          {
+            "name": "Zanokuhle",
+            "births": 2335,
+            "share": 5.3
+          },
+          {
+            "name": "Lisakhanya",
+            "births": 2302,
+            "share": 5.2
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2023",
+      "births": 40603,
+      "traditional": 50.1,
+      "modern": 49.9,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Lethabo",
+            "births": 5058,
+            "share": 12.5
+          },
+          {
+            "name": "Melokuhle",
+            "births": 4077,
+            "share": 10.0
+          },
+          {
+            "name": "Omphile",
+            "births": 3515,
+            "share": 8.7
+          }
+        ],
+        "modern": [
+          {
+            "name": "Nkanyezi",
+            "births": 3584,
+            "share": 8.8
+          },
+          {
+            "name": "Onalerona",
+            "births": 2836,
+            "share": 7.0
+          },
+          {
+            "name": "Nkazimulo",
+            "births": 2377,
+            "share": 5.9
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    },
+    {
+      "period": "2024",
+      "births": 36472,
+      "traditional": 41.7,
+      "modern": 58.3,
+      "regional": 0.0,
+      "foreign": 0.0,
+      "invented": 0.0,
+      "unclassified": 0.0,
+      "leaders": {
+        "traditional": [
+          {
+            "name": "Lethabo",
+            "births": 4725,
+            "share": 13.0
+          },
+          {
+            "name": "Lesedi",
+            "births": 3264,
+            "share": 8.9
+          },
+          {
+            "name": "Melokuhle",
+            "births": 2108,
+            "share": 5.8
+          }
+        ],
+        "modern": [
+          {
+            "name": "Nkanyezi",
+            "births": 3515,
+            "share": 9.6
+          },
+          {
+            "name": "Onalerona",
+            "births": 2289,
+            "share": 6.3
+          },
+          {
+            "name": "Zanokuhle",
+            "births": 2223,
+            "share": 6.1
+          }
+        ],
+        "regional": [],
+        "foreign": [],
+        "invented": [],
+        "unclassified": []
+      },
+      "origins": []
+    }
+  ],
+  "by_sex": {
+    "girls": [
+      {
+        "period": "2017",
+        "births": 21520,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Enzokuhle",
+              "births": 2587,
+              "share": 12.0
+            },
+            {
+              "name": "Melokuhle",
+              "births": 2456,
+              "share": 11.4
+            },
+            {
+              "name": "Amahle",
+              "births": 2260,
+              "share": 10.5
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 24442,
+        "traditional": 82.8,
+        "modern": 17.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Enzokuhle",
+              "births": 3751,
+              "share": 15.3
+            },
+            {
+              "name": "Melokuhle",
+              "births": 3076,
+              "share": 12.6
+            },
+            {
+              "name": "Amahle",
+              "births": 2856,
+              "share": 11.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Okuhle",
+              "births": 2389,
+              "share": 9.8
+            },
+            {
+              "name": "Onthatile",
+              "births": 1810,
+              "share": 7.4
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 24569,
+        "traditional": 73.7,
+        "modern": 26.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Melokuhle",
+              "births": 3418,
+              "share": 13.9
+            },
+            {
+              "name": "Enzokuhle",
+              "births": 3273,
+              "share": 13.3
+            },
+            {
+              "name": "Amahle",
+              "births": 2534,
+              "share": 10.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Okuhle",
+              "births": 2313,
+              "share": 9.4
+            },
+            {
+              "name": "Lethokuhle",
+              "births": 2079,
+              "share": 8.5
+            },
+            {
+              "name": "Lisakhanya",
+              "births": 2077,
+              "share": 8.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 24963,
+        "traditional": 72.9,
+        "modern": 27.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Melokuhle",
+              "births": 4347,
+              "share": 17.4
+            },
+            {
+              "name": "Amahle",
+              "births": 2523,
+              "share": 10.1
+            },
+            {
+              "name": "Enzokuhle",
+              "births": 2370,
+              "share": 9.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lisakhanya",
+              "births": 2327,
+              "share": 9.3
+            },
+            {
+              "name": "Okuhle",
+              "births": 2225,
+              "share": 8.9
+            },
+            {
+              "name": "Lethokuhle",
+              "births": 2222,
+              "share": 8.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 23488,
+        "traditional": 63.2,
+        "modern": 36.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Melokuhle",
+              "births": 3784,
+              "share": 16.1
+            },
+            {
+              "name": "Omphile",
+              "births": 2500,
+              "share": 10.6
+            },
+            {
+              "name": "Lethabo",
+              "births": 2336,
+              "share": 9.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Iminathi",
+              "births": 2387,
+              "share": 10.2
+            },
+            {
+              "name": "Lisakhanya",
+              "births": 2369,
+              "share": 10.1
+            },
+            {
+              "name": "Lethokuhle",
+              "births": 2032,
+              "share": 8.7
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 23589,
+        "traditional": 57.6,
+        "modern": 42.4,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Melokuhle",
+              "births": 3191,
+              "share": 13.5
+            },
+            {
+              "name": "Omphile",
+              "births": 2262,
+              "share": 9.6
+            },
+            {
+              "name": "Lethabo",
+              "births": 2255,
+              "share": 9.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Onalerona",
+              "births": 3459,
+              "share": 14.7
+            },
+            {
+              "name": "Zanokuhle",
+              "births": 2335,
+              "share": 9.9
+            },
+            {
+              "name": "Lisakhanya",
+              "births": 2302,
+              "share": 9.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 21125,
+        "traditional": 48.5,
+        "modern": 51.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Melokuhle",
+              "births": 2463,
+              "share": 11.7
+            },
+            {
+              "name": "Lethabo",
+              "births": 2093,
+              "share": 9.9
+            },
+            {
+              "name": "Lesedi",
+              "births": 2010,
+              "share": 9.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Onalerona",
+              "births": 2836,
+              "share": 13.4
+            },
+            {
+              "name": "Lisakhanya",
+              "births": 2298,
+              "share": 10.9
+            },
+            {
+              "name": "Zanokuhle",
+              "births": 2273,
+              "share": 10.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 19301,
+        "traditional": 38.9,
+        "modern": 61.1,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Melokuhle",
+              "births": 2108,
+              "share": 10.9
+            },
+            {
+              "name": "Lethabo",
+              "births": 1934,
+              "share": 10.0
+            },
+            {
+              "name": "Lesedi",
+              "births": 1745,
+              "share": 9.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Onalerona",
+              "births": 2289,
+              "share": 11.9
+            },
+            {
+              "name": "Zanokuhle",
+              "births": 2223,
+              "share": 11.5
+            },
+            {
+              "name": "Lisakhanya",
+              "births": 2097,
+              "share": 10.9
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ],
+    "boys": [
+      {
+        "period": "2017",
+        "births": 22387,
+        "traditional": 100.0,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Enzokuhle",
+              "births": 2832,
+              "share": 12.7
+            },
+            {
+              "name": "Lethabo",
+              "births": 2824,
+              "share": 12.6
+            },
+            {
+              "name": "Melokuhle",
+              "births": 2487,
+              "share": 11.1
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 24653,
+        "traditional": 92.7,
+        "modern": 7.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Enzokuhle",
+              "births": 4124,
+              "share": 16.7
+            },
+            {
+              "name": "Lethabo",
+              "births": 3137,
+              "share": 12.7
+            },
+            {
+              "name": "Melokuhle",
+              "births": 2823,
+              "share": 11.5
+            }
+          ],
+          "modern": [
+            {
+              "name": "Thato",
+              "births": 1808,
+              "share": 7.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 25324,
+        "traditional": 84.0,
+        "modern": 16.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Enzokuhle",
+              "births": 3851,
+              "share": 15.2
+            },
+            {
+              "name": "Lethabo",
+              "births": 3138,
+              "share": 12.4
+            },
+            {
+              "name": "Lubanzi",
+              "births": 3110,
+              "share": 12.3
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lethokuhle",
+              "births": 2169,
+              "share": 8.6
+            },
+            {
+              "name": "Thato",
+              "births": 1887,
+              "share": 7.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 25472,
+        "traditional": 72.1,
+        "modern": 27.9,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Melokuhle",
+              "births": 3187,
+              "share": 12.5
+            },
+            {
+              "name": "Lethabo",
+              "births": 3139,
+              "share": 12.3
+            },
+            {
+              "name": "Lubanzi",
+              "births": 3029,
+              "share": 11.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Banele",
+              "births": 2793,
+              "share": 11.0
+            },
+            {
+              "name": "Lethokuhle",
+              "births": 2196,
+              "share": 8.6
+            },
+            {
+              "name": "Ayabonga",
+              "births": 2105,
+              "share": 8.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2021",
+        "births": 21956,
+        "traditional": 57.2,
+        "modern": 42.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Lethabo",
+              "births": 3213,
+              "share": 14.6
+            },
+            {
+              "name": "Lubanzi",
+              "births": 2810,
+              "share": 12.8
+            },
+            {
+              "name": "Melokuhle",
+              "births": 2619,
+              "share": 11.9
+            }
+          ],
+          "modern": [
+            {
+              "name": "Lethokuhle",
+              "births": 1993,
+              "share": 9.1
+            },
+            {
+              "name": "Siphosethu",
+              "births": 1953,
+              "share": 8.9
+            },
+            {
+              "name": "Lwandle",
+              "births": 1862,
+              "share": 8.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2022",
+        "births": 20740,
+        "traditional": 62.3,
+        "modern": 37.7,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Lethabo",
+              "births": 3102,
+              "share": 15.0
+            },
+            {
+              "name": "Lubanzi",
+              "births": 2538,
+              "share": 12.2
+            },
+            {
+              "name": "Melokuhle",
+              "births": 2199,
+              "share": 10.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nkazimulo",
+              "births": 2194,
+              "share": 10.6
+            },
+            {
+              "name": "Siphosethu",
+              "births": 1931,
+              "share": 9.3
+            },
+            {
+              "name": "Lwandle",
+              "births": 1894,
+              "share": 9.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2023",
+        "births": 19478,
+        "traditional": 51.7,
+        "modern": 48.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Lethabo",
+              "births": 2965,
+              "share": 15.2
+            },
+            {
+              "name": "Lubanzi",
+              "births": 2249,
+              "share": 11.5
+            },
+            {
+              "name": "Junior",
+              "births": 1640,
+              "share": 8.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nkazimulo",
+              "births": 2377,
+              "share": 12.2
+            },
+            {
+              "name": "Nkanyezi",
+              "births": 1890,
+              "share": 9.7
+            },
+            {
+              "name": "Langelihle",
+              "births": 1874,
+              "share": 9.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2024",
+        "births": 17171,
+        "traditional": 44.7,
+        "modern": 55.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Lethabo",
+              "births": 2791,
+              "share": 16.3
+            },
+            {
+              "name": "Lubanzi",
+              "births": 1907,
+              "share": 11.1
+            },
+            {
+              "name": "Lesedi",
+              "births": 1519,
+              "share": 8.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Nkazimulo",
+              "births": 1808,
+              "share": 10.5
+            },
+            {
+              "name": "Nkanyezi",
+              "births": 1691,
+              "share": 9.8
+            },
+            {
+              "name": "Langelihle",
+              "births": 1555,
+              "share": 9.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      }
+    ]
+  },
+  "continuity": {
+    "bands": [
+      "traditional",
+      "modern",
+      "regional"
+    ],
+    "opening": {
+      "period": "2017",
+      "share": 100.0
+    },
+    "latest": {
+      "period": "2024",
+      "share": 100.0
+    },
+    "shift": 0.0
+  },
+  "origin_note": "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race."
+}

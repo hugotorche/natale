@@ -131,7 +131,7 @@ body {
 
 .map-head { display: flex; align-items: center; height: 13px; }
 .map-head .kicker { margin: 0; line-height: 13px; }
-#continents { gap: 6px; flex-wrap: nowrap; }
+#continents { gap: 6px; flex-wrap: wrap; }
 #continents button {
   min-height: 36px;
   height: 36px;

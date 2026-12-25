@@ -50,6 +50,7 @@ const state = {
   europe: null,
   southAmerica: null,
   asia: null,
+  africa: null,
   continent: "europe",
   country: null,
   iso: "FR",
@@ -446,7 +447,7 @@ function renderRank(reveal) {
     const onContinent = state.index.countries.some((country) => continentOf(country) === state.continent);
     empty.textContent = onContinent
       ? "No register publishes a year in this range."
-      : "No register here has a counted name pool across several years. Europe needs at least a top 50. South America and Asia also list a top 10 or a top 20 when it covers more than five years.";
+      : "No register here has a counted name pool across several years. Europe needs at least a top 50. South America, Asia, and Africa also list a top 10 or a top 20 when it covers more than five years.";
     $("rank").replaceChildren(empty);
     return;
   }
@@ -519,12 +520,14 @@ function continentOf(country) {
 function continentLabel(id) {
   if (id === "south-america") return "South America";
   if (id === "asia") return "Asia";
+  if (id === "africa") return "Africa";
   return "Europe";
 }
 
 function activeMap() {
   if (state.continent === "south-america") return state.southAmerica;
   if (state.continent === "asia") return state.asia;
+  if (state.continent === "africa") return state.africa;
   return state.europe;
 }
 
@@ -533,7 +536,7 @@ function renderContinents() {
   if (!host) return;
   host.hidden = false;
   host.replaceChildren();
-  for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"], ["asia", "Asia"]]) {
+  for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"], ["asia", "Asia"], ["africa", "Africa"]]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
@@ -578,7 +581,7 @@ function renderMap() {
   }
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", drawing.viewBox);
-  const meet = state.continent === "south-america" || state.continent === "asia";
+  const meet = state.continent === "south-america" || state.continent === "asia" || state.continent === "africa";
   svg.setAttribute("preserveAspectRatio", meet ? "xMidYMid meet" : "none");
   const box = drawing.viewBox.split(/[\s,]+/).map(Number);
   if (box.length === 4 && box[2] > 0 && box[3] > 0) {
@@ -2248,6 +2251,11 @@ async function main() {
     state.asia = await loadJson("data/asia.json");
   } catch (error) {
     state.asia = null;
+  }
+  try {
+    state.africa = await loadJson("data/africa.json");
+  } catch (error) {
+    state.africa = null;
   }
   renderYears();
   const route = readHash();

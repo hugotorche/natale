@@ -31,6 +31,7 @@ South Korea: Supreme Court family-registration statistics, national top 20 of ea
 Argentina: Dirección Nacional de Población, given-name frequency by province and year, 2012–2024. The 24 provinces and Sin determinar are one partition and are added once. A second given name is its own row. The row NOMBRE UNICO is not a name. The vintage bar is 2012. 2025 is not in the file.
 Belgium: Statbel, national first names of newborns, girls and boys, 1995–2025. Counts from 5. The Belgique column only. A region is not added. The vintage bar is 1995. 2026 is not in the file.
 Ecuador: INEC first given names on DIGERCIC birth inscriptions, 1900–2025, including people who have died. Every place is added once. The year is the inscription, not the birth. 1900–2024 is the legal name at the close of 2024. From 2025 the name stays as inscribed. The vintage bar is 1900. 2026 is not in the file.
+South Africa: Statistics South Africa P0305, national top 10 of first forenames, girls and boys, 2017–2024. A second forename and a surname are not used. 2014–2016 did not split first from middle. 2025 was not opened. A province is not added. The vintage bar is 2017.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -6059,12 +6060,150 @@ def build_ecuador() -> dict:
     )
 
 
+# Statistics South Africa, Recorded live births (P0305). National Table of the
+# top ten first forenames. A second forename and a surname are not copied.
+# 2014–2016 did not split a first name from a middle name, so those years stay out.
+# The 2017 release says so. 2025 was not opened. A province is not added.
+ZA_BOYS = {
+    2017: {"Enzokuhle": 2832, "Lethabo": 2824, "Melokuhle": 2487, "Lubanzi": 2293, "Amogelang": 2164, "Siyabonga": 2147, "Bandile": 1976, "Junior": 1969, "Bokamoso": 1877, "Mpho": 1818},
+    2018: {"Enzokuhle": 4124, "Lethabo": 3137, "Melokuhle": 2823, "Lubanzi": 2801, "Junior": 2181, "Siyabonga": 2039, "Bokamoso": 1988, "Omphile": 1905, "Amogelang": 1847, "Thato": 1808},
+    2019: {"Enzokuhle": 3851, "Lethabo": 3138, "Lubanzi": 3110, "Melokuhle": 2907, "Junior": 2471, "Lethokuhle": 2169, "Siyabonga": 1979, "Omphile": 1929, "Thato": 1887, "Bokamoso": 1883},
+    2020: {"Melokuhle": 3187, "Lethabo": 3139, "Lubanzi": 3029, "Enzokuhle": 2871, "Banele": 2793, "Junior": 2323, "Lethokuhle": 2196, "Ayabonga": 2105, "Siyabonga": 1972, "Omphile": 1857},
+    2021: {"Lethabo": 3213, "Lubanzi": 2810, "Melokuhle": 2619, "Junior": 2027, "Lethokuhle": 1993, "Siphosethu": 1953, "Omphile": 1898, "Lwandle": 1862, "Banele": 1816, "Ofentse": 1765},
+    2022: {"Lethabo": 3102, "Lubanzi": 2538, "Melokuhle": 2199, "Nkazimulo": 2194, "Siphosethu": 1931, "Lwandle": 1894, "Lethokuhle": 1795, "Omphile": 1751, "Junior": 1705, "Lesedi": 1631},
+    2023: {"Lethabo": 2965, "Nkazimulo": 2377, "Lubanzi": 2249, "Nkanyezi": 1890, "Langelihle": 1874, "Lethokuhle": 1656, "Junior": 1640, "Melokuhle": 1614, "Siphosethu": 1607, "Omphile": 1606},
+    2024: {"Lethabo": 2791, "Lubanzi": 1907, "Nkazimulo": 1808, "Nkanyezi": 1691, "Langelihle": 1555, "Lesedi": 1519, "Lethokuhle": 1508, "Siphosethu": 1484, "Junior": 1467, "Leano": 1441},
+}
+ZA_GIRLS = {
+    2017: {"Enzokuhle": 2587, "Melokuhle": 2456, "Amahle": 2260, "Lethabo": 2243, "Amogelang": 2089, "Omphile": 2078, "Lesedi": 2059, "Rethabile": 2045, "Luthando": 1919, "Thandolwethu": 1784},
+    2018: {"Enzokuhle": 3751, "Melokuhle": 3076, "Amahle": 2856, "Okuhle": 2389, "Lethabo": 2364, "Omphile": 2205, "Lesedi": 2092, "Rethabile": 2050, "Amogelang": 1849, "Onthatile": 1810},
+    2019: {"Melokuhle": 3418, "Enzokuhle": 3273, "Amahle": 2534, "Lethabo": 2420, "Omphile": 2350, "Okuhle": 2313, "Lesedi": 2154, "Lethokuhle": 2079, "Lisakhanya": 2077, "Rethabile": 1951},
+    2020: {"Melokuhle": 4347, "Amahle": 2523, "Enzokuhle": 2370, "Lisakhanya": 2327, "Lethabo": 2319, "Omphile": 2300, "Lesedi": 2236, "Okuhle": 2225, "Lethokuhle": 2222, "Rethabile": 2094},
+    2021: {"Melokuhle": 3784, "Omphile": 2500, "Iminathi": 2387, "Lisakhanya": 2369, "Lethabo": 2336, "Amahle": 2103, "Lesedi": 2098, "Rethabile": 2035, "Lethokuhle": 2032, "Asemahle": 1844},
+    2022: {"Onalerona": 3459, "Melokuhle": 3191, "Zanokuhle": 2335, "Lisakhanya": 2302, "Omphile": 2262, "Lethabo": 2255, "Lesedi": 2002, "Amahle": 1963, "Iminathi": 1914, "Rethabile": 1906},
+    2023: {"Onalerona": 2836, "Melokuhle": 2463, "Lisakhanya": 2298, "Zanokuhle": 2273, "Lethabo": 2093, "Lesedi": 2010, "Omphile": 1909, "Amahle": 1778, "Naledi": 1771, "Nkanyezi": 1694},
+    2024: {"Onalerona": 2289, "Zanokuhle": 2223, "Melokuhle": 2108, "Lisakhanya": 2097, "Lethabo": 1934, "Nkanyezi": 1824, "Onthatile": 1765, "Lesedi": 1745, "Omphile": 1725, "Olwemihla": 1591},
+}
+ZA_NOT_FIRST = {"Precious", "Princess", "Blessing", "Gift", "Prince", "Angel", "Faith", "Hope", "Grace", "Jayden", "Dlamini", "Nkosi", "Ndlovu", "Khumalo"}
+
+
+def _fill_shared(window, girls, boys, folded_year, year, girl_rows, boy_rows) -> None:
+    """Add a sexed top where the same spelling can be given to girls and to boys.
+
+    The combined year is the sum. The two sex lists stay separate.
+    """
+    for name, count in girl_rows.items():
+        window[year][name] += count
+        girls[year][name] += count
+        folded_year[fold(name)][year] += count
+    for name, count in boy_rows.items():
+        window[year][name] += count
+        boys[year][name] += count
+        folded_year[fold(name)][year] += count
+
+
+def build_south_africa() -> dict:
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    for year in range(2017, 2025):
+        if len(ZA_GIRLS[year]) != 10 or len(ZA_BOYS[year]) != 10:
+            raise SystemExit(f"ZA {year} is not a top 10 of each sex")
+        _fill_shared(window, girls, boys, folded_year, year, ZA_GIRLS[year], ZA_BOYS[year])
+    if boys[2017]["Enzokuhle"] != 2832 or boys[2017]["Lethabo"] != 2824 or girls[2017]["Enzokuhle"] != 2587:
+        raise SystemExit("ZA 2017 leaders drifted")
+    if boys[2024]["Lethabo"] != 2791 or girls[2024]["Onalerona"] != 2289 or girls[2023]["Onalerona"] != 2836:
+        raise SystemExit("ZA later leaders drifted")
+    if sum(window[2017].values()) != 43907 or sum(window[2024].values()) != 36472:
+        raise SystemExit(f"ZA published top drifted: {sum(window[2017].values())} {sum(window[2024].values())}")
+    present = {name for year_rows in window.values() for name in year_rows}
+    leaked = ZA_NOT_FIRST & present
+    if leaked:
+        raise SystemExit(f"ZA included a second name or a surname: {sorted(leaked)}")
+    bar = common_bar(sum(window[2017].values()))
+    if bar != 40:
+        raise SystemExit(f"ZA bar is {bar}, not the floor of 40")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 2017, bar, "ZA", origin_of)
+    if origin_of:
+        raise SystemExit(f"ZA origins {origin_of}")
+    rows, girl_rows, boy_rows = finish_register(
+        "ZA", window, girls, boys, cat_of, 2017, 2024,
+        {
+            "LETHABO": "traditional",
+            "ENZOKUHLE": "traditional",
+            "MELOKUHLE": "traditional",
+            "JUNIOR": "traditional",
+            "LESEDI": "traditional",
+            "ONALERONA": "modern",
+            "NKAZIMULO": "modern",
+            "OKUHLE": "modern",
+            "OLWEMIHLA": "modern",
+            "LEANO": "modern",
+        },
+        30_000, 60_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    opening = local_share(rows[0])
+    latest = local_share(rows[-1])
+    shift = round(latest - opening, 1)
+    if (
+        by_period["2017"]["births"] != 43907
+        or by_period["2017"]["traditional"] != 100.0
+        or by_period["2017"]["modern"] != 0.0
+        or by_period["2017"]["foreign"] != 0.0
+        or by_period["2024"]["births"] != 36472
+        or by_period["2024"]["foreign"] != 0.0
+        or by_period["2024"]["unclassified"] != 0.0
+        or opening != 100.0
+        or latest != 100.0
+        or shift != 0.0
+    ):
+        raise SystemExit(f"ZA shares drifted: 2017 {by_period['2017']} 2024 {by_period['2024']} {opening} {latest} {shift}")
+    print("ZA pins checked")
+    print_snapshot("ZA", rows, (2017, 2024))
+    return with_sex(
+        {
+            "iso2": "ZA",
+            "name": "South Africa",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 10",
+            "continent": "africa",
+            "confidence_note": "Grade B. Statistics South Africa publishes the national top 10 of first forenames for girls and for boys. It is not every birth. The categories are a reading of the spellings, not a Statistics South Africa classification.",
+            "grain_note": "National top 10 of first forenames on recorded live births, girls and boys, 2017–2024. The year includes some births registered late. A second forename is not included. A surname is not included.",
+            "vintage_note": bar_sentence(bar, 2017) + " Enzokuhle, Lethabo, Melokuhle, and Junior clear that bar in 2017, so they are traditional. Onalerona, Nkazimulo, and Olwemihla join the top later and are modern. The denominator is this top 10, not every birth.",
+            "denominator": "Published counts in the national top 10 of first forenames, both sexes. A second forename is not added. A surname is not added. A name outside that top is absent, not set to zero. The count of all recorded births is not the denominator. A province is not added.",
+            "sources": [
+                {
+                    "label": "Statistics South Africa, Recorded live births (P0305), 2017–2024",
+                    "url": "https://www.statssa.gov.za/?page_id=1854&PPN=P0305",
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the national top 10 of first forenames in Statistics South Africa’s Recorded live births (P0305), girls and boys, for 2017–2024. The same table prints a second forename and a surname. Those columns are not used. Precious, Princess, and Dlamini stay out. Junior is in the first-name column and stays in.",
+                "The 2017 release says the earlier releases counted a forename without saying whether it was the first or the middle name. 2014, 2015, and 2016 stay out. The year is the year of that recorded-live-births release. It includes some births from an earlier year that were registered late. It is not every birth. 2025 was not opened. A province table is not added to the national table.",
+                f"The denominator is this published top, not every recorded birth. In 2017 the published top is {by_period['2017']['births']:,} children. In 2024 it is {by_period['2024']['births']:,}. A name outside the top 10 is absent, not set to zero. A spelling given to girls and to boys is added once for the year and kept separate on Girls and Boys.",
+                f"The bands are ruleset v1. The bar is {bar}. Enzokuhle had 2,832 boys and Lethabo 2,824 in 2017, so both are traditional. Junior is in that top and is traditional. Onalerona, Nkazimulo, Okuhle, Leano, and Olwemihla are not in the 2017 top, so they are modern. English, Afrikaans, and the Nguni and Sotho languages of the country stay local. In 2017 traditional is {by_period['2017']['traditional']:.1f}. In 2024 traditional is {by_period['2024']['traditional']:.1f} and modern is {by_period['2024']['modern']:.1f}. Foreign is 0.",
+                "Girls and boys use the same categories. The commonness test is run on both sexes together. Lethabo, Melokuhle, and Omphile are in both tops and stay one spelling. A province is not drawn.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def listed_on_page(payload: dict) -> bool:
     """List a register when the pool is deep enough and the file has more than one year.
 
     A complete register counts. A floor such as ≥10 or ≥200 counts. A top 50 or a top 100 counts.
     Europe keeps that bar: a top 10, a top 20, a top 5, or a single year stays off the index.
-    South America and Asia also list a top 10 or a top 20 when the file covers more than five years.
+    South America, Asia, and Africa also list a top 10 or a top 20 when the file covers more than five years.
     """
     years = {row["period"][:4] for row in payload["series"]}
     if len(years) < 2:
@@ -6082,7 +6221,7 @@ def listed_on_page(payload: dict) -> bool:
         if (
             depth >= 10
             and len(years) > 5
-            and payload.get("continent") in {"south-america", "asia"}
+            and payload.get("continent") in {"south-america", "asia", "africa"}
         ):
             return True
     return False
@@ -6128,12 +6267,13 @@ def main() -> None:
     argentina = build_argentina()
     belgium = build_belgium()
     ecuador = build_ecuador()
+    south_africa = build_south_africa()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
         czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
-        japan, chile, korea, argentina, belgium, ecuador,
+        japan, chile, korea, argentina, belgium, ecuador, south_africa,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
