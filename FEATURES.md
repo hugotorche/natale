@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Belgium
+
+- **Date:** 2026-12-25
+- **Status:** shipped
+- **Commit:** `ff48c2c`
+- **Shipped:** Belgium is Statbel’s national file of first names given to newborns, 1995–2025, grade A, marked `≥5`. The Belgique column is the series. Flanders, Wallonia, and Brussels are not added. In 2025 traditional is 33.1, modern 64.8, foreign 2.1, and local 97.9. Selecting a country scrolls that row into the ranking.
+- **Limits:** 2026 is not in the file. A name given fewer than five times is absent. Mohamed stays traditional because he clears the 1995 bar. Noah and Liam are modern. The sheet for the whole span is not a year. China and Uruguay stay off.
+
 ### Argentina
 
 - **Date:** 2026-12-24
