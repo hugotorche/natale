@@ -166,6 +166,15 @@ body {
 #map path.on { fill: #1f6b45; stroke: #f0d48a; stroke-width: 2.2; cursor: pointer; }
 #map path.live:hover, #map path.on:hover { fill: #2a7a52; }
 #map path.off { pointer-events: none; }
+#map path.hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 8;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+#map path.hit:hover + path.live,
+#map path.hit:hover + path.on { fill: #2a7a52; }
 
 .rank-head, .country-head .pills, .sexes, .sorts, .legend, .countries {
   display: flex;
@@ -514,6 +523,14 @@ h1 {
 }
 
 .who, .origin-who { grid-column: 1 / -1; margin: 0; }
+.who-lines {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75em;
+  row-gap: 2px;
+  line-height: 1.45;
+}
+.who-lines span { white-space: nowrap; }
 .pct { font-family: ui-monospace, monospace; }
 
 .bar {

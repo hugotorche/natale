@@ -587,19 +587,27 @@ function renderMap() {
   svg.replaceChildren();
   for (const shape of drawing.shapes) {
     const iso = registerForShape(shape.id);
+    const known = iso && state.index.countries.find((country) => country.iso2 === iso);
+    const titleText = known ? known.name : shape.name;
+    if (iso) {
+      const hit = document.createElementNS(ns, "path");
+      hit.setAttribute("d", shape.d);
+      hit.setAttribute("class", "hit");
+      const hitTitle = document.createElementNS(ns, "title");
+      hitTitle.textContent = titleText;
+      hit.append(hitTitle);
+      hit.addEventListener("click", () => {
+        location.hash = escapeHash(iso);
+      });
+      svg.append(hit);
+    }
     const path = document.createElementNS(ns, "path");
     path.setAttribute("d", shape.d);
     const title = document.createElementNS(ns, "title");
-    const known = iso && state.index.countries.find((country) => country.iso2 === iso);
-    title.textContent = known ? known.name : shape.name;
+    title.textContent = titleText;
     path.append(title);
     if (!iso) path.setAttribute("class", "off");
-    else {
-      path.setAttribute("class", iso === state.iso ? "on" : "live");
-      path.addEventListener("click", () => {
-        location.hash = escapeHash(iso);
-      });
-    }
+    else path.setAttribute("class", iso === state.iso ? "on" : "live");
     svg.append(path);
   }
   note.textContent = drawing.note || "";
@@ -821,10 +829,36 @@ function yearFromEvent(event) {
   return Math.max(0, Math.min(count - 1, Math.round(ratio * (count - 1))));
 }
 
+function readoutKey() {
+  const series = activeSeries();
+  const first = series[0] ? series[0].period : "";
+  const last = series.length ? series[series.length - 1].period : "";
+  return [
+    state.iso || "",
+    state.sex || "",
+    state.highlight || "",
+    state.script || "",
+    first,
+    last,
+    series.length,
+  ].join("|");
+}
+
+function fillWhoLines(who, labels) {
+  who.classList.add("who-lines");
+  for (const label of labels) {
+    const bit = document.createElement("span");
+    bit.textContent = label;
+    who.append(bit);
+  }
+}
+
 function renderReadout(index) {
   const series = activeSeries();
   if (!series.length) {
     state.yearIndex = null;
+    state.readoutKey = "";
+    state.readoutPeriod = "";
     $("readout").replaceChildren();
     const host = $("score");
     host.replaceChildren();
@@ -837,8 +871,17 @@ function renderReadout(index) {
     return;
   }
   index = Math.max(0, Math.min(series.length - 1, index == null ? series.length - 1 : index));
+  const key = readoutKey();
+  const period = series[index].period;
+  if (state.readoutKey === key && state.readoutPeriod === period && $("readout").childElementCount) {
+    state.yearIndex = index;
+    moveCursor(index);
+    return;
+  }
   const row = series[index];
   state.yearIndex = index;
+  state.readoutKey = key;
+  state.readoutPeriod = period;
   moveCursor(index);
   const host = $("readout");
   host.replaceChildren();
@@ -872,11 +915,11 @@ function renderReadout(index) {
       if (parts.length) {
         const who = document.createElement("p");
         who.className = "who";
-        who.textContent = parts.map((part) => {
+        fillWhoLines(who, parts.map((part) => {
           const leader = (part.leaders || [])[0];
           const named = leader ? part.origin + " " + displayName(leader.name) : part.origin;
           return named + " " + formatShare(part.births, part.share);
-        }).join(" · ");
+        }));
         item.append(who);
       }
     }
@@ -923,10 +966,10 @@ function missedRow(missed) {
   pct.textContent = "<0.1%";
   const who = document.createElement("p");
   who.className = "who";
-  who.textContent = missed.map((item) => {
+  fillWhoLines(who, missed.map((item) => {
     const leaders = (item.leaders || []).slice(0, 2).map((leader) => displayName(leader.name)).join(", ");
     return leaders ? item.origin + " " + leaders : item.origin;
-  }).join(" · ");
+  }));
   item.append(swatch, name, pct, who);
   return item;
 }
@@ -1727,12 +1770,33 @@ function paintEvolution(host, name) {
     dot.setAttribute("cy", y.toFixed(1));
   }
 
+  let nameFrame = 0;
+  let namePending = null;
+  let nameShown = null;
   canvas.addEventListener("pointermove", (event) => {
-    const index = indexFromEvent(event);
-    moveCursor(index);
-    renderNameTip(years[index], byIndex.get(index) || null, event);
+    namePending = event;
+    if (nameFrame) return;
+    nameFrame = requestAnimationFrame(() => {
+      nameFrame = 0;
+      const current = namePending;
+      namePending = null;
+      if (!current) return;
+      const index = indexFromEvent(current);
+      moveCursor(index);
+      const year = years[index];
+      const tip = $("name-tip");
+      if (nameShown === year && tip && !tip.hidden) placeTip(tip, current);
+      else {
+        renderNameTip(year, byIndex.get(index) || null, current);
+        nameShown = year;
+      }
+    });
   });
   canvas.addEventListener("pointerleave", () => {
+    namePending = null;
+    if (nameFrame) cancelAnimationFrame(nameFrame);
+    nameFrame = 0;
+    nameShown = null;
     hideNameTip();
     const selected = Math.max(0, years.indexOf(selectedNameYear()));
     moveCursor(selected);
@@ -2028,6 +2092,9 @@ function renderCountry() {
   state.continent = continentOf(row);
   state.highlight = null;
   state.sex = "all";
+  state.readoutKey = "";
+  state.readoutPeriod = "";
+  state.tipIndex = null;
   state.yearIndex = Math.max(0, activeSeries().length - 1);
   $("tip").hidden = true;
   renderSex();
@@ -2114,15 +2181,34 @@ function bindChart() {
     });
     observer.observe(plot);
   }
+  let chartFrame = 0;
+  let chartPending = null;
   const move = (event) => {
     if (!state.country) return;
-    const index = yearFromEvent(event);
-    renderReadout(index);
-    renderTip(index, event);
+    chartPending = event;
+    if (chartFrame) return;
+    chartFrame = requestAnimationFrame(() => {
+      chartFrame = 0;
+      const current = chartPending;
+      chartPending = null;
+      if (!current || !state.country) return;
+      const index = yearFromEvent(current);
+      renderReadout(index);
+      const tip = $("tip");
+      if (state.tipIndex === index && tip && !tip.hidden) placeTip(tip, current);
+      else {
+        renderTip(index, current);
+        state.tipIndex = index;
+      }
+    });
   };
   svg.addEventListener("pointermove", move);
   svg.addEventListener("pointerdown", move);
   svg.addEventListener("pointerleave", () => {
+    chartPending = null;
+    if (chartFrame) cancelAnimationFrame(chartFrame);
+    chartFrame = 0;
+    state.tipIndex = null;
     $("tip").hidden = true;
   });
   svg.addEventListener("keydown", (event) => {

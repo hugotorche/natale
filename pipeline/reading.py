@@ -38,6 +38,7 @@ LOCAL = {
     "BR": {"Portuguese", "European"},
     "CL": {"Spanish", "European"},
     "AR": {"Spanish", "European"},
+    "EC": {"Spanish", "European"},
     "JP": {"Japanese", "European"},
     "KR": {"Korean", "European"},
     "NL": {"Dutch", "European"},

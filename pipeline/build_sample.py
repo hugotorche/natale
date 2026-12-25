@@ -30,6 +30,7 @@ Chile: Registro Civil, national top 100 of inscriptions by sex, 2018–2025. Cou
 South Korea: Supreme Court family-registration statistics, national top 20 of each sex, 2008–2025. Counts of that top, not every birth. The row 기타 is everyone else and is left out. The vintage bar is 2008. 2026 is not closed.
 Argentina: Dirección Nacional de Población, given-name frequency by province and year, 2012–2024. The 24 provinces and Sin determinar are one partition and are added once. A second given name is its own row. The row NOMBRE UNICO is not a name. The vintage bar is 2012. 2025 is not in the file.
 Belgium: Statbel, national first names of newborns, girls and boys, 1995–2025. Counts from 5. The Belgique column only. A region is not added. The vintage bar is 1995. 2026 is not in the file.
+Ecuador: INEC first given names on DIGERCIC birth inscriptions, 1900–2025, including people who have died. Every place is added once. The year is the inscription, not the birth. 1900–2024 is the legal name at the close of 2024. From 2025 the name stays as inscribed. The vintage bar is 1900. 2026 is not in the file.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -5732,6 +5733,332 @@ def build_belgium() -> dict:
     )
 
 
+EC_CSV = RAW / "ecuador" / "names.csv"
+EC_QUERY = "https://wabi-paas-1-scus-api.analysis.windows.net/public/reports/querydata?synchronous=true"
+EC_KEY = "49b6dd75-58ef-4402-b54a-db0bf403ce73"
+EC_NOTE = "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Registros_Administrativos/nombres/Nota_tecnica_estadistica_nombres_y_apellidos_2026.pdf"
+EC_VIEW = (
+    "https://app.powerbi.com/view?r=eyJrIjoiNDliNmRkNzUtNThlZi00NDAyLWI1NGEtZGIwYmY0MDNjZTcz"
+    "IiwidCI6ImYxNThhMmU4LWNhZWMtNDQxYy1hZjk5LWY0ZGM0NDkxNWU0OSJ9"
+)
+EC_TOTALS = {
+    1900: 1968, 1901: 2379, 1902: 3434, 1903: 4788, 1904: 6402, 1905: 7309, 1906: 7875, 1907: 9668,
+    1908: 11293, 1909: 12453, 1910: 13389, 1911: 13173, 1912: 14010, 1913: 16654, 1914: 18375,
+    1915: 19153, 1916: 20450, 1917: 21662, 1918: 22694, 1919: 21694, 1920: 24698, 1921: 26968,
+    1922: 30036, 1923: 30883, 1924: 32578, 1925: 35511, 1926: 36198, 1927: 36447, 1928: 43727,
+    1929: 46236, 1930: 47380, 1931: 48087, 1932: 48703, 1933: 52051, 1934: 52027, 1935: 55387,
+    1936: 58460, 1937: 59250, 1938: 62492, 1939: 64497, 1940: 65187, 1941: 66362, 1942: 69620,
+    1943: 73956, 1944: 78198, 1945: 83474, 1946: 84861, 1947: 95221, 1948: 93419, 1949: 97200,
+    1950: 103461, 1951: 107921, 1952: 108409, 1953: 118197, 1954: 121791, 1955: 128589,
+    1956: 131149, 1957: 138899, 1958: 140073, 1959: 148721, 1960: 154176, 1961: 157154,
+    1962: 164006, 1963: 173013, 1964: 173236, 1965: 210781, 1966: 264242, 1967: 194443,
+    1968: 196745, 1969: 196929, 1970: 210776, 1971: 212323, 1972: 215970, 1973: 221603,
+    1974: 231632, 1975: 227520, 1976: 249187, 1977: 266556, 1978: 269996, 1979: 274496,
+    1980: 286541, 1981: 283531, 1982: 291180, 1983: 291099, 1984: 290965, 1985: 334742,
+    1986: 319070, 1987: 291553, 1988: 304002, 1989: 287497, 1990: 294256, 1991: 292153,
+    1992: 307010, 1993: 313385, 1994: 347846, 1995: 437297, 1996: 304347, 1997: 293191,
+    1998: 368628, 1999: 370229, 2000: 350202, 2001: 339821, 2002: 324290, 2003: 343368,
+    2004: 323411, 2005: 330636, 2006: 364514, 2007: 387812, 2008: 392535, 2009: 392160,
+    2010: 383556, 2011: 373049, 2012: 369293, 2013: 351101, 2014: 341979, 2015: 335144,
+    2016: 310899, 2017: 322717, 2018: 315981, 2019: 304095, 2020: 246001, 2021: 271776,
+    2022: 271901, 2023: 261944, 2024: 214366, 2025: 222592,
+}
+
+
+def ecuador_query(year: int) -> dict:
+    select = [
+        {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "nombre"}, "Name": "nombre"},
+        {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "total"}}, "Function": 0}, "Name": "total"},
+        {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "tot_h"}}, "Function": 0}, "Name": "h"},
+        {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "tot_m"}}, "Function": 0}, "Name": "m"},
+    ]
+    query = {
+        "version": "1.0.0",
+        "queries": [{
+            "Query": {"Commands": [{
+                "SemanticQueryDataShapeCommand": {
+                    "Query": {
+                        "Version": 2,
+                        "From": [{"Name": "_", "Entity": "Fact_Nombres", "Type": 0}],
+                        "Select": select,
+                        "Where": [{"Condition": {"Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {"Column": {"Expression": {"SourceRef": {"Source": "_"}}, "Property": "anio_inscripcion_nac"}},
+                            "Right": {"Literal": {"Value": f"{year}L"}},
+                        }}}],
+                    },
+                    "Binding": {
+                        "Primary": {"Groupings": [{"Projections": [0, 1, 2, 3]}]},
+                        "DataReduction": {"DataVolume": 4, "Primary": {"Window": {"Count": 100000}}},
+                        "Version": 1,
+                    },
+                    "ExecutionMetricsKind": 1,
+                }
+            }]},
+            "QueryId": "",
+            "ApplicationContext": {
+                "DatasetId": "a2a05034-7ee5-41f0-9129-1af82ee7b0de",
+                "Sources": [{"ReportId": "77ac2d06-82bd-4bed-9cfc-78e0bd7ca844"}],
+            },
+        }],
+        "cancelQueries": [],
+        "modelId": 5011002,
+    }
+    body = read_https(EC_QUERY, 180, {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "ActivityId": "11111111-1111-4111-8111-111111111111",
+        "RequestId": "77777777-7777-4777-8777-777777777777",
+        "X-PowerBI-ResourceKey": EC_KEY,
+        "User-Agent": BROWSER,
+    }, json.dumps(query).encode())
+    parsed = json.loads(body.decode("utf-8"))
+    if not isinstance(parsed, dict) or "results" not in parsed:
+        raise SystemExit(f"EC {year} download is not the names table")
+    return parsed
+
+
+def decode_ecuador_names(payload: dict, year: int) -> list[tuple[str, int, int, int]]:
+    ds = payload["results"][0]["result"]["data"]["dsr"]["DS"][0]
+    if ds.get("IC") is False:
+        raise SystemExit(f"EC {year} was cut off")
+    rows_in = ds["PH"][0]["DM0"]
+    dicts = ds.get("ValueDicts") or {}
+    schema = rows_in[0].get("S") or []
+    dict_for = {i: col["DN"] for i, col in enumerate(schema) if isinstance(col, dict) and col.get("DN")}
+    previous = [None, None, None, None]
+    out = []
+    for item in rows_in:
+        cells = list(item.get("C") or [])
+        repeat = item.get("R") or 0
+        nulls = item.get("Ø") or 0
+        values = []
+        cursor = 0
+        for column in range(4):
+            if repeat & (1 << column):
+                values.append(previous[column])
+            elif nulls & (1 << column):
+                values.append(0)
+            else:
+                if cursor >= len(cells):
+                    raise SystemExit(f"EC {year} row is short")
+                values.append(cells[cursor])
+                cursor += 1
+        if cursor != len(cells):
+            raise SystemExit(f"EC {year} row has a spare cell")
+        previous = values
+        name, total, boys, girls = values
+        if isinstance(name, int):
+            name = dicts[dict_for[0]][name]
+        if not isinstance(name, str) or not name.strip():
+            raise SystemExit(f"EC {year} row has no name")
+        for count in (total, boys, girls):
+            if not isinstance(count, int) or count < 0:
+                raise SystemExit(f"EC {year} row has no count")
+        if boys + girls != total or total <= 0:
+            raise SystemExit(f"EC {year} sexes do not add")
+        out.append((name.strip(), total, boys, girls))
+    return out
+
+
+def ensure_ecuador() -> None:
+    if EC_CSV.exists() and EC_CSV.stat().st_size > 20_000_000:
+        return
+    print("downloading Ecuador")
+    EC_CSV.parent.mkdir(parents=True, exist_ok=True)
+    tmp = EC_CSV.with_suffix(".csv.part")
+    with tmp.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["year", "name", "count", "boys", "girls"])
+        for year in range(1900, 2026):
+            for name, total, boys, girls in decode_ecuador_names(ecuador_query(year), year):
+                writer.writerow([year, name, total, boys, girls])
+            print(f"EC {year}", flush=True)
+    tmp.replace(EC_CSV)
+
+
+def read_ecuador() -> tuple[dict, dict, dict]:
+    """First given name, summed once across every place. Boys are tot_h."""
+    ensure_ecuador()
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    girls: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    boys: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    seen: set[tuple[int, str]] = set()
+    for row in read_text_csv(EC_CSV):
+        try:
+            year = int(row["year"])
+            count = int(row["count"])
+            boy = int(row["boys"])
+            girl = int(row["girls"])
+        except (TypeError, ValueError):
+            raise SystemExit(f"EC row has no count: {row!r}")
+        name = (row.get("name") or "").strip()
+        if year < 1900 or year > 2025 or count <= 0 or not name or boy < 0 or girl < 0:
+            raise SystemExit(f"EC dropped a row: {row!r}")
+        if boy + girl != count:
+            raise SystemExit(f"EC sexes do not add: {row!r}")
+        key = (year, name)
+        if key in seen:
+            raise SystemExit(f"EC {year} repeats {name}")
+        seen.add(key)
+        window[year][name] += count
+        if boy:
+            boys[year][name] += boy
+        if girl:
+            girls[year][name] += girl
+    missing = [year for year in range(1900, 2026) if year not in window]
+    if missing:
+        raise SystemExit(f"EC years missing: {missing}")
+    for year, expect in EC_TOTALS.items():
+        total = sum(window[year].values())
+        if total != expect:
+            raise SystemExit(f"EC {year} published inscriptions {total} drifted")
+        if min(window[year].values()) != 1:
+            raise SystemExit(f"EC {year} no longer prints a name given once")
+    return window, girls, boys
+
+
+def ecuador_notes(payload: dict) -> None:
+    """The shared continuity sentence says births. Ecuador counts inscriptions."""
+    method = payload["methodology"]
+    found = 0
+    for index, sentence in enumerate(method):
+        if "share of published births" in sentence:
+            method[index] = sentence.replace("published births", "published inscriptions", 1)
+            found += 1
+    if found != 1:
+        raise SystemExit(f"EC continuity sentence appeared {found} times")
+
+
+def build_ecuador() -> dict:
+    """First given names on birth inscriptions, 1900–2025.
+
+    The dead stay in. The year is the year the birth was inscribed.
+    1900–2024 is the legal name at the close of 2024. From 2025 the
+    name stays as it was inscribed. Every place is added once.
+    """
+    window, girls, boys = read_ecuador()
+    if (
+        window[1900]["MARIA"] != 227
+        or window[1900]["JOSE"] != 162
+        or window[1900]["MANUEL"] != 108
+        or window[1900]["LUIS"] != 83
+        or window[1900]["JUAN"] != 69
+        or window[1900]["SEGUNDO"] != 63
+        or window[1900]["ROSA"] != 49
+        or window[1900]["PEDRO"] != 38
+        or window[1900]["FRANCISCO"] != 34
+        or window[2024]["LIAM"] != 4928
+        or window[2024]["THIAGO"] != 3273
+        or window[2024]["MIA"] != 2907
+        or window[2024]["EITHAN"] != 2789
+        or window[2025]["AILANY"] != 5613
+        or window[2025]["EITHAN"] != 5573
+        or window[2025]["LIAM"] != 5013
+        or window[2025]["THIAGO"] != 3294
+        or window[2025]["MIA"] != 2801
+        or window[2025]["NOAH"] != 1782
+        or window[1900].get("LIAM", 0) != 0
+        or sum(girls[2025].values()) != 109_129
+        or sum(boys[2025].values()) != 113_463
+        or sum(girls[1900].values()) != 754
+        or sum(boys[1900].values()) != 1_214
+    ):
+        raise SystemExit("EC leaders drifted")
+    folded_year: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    for year, rows in window.items():
+        for name, count in rows.items():
+            folded_year[fold(name)][year] += count
+    bar = common_bar(EC_TOTALS[1900])
+    if bar != 40:
+        raise SystemExit(f"EC bar drifted to {bar}")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 1900, bar, "EC", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "EC", window, girls, boys, cat_of, 1900, 2025,
+        {
+            fold("MARIA"): "traditional",
+            fold("JOSE"): "traditional",
+            fold("MANUEL"): "traditional",
+            fold("LUIS"): "traditional",
+            fold("JUAN"): "traditional",
+            fold("SEGUNDO"): "traditional",
+            fold("ROSA"): "traditional",
+            fold("PEDRO"): "modern",
+            fold("FRANCISCO"): "modern",
+            fold("LIAM"): "modern",
+            fold("NOAH"): "modern",
+            fold("EITHAN"): "modern",
+            fold("MIA"): "modern",
+            fold("THIAGO"): "modern",
+            fold("AILANY"): "modern",
+            fold("LEVI"): "foreign",
+        },
+        1_500, 450_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if (
+        round(by_period["1900"]["traditional"], 1) != 48.0
+        or round(by_period["1900"]["modern"], 1) != 51.9
+        or round(by_period["1900"]["foreign"], 1) != 0.1
+        or round(by_period["1900"]["unclassified"], 1) != 0.0
+        or round(by_period["2025"]["traditional"], 1) != 2.2
+        or round(by_period["2025"]["modern"], 1) != 97.4
+        or round(by_period["2025"]["foreign"], 1) != 0.4
+        or round(by_period["2025"]["unclassified"], 1) != 0.0
+        or round(by_period["2024"]["traditional"], 1) != 2.4
+        or round(by_period["2024"]["modern"], 1) != 97.2
+        or round(by_period["2024"]["foreign"], 1) != 0.4
+        or girl_rows[-1]["births"] != 109_129
+        or boy_rows[-1]["births"] != 113_463
+    ):
+        raise SystemExit(f"EC bands drifted: {by_period['1900']} {by_period['2025']}")
+    vintage = bar_sentence(bar, 1900)
+    needle = f"at least {bar} children in 1900"
+    if vintage.count(needle) != 1:
+        raise SystemExit("EC bar sentence drifted")
+    vintage = vintage.replace(needle, f"at least {bar} inscriptions in 1900", 1)
+    print("EC pins checked")
+    print_snapshot("EC", rows, (1900, 2025))
+    return with_sex(
+        {
+            "iso2": "EC",
+            "name": "Ecuador",
+            "granularity": "year",
+            "confidence": "B",
+            "unit": "inscriptions",
+            "continent": "south-america",
+            "confidence_note": "Grade B. INEC’s national file of first given names on birth inscriptions in the civil registry, including people who have died. The year is the inscription, not the birth, and 1900–2024 shows the legal name at the close of 2024. This is not every birth. The categories are a reading of the spellings, not INEC’s classification.",
+            "grain_note": "Annual national file, girls and boys, 1900 to 2025. The year is the year the birth was inscribed. 2026 is not in this file.",
+            "vintage_note": vintage + " Maria, Jose, Manuel, Luis, Juan, Segundo, and Rosa already clear that bar, so they stay in the local stock. Pedro had 38 inscriptions in 1900 and later clears it, so Pedro is modern. Liam, Noah, Eithan, Mia, Thiago, and Ailany are not in that bar, and later clear it, so they are modern. The language reading does not move a name the bar already placed.",
+            "denominator": "Published counts of first given names, one person once, summed once across every canton, consular office, and residual place. A second given name is not added. The count of births is not the denominator. A name given once is printed. A name and surname pair under five is masked only inside a territorial cell, and that cell is not added again. 2026 is not in this file.",
+            "sources": [
+                {
+                    "label": "INEC, technical note, Estadística de Nombres y Apellidos, cut 31 December 2025",
+                    "url": EC_NOTE,
+                },
+                {
+                    "label": "INEC, visualiser of given names and surnames",
+                    "url": EC_VIEW,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are INEC’s Estadística de Nombres y Apellidos of people inscribed in the DIGERCIC Cedulados register, in Ecuador and at consular offices, including people who have died. The year is the year the birth was inscribed. It is not the year of birth, and it is not a count of every birth. The series is the first given name, one person once. Every canton, consular office, and residual place code is added once. There is no second national total.",
+                "From 1900 to 2024 the spelling is the legal name at the close of 2024. A change of name made before that close is written onto the inscription year. From 2025 the spelling is the name as inscribed, and a later change does not rewrite that year. Both spans stay on the chart.",
+                "The office leaves out a cancelled or invalid cédula, a blank name, a record of a single word that cannot be split into a surname and a given name, and a record with no canton. A multi-word first name the file still prints stays one row. The national file prints a first name from one inscription. A combination of name and surname under five is masked in a territorial cell and grouped as otros. That cell is not added on top of the national name.",
+                "The vintage bar is 1900. The scaled share of 100 children in France in 1950 is under 40, so the bar stays at 40. Maria had 227 inscriptions that year, Jose 162, Manuel 108, Luis 83, Juan 69, Segundo 63, and Rosa 49, so they are traditional. Pedro had 38 and Francisco 34. Both later clear 40, so both are modern. Liam, Noah, Eithan, Mia, Thiago, and Ailany are absent from that bar and later clear it, so they are modern. Levi stays under the bar and is Hebrew, so Levi is foreign.",
+                "Spanish and the shared European stock are languages of the country. A spelling under the bar from another language is foreign. There is no separate foreign list.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def listed_on_page(payload: dict) -> bool:
     """List a register when the pool is deep enough and the file has more than one year.
 
@@ -5800,12 +6127,13 @@ def main() -> None:
     korea = build_korea()
     argentina = build_argentina()
     belgium = build_belgium()
+    ecuador = build_ecuador()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
         czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
-        japan, chile, korea, argentina, belgium,
+        japan, chile, korea, argentina, belgium, ecuador,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
@@ -5813,6 +6141,8 @@ def main() -> None:
         if any("-Q" in row["period"] for row in payload["series"]):
             raise SystemExit(f"{payload['iso2']} contains a quarter that was not published as three months")
         attach_reading(payload)
+        if payload["iso2"] == "EC":
+            ecuador_notes(payload)
         write_country(payload)
     index = {
         "featured": "FR",
