@@ -24,11 +24,11 @@ Croatia: Ministry of Justice, Public Administration and Digital Transformation, 
 Portugal: IRN national top 20, 2017–2023. The justice host and the open-data proxy did not return the workbook. The counts are that top as reprinted, not every birth. A November press list is not used.
 Luxembourg: STATEC brochure, national total column of the top 5, 2024–2025. A tie at the boundary is kept. The nationality split is not added.
 Iceland: Registers Iceland, sexed top 10 of first given names, 2025. Counts come from the same page’s full list. The names that page does not sex stay off. The living-name stock is not used.
-Brazil: Portal da Transparência do Registro Civil, national top 50, 2015–2025, one reading on 23 December 2026. 2015–2019 are a smaller pool and stay on the chart. The vintage bar stays on 2020. Years before 2015 are not a usable top. 2026 is not closed. The portal does not split sex.
+Brazil: Portal da Transparência do Registro Civil, national top 50, 2015–2025, one reading on 23 December 2026. 2015–2019 are a smaller pool and stay on the chart. The vintage bar stays on 2020. Years before 2015 are not a usable top. 2026 is not closed. The portal does not publish sex. Girls and boys are read from the spelling, and All stays the published total.
 Japan: Meiji Yasuda kanji best 100, boys and girls, survey years 2011–2025. A reading is not the count. pipeline/jp_readings.py writes the first printed reading for display. The list is the insurer’s customers, not every birth. 2010 cannot be read, so 2006–2009 stay off. The vintage bar stays on 2020. 2026 on the website is still being surveyed.
 Chile: Registro Civil, national top 100 of inscriptions by sex, 2018–2025. Counts of that top, not every birth. The vintage bar is 2018. 2026 is not in the names table.
-South Korea: Supreme Court family-registration statistics, national top 20 of each sex, 2008–2025. Counts of that top, not every birth. The row 기타 is everyone else and is left out. The vintage bar is 2008. 2026 is not closed.
-Argentina: Dirección Nacional de Población, given-name frequency by province and year, 2012–2024. The 24 provinces and Sin determinar are one partition and are added once. A second given name is its own row. The row NOMBRE UNICO is not a name. The vintage bar is 2012. 2025 is not in the file.
+South Korea: Supreme Court family-registration statistics, national top 20 of each sex, 2008–2025. Counts of that top, not every birth. The row 기타 is everyone else and is left out. The vintage bar is 2008. The service starts in 2008. pipeline/kr_readings.py writes a Revised Romanization for display. The count stays the hangul. 2026 is not closed.
+Argentina: Dirección Nacional de Población, given-name frequency by province and year, 2012–2024. The 24 provinces and Sin determinar are one partition and are added once. A second given name is its own row. The row NOMBRE UNICO is not a name and stays on All. The file does not publish sex. Girls and boys are read from the spelling. The vintage bar is 2012. 2025 is not in the file.
 Belgium: Statbel, national first names of newborns, girls and boys, 1995–2025. Counts from 5. The Belgique column only. A region is not added. The vintage bar is 1995. 2026 is not in the file.
 Ecuador: INEC first given names on DIGERCIC birth inscriptions, 1900–2025, including people who have died. Every place is added once. The year is the inscription, not the birth. 1900–2024 is the legal name at the close of 2024. From 2025 the name stays as inscribed. The vintage bar is 1900. 2026 is not in the file.
 South Africa: Statistics South Africa P0305, national top 10 of first forenames, girls and boys, 2017–2024. A second forename and a surname are not used. 2014–2016 did not split first from middle. 2025 was not opened. A province is not added. The vintage bar is 2017. The page lists Africa only when at least five African registers are listed.
@@ -49,6 +49,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+from name_sex import sex_of
 from reading import settle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -388,18 +389,46 @@ def ensure_marked(url: str, dest: Path, marker: bytes, data: bytes | None = None
     dest.write_bytes(body)
 
 
-def assert_sex(all_rows: list[dict], girl_rows: list[dict], boy_rows: list[dict], label: str) -> None:
+def assert_sex(
+    all_rows: list[dict],
+    girl_rows: list[dict],
+    boy_rows: list[dict],
+    label: str,
+    slack: dict[str, int] | None = None,
+) -> None:
     if not girl_rows and not boy_rows:
         return
     periods = [row["period"] for row in all_rows]
     if periods != [row["period"] for row in girl_rows] or periods != [row["period"] for row in boy_rows]:
         raise SystemExit(f"{label} girls or boys do not cover the same periods as the total")
     for all_row, girl_row, boy_row in zip(all_rows, girl_rows, boy_rows):
-        if girl_row["births"] + boy_row["births"] != all_row["births"]:
+        extra = 0 if slack is None else slack[all_row["period"]]
+        if girl_row["births"] + boy_row["births"] + extra != all_row["births"]:
             raise SystemExit(
                 f"{label} {all_row['period']} sexes "
-                f"{girl_row['births']}+{boy_row['births']} != {all_row['births']}"
+                f"{girl_row['births']}+{boy_row['births']}+{extra} != {all_row['births']}"
             )
+
+
+def split_by_name(window: dict, label: str) -> tuple[dict, dict, dict[str, int]]:
+    """Split an unsexed file by the spelling. NOMBRE UNICO stays out."""
+    girls: dict = defaultdict(lambda: defaultdict(int))
+    boys: dict = defaultdict(lambda: defaultdict(int))
+    slack: dict[str, int] = {}
+    for year, counts in window.items():
+        left = 0
+        for name, count in counts.items():
+            sex = sex_of(name)
+            if sex == "g":
+                girls[year][name] = count
+            elif sex == "b":
+                boys[year][name] = count
+            elif fold(name) == "NOMBRE UNICO":
+                left += count
+            else:
+                raise SystemExit(f"{label} {year} {name!r} has no sex")
+        slack[str(year)] = left
+    return girls, boys, slack
 
 
 def quarters_from_months(
@@ -916,13 +945,14 @@ def finish_register(
     low: int,
     high: int,
     origin_of: dict[str, str],
+    slack: dict[str, int] | None = None,
 ) -> tuple[list[dict], list[dict], list[dict]]:
     fill_gaps(window, cat_of, label, origin_of)
     rows = series_from(window, cat_of, origin_of)
     girl_rows = series_from(girls, cat_of, origin_of)
     boy_rows = series_from(boys, cat_of, origin_of)
     assert_span(rows, start, end, label)
-    assert_sex(rows, girl_rows, boy_rows, label)
+    assert_sex(rows, girl_rows, boy_rows, label, slack)
     assert_births(rows, low, high, label)
     for row in rows:
         if not str(row["period"]).isdigit():
@@ -4371,11 +4401,10 @@ def build_brazil() -> dict:
 
     2015–2019 print fewer children in the same top 50. They stay on the chart.
     The vintage bar stays on 2020. Years before 2015 are not a usable top.
-    2026 is not a closed year. The portal does not split sex. A state is not added.
+    2026 is not a closed year. The portal does not publish sex. Girls and boys
+    are read from the spelling. All stays this top. A state is not added.
     """
     window = defaultdict(lambda: defaultdict(int))
-    girls = defaultdict(lambda: defaultdict(int))
-    boys = defaultdict(lambda: defaultdict(int))
     folded_year = defaultdict(lambda: defaultdict(int))
     pinned = {
         2015: ("Maria Eduarda", 15359, 276258),
@@ -4419,6 +4448,13 @@ def build_brazil() -> dict:
     if window[2015]["Maria Júlia"] != 2495 or any(ord(ch) > 127 for name in window[2019] for ch in name):
         raise SystemExit("BR accents drifted")
     bar = common_bar(sum(window[2020].values()))
+    girls, boys, slack = split_by_name(window, "BR")
+    if any(slack.values()):
+        raise SystemExit(f"BR sex split left names out: {slack}")
+    if girls[2025].get("Helena") != 30387 or boys[2025].get("Miguel") != 23201:
+        raise SystemExit("BR sex split drifted")
+    if girls[2025].get("Miguel") or boys[2025].get("Helena"):
+        raise SystemExit("BR put Helena or Miguel on the wrong sex")
     # The list wins before the bar. These spellings are not Portuguese and not
     # the shared European stock. Helena, Miguel, Arthur, Alice, Theo, and Aurora
     # stay where the bar puts them.
@@ -4443,10 +4479,8 @@ def build_brazil() -> dict:
             "BENICIO": "foreign",
             "JADE": "foreign",
         },
-        250_000, 750_000, origin_of,
+        250_000, 750_000, origin_of, slack,
     )
-    if girl_rows or boy_rows:
-        raise SystemExit("BR portal has no sex split")
     by_period = {row["period"]: row for row in rows}
     if (
         round(by_period["2025"]["traditional"], 1) != 60.0
@@ -4473,7 +4507,7 @@ def build_brazil() -> dict:
             "confidence": "B",
             "coverage": "top 50",
             "continent": "south-america",
-            "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not split girls and boys. The categories are a reading of the spellings, not an Arpen classification.",
+            "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not publish sex. Girls and boys on this page are read from the spelling. The categories are a reading of the spellings, not an Arpen classification.",
             "grain_note": "National top 50 of names registered in each year, 2015 to 2025, from one reading of the portal. 2015 to 2019 are a smaller pool. Years before 2015 are not a usable top. 2026 is not closed.",
             "vintage_note": bar_sentence(bar, 2020) + " Helena, Miguel, Arthur, Alice, and Maria Cecilia are already in the 2020 top, so they are traditional. Theo is in that top and stays traditional. Aurora joins later and is modern. A short foreign list is read before the bar: Gael is Breton, Maite is Basque, Ravi is Hindi, Noah, Levi, and Isaac are Hebrew, Anthony and Liz are English, Jade is French, Matteo and Antonella are Italian, Isis and Melissa are Greek, and Benicio is Spanish. The denominator is this top 50, not every birth.",
             "denominator": "Published counts of the national top 50, both sexes together, for registrations dated in that calendar year. Maria Cecilia is one name. Accents stay as printed through 2018 and are dropped in 2019. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. 2026 is left out because the year is not closed.",
@@ -4487,11 +4521,12 @@ def build_brazil() -> dict:
             "methodology": [
                 "The counts are the national top 50 from the Portal da Transparência do Registro Civil, Arpen-Brasil. Each year is the same query: 1 January to 31 December, every region, accent distinction left as the portal returns it. From 2015 to 2018 the portal keeps accents. From 2019 it prints none. Maria Cecilia is one name.",
                 "The file is the reading of 23 December 2026. A registration filed late can still change an earlier year, so this is one snapshot, not a mix with the 22 December 2025 press top 10. In that snapshot Helena is 25,483 in 2020 and 30,387 in 2025. Ravi is 23,423 in 2025 and is not in the 2020 top.",
-                "2015 to 2019 are the same national top 50 and stay on the chart. In this reading the published top is 276,258 children in 2015 and 319,047 in 2019, then 660,256 in 2020. The portal keeps accents through 2018 and drops them in 2019. João and Joao fold to one category and stay separate spellings. Years before 2015 return a top whose counts are not this list, so they stay out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero. The portal does not split sex, so this series does not either.",
+                "2015 to 2019 are the same national top 50 and stay on the chart. In this reading the published top is 276,258 children in 2015 and 319,047 in 2019, then 660,256 in 2020. The portal keeps accents through 2018 and drops them in 2019. João and Joao fold to one category and stay separate spellings. Years before 2015 return a top whose counts are not this list, so they stay out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero.",
                 f"The bands are ruleset v1. The bar is {bar}, scaled to the 2020 published top. Every name in that top clears it. Helena, Miguel, Arthur, Alice, Theo, and Maria Cecilia stay in the local stock. Aurora is absent in 2020 and clears the bar later, so Aurora is modern. The foreign list is read first: Gael, Maite, Benicio, Isaac, and Antonella are already in the 2020 top and stay foreign. Ravi, Noah, Levi, Anthony, Liz, Isis, Matteo, Melissa, and Jade are foreign too.",
-                "The commonness test is run on the published top. There is no girls’ file and no boys’ file.",
+                "The portal does not publish sex. Girls and boys are read from the spelling: Maria or Ana as the first name is a girl, Joao or Pedro as the first name is a boy, a name ending in A is a girl, and a name ending in O is a boy. Helena is a girl and Miguel is a boy. All stays the published top of both together. The commonness test is run on that top, not on one sex.",
             ],
             "categories": CATS,
+            "sex_from_name": True,
             "ruleset": "v1",
             "series": rows,
         },
@@ -5342,7 +5377,7 @@ def build_korea() -> dict:
             "methodology": [
                 "The counts are the court’s report of the most registered birth names, queried once for each closed year and once for each sex. Boys are code 1 and girls are code 2. The same report can show both sexes together. That mixed top is a different cut and is not stored. A query that covers two years is not split into two annual years.",
                 "Each query asks for every sido code the court still publishes, including offices that have since been abolished, and it does not filter a lower district. That is the national file. The tops of the provinces are not added up. The 2008–2009 mixed query still places 민서 first with 7,368 registrations, which is the published national figure, and that bucket is used only to check the query.",
-                "The last row of each table is 기타, the registrations outside the top 20. It is not a name and it is left out. The percentage on a name row is that name’s share of the top 20. A tie keeps both spellings inside the twenty and skips the next rank. It does not add a twenty-first name. 2026 is not a closed year and is left out. Spellings stay in hangul.",
+                "The last row of each table is 기타, the registrations outside the top 20. It is not a name and it is left out. The percentage on a name row is that name’s share of the top 20. A tie keeps both spellings inside the twenty and skips the next rank. It does not add a twenty-first name. The electronic family-registration statistics begin with registrations from 1 January 2008, so nothing earlier is in this file. 2026 is not a closed year and is left out. The count stays the hangul spelling. The page can also show the Revised Romanization of that spelling. It is not a translation of the meaning.",
                 f"The bands are ruleset v1. The bar is {bar}, scaled to the 2008 published top. Every name in the file clears it. 민준 and 서연 are in the 2008 top, so they are traditional. 도윤 is absent in 2008 and clears the bar in 2010, so 도윤 is modern. 서아 joins in 2016 and is modern. Hangul has no entry in the language list, so a name under the bar would stay in the local stock. None is under the bar.",
                 "Girls and boys use the same categories. The commonness test is run on both sexes together. A spelling printed for both sexes is one name, and the two counts are added.",
             ],
@@ -5419,8 +5454,6 @@ def build_argentina() -> dict:
     if raw.lstrip()[:1] == b"<":
         raise SystemExit("AR file is HTML, not the frequency table")
     window = defaultdict(lambda: defaultdict(int))
-    girls = defaultdict(lambda: defaultdict(int))
-    boys = defaultdict(lambda: defaultdict(int))
     folded_year = defaultdict(lambda: defaultdict(int))
     seen = set()
     provinces = set()
@@ -5480,6 +5513,14 @@ def build_argentina() -> dict:
     bar = common_bar(AR_TOTALS[2012])
     if bar != 157:
         raise SystemExit(f"AR bar drifted to {bar}")
+    girls, boys, slack = split_by_name(window, "AR")
+    for year, counts in window.items():
+        if slack[str(year)] != counts.get("NOMBRE UNICO", 0):
+            raise SystemExit(f"AR {year} sex slack is not the once-only row")
+    if girls[2024].get("ISABELLA") != 8379 or boys[2024].get("BENJAMIN") != 8835:
+        raise SystemExit("AR sex split drifted")
+    if girls[2024].get("BENJAMIN") or boys[2024].get("ISABELLA"):
+        raise SystemExit("AR put Benjamin or Isabella on the wrong sex")
     origin_of: dict[str, str] = {}
     cat_of = classify(
         folded_year,
@@ -5500,10 +5541,8 @@ def build_argentina() -> dict:
             "EITHAN": "modern",
             "NOMBRE UNICO": "unclassified",
         },
-        650_000, 1_450_000, origin_of,
+        650_000, 1_450_000, origin_of, slack,
     )
-    if girl_rows or boy_rows:
-        raise SystemExit("AR frequency file has no sex split")
     by_period = {row["period"]: row for row in rows}
     if (
         round(by_period["2012"]["traditional"], 1) != 96.8
@@ -5518,7 +5557,7 @@ def build_argentina() -> dict:
         raise SystemExit(f"AR bands drifted: {by_period['2012']} {by_period['2024']}")
     print("AR pins checked")
     print_snapshot("AR", rows, (2012, 2024))
-    return {
+    payload = {
         "iso2": "AR",
         "name": "Argentina",
         "granularity": "year",
@@ -5526,7 +5565,7 @@ def build_argentina() -> dict:
         "coverage": "≥2",
         "unit": "given names",
         "continent": "south-america",
-        "confidence_note": "Grade B. The national file is the frequency of given names by province. A spelling registered once in a province is collapsed, so this is not every spelling. The categories are a reading of the spellings, not the office’s classification.",
+        "confidence_note": "Grade B. The national file is the frequency of given names by province. A spelling registered once in a province is collapsed, so this is not every spelling. The file does not publish sex. Girls and boys on this page are read from the spelling. The categories are a reading of the spellings, not the office’s classification.",
         "grain_note": "Given names of identified live births, one calendar year at a time, 2012 to 2024. A second given name is counted on its own. 2025 is not in this file.",
         "vintage_note": bar_sentence(bar, 2012).replace(
             f"at least {bar} children in 2012",
@@ -5547,16 +5586,18 @@ def build_argentina() -> dict:
         ],
         "methodology": [
             "The counts are the Dirección Nacional de Población frequency of given names of people born in Argentina who lived in Argentina at birth. The table is one row per province, spelling, and year. The 24 provinces and the row Sin determinar are a complete partition of that file, so they are added once. There is no separate national total to add again. The top 20 by province is a different file and is not used.",
-            "The office counts each given name on its own. A second name is not joined to the first. A multi-word spelling that the table still prints, such as Maria de los Angeles, stays one row. Accents are already gone in the file. Benjamin and Sofia stay in the capitals the table prints. The file does not split sex.",
+            "The office counts each given name on its own. A second name is not joined to the first. A multi-word spelling that the table still prints, such as Maria de los Angeles, stays one row. Accents are already gone in the file. Benjamin and Sofia stay in the capitals the table prints.",
             "NOMBRE UNICO is every spelling registered once in that province. It is not a given name, so it stays unclassified and out of the name list. It stays in the denominator, because the published total includes it. A name under two registrations in a province is inside that row, not set to zero.",
             "The download host did not complete a TLS handshake on 24 December 2026. This reading is the official CSV published at that address, as captured on 19 April 2026. 2024 is in that file. 2025 is not. A press ranking is not used. 2026 is open and is left out.",
             f"The bands are ruleset v1. The bar is {bar}, scaled to the 2012 published total of given names. Benjamin, Isabella, Mateo, Liam, Noah, and Gael already clear it, so they are traditional. The language reading does not move them. Eithan is under the bar in 2012 and later clears it, so Eithan is modern. A spelling under the bar takes the language reading. Spanish and the shared European stock stay local.",
-            "There is no girls’ file and no boys’ file. The commonness test is run on the published given names of both sexes together.",
+            "The file does not publish sex. Girls and boys are read from the spelling. Maria or Ana as the first name is a girl. Jose or Juan as the first name is a boy. A name ending in A is a girl, and one ending in O is a boy. Bautista stays a boy, and Rosario stays a girl. Cruz is read as a girl. Noah, Denis, Jael, and Michel are read as boys. NOMBRE UNICO stays out of both sexes and on All. The commonness test is run on the published given names of both sexes together.",
         ],
         "categories": CATS,
+        "sex_from_name": True,
         "ruleset": "v1",
         "series": rows,
     }
+    return with_sex(payload, girl_rows, boy_rows)
 
 
 BE_GIRLS = RAW / "belgium" / "girls.xlsx"
@@ -6203,8 +6244,9 @@ def listed_on_page(payload: dict) -> bool:
 
     A complete register counts. A floor such as ≥10 or ≥200 counts. A top 50 or a top 100 counts.
     Europe keeps that bar: a top 10, a top 20, a top 5, or a single year stays off the index.
-    South America, Asia, and Africa also list a top 10 or a top 20 when the file covers more than five years.
-    Africa still uses that per-country bar. The index drops every African register when fewer than five would be listed.
+    South America and Asia also list a top 20 when the file covers more than five years.
+    A top 10 stays off those maps. Africa still lists a top 10 over more than five years,
+    and the index drops every African register when fewer than five would be listed.
     """
     years = {row["period"][:4] for row in payload["series"]}
     if len(years) < 2:
@@ -6219,11 +6261,10 @@ def listed_on_page(payload: dict) -> bool:
             return False
         if depth >= 50:
             return True
-        if (
-            depth >= 10
-            and len(years) > 5
-            and payload.get("continent") in {"south-america", "asia", "africa"}
-        ):
+        continent = payload.get("continent")
+        if depth >= 20 and len(years) > 5 and continent in {"south-america", "asia"}:
+            return True
+        if depth >= 10 and len(years) > 5 and continent == "africa":
             return True
     return False
 

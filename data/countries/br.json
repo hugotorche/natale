@@ -5,7 +5,7 @@
   "confidence": "B",
   "coverage": "top 50",
   "continent": "south-america",
-  "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not split girls and boys. The categories are a reading of the spellings, not an Arpen classification.",
+  "confidence_note": "Grade B. The national top 50 is the civil-registry portal’s own file, read on 23 December 2026. It is not every birth. The portal does not publish sex. Girls and boys on this page are read from the spelling. The categories are a reading of the spellings, not an Arpen classification.",
   "grain_note": "National top 50 of names registered in each year, 2015 to 2025, from one reading of the portal. 2015 to 2019 are a smaller pool. Years before 2015 are not a usable top. 2026 is not closed.",
   "vintage_note": "Traditional means at least 75 children in 2020, both sexes together. That bar is the share of 100 children in France in 1950, scaled to this register, and it is never under 40. A name under it is still read: a language of the country stays local, and another language is foreign. Helena, Miguel, Arthur, Alice, and Maria Cecilia are already in the 2020 top, so they are traditional. Theo is in that top and stays traditional. Aurora joins later and is modern. A short foreign list is read before the bar: Gael is Breton, Maite is Basque, Ravi is Hindi, Noah, Levi, and Isaac are Hebrew, Anthony and Liz are English, Jade is French, Matteo and Antonella are Italian, Isis and Melissa are Greek, and Benicio is Spanish. The denominator is this top 50, not every birth.",
   "denominator": "Published counts of the national top 50, both sexes together, for registrations dated in that calendar year. Maria Cecilia is one name. Accents stay as printed through 2018 and are dropped in 2019. A name outside that top is absent, not set to zero. A state is not added. The count of all births is not the denominator. 2026 is left out because the year is not closed.",
@@ -22,9 +22,9 @@
   "methodology": [
     "The counts are the national top 50 from the Portal da Transparência do Registro Civil, Arpen-Brasil. Each year is the same query: 1 January to 31 December, every region, accent distinction left as the portal returns it. From 2015 to 2018 the portal keeps accents. From 2019 it prints none. Maria Cecilia is one name.",
     "The file is the reading of 23 December 2026. A registration filed late can still change an earlier year, so this is one snapshot, not a mix with the 22 December 2025 press top 10. In that snapshot Helena is 25,483 in 2020 and 30,387 in 2025. Ravi is 23,423 in 2025 and is not in the 2020 top.",
-    "2015 to 2019 are the same national top 50 and stay on the chart. In this reading the published top is 276,258 children in 2015 and 319,047 in 2019, then 660,256 in 2020. The portal keeps accents through 2018 and drops them in 2019. João and Joao fold to one category and stay separate spellings. Years before 2015 return a top whose counts are not this list, so they stay out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero. The portal does not split sex, so this series does not either.",
+    "2015 to 2019 are the same national top 50 and stay on the chart. In this reading the published top is 276,258 children in 2015 and 319,047 in 2019, then 660,256 in 2020. The portal keeps accents through 2018 and drops them in 2019. João and Joao fold to one category and stay separate spellings. Years before 2015 return a top whose counts are not this list, so they stay out. 2026 is not a closed year and is left out. A state is not added. The count of all births is not the denominator. A name outside the top 50 is absent, not set to zero.",
     "The bands are ruleset v1. The bar is 75, scaled to the 2020 published top. Every name in that top clears it. Helena, Miguel, Arthur, Alice, Theo, and Maria Cecilia stay in the local stock. Aurora is absent in 2020 and clears the bar later, so Aurora is modern. The foreign list is read first: Gael, Maite, Benicio, Isaac, and Antonella are already in the 2020 top and stay foreign. Ravi, Noah, Levi, Anthony, Liz, Isis, Matteo, Melissa, and Jade are foreign too.",
-    "The commonness test is run on the published top. There is no girls’ file and no boys’ file.",
+    "The portal does not publish sex. Girls and boys are read from the spelling: Maria or Ana as the first name is a girl, Joao or Pedro as the first name is a boy, a name ending in A is a girl, and a name ending in O is a boy. Helena is a girl and Miguel is a boy. All stays the published top of both together. The commonness test is run on that top, not on one sex.",
     "Each foreign name has one language origin. Listed names keep the origin written in the ruleset. A name under the commonness bar is read the same way: a language of the country stays local, and another language becomes that origin. An origin is a reading of the spelling. It is not a religion and not a race.",
     "Continuity is the share of published births in traditional, modern local, and regional. The shift is that share in the last year minus the same share in the first year of this file. It describes the ruleset. It does not describe ancestry, and it is not a verdict on the country."
   ],
@@ -36,6 +36,7 @@
     "invented",
     "unclassified"
   ],
+  "sex_from_name": true,
   "ruleset": "v1",
   "series": [
     {
@@ -1287,8 +1288,1805 @@
     }
   ],
   "by_sex": {
-    "girls": [],
-    "boys": []
+    "girls": [
+      {
+        "period": "2015",
+        "births": 118671,
+        "traditional": 97.5,
+        "modern": 2.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria Eduarda",
+              "births": 15359,
+              "share": 12.9
+            },
+            {
+              "name": "Maria Clara",
+              "births": 13408,
+              "share": 11.3
+            },
+            {
+              "name": "Ana Clara",
+              "births": 9168,
+              "share": 7.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 3017,
+              "share": 2.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 115732,
+        "traditional": 97.4,
+        "modern": 2.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria Eduarda",
+              "births": 13087,
+              "share": 11.3
+            },
+            {
+              "name": "Maria Clara",
+              "births": 10824,
+              "share": 9.4
+            },
+            {
+              "name": "Ana Clara",
+              "births": 7673,
+              "share": 6.6
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 3028,
+              "share": 2.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 122234,
+        "traditional": 97.7,
+        "modern": 2.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria Eduarda",
+              "births": 11556,
+              "share": 9.5
+            },
+            {
+              "name": "Maria Clara",
+              "births": 9064,
+              "share": 7.4
+            },
+            {
+              "name": "Alice",
+              "births": 8690,
+              "share": 7.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "Sofia",
+              "births": 2860,
+              "share": 2.3
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 194521,
+        "traditional": 97.2,
+        "modern": 2.8,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria Eduarda",
+              "births": 15760,
+              "share": 8.1
+            },
+            {
+              "name": "Maria Clara",
+              "births": 14170,
+              "share": 7.3
+            },
+            {
+              "name": "Alice",
+              "births": 12482,
+              "share": 6.4
+            }
+          ],
+          "modern": [
+            {
+              "name": "Maria Helena",
+              "births": 5477,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 160679,
+        "traditional": 96.5,
+        "modern": 3.5,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria Eduarda",
+              "births": 12063,
+              "share": 7.5
+            },
+            {
+              "name": "Maria Clara",
+              "births": 10751,
+              "share": 6.7
+            },
+            {
+              "name": "Maria Cecilia",
+              "births": 9570,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Maria Helena",
+              "births": 5674,
+              "share": 3.5
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 283835,
+        "traditional": 94.4,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 5.6,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Helena",
+              "births": 25483,
+              "share": 9.0
+            },
+            {
+              "name": "Alice",
+              "births": 23281,
+              "share": 8.2
+            },
+            {
+              "name": "Laura",
+              "births": 20410,
+              "share": 7.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Antonella",
+              "births": 8268,
+              "share": 2.9
+            },
+            {
+              "name": "Maite",
+              "births": 7752,
+              "share": 2.7
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Italian",
+            "births": 8268,
+            "share": 2.9,
+            "leaders": [
+              {
+                "name": "Antonella",
+                "births": 8268,
+                "share": 2.9
+              }
+            ]
+          },
+          {
+            "origin": "Basque",
+            "births": 7752,
+            "share": 2.7,
+            "leaders": [
+              {
+                "name": "Maite",
+                "births": 7752,
+                "share": 2.7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2021",
+        "births": 278249,
+        "traditional": 84.5,
+        "modern": 6.0,
+        "regional": 0.0,
+        "foreign": 9.5,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Helena",
+              "births": 23622,
+              "share": 8.5
+            },
+            {
+              "name": "Alice",
+              "births": 22166,
+              "share": 8.0
+            },
+            {
+              "name": "Laura",
+              "births": 19986,
+              "share": 7.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Elisa",
+              "births": 9111,
+              "share": 3.3
+            },
+            {
+              "name": "Maria Helena",
+              "births": 7712,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Maite",
+              "births": 10747,
+              "share": 3.9
+            },
+            {
+              "name": "Antonella",
+              "births": 8081,
+              "share": 2.9
+            },
+            {
+              "name": "Liz",
+              "births": 7728,
+              "share": 2.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Basque",
+            "births": 10747,
+            "share": 3.8,
+            "leaders": [
+              {
+                "name": "Maite",
+                "births": 10747,
+                "share": 3.9
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 8081,
+            "share": 2.9,
+            "leaders": [
+              {
+                "name": "Antonella",
+                "births": 8081,
+                "share": 2.9
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 7728,
+            "share": 2.8,
+            "leaders": [
+              {
+                "name": "Liz",
+                "births": 7728,
+                "share": 2.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2022",
+        "births": 281228,
+        "traditional": 77.9,
+        "modern": 8.3,
+        "regional": 0.0,
+        "foreign": 13.8,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Maria Alice",
+              "births": 26213,
+              "share": 9.3
+            },
+            {
+              "name": "Helena",
+              "births": 24131,
+              "share": 8.6
+            },
+            {
+              "name": "Alice",
+              "births": 22039,
+              "share": 7.8
+            }
+          ],
+          "modern": [
+            {
+              "name": "Maria Helena",
+              "births": 8593,
+              "share": 3.1
+            },
+            {
+              "name": "Elisa",
+              "births": 7642,
+              "share": 2.7
+            },
+            {
+              "name": "Maya",
+              "births": 7202,
+              "share": 2.6
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Maite",
+              "births": 12188,
+              "share": 4.3
+            },
+            {
+              "name": "Liz",
+              "births": 10015,
+              "share": 3.6
+            },
+            {
+              "name": "Isis",
+              "births": 8416,
+              "share": 3.0
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Basque",
+            "births": 12188,
+            "share": 4.3,
+            "leaders": [
+              {
+                "name": "Maite",
+                "births": 12188,
+                "share": 4.3
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 10015,
+            "share": 3.6,
+            "leaders": [
+              {
+                "name": "Liz",
+                "births": 10015,
+                "share": 3.6
+              }
+            ]
+          },
+          {
+            "origin": "Greek",
+            "births": 8416,
+            "share": 3.0,
+            "leaders": [
+              {
+                "name": "Isis",
+                "births": 8416,
+                "share": 3.0
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 8194,
+            "share": 2.9,
+            "leaders": [
+              {
+                "name": "Antonella",
+                "births": 8194,
+                "share": 2.9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2023",
+        "births": 284207,
+        "traditional": 71.6,
+        "modern": 12.4,
+        "regional": 0.0,
+        "foreign": 16.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Helena",
+              "births": 25091,
+              "share": 8.8
+            },
+            {
+              "name": "Maria Alice",
+              "births": 20714,
+              "share": 7.3
+            },
+            {
+              "name": "Alice",
+              "births": 18955,
+              "share": 6.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Aurora",
+              "births": 9938,
+              "share": 3.5
+            },
+            {
+              "name": "Maria Helena",
+              "births": 9885,
+              "share": 3.5
+            },
+            {
+              "name": "Maya",
+              "births": 7910,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Maite",
+              "births": 15063,
+              "share": 5.3
+            },
+            {
+              "name": "Antonella",
+              "births": 10849,
+              "share": 3.8
+            },
+            {
+              "name": "Liz",
+              "births": 10737,
+              "share": 3.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Basque",
+            "births": 15063,
+            "share": 5.3,
+            "leaders": [
+              {
+                "name": "Maite",
+                "births": 15063,
+                "share": 5.3
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 10849,
+            "share": 3.8,
+            "leaders": [
+              {
+                "name": "Antonella",
+                "births": 10849,
+                "share": 3.8
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 10737,
+            "share": 3.8,
+            "leaders": [
+              {
+                "name": "Liz",
+                "births": 10737,
+                "share": 3.8
+              }
+            ]
+          },
+          {
+            "origin": "Greek",
+            "births": 8825,
+            "share": 3.1,
+            "leaders": [
+              {
+                "name": "Isis",
+                "births": 8825,
+                "share": 3.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2024",
+        "births": 284284,
+        "traditional": 60.0,
+        "modern": 20.0,
+        "regional": 0.0,
+        "foreign": 20.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Helena",
+              "births": 25419,
+              "share": 8.9
+            },
+            {
+              "name": "Cecilia",
+              "births": 19622,
+              "share": 6.9
+            },
+            {
+              "name": "Alice",
+              "births": 16252,
+              "share": 5.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "Aurora",
+              "births": 12550,
+              "share": 4.4
+            },
+            {
+              "name": "Maria Helena",
+              "births": 9700,
+              "share": 3.4
+            },
+            {
+              "name": "Maya",
+              "births": 7884,
+              "share": 2.8
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Maite",
+              "births": 18279,
+              "share": 6.4
+            },
+            {
+              "name": "Antonella",
+              "births": 10895,
+              "share": 3.8
+            },
+            {
+              "name": "Isis",
+              "births": 10731,
+              "share": 3.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Basque",
+            "births": 18279,
+            "share": 6.5,
+            "leaders": [
+              {
+                "name": "Maite",
+                "births": 18279,
+                "share": 6.4
+              }
+            ]
+          },
+          {
+            "origin": "Greek",
+            "births": 17394,
+            "share": 6.1,
+            "leaders": [
+              {
+                "name": "Isis",
+                "births": 10731,
+                "share": 3.8
+              },
+              {
+                "name": "Melissa",
+                "births": 6663,
+                "share": 2.3
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 10895,
+            "share": 3.8,
+            "leaders": [
+              {
+                "name": "Antonella",
+                "births": 10895,
+                "share": 3.8
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 10265,
+            "share": 3.6,
+            "leaders": [
+              {
+                "name": "Liz",
+                "births": 10265,
+                "share": 3.6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2025",
+        "births": 305341,
+        "traditional": 55.9,
+        "modern": 22.1,
+        "regional": 0.0,
+        "foreign": 22.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Helena",
+              "births": 30387,
+              "share": 10.0
+            },
+            {
+              "name": "Cecilia",
+              "births": 21833,
+              "share": 7.2
+            },
+            {
+              "name": "Maria Cecilia",
+              "births": 18265,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Aurora",
+              "births": 17917,
+              "share": 5.9
+            },
+            {
+              "name": "Maria Helena",
+              "births": 12528,
+              "share": 4.1
+            },
+            {
+              "name": "Olivia",
+              "births": 9729,
+              "share": 3.2
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Maite",
+              "births": 22061,
+              "share": 7.2
+            },
+            {
+              "name": "Antonella",
+              "births": 11203,
+              "share": 3.7
+            },
+            {
+              "name": "Isis",
+              "births": 11102,
+              "share": 3.6
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Basque",
+            "births": 22061,
+            "share": 7.1,
+            "leaders": [
+              {
+                "name": "Maite",
+                "births": 22061,
+                "share": 7.2
+              }
+            ]
+          },
+          {
+            "origin": "Greek",
+            "births": 17876,
+            "share": 5.9,
+            "leaders": [
+              {
+                "name": "Isis",
+                "births": 11102,
+                "share": 3.6
+              },
+              {
+                "name": "Melissa",
+                "births": 6774,
+                "share": 2.2
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 11203,
+            "share": 3.7,
+            "leaders": [
+              {
+                "name": "Antonella",
+                "births": 11203,
+                "share": 3.7
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 9349,
+            "share": 3.1,
+            "leaders": [
+              {
+                "name": "Liz",
+                "births": 9349,
+                "share": 3.1
+              }
+            ]
+          },
+          {
+            "origin": "French",
+            "births": 6726,
+            "share": 2.2,
+            "leaders": [
+              {
+                "name": "Jade",
+                "births": 6726,
+                "share": 2.2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "boys": [
+      {
+        "period": "2015",
+        "births": 157587,
+        "traditional": 92.0,
+        "modern": 8.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Pedro Henrique",
+              "births": 12578,
+              "share": 8.0
+            },
+            {
+              "name": "Miguel",
+              "births": 11935,
+              "share": 7.6
+            },
+            {
+              "name": "Arthur",
+              "births": 9763,
+              "share": 6.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "João Lucas",
+              "births": 12573,
+              "share": 8.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2016",
+        "births": 150272,
+        "traditional": 96.4,
+        "modern": 3.6,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 12248,
+              "share": 8.2
+            },
+            {
+              "name": "João Miguel",
+              "births": 11246,
+              "share": 7.5
+            },
+            {
+              "name": "Pedro Henrique",
+              "births": 10739,
+              "share": 7.1
+            }
+          ],
+          "modern": [
+            {
+              "name": "João Lucas",
+              "births": 5375,
+              "share": 3.6
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2017",
+        "births": 148851,
+        "traditional": 97.0,
+        "modern": 3.0,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 12769,
+              "share": 8.6
+            },
+            {
+              "name": "Enzo Gabriel",
+              "births": 12556,
+              "share": 8.4
+            },
+            {
+              "name": "Arthur",
+              "births": 10662,
+              "share": 7.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "João Lucas",
+              "births": 4458,
+              "share": 3.0
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2018",
+        "births": 222923,
+        "traditional": 96.8,
+        "modern": 3.2,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Enzo Gabriel",
+              "births": 18156,
+              "share": 8.1
+            },
+            {
+              "name": "Miguel",
+              "births": 17699,
+              "share": 7.9
+            },
+            {
+              "name": "Arthur",
+              "births": 17119,
+              "share": 7.7
+            }
+          ],
+          "modern": [
+            {
+              "name": "João Lucas",
+              "births": 7213,
+              "share": 3.2
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2019",
+        "births": 158368,
+        "traditional": 93.7,
+        "modern": 6.3,
+        "regional": 0.0,
+        "foreign": 0.0,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Enzo Gabriel",
+              "births": 16672,
+              "share": 10.5
+            },
+            {
+              "name": "Joao Miguel",
+              "births": 15082,
+              "share": 9.5
+            },
+            {
+              "name": "Pedro Henrique",
+              "births": 11103,
+              "share": 7.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Joao Lucas",
+              "births": 6557,
+              "share": 4.1
+            },
+            {
+              "name": "Anthony Gabriel",
+              "births": 3393,
+              "share": 2.1
+            }
+          ],
+          "regional": [],
+          "foreign": [],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": []
+      },
+      {
+        "period": "2020",
+        "births": 376421,
+        "traditional": 89.9,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 10.1,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 31786,
+              "share": 8.4
+            },
+            {
+              "name": "Arthur",
+              "births": 31057,
+              "share": 8.3
+            },
+            {
+              "name": "Heitor",
+              "births": 27076,
+              "share": 7.2
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Gael",
+              "births": 19855,
+              "share": 5.3
+            },
+            {
+              "name": "Benicio",
+              "births": 10294,
+              "share": 2.7
+            },
+            {
+              "name": "Isaac",
+              "births": 8008,
+              "share": 2.1
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Breton",
+            "births": 19855,
+            "share": 5.3,
+            "leaders": [
+              {
+                "name": "Gael",
+                "births": 19855,
+                "share": 5.3
+              }
+            ]
+          },
+          {
+            "origin": "Spanish",
+            "births": 10294,
+            "share": 2.7,
+            "leaders": [
+              {
+                "name": "Benicio",
+                "births": 10294,
+                "share": 2.7
+              }
+            ]
+          },
+          {
+            "origin": "Hebrew",
+            "births": 8008,
+            "share": 2.1,
+            "leaders": [
+              {
+                "name": "Isaac",
+                "births": 8008,
+                "share": 2.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2021",
+        "births": 371728,
+        "traditional": 79.1,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 20.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 30805,
+              "share": 8.3
+            },
+            {
+              "name": "Arthur",
+              "births": 29054,
+              "share": 7.8
+            },
+            {
+              "name": "Heitor",
+              "births": 24306,
+              "share": 6.5
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Gael",
+              "births": 26408,
+              "share": 7.1
+            },
+            {
+              "name": "Noah",
+              "births": 11635,
+              "share": 3.1
+            },
+            {
+              "name": "Ravi",
+              "births": 11471,
+              "share": 3.1
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Breton",
+            "births": 26408,
+            "share": 7.2,
+            "leaders": [
+              {
+                "name": "Gael",
+                "births": 26408,
+                "share": 7.1
+              }
+            ]
+          },
+          {
+            "origin": "Hebrew",
+            "births": 20984,
+            "share": 5.6,
+            "leaders": [
+              {
+                "name": "Noah",
+                "births": 11635,
+                "share": 3.1
+              },
+              {
+                "name": "Isaac",
+                "births": 9349,
+                "share": 2.5
+              }
+            ]
+          },
+          {
+            "origin": "Hindi",
+            "births": 11471,
+            "share": 3.1,
+            "leaders": [
+              {
+                "name": "Ravi",
+                "births": 11471,
+                "share": 3.1
+              }
+            ]
+          },
+          {
+            "origin": "Spanish",
+            "births": 10397,
+            "share": 2.8,
+            "leaders": [
+              {
+                "name": "Benicio",
+                "births": 10397,
+                "share": 2.8
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 8307,
+            "share": 2.2,
+            "leaders": [
+              {
+                "name": "Anthony",
+                "births": 8307,
+                "share": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2022",
+        "births": 363867,
+        "traditional": 73.6,
+        "modern": 2.0,
+        "regional": 0.0,
+        "foreign": 24.4,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 29258,
+              "share": 8.0
+            },
+            {
+              "name": "Arthur",
+              "births": 25400,
+              "share": 7.0
+            },
+            {
+              "name": "Heitor",
+              "births": 22534,
+              "share": 6.2
+            }
+          ],
+          "modern": [
+            {
+              "name": "Joao Lucas",
+              "births": 7341,
+              "share": 2.0
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Gael",
+              "births": 27426,
+              "share": 7.5
+            },
+            {
+              "name": "Ravi",
+              "births": 15881,
+              "share": 4.4
+            },
+            {
+              "name": "Noah",
+              "births": 14347,
+              "share": 3.9
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Breton",
+            "births": 27426,
+            "share": 7.4,
+            "leaders": [
+              {
+                "name": "Gael",
+                "births": 27426,
+                "share": 7.5
+              }
+            ]
+          },
+          {
+            "origin": "Hebrew",
+            "births": 24290,
+            "share": 6.7,
+            "leaders": [
+              {
+                "name": "Noah",
+                "births": 14347,
+                "share": 3.9
+              },
+              {
+                "name": "Isaac",
+                "births": 9943,
+                "share": 2.7
+              }
+            ]
+          },
+          {
+            "origin": "Hindi",
+            "births": 15881,
+            "share": 4.4,
+            "leaders": [
+              {
+                "name": "Ravi",
+                "births": 15881,
+                "share": 4.4
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 10797,
+            "share": 3.0,
+            "leaders": [
+              {
+                "name": "Anthony",
+                "births": 10797,
+                "share": 3.0
+              }
+            ]
+          },
+          {
+            "origin": "Spanish",
+            "births": 10408,
+            "share": 2.9,
+            "leaders": [
+              {
+                "name": "Benicio",
+                "births": 10408,
+                "share": 2.9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2023",
+        "births": 358296,
+        "traditional": 69.2,
+        "modern": 1.9,
+        "regional": 0.0,
+        "foreign": 28.9,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 27296,
+              "share": 7.6
+            },
+            {
+              "name": "Theo",
+              "births": 21557,
+              "share": 6.0
+            },
+            {
+              "name": "Heitor",
+              "births": 21489,
+              "share": 6.0
+            }
+          ],
+          "modern": [
+            {
+              "name": "Anthony Gabriel",
+              "births": 6884,
+              "share": 1.9
+            }
+          ],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Gael",
+              "births": 24452,
+              "share": 6.8
+            },
+            {
+              "name": "Ravi",
+              "births": 17827,
+              "share": 5.0
+            },
+            {
+              "name": "Noah",
+              "births": 16066,
+              "share": 4.5
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Hebrew",
+            "births": 34355,
+            "share": 9.6,
+            "leaders": [
+              {
+                "name": "Noah",
+                "births": 16066,
+                "share": 4.5
+              },
+              {
+                "name": "Isaac",
+                "births": 9593,
+                "share": 2.7
+              },
+              {
+                "name": "Levi",
+                "births": 8696,
+                "share": 2.4
+              }
+            ]
+          },
+          {
+            "origin": "Breton",
+            "births": 24452,
+            "share": 6.8,
+            "leaders": [
+              {
+                "name": "Gael",
+                "births": 24452,
+                "share": 6.8
+              }
+            ]
+          },
+          {
+            "origin": "Hindi",
+            "births": 17827,
+            "share": 5.0,
+            "leaders": [
+              {
+                "name": "Ravi",
+                "births": 17827,
+                "share": 5.0
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 15263,
+            "share": 4.3,
+            "leaders": [
+              {
+                "name": "Anthony",
+                "births": 15263,
+                "share": 4.3
+              }
+            ]
+          },
+          {
+            "origin": "Spanish",
+            "births": 11563,
+            "share": 3.2,
+            "leaders": [
+              {
+                "name": "Benicio",
+                "births": 11563,
+                "share": 3.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2024",
+        "births": 324150,
+        "traditional": 64.3,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 35.7,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 24696,
+              "share": 7.6
+            },
+            {
+              "name": "Theo",
+              "births": 20389,
+              "share": 6.3
+            },
+            {
+              "name": "Heitor",
+              "births": 19905,
+              "share": 6.1
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Gael",
+              "births": 21973,
+              "share": 6.8
+            },
+            {
+              "name": "Ravi",
+              "births": 21787,
+              "share": 6.7
+            },
+            {
+              "name": "Noah",
+              "births": 17994,
+              "share": 5.6
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Hebrew",
+            "births": 37066,
+            "share": 11.5,
+            "leaders": [
+              {
+                "name": "Noah",
+                "births": 17994,
+                "share": 5.6
+              },
+              {
+                "name": "Isaac",
+                "births": 9827,
+                "share": 3.0
+              },
+              {
+                "name": "Levi",
+                "births": 9245,
+                "share": 2.9
+              }
+            ]
+          },
+          {
+            "origin": "Breton",
+            "births": 21973,
+            "share": 6.8,
+            "leaders": [
+              {
+                "name": "Gael",
+                "births": 21973,
+                "share": 6.8
+              }
+            ]
+          },
+          {
+            "origin": "Hindi",
+            "births": 21787,
+            "share": 6.7,
+            "leaders": [
+              {
+                "name": "Ravi",
+                "births": 21787,
+                "share": 6.7
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 13796,
+            "share": 4.3,
+            "leaders": [
+              {
+                "name": "Anthony",
+                "births": 13796,
+                "share": 4.3
+              }
+            ]
+          },
+          {
+            "origin": "Spanish",
+            "births": 13104,
+            "share": 4.0,
+            "leaders": [
+              {
+                "name": "Benicio",
+                "births": 13104,
+                "share": 4.0
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 7852,
+            "share": 2.4,
+            "leaders": [
+              {
+                "name": "Matteo",
+                "births": 7852,
+                "share": 2.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2025",
+        "births": 318087,
+        "traditional": 63.8,
+        "modern": 0.0,
+        "regional": 0.0,
+        "foreign": 36.2,
+        "invented": 0.0,
+        "unclassified": 0.0,
+        "leaders": {
+          "traditional": [
+            {
+              "name": "Miguel",
+              "births": 23201,
+              "share": 7.3
+            },
+            {
+              "name": "Heitor",
+              "births": 19118,
+              "share": 6.0
+            },
+            {
+              "name": "Arthur",
+              "births": 18826,
+              "share": 5.9
+            }
+          ],
+          "modern": [],
+          "regional": [],
+          "foreign": [
+            {
+              "name": "Ravi",
+              "births": 23423,
+              "share": 7.4
+            },
+            {
+              "name": "Gael",
+              "births": 17231,
+              "share": 5.4
+            },
+            {
+              "name": "Benicio",
+              "births": 15144,
+              "share": 4.8
+            }
+          ],
+          "invented": [],
+          "unclassified": []
+        },
+        "origins": [
+          {
+            "origin": "Hebrew",
+            "births": 38457,
+            "share": 12.0,
+            "leaders": [
+              {
+                "name": "Noah",
+                "births": 15112,
+                "share": 4.8
+              },
+              {
+                "name": "Levi",
+                "births": 12304,
+                "share": 3.9
+              },
+              {
+                "name": "Isaac",
+                "births": 11041,
+                "share": 3.5
+              }
+            ]
+          },
+          {
+            "origin": "Hindi",
+            "births": 23423,
+            "share": 7.4,
+            "leaders": [
+              {
+                "name": "Ravi",
+                "births": 23423,
+                "share": 7.4
+              }
+            ]
+          },
+          {
+            "origin": "Breton",
+            "births": 17231,
+            "share": 5.4,
+            "leaders": [
+              {
+                "name": "Gael",
+                "births": 17231,
+                "share": 5.4
+              }
+            ]
+          },
+          {
+            "origin": "Spanish",
+            "births": 15144,
+            "share": 4.8,
+            "leaders": [
+              {
+                "name": "Benicio",
+                "births": 15144,
+                "share": 4.8
+              }
+            ]
+          },
+          {
+            "origin": "English",
+            "births": 11683,
+            "share": 3.7,
+            "leaders": [
+              {
+                "name": "Anthony",
+                "births": 11683,
+                "share": 3.7
+              }
+            ]
+          },
+          {
+            "origin": "Italian",
+            "births": 9107,
+            "share": 2.9,
+            "leaders": [
+              {
+                "name": "Matteo",
+                "births": 9107,
+                "share": 2.9
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "continuity": {
     "bands": [
