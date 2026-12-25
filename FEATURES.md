@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Spelling sex, Korean romaji, and a top 20
+
+- **Date:** 2026-12-26
+- **Status:** shipped
+- **Commit:** `4f10a58`
+- **Shipped:** South America and Asia now list a top 20 over more than five years. A top 10 stays off those maps. Europe stays at a top 50. No listed country changed. South Korea can show Hangul or Romaji. Romaji is the Revised Romanization of the hangul spelling, and the count stays that spelling. Brazil and Argentina show Girls and Boys read from the spelling. All stays the published total. Helena is a girl and Miguel is a boy. Benjamin is a boy and Isabella is a girl. Bautista is a boy, Rosario is a girl, Cruz is a girl, and Noah, Denis, Jael, and Michel are boys. The once-only row stays on All.
+- **Limits:** No older office year was added. Croatia’s annual top 50 starts in 2017, and the 2016 issue is a top 10. Finland’s workbooks are 2021–2025, and the decade pages are a living stock. Latvia’s comparable series starts in 2012, and the hundred-year tool is five-year ranks. Hungary’s newborn workbook starts with 2010 births. The Dutch file starts in 2017, and a 2017 press list is one quarter. Chile’s top 100 starts in 2018. Argentina’s frequency file is 2012–2024, and the decade app is a different stock. Brazil before 2015 is not this list, and 2026 is not closed. Japan’s 2010 PDF still cannot be read, so 2006–2009 stay off. South Korea’s family-registration statistics begin on 1 January 2008, and the earlier press figures do not match this file. Portugal, Germany, Luxembourg, Iceland, Bulgaria, Romania, the Czech Republic, and South Africa stay off. Africa still uses a top 10 and stays off until five registers are listed.
+
 ### Africa waits for five registers
 
 - **Date:** 2026-12-25
