@@ -392,7 +392,22 @@ async function loadJson(path) {
   return response.json();
 }
 
-function renderRank() {
+function revealCurrentRank() {
+  const scroller = $("rank");
+  const row = scroller.querySelector("tr[aria-current='true']");
+  if (!row) return;
+  const head = scroller.querySelector("thead");
+  const headH = head ? head.getBoundingClientRect().height : 0;
+  const box = scroller.getBoundingClientRect();
+  const rowBox = row.getBoundingClientRect();
+  const topLimit = box.top + headH;
+  if (rowBox.top < topLimit) scroller.scrollTop -= topLimit - rowBox.top;
+  else if (rowBox.bottom > box.bottom) scroller.scrollTop += rowBox.bottom - box.bottom;
+}
+
+function renderRank(reveal) {
+  const scroller = $("rank");
+  const kept = scroller.scrollTop;
   const host = $("sorts");
   host.replaceChildren();
   const order = document.createElement("span");
@@ -406,7 +421,7 @@ function renderRank() {
     button.setAttribute("aria-pressed", state.rank === value ? "true" : "false");
     button.addEventListener("click", () => {
       state.rank = value;
-      renderRank();
+      renderRank(true);
     });
     host.append(button);
   }
@@ -492,7 +507,9 @@ function renderRank() {
     body.append(tr);
   });
   table.append(thead, body);
-  $("rank").replaceChildren(table);
+  scroller.replaceChildren(table);
+  if (reveal) revealCurrentRank();
+  else scroller.scrollTop = kept;
 }
 
 function continentOf(country) {
@@ -2020,7 +2037,7 @@ function renderCountry() {
   renderReadout(state.yearIndex);
   renderSources(country);
   renderMap();
-  renderRank();
+  renderRank(true);
   applyView();
 }
 

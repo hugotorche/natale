@@ -29,6 +29,7 @@ Japan: Meiji Yasuda kanji best 100, boys and girls, survey years 2011–2025. A 
 Chile: Registro Civil, national top 100 of inscriptions by sex, 2018–2025. Counts of that top, not every birth. The vintage bar is 2018. 2026 is not in the names table.
 South Korea: Supreme Court family-registration statistics, national top 20 of each sex, 2008–2025. Counts of that top, not every birth. The row 기타 is everyone else and is left out. The vintage bar is 2008. 2026 is not closed.
 Argentina: Dirección Nacional de Población, given-name frequency by province and year, 2012–2024. The 24 provinces and Sin determinar are one partition and are added once. A second given name is its own row. The row NOMBRE UNICO is not a name. The vintage bar is 2012. 2025 is not in the file.
+Belgium: Statbel, national first names of newborns, girls and boys, 1995–2025. Counts from 5. The Belgique column only. A region is not added. The vintage bar is 1995. 2026 is not in the file.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -5556,6 +5557,181 @@ def build_argentina() -> dict:
     }
 
 
+BE_GIRLS = RAW / "belgium" / "girls.xlsx"
+BE_BOYS = RAW / "belgium" / "boys.xlsx"
+BE_GIRLS_URL = (
+    "https://statbel.fgov.be/sites/default/files/files/documents/bevolking/"
+    "5.10%20Namen%20en%20voornamen/5.10.%203%20Voornamen%20meisjes%20en%20jongens/"
+    "Pr%C3%A9noms_Filles_1995-.xlsx"
+)
+BE_BOYS_URL = (
+    "https://statbel.fgov.be/sites/default/files/files/documents/bevolking/"
+    "5.10%20Namen%20en%20voornamen/5.10.%203%20Voornamen%20meisjes%20en%20jongens/"
+    "Pr%C3%A9noms_Garcons_1995-.xlsx"
+)
+
+
+def read_belgium(path: Path, url: str) -> dict[int, dict[str, int]]:
+    """National Belgique column. Rank, spelling, count. Regions stay unread."""
+    download(url, path)
+    blob = path.read_bytes()
+    if not blob.startswith(b"PK"):
+        raise SystemExit(f"BE workbook is not a spreadsheet: {url}")
+    import openpyxl
+
+    book = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    window: dict[int, dict[str, int]] = {}
+    for sheet in book.sheetnames:
+        if sheet == "1995-2025":
+            continue
+        if not sheet.isdigit():
+            raise SystemExit(f"BE sheet {sheet} is not a year")
+        year = int(sheet)
+        if year < 1995 or year > 2025:
+            raise SystemExit(f"BE {year} is outside the closed file")
+        rows: dict[str, int] = {}
+        for index, row in enumerate(book[sheet].iter_rows(values_only=True)):
+            if index == 0:
+                if row[0] != "Belgique":
+                    raise SystemExit(f"BE {year} does not open on the national column")
+                continue
+            rank, name, count = row[0], row[1], row[2]
+            if name in (None, ""):
+                if rank in (None, "") and count in (None, ""):
+                    continue
+                raise SystemExit(f"BE {year} row {index + 1} has no national name")
+            if not isinstance(name, str) or not isinstance(count, int) or count < 5:
+                raise SystemExit(f"BE {year} row {index + 1} is not a count from 5")
+            if not isinstance(rank, int):
+                raise SystemExit(f"BE {year} row {index + 1} has no rank")
+            previous = rows.get(name)
+            if previous is None:
+                rows[name] = count
+                continue
+            if previous != count:
+                raise SystemExit(f"BE {year} {name} is {previous} and {count}")
+            if not (year == 2015 and name == "Éloïse" and count == 5 and path == BE_GIRLS):
+                raise SystemExit(f"BE {year} repeats {name}")
+        if not rows:
+            raise SystemExit(f"BE {year} has no national names")
+        window[year] = rows
+    book.close()
+    missing = [year for year in range(1995, 2026) if year not in window]
+    if missing:
+        raise SystemExit(f"BE years missing: {missing}")
+    return window
+
+
+def build_belgium() -> dict:
+    """National first names, girls and boys, 1995–2025.
+
+    The sheet also prints Flanders, Wallonia, and Brussels. Those columns
+    are a split of the same births. They are not added. The sheet named
+    1995–2025 is the whole span, not a year. 2026 is not in the file.
+    """
+    girls = read_belgium(BE_GIRLS, BE_GIRLS_URL)
+    boys = read_belgium(BE_BOYS, BE_BOYS_URL)
+    if (
+        girls[1995]["Laura"] != 1484
+        or boys[1995]["Thomas"] != 1046
+        or girls[2025]["Olivia"] != 564
+        or boys[2025]["Noah"] != 604
+        or girls[2025]["Emma"] != 404
+        or boys[2025]["Arthur"] != 537
+        or girls[2024]["Olivia"] != 531
+        or boys[2024]["Noah"] != 582
+    ):
+        raise SystemExit("BE leaders drifted")
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    folded_year: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    for table in (girls, boys):
+        for year, rows in table.items():
+            for name, count in rows.items():
+                window[year][name] += count
+                folded_year[fold(name)][year] += count
+    if (
+        sum(window[1995].values()) != 100_818
+        or sum(window[2025].values()) != 85_082
+        or window[1995]["Noah"] != 9
+        or window[1995]["Liam"] != 27
+        or window[1995]["Olivia"] != 88
+        or window[1995]["Mohamed"] != 217
+    ):
+        raise SystemExit("BE national totals drifted")
+    bar = common_bar(sum(window[1995].values()))
+    if bar != 40:
+        raise SystemExit(f"BE bar drifted to {bar}")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 1995, bar, "BE", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "BE", window, girls, boys, cat_of, 1995, 2025,
+        {
+            fold("Laura"): "traditional",
+            fold("Thomas"): "traditional",
+            fold("Emma"): "traditional",
+            fold("Olivia"): "traditional",
+            fold("Arthur"): "traditional",
+            fold("Louise"): "traditional",
+            fold("Jules"): "traditional",
+            fold("Mohamed"): "traditional",
+            fold("Noah"): "modern",
+            fold("Liam"): "modern",
+        },
+        80_000, 110_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if (
+        round(by_period["1995"]["traditional"], 1) != 91.6
+        or round(by_period["1995"]["modern"], 1) != 7.6
+        or round(by_period["1995"]["foreign"], 1) != 0.8
+        or round(by_period["2025"]["traditional"], 1) != 33.1
+        or round(by_period["2025"]["modern"], 1) != 64.8
+        or round(by_period["2025"]["foreign"], 1) != 2.1
+        or round(by_period["2025"]["unclassified"], 1) != 0.0
+        or girl_rows[-1]["births"] != 40_702
+        or boy_rows[-1]["births"] != 44_380
+    ):
+        raise SystemExit(f"BE bands drifted: {by_period['1995']} {by_period['2025']}")
+    print("BE pins checked")
+    print_snapshot("BE", rows, (1995, 2025))
+    return with_sex(
+        {
+            "iso2": "BE",
+            "name": "Belgium",
+            "granularity": "year",
+            "confidence": "A",
+            "coverage": "≥5",
+            "confidence_note": "Grade A. Statbel’s national file of first names given to newborns. A name given fewer than five times is left out by the office. The categories are a reading of the spellings, not Statbel’s classification.",
+            "grain_note": "Annual national file, girls and boys, 1995 to 2025. Names under five are omitted, not set to zero. 2026 is not in this file.",
+            "vintage_note": bar_sentence(bar, 1995) + " Laura, Thomas, Emma, Olivia, Arthur, and Mohamed already clear that bar, so they stay in the local stock. Noah had 9 children in 1995 and Liam had 27, and both later clear it, so both are modern. The language reading does not move a name the bar already placed.",
+            "denominator": "Published national counts, both sexes. The Belgique column only. Flanders, Wallonia, and Brussels are printed beside it and are not added. A name under five is absent, not set to zero. The sheet for the whole span 1995–2025 is not a year.",
+            "sources": [
+                {
+                    "label": "Statbel, first names of girls born in Belgium, 1995–2025",
+                    "url": BE_GIRLS_URL,
+                },
+                {
+                    "label": "Statbel, first names of boys born in Belgium, 1995–2025",
+                    "url": BE_BOYS_URL,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are Statbel’s national file of first names given to children born in Belgium, from the National Register, one workbook for girls and one for boys, 1995 to 2025. Each year sheet opens with the Belgique column: a rank, the spelling, and the count. That column is the series.",
+                "The same sheet prints Flanders, Wallonia, and Brussels. Those columns split the national births. They are not added. A province workbook is a different file and is not used. The sheet named 1995–2025 adds the whole span into one list. It is not a year.",
+                "Statbel prints a name only from five children. A smaller count is absent, not set to zero. In 2015 the girls’ sheet prints Éloïse twice, both at 5. The two rows agree, so the name is kept once.",
+                "The vintage bar is 1995. The scaled share of 100 children in France in 1950 is under 40, so the bar stays at 40. Laura had 1,484 girls that year and Thomas had 1,046 boys. Emma, Olivia, Arthur, Louise, Jules, and Mohamed also clear 40, so they are traditional. Mohamed stays traditional because the bar runs before the language reading. Noah had 9 children in 1995 and Liam had 27. Both later clear 40, so both are modern.",
+                "Dutch, French, and German are languages of the country, and so is the shared European stock. A spelling under the bar from another language is foreign. There is no separate foreign list.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def listed_on_page(payload: dict) -> bool:
     """List a register when the pool is deep enough and the file has more than one year.
 
@@ -5623,12 +5799,13 @@ def main() -> None:
     chile = build_chile()
     korea = build_korea()
     argentina = build_argentina()
+    belgium = build_belgium()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
         czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
-        japan, chile, korea, argentina,
+        japan, chile, korea, argentina, belgium,
     )
     for payload in payloads:
         if payload["granularity"] != "year":
