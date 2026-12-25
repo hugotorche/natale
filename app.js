@@ -447,7 +447,7 @@ function renderRank(reveal) {
     const onContinent = state.index.countries.some((country) => continentOf(country) === state.continent);
     empty.textContent = onContinent
       ? "No register publishes a year in this range."
-      : "No register here has a counted name pool across several years. Europe needs at least a top 50. South America, Asia, and Africa also list a top 10 or a top 20 when it covers more than five years.";
+      : "No register here has a counted name pool across several years. Europe needs at least a top 50. South America and Asia also list a top 10 or a top 20 when it covers more than five years. Africa appears once five registers are listed.";
     $("rank").replaceChildren(empty);
     return;
   }
@@ -517,6 +517,20 @@ function continentOf(country) {
   return (country && country.continent) || "europe";
 }
 
+function listedOnContinent(id) {
+  if (!state.index || !state.index.countries) return 0;
+  let count = 0;
+  for (const country of state.index.countries) {
+    if (continentOf(country) === id) count += 1;
+  }
+  return count;
+}
+
+function continentExposed(id) {
+  if (id !== "africa") return true;
+  return listedOnContinent("africa") >= 5;
+}
+
 function continentLabel(id) {
   if (id === "south-america") return "South America";
   if (id === "asia") return "Asia";
@@ -534,9 +548,11 @@ function activeMap() {
 function renderContinents() {
   const host = $("continents");
   if (!host) return;
+  if (!continentExposed(state.continent)) state.continent = "europe";
   host.hidden = false;
   host.replaceChildren();
   for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"], ["asia", "Asia"], ["africa", "Africa"]]) {
+    if (!continentExposed(id)) continue;
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
@@ -547,6 +563,7 @@ function renderContinents() {
 }
 
 function chooseContinent(id) {
+  if (!continentExposed(id)) return;
   const here = state.index.countries.find((country) => country.iso2 === state.iso);
   if (here && continentOf(here) === id) {
     state.continent = id;

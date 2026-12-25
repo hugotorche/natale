@@ -31,7 +31,7 @@ South Korea: Supreme Court family-registration statistics, national top 20 of ea
 Argentina: Dirección Nacional de Población, given-name frequency by province and year, 2012–2024. The 24 provinces and Sin determinar are one partition and are added once. A second given name is its own row. The row NOMBRE UNICO is not a name. The vintage bar is 2012. 2025 is not in the file.
 Belgium: Statbel, national first names of newborns, girls and boys, 1995–2025. Counts from 5. The Belgique column only. A region is not added. The vintage bar is 1995. 2026 is not in the file.
 Ecuador: INEC first given names on DIGERCIC birth inscriptions, 1900–2025, including people who have died. Every place is added once. The year is the inscription, not the birth. 1900–2024 is the legal name at the close of 2024. From 2025 the name stays as inscribed. The vintage bar is 1900. 2026 is not in the file.
-South Africa: Statistics South Africa P0305, national top 10 of first forenames, girls and boys, 2017–2024. A second forename and a surname are not used. 2014–2016 did not split first from middle. 2025 was not opened. A province is not added. The vintage bar is 2017.
+South Africa: Statistics South Africa P0305, national top 10 of first forenames, girls and boys, 2017–2024. A second forename and a surname are not used. 2014–2016 did not split first from middle. 2025 was not opened. A province is not added. The vintage bar is 2017. The page lists Africa only when at least five African registers are listed.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -6204,6 +6204,7 @@ def listed_on_page(payload: dict) -> bool:
     A complete register counts. A floor such as ≥10 or ≥200 counts. A top 50 or a top 100 counts.
     Europe keeps that bar: a top 10, a top 20, a top 5, or a single year stays off the index.
     South America, Asia, and Africa also list a top 10 or a top 20 when the file covers more than five years.
+    Africa still uses that per-country bar. The index drops every African register when fewer than five would be listed.
     """
     years = {row["period"][:4] for row in payload["series"]}
     if len(years) < 2:
@@ -6284,6 +6285,30 @@ def main() -> None:
         if payload["iso2"] == "EC":
             ecuador_notes(payload)
         write_country(payload)
+    listed = [
+        {
+            "iso2": payload["iso2"],
+            "name": payload["name"],
+            "confidence": payload["confidence"],
+            "granularity": payload["granularity"],
+            "from": payload["series"][0]["period"],
+            "to": payload["series"][-1]["period"],
+            "continuity": payload["continuity"]["latest"]["share"],
+            "opening": payload["continuity"]["opening"]["share"],
+            "shift": payload["continuity"]["shift"],
+            "traditional": payload["series"][-1]["traditional"],
+            "foreign": payload["series"][-1]["foreign"],
+            "unclassified": payload["series"][-1]["unclassified"],
+            **({"coverage": payload["coverage"]} if payload.get("coverage") else {}),
+            **({"continent": payload["continent"]} if payload.get("continent") else {}),
+            "points": study_points(payload),
+        }
+        for payload in payloads
+        if listed_on_page(payload)
+    ]
+    # One African file is not a continent. The button waits for five registers.
+    if sum(row.get("continent") == "africa" for row in listed) < 5:
+        listed = [row for row in listed if row.get("continent") != "africa"]
     index = {
         "featured": "FR",
         "ruleset": "v1",
@@ -6298,27 +6323,7 @@ def main() -> None:
             "A language of the country stays local. Another language is foreign. "
             "The reading is not a religion and not a race."
         ),
-        "countries": [
-            {
-                "iso2": payload["iso2"],
-                "name": payload["name"],
-                "confidence": payload["confidence"],
-                "granularity": payload["granularity"],
-                "from": payload["series"][0]["period"],
-                "to": payload["series"][-1]["period"],
-                "continuity": payload["continuity"]["latest"]["share"],
-                "opening": payload["continuity"]["opening"]["share"],
-                "shift": payload["continuity"]["shift"],
-                "traditional": payload["series"][-1]["traditional"],
-                "foreign": payload["series"][-1]["foreign"],
-                "unclassified": payload["series"][-1]["unclassified"],
-                **({"coverage": payload["coverage"]} if payload.get("coverage") else {}),
-                **({"continent": payload["continent"]} if payload.get("continent") else {}),
-                "points": study_points(payload),
-            }
-            for payload in payloads
-            if listed_on_page(payload)
-        ],
+        "countries": listed,
     }
     (DATA / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
