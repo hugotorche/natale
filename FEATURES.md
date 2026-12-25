@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### South Africa
+
+- **Date:** 2026-12-25
+- **Status:** shipped
+- **Commit:** `8c9c9cd`
+- **Shipped:** South Africa is Statistics South Africa’s national top 10 of first forenames, 2017–2024, grade B. Girls and boys are in the file. In 2024 traditional is 41.7, modern 58.3, foreign is 0, and local is 100. Africa is a fourth map. The other countries on it stay dim.
+- **Limits:** 2025 was not opened. 2014–2016 counted a forename without saying first or middle, so those years stay out. A second forename, a surname, and a province are not added. The denominator is this top 10, not every birth. Philippines, Singapore, Hong Kong, Malaysia, Israel, and Morocco stay off. Europe stays at a top 50.
+
 ### Ecuador
 
 - **Date:** 2026-12-25
