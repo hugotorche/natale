@@ -1546,7 +1546,9 @@ function nameYearTicks(count) {
   const ticks = new Set([0, last]);
   const step = Math.max(1, Math.round(last / 4));
   for (let index = step; index < last; index += step) ticks.add(index);
-  return [...ticks].sort((a, b) => a - b);
+  const ordered = [...ticks].sort((a, b) => a - b);
+  if (ordered.length >= 3 && last - ordered[ordered.length - 2] < 2) ordered.splice(ordered.length - 2, 1);
+  return ordered;
 }
 
 function hideNameTip() {
