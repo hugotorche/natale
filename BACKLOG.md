@@ -20,6 +20,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-26: The map kicker is the continent name. The country stays the title under the map. The ranking name is monospace again, and the selected row has no gold bar. Turkey stays. See `FEATURES.md`.
 - 2026-12-26: Turkey is on the chart, marked `top 30`, grade B, for 2018–2025. Europe lists a top 30 over more than five years. A top 20 stays off Europe. The ranking names the selected country. See `FEATURES.md`.
 - 2026-12-26: South America and Asia list a top 20 over more than five years. A top 10 stays off those maps. Europe stays at a top 50. South Korea can show Hangul or the Revised Romanization, and the count stays hangul. Brazil and Argentina read Girls and Boys from the spelling, and All stays the published total. No older office year was added for Croatia, Finland, Latvia, Hungary, the Netherlands, Chile, Argentina, Brazil, Japan, or South Korea. See `FEATURES.md`.
 - 2026-12-25: Africa stays off the header until five registers are listed. South Africa’s file remains and is not listed. Rwanda, Tunisia, Egypt, Mauritius, Namibia, and Seychelles did not meet the bar. See `FEATURES.md`.

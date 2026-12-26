@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Map label
+
+- **Date:** 2026-12-26
+- **Status:** shipped
+- **Commit:** `fa5f347`
+- **Shipped:** The map kicker is the continent name again. The country stays the title under the map. The ranking name is monospace again, and the selected row has no gold bar. Turkey stays on Europe.
+- **Limits:** The look shipped in `e3c636b` is undone. The Turkey file is unchanged.
+
 ### Turkey
 
 - **Date:** 2026-12-26
