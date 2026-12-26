@@ -868,15 +868,6 @@ function readoutKey() {
   ].join("|");
 }
 
-function fillWhoLines(who, labels) {
-  who.classList.add("who-lines");
-  for (const label of labels) {
-    const bit = document.createElement("span");
-    bit.textContent = label;
-    who.append(bit);
-  }
-}
-
 function renderReadout(index) {
   const series = activeSeries();
   if (!series.length) {
@@ -934,68 +925,13 @@ function renderReadout(index) {
       who.textContent = leaders.map((leader) => displayName(leader.name) + " " + formatLeader(leader)).join(" · ");
       item.append(who);
     }
-    if (line.id === "origin:other") {
-      const parts = otherOrigins(row, chartLines(series));
-      if (parts.length) {
-        const who = document.createElement("p");
-        who.className = "who";
-        fillWhoLines(who, parts.map((part) => {
-          const leader = (part.leaders || [])[0];
-          const named = leader ? part.origin + " " + displayName(leader.name) : part.origin;
-          return named + " " + formatShare(part.births, part.share);
-        }));
-        item.append(who);
-      }
-    }
     host.append(item);
   }
-  const missed = missedOrigins(row, chartLines(series));
-  if (missed.length) host.append(missedRow(missed));
   const births = document.createElement("p");
   births.className = "births";
   births.textContent = publishedLine(state.country, row, state.sex);
   host.append(births);
   renderScore();
-}
-
-function otherOrigins(row, lines) {
-  const shown = new Set(
-    lines
-      .filter((line) => line.id.startsWith("origin:") && line.id !== "origin:other")
-      .map((line) => line.id.slice("origin:".length))
-  );
-  return (row.origins || [])
-    .filter((item) => item.births > 0 && !shown.has(item.origin))
-    .sort((a, b) => b.births - a.births || a.origin.localeCompare(b.origin));
-}
-
-function missedOrigins(row, lines) {
-  if (lines.some((line) => line.id === "origin:other")) return [];
-  const shown = new Set(
-    lines.filter((line) => line.id.startsWith("origin:")).map((line) => line.id.slice("origin:".length))
-  );
-  return (row.origins || []).filter((item) => item.births > 0 && !shown.has(item.origin));
-}
-
-function missedRow(missed) {
-  const item = document.createElement("div");
-  item.className = "row";
-  const swatch = document.createElement("i");
-  swatch.className = "swatch";
-  swatch.style.background = "#9aa7b2";
-  const name = document.createElement("span");
-  name.textContent = "Foreign";
-  const pct = document.createElement("span");
-  pct.className = "pct";
-  pct.textContent = "<0.1%";
-  const who = document.createElement("p");
-  who.className = "who";
-  fillWhoLines(who, missed.map((item) => {
-    const leaders = (item.leaders || []).slice(0, 2).map((leader) => displayName(leader.name)).join(", ");
-    return leaders ? item.origin + " " + leaders : item.origin;
-  }));
-  item.append(swatch, name, pct, who);
-  return item;
 }
 
 function placeTip(tip, event) {
@@ -1031,21 +967,6 @@ function renderTip(index, event) {
     pct.textContent = formatLineShare(value);
     item.append(swatch, name, pct);
     tip.append(item);
-    if (line.id === "origin:other") {
-      for (const part of otherOrigins(row, chartLines(series))) {
-        const sub = document.createElement("div");
-        sub.className = "tip-row tip-sub";
-        const mark = document.createElement("i");
-        mark.style.background = originColor(part.origin);
-        const label = document.createElement("span");
-        const leader = (part.leaders || [])[0];
-        label.textContent = leader ? part.origin + " · " + displayName(leader.name) : part.origin;
-        const share = document.createElement("b");
-        share.textContent = formatShare(part.births, part.share);
-        sub.append(mark, label, share);
-        tip.append(sub);
-      }
-    }
   }
   const births = document.createElement("p");
   births.className = "tip-births";

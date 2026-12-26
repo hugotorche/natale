@@ -120,7 +120,8 @@ body {
   line-height: 1.5;
 }
 
-.board, .stage { display: grid; gap: 12px; margin-top: 10px; }
+.board, .stage { display: grid; gap: 12px; margin-top: 10px; min-width: 0; }
+.stage { grid-template-columns: minmax(0, 1fr); }
 
 .map-card, .rank-card, .chart-card, .rail, .sources, .numbers {
   border: 1px solid var(--line);
@@ -177,12 +178,24 @@ body {
 #map path.hit:hover + path.live,
 #map path.hit:hover + path.on { fill: #2a7a52; }
 
-.rank-head, .country-head .pills, .sexes, .sorts, .legend, .countries {
+.rank-head, .country-head .pills, .sexes, .sorts, .countries {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
+.legend {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.legend .swatch-btn { flex: 0 0 auto; }
 
 .rank-head { justify-content: space-between; margin-bottom: 8px; }
 
@@ -273,7 +286,7 @@ body {
   cursor: grab;
 }
 
-.sorts button, .sexes button, .swatch-btn, .btn, .country {
+.sexes button, .swatch-btn, .btn, .country {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
@@ -282,11 +295,39 @@ body {
   cursor: pointer;
 }
 
-.sorts button, .swatch-btn, .country { min-height: 36px; padding: 0 12px; }
+.swatch-btn, .country { min-height: 36px; padding: 0 12px; }
+.sorts { gap: 14px; flex-wrap: nowrap; align-items: baseline; }
 .sorts .order-by { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.sorts button {
+  appearance: none;
+  margin: 0;
+  padding: 0 0 2px;
+  min-height: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+  background: none;
+}
+.sorts button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
 .sexes button, .btn { min-height: 44px; padding: 0 16px; }
 
-.sorts button[aria-pressed="true"], .sexes button[aria-pressed="true"] {
+.sexes button[aria-pressed="true"] {
   border-color: var(--gold);
   background: var(--gold);
   color: #1a1408;
@@ -454,8 +495,7 @@ h1 {
   font-size: 11px;
 }
 
-.tip-sub { margin-left: 12px; }
-.tip-sub span { font-size: 12px; }
+
 
 .swatch {
   display: inline-block;
@@ -524,14 +564,6 @@ h1 {
 }
 
 .who, .origin-who { grid-column: 1 / -1; margin: 0; }
-.who-lines {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.75em;
-  row-gap: 2px;
-  line-height: 1.45;
-}
-.who-lines span { white-space: nowrap; }
 .pct { font-family: ui-monospace, monospace; }
 
 .bar {
@@ -551,17 +583,19 @@ h1 {
   gap: 12px 18px;
   margin-top: 4px;
 }
-.names-controls > .name-year,
 .names-controls > .names-pair { flex: 1 0 100%; }
 .names-controls label { margin-top: 0; }
 .name-year {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0;
+  flex: 1 1 180px;
+  min-width: 160px;
+  max-width: 420px;
+  margin: 0 0 0 auto;
 }
 .name-year .kicker { margin: 0; }
-.name-year .year-range { flex: 1 1 auto; max-width: none; min-width: 0; }
+.name-year .year-range { flex: 1 1 auto; max-width: none; min-width: 80px; }
 .name-or {
   display: flex;
   flex-wrap: wrap;
@@ -596,7 +630,7 @@ h1 {
 }
 .names-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
@@ -789,7 +823,6 @@ summary { cursor: pointer; }
   #map { flex: 1; width: 100%; height: 100%; min-height: 0; }
   #rank { flex: 1; min-height: 0; max-height: 242px; overflow: auto; }
   .rank-head { margin-bottom: 2px; }
-  .sorts button { min-height: 26px; padding: 0 10px; }
   .year-range { height: 26px; }
   .rank-table td:nth-child(2) { width: 34%; }
   .rank-table th, .rank-table td { padding: 0 8px; line-height: 1.35; height: 22px; }
@@ -812,57 +845,107 @@ summary { cursor: pointer; }
     z-index: 1;
     background: #101613;
   }
-  .plot { min-height: 260px; }
-  .legend { margin: 0 0 6px; gap: 4px; }
+  .plot { min-height: 0; flex: 1; }
+  .legend { margin: 0 0 6px; }
   .swatch-btn { min-height: 28px; padding: 0 8px; font-size: 12px; }
-}
 
-@media (min-width: 980px) and (min-height: 740px) {
-  body:has(#chart-view:not([hidden])) {
-    height: 100vh;
+  body:has(#chart-view:not([hidden])),
+  body:has(#names-view:not([hidden])) {
+    height: 100dvh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
   }
-  body:has(#chart-view:not([hidden])) .screen {
+  body:has(#chart-view:not([hidden])) .screen,
+  body:has(#names-view:not([hidden])) .screen {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    padding-bottom: 12px;
+    padding-bottom: 8px;
   }
+  body:has(#chart-view:not([hidden])) .board,
+  body:has(#names-view:not([hidden])) .board {
+    flex: 1 1 0;
+    min-height: 148px;
+    max-height: 38%;
+    margin-top: 6px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  body:has(#chart-view:not([hidden])) #rank,
+  body:has(#names-view:not([hidden])) #rank { max-height: none; }
   body:has(#chart-view:not([hidden])) #chart-view,
   body:has(#chart-view:not([hidden])) #view:not([hidden]) {
-    flex: 1;
+    flex: 1 1 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
+  body:has(#chart-view:not([hidden])) .country-head { margin-top: 4px; }
+  body:has(#chart-view:not([hidden])) h1 { margin-top: 0; }
   body:has(#chart-view:not([hidden])) .stage {
     flex: 1;
     min-height: 0;
+    margin-top: 6px;
   }
   body:has(#chart-view:not([hidden])) .chart-card {
     flex: 1;
     min-height: 0;
     height: auto;
   }
-  body:has(#chart-view:not([hidden])) .plot {
-    flex: 1;
-    min-height: 0;
-  }
   body:has(#chart-view:not([hidden])) .rail {
     max-height: none;
     height: auto;
     min-height: 0;
   }
+  body:has(#chart-view:not([hidden])) #readout {
+    flex: 1 1 auto;
+    max-height: none;
+  }
+  body:has(#names-view:not([hidden])) #names-view {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  body:has(#names-view:not([hidden])) #names-view h1 { margin-top: 0; }
+  body:has(#names-view:not([hidden])) .names-head { margin-top: 2px; }
+  body:has(#names-view:not([hidden])) .names-controls {
+    flex: 1;
+    min-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+  }
+  body:has(#names-view:not([hidden])) .names-pair {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  body:has(#names-view:not([hidden])) .name-top { min-height: 0; overflow: auto; }
+  body:has(#names-view:not([hidden])) .name-row { min-height: 26px; padding: 2px; }
+  body:has(#names-view:not([hidden])) .name-pick { min-height: 0; overflow: hidden; }
+  body:has(#names-view:not([hidden])) .name-evol {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body:has(#names-view:not([hidden])) .name-plot {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 120px;
+    margin-top: 6px;
+  }
+  body:has(#names-view:not([hidden])) .name-result strong { font-size: 32px; }
 }
 
 @media (max-width: 979px) {
-  .board { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .map-card, .rank-card { height: auto; display: block; overflow: visible; }
-  #map { height: auto; }
+  .board { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .map-card, .rank-card, .chart-card, .rail { height: auto; display: block; min-width: 0; max-width: 100%; overflow: hidden; }
+  .plot, #chart, #chart-view, #view { min-width: 0; max-width: 100%; }
+  #map { height: min(46vh, 320px); }
   .rank-head { justify-content: flex-start; height: auto; }
   #rank { max-height: 368px; }
 }
@@ -871,11 +954,13 @@ summary { cursor: pointer; }
   .names-pair { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .name-plot { height: min(260px, 42vh); min-height: 200px; }
   .name-or-word { margin-bottom: 0; }
-  .top, .rank-head, .brand, .mast { flex-direction: column; align-items: flex-start; }
+  .top, .rank-head, .brand, .mast, .names-head { flex-direction: column; align-items: flex-start; }
+  .names-head .name-year { max-width: none; margin-left: 0; width: 100%; }
+  #map { height: min(42vh, 280px); }
   .tabs { align-self: flex-end; }
   .tagline { white-space: normal; }
   h1 { font-size: 32px; }
   .rank-table .quiet { display: none; }
-  .sorts { width: 100%; }
+  .sorts { width: 100%; flex-wrap: wrap; row-gap: 4px; }
   .country-head { align-items: flex-start; }
 }
