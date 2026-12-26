@@ -477,7 +477,6 @@ function renderRank(reveal) {
     place.textContent = String(index + 1);
     tr.append(place);
     const name = document.createElement("td");
-    name.className = "name";
     const link = document.createElement("a");
     link.href = escapeHash(country.iso2);
     link.textContent = country.name;
@@ -591,12 +590,7 @@ function renderMap() {
   const drawing = activeMap();
   const kicker = $("map-kicker");
   const label = continentLabel(state.continent);
-  const here = state.index && state.index.countries.find((country) => country.iso2 === state.iso);
-  if (kicker) {
-    kicker.textContent = here && continentOf(here) === state.continent
-      ? label + " · " + here.name
-      : label;
-  }
+  if (kicker) kicker.textContent = label;
   svg.setAttribute("aria-label", label + ". Choose a register.");
   if (!drawing) {
     note.textContent = "The map did not load. The ranking still opens a register.";
