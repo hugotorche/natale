@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Map click and the United States
+
+- **Date:** 2026-12-26
+- **Status:** shipped
+- **Commit:** `109819f`
+- **Shipped:** A click on a lit country selects that register. The painted shape does not take the click. The hit area under it does. The map kicker stays the continent name. The United States is on North America, the Social Security national file of names given at least five times, 1880–2025, grade B, marked `≥5`. In 2025 traditional is 23.7, modern 76.2, foreign is 0.1, and local is 99.9. Mary, John, Emma, Noah, and Olivia are traditional. Liam, Mateo, and Sofia are modern. In 2024 Liam is 22,252 boys and 36 girls. Canada and Mexico stay dim. The page lists twenty-nine registers.
+- **Limits:** The office zip returned 403. The counts are the national year files of the May 2026 release. The builder does not fetch them again. A state is not added. A territory is not added. These are card applications, not every birth. Names under five are absent. Canada’s national table was a security check. Mexico has no national counted name file in hand. Africa still stays off until five registers are listed.
+
 ### Map label
 
 - **Date:** 2026-12-26
