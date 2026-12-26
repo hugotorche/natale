@@ -1117,13 +1117,6 @@ function scriptCountry() {
   return state.iso === "JP" || state.iso === "CN" || state.iso === "KR";
 }
 
-function scriptNote() {
-  if (state.iso === "KR") {
-    return "Romaji is the Revised Romanization of the hangul spelling. The count stays the hangul.";
-  }
-  return "Romaji is the first reading printed beside the kanji. A name with no printed reading stays in kanji.";
-}
-
 function scriptChoices() {
   if (state.iso === "KR") return [["kanji", "Hangul"], ["romaji", "Romaji"]];
   return [["kanji", "Kanji"], ["romaji", "Romaji"]];
@@ -1194,7 +1187,6 @@ function renderScript() {
       button.type = "button";
       button.textContent = label;
       button.setAttribute("aria-pressed", state.script === value ? "true" : "false");
-      if (value === "romaji") button.title = scriptNote();
       button.addEventListener("click", () => {
         if (state.script === value) return;
         state.script = value;
@@ -1207,9 +1199,8 @@ function renderScript() {
   }
   const note = $("script-note");
   if (note) {
-    const show = on && state.script === "romaji";
-    note.hidden = !show;
-    note.textContent = show ? scriptNote() : "";
+    note.hidden = true;
+    note.textContent = "";
   }
 }
 
@@ -1619,8 +1610,8 @@ function paintEvolution(host, name) {
   }
 
   function draw() {
-    const width = Math.max(520, Math.round(canvas.clientWidth || 760));
-    const height = Math.max(180, Math.round(canvas.clientHeight || 306));
+    const width = Math.max(240, Math.round(canvas.clientWidth || 760));
+    const height = Math.max(96, Math.round(canvas.clientHeight || 180));
     const pad = { l: 44, r: 16, t: 14, b: 28 };
     const innerW = width - pad.l - pad.r;
     const innerH = height - pad.t - pad.b;
@@ -1991,9 +1982,8 @@ async function renderNames() {
   }
   const view = rosterView();
   fillStock(view);
-  const gloss = scriptCountry() && state.script === "romaji";
-  $("names-note").hidden = !gloss;
-  $("names-note").textContent = gloss ? scriptNote() : "";
+  $("names-note").hidden = true;
+  $("names-note").textContent = "";
   renderNameYear();
   paintNamesFoot();
   if (state.namePick) {
