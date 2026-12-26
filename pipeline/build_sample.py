@@ -6239,11 +6239,186 @@ def build_south_africa() -> dict:
     )
 
 
+TR_DIR = RAW / "turkey"
+TR_PAGE = "https://nip.tuik.gov.tr/?value=YeniDoganIsimleri"
+# value1 is the sex on the newborn table. 1 is boys, 2 is girls.
+# The living-name table is a different page and is not downloaded.
+TR_FILES = (
+    ("boys.xlsx", "https://nip.tuik.gov.tr/Export/ExportExcel?name=YeniDoganIsimleri&value1=1", "Erkek"),
+    ("girls.xlsx", "https://nip.tuik.gov.tr/Export/ExportExcel?name=YeniDoganIsimleri&value1=2", "Kadın"),
+)
+TR_TIES = {
+    (2020, "b"): (("AYAZ", 3451, 15), ("MUHAMMED", 3451, 15)),
+    (2023, "b"): (("ALPEREN", 2532, 24), ("YİĞİT", 2532, 24)),
+    (2021, "g"): (("ESİLA", 2324, 26), ("İKRA", 2324, 26)),
+}
+
+
+def ensure_turkey() -> None:
+    TR_DIR.mkdir(parents=True, exist_ok=True)
+    for name, url, _sex in TR_FILES:
+        dest = TR_DIR / name
+        if dest.exists() and dest.stat().st_size > 8000 and dest.read_bytes().startswith(b"PK"):
+            continue
+        body = read_https(url, 60, {"User-Agent": BROWSER})
+        if not body.startswith(b"PK"):
+            raise SystemExit(f"TR {name} is not the workbook")
+        dest.write_bytes(body)
+
+
+def parse_turkey(path: Path, sex_label: str) -> dict[int, dict[str, tuple[int, int]]]:
+    import openpyxl
+
+    wb = openpyxl.load_workbook(path, data_only=True)
+    ws = wb.active
+    header = [cell.value for cell in next(ws.iter_rows(min_row=2, max_row=2))]
+    if header[:6] != ["Doğum Yılı", "Düzey", "İsim", "Cinsiyet", "Sayı", "Sıra"]:
+        raise SystemExit(f"TR {path.name} header is {header[:6]}")
+    by_year: dict[int, dict[str, tuple[int, int]]] = defaultdict(dict)
+    for row in ws.iter_rows(min_row=3, values_only=True):
+        if row[0] is None:
+            continue
+        year, level, name, sex, count, rank = row
+        if level != "TÜRKİYE":
+            raise SystemExit(f"TR {path.name} {year} is {level}, not the national row")
+        if sex != sex_label:
+            raise SystemExit(f"TR {path.name} {year} {name} is {sex}")
+        year = int(year)
+        count = int(count)
+        rank = int(rank)
+        if name in by_year[year]:
+            raise SystemExit(f"TR {year} repeats {name}")
+        by_year[year][name] = (count, rank)
+    return by_year
+
+
+def build_turkey() -> dict:
+    ensure_turkey()
+    window = defaultdict(lambda: defaultdict(int))
+    girls = defaultdict(lambda: defaultdict(int))
+    boys = defaultdict(lambda: defaultdict(int))
+    folded_year = defaultdict(lambda: defaultdict(int))
+    parsed = {}
+    for filename, _url, sex_label in TR_FILES:
+        code = "b" if sex_label == "Erkek" else "g"
+        parsed[code] = parse_turkey(TR_DIR / filename, sex_label)
+    years = sorted(set(parsed["b"]) | set(parsed["g"]))
+    if years != list(range(2018, 2026)):
+        raise SystemExit(f"TR years are {years}")
+    for year in years:
+        for code, store in (("b", boys), ("g", girls)):
+            rows = parsed[code][year]
+            ranks = sorted(rank for _count, rank in rows.values())
+            if ranks[0] != 1 or ranks[-1] != 30 or len(rows) not in {30, 31}:
+                raise SystemExit(f"TR {year} {code} is not the top 30: {len(rows)} rows, ranks {ranks[0]}–{ranks[-1]}")
+            if len(rows) == 31:
+                tied = tuple(
+                    (name, count, rank)
+                    for name, (count, rank) in sorted(rows.items(), key=lambda item: (item[1][1], item[0]))
+                    if sum(1 for _n, pair in rows.items() if pair[1] == rank) > 1
+                )
+                if tied != TR_TIES[(year, code)]:
+                    raise SystemExit(f"TR {year} {code} tie is {tied}")
+            elif (year, code) in TR_TIES:
+                raise SystemExit(f"TR {year} {code} lost its tie")
+            for name, (count, _rank) in rows.items():
+                if count < 40:
+                    raise SystemExit(f"TR {year} {name} is under the floor: {count}")
+                window[year][name] += count
+                store[year][name] += count
+                folded_year[fold(name)][year] += count
+        shared = set(map(fold, boys[year])) & set(map(fold, girls[year]))
+        if shared:
+            raise SystemExit(f"TR {year} uses one spelling for both sexes: {sorted(shared)[:5]}")
+    if boys[2025]["ALPARSLAN"] != 7509 or girls[2025]["ALYA"] != 8739:
+        raise SystemExit("TR 2025 is not the portal top")
+    if boys[2025]["GÖKTUĞ"] != 6029 or girls[2025]["DEFNE"] != 7716:
+        raise SystemExit("TR 2025 ranks 2 drifted")
+    if boys[2018]["YUSUF"] != 9583 or girls[2018]["ZEYNEP"] != 14183:
+        raise SystemExit("TR 2018 is not the portal top")
+    if boys[2018]["ALPARSLAN"] != 2645 or girls[2018]["ALYA"] != 2991:
+        raise SystemExit("TR 2018 Alparslan or Alya drifted")
+    if "GÖKTUĞ" in boys[2018] or "GÖKÇE" in girls[2018]:
+        raise SystemExit("TR put a later name into 2018")
+    if sum(window[2018].values()) != 266397 or sum(window[2025].values()) != 211258:
+        raise SystemExit(f"TR sums are {sum(window[2018].values())} and {sum(window[2025].values())}")
+    bar = common_bar(sum(window[2018].values()))
+    if bar != 40:
+        raise SystemExit(f"TR bar moved off 40: {bar}")
+    origin_of: dict[str, str] = {}
+    lookup = {name: "foreign" for name in origin_of}
+    cat_of = classify(folded_year, lookup, 2018, bar, "TR", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "TR", window, girls, boys, cat_of, 2018, 2025,
+        {
+            "YUSUF": "traditional",
+            "ZEYNEP": "traditional",
+            "ALPARSLAN": "traditional",
+            "ALYA": "traditional",
+            "DEFNE": "traditional",
+            "GOKTUG": "modern",
+            "METEHAN": "modern",
+            "MIRAN": "modern",
+            "GOKCE": "modern",
+            "UMAY": "modern",
+            "ATLAS": "modern",
+        },
+        200_000, 280_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if by_period["2018"]["traditional"] != 100.0 or by_period["2018"]["foreign"] != 0:
+        raise SystemExit(f"TR 2018 bands drifted: {by_period['2018']}")
+    if by_period["2021"]["traditional"] != 84.9 or by_period["2021"]["modern"] != 15.1:
+        raise SystemExit(f"TR 2021 bands drifted: {by_period['2021']}")
+    if by_period["2025"]["traditional"] != 59.5 or by_period["2025"]["modern"] != 40.5 or by_period["2025"]["foreign"] != 0:
+        raise SystemExit(f"TR 2025 bands drifted: {by_period['2025']}")
+    print(
+        "TR pins checked",
+        by_period["2025"]["births"],
+        by_period["2025"]["traditional"],
+        by_period["2025"]["modern"],
+    )
+    return with_sex(
+        {
+            "iso2": "TR",
+            "name": "Turkey",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "top 30",
+            "continent": "europe",
+            "confidence_note": "Official population register, Turkish Statistical Institute. The file is the national top 30 of names given to babies, not every birth. The categories are a reading of the spellings, not an institute classification.",
+            "grain_note": "Annual national top 30 of each sex, 2018–2025, level Türkiye. A province is not added. The stock of names in the living register is not used.",
+            "vintage_note": bar_sentence(bar, 2018) + " The denominator is that top 30, not every birth. Yusuf, Zeynep, Alparslan, Alya, and Defne are already in the 2018 top, so they stay traditional. Göktuğ, Metehan, Miran, Gökçe, Umay, and Atlas join later and are modern. This top has no foreign list.",
+            "denominator": "Published counts in the institute’s national top 30 of each sex. A name outside that top is absent, not set to zero. A province is not added. The table of names in use among the whole population is a living stock and is not used. The birth bulletin is not mixed in.",
+            "sources": [
+                {
+                    "label": "Turkish Statistical Institute, most given baby names, national top 30, 2018–2025",
+                    "url": TR_PAGE,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the institute’s national top 30 of names given to babies, girls and boys, from 2018 to 2025. The level is Türkiye. A province is not added. The other table, of names most used in the whole population, is a living stock and is not used. The birth bulletin is a second reading and is not mixed in. In 2025 the portal counts Alparslan at 7,509 and Alya at 8,739. 2026 is not in the file.",
+                "A tie keeps both spellings at that rank, and the list still ends at rank 30, so that year has 31 names. In 2020 Ayaz and Muhammed are both 3,451 at rank 15. In 2023 Alperen and Yiğit are both 2,532 at rank 24. In 2021 İkra and Esila are both 2,324 at rank 26. A compound such as Ömer Asaf stays one name.",
+                "The denominator is the published top. A name that never reaches it is absent, not set to zero. The total of all births is not the denominator. In 2018 the published top is 266,397 children. In 2025 it is 211,258.",
+                f"The bands are ruleset v1. A name given to at least {bar} children in 2018 is traditional. Yusuf, Zeynep, Alparslan, Alya, and Defne are. A name that joins the top later is modern. Göktuğ, Metehan, Miran, Gökçe, Umay, and Atlas are modern. Turkish and the shared European stock stay local. This top has no foreign list.",
+                "Girls and boys are in the file. They use the same categories. The commonness test is run on both sexes together. The two sexes do not share a spelling in one year.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def listed_on_page(payload: dict) -> bool:
     """List a register when the pool is deep enough and the file has more than one year.
 
     A complete register counts. A floor such as ≥10 or ≥200 counts. A top 50 or a top 100 counts.
-    Europe keeps that bar: a top 10, a top 20, a top 5, or a single year stays off the index.
+    Europe also lists a top 30 when the file covers more than five years.
+    A top 20, a top 10, a top 5, or a single year stays off Europe.
     South America and Asia also list a top 20 when the file covers more than five years.
     A top 10 stays off those maps. Africa still lists a top 10 over more than five years,
     and the index drops every African register when fewer than five would be listed.
@@ -6262,6 +6437,8 @@ def listed_on_page(payload: dict) -> bool:
         if depth >= 50:
             return True
         continent = payload.get("continent")
+        if depth >= 30 and len(years) > 5 and continent == "europe":
+            return True
         if depth >= 20 and len(years) > 5 and continent in {"south-america", "asia"}:
             return True
         if depth >= 10 and len(years) > 5 and continent == "africa":
@@ -6297,6 +6474,7 @@ def main() -> None:
     finland = build_finland()
     czechia = build_czechia()
     croatia = build_croatia()
+    turkey = build_turkey()
     portugal = build_portugal()
     luxembourg = build_luxembourg()
     iceland = build_iceland()
@@ -6314,7 +6492,7 @@ def main() -> None:
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
-        czechia, croatia, portugal, luxembourg, iceland, bulgaria, romania, brazil,
+        czechia, croatia, turkey, portugal, luxembourg, iceland, bulgaria, romania, brazil,
         japan, chile, korea, argentina, belgium, ecuador, south_africa,
     )
     for payload in payloads:

@@ -163,7 +163,7 @@ body {
 }
 
 #map path.live { fill: #1b4a36; stroke: #c6a35a; stroke-width: 1.5; cursor: pointer; }
-#map path.on { fill: #1f6b45; stroke: #f0d48a; stroke-width: 2.2; cursor: pointer; }
+#map path.on { fill: #248556; stroke: #f0d48a; stroke-width: 2.4; cursor: pointer; filter: drop-shadow(0 0 1px #f0d48a); }
 #map path.live:hover, #map path.on:hover { fill: #2a7a52; }
 #map path.off { pointer-events: none; }
 #map path.hit {
@@ -327,8 +327,22 @@ body {
 .grade-c { color: var(--foreign); }
 .rank-table th:nth-child(2), .rank-table td:nth-child(2) { text-align: left; }
 .rank-table a { color: var(--ink); text-decoration: none; }
-.rank-table tr[aria-current="true"] td { background: rgba(212, 175, 90, 0.12); }
-.rank-table tr[aria-current="true"] .place { color: var(--gold); }
+.rank-table td.name {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+.rank-table td.name .quiet {
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 11px;
+  font-weight: 400;
+}
+.rank-table tr[aria-current="true"] td { background: rgba(212, 175, 90, 0.16); }
+.rank-table tr[aria-current="true"] .place {
+  color: var(--gold);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+.rank-table tr[aria-current="true"] td.name a { color: #f6f1e6; }
 .rank-table .local { color: var(--gold); font-size: 15px; }
 
 label {

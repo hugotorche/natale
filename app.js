@@ -447,7 +447,7 @@ function renderRank(reveal) {
     const onContinent = state.index.countries.some((country) => continentOf(country) === state.continent);
     empty.textContent = onContinent
       ? "No register publishes a year in this range."
-      : "No register here has a counted name pool across several years. Europe needs at least a top 50. South America and Asia also list a top 20 when it covers more than five years. Africa appears once five registers are listed.";
+      : "No register here has a counted name pool across several years. Europe needs at least a top 50, and also lists a top 30 when it covers more than five years. South America and Asia also list a top 20 when it covers more than five years. Africa appears once five registers are listed.";
     $("rank").replaceChildren(empty);
     return;
   }
@@ -477,6 +477,7 @@ function renderRank(reveal) {
     place.textContent = String(index + 1);
     tr.append(place);
     const name = document.createElement("td");
+    name.className = "name";
     const link = document.createElement("a");
     link.href = escapeHash(country.iso2);
     link.textContent = country.name;
@@ -590,7 +591,12 @@ function renderMap() {
   const drawing = activeMap();
   const kicker = $("map-kicker");
   const label = continentLabel(state.continent);
-  if (kicker) kicker.textContent = label;
+  const here = state.index && state.index.countries.find((country) => country.iso2 === state.iso);
+  if (kicker) {
+    kicker.textContent = here && continentOf(here) === state.continent
+      ? label + " · " + here.name
+      : label;
+  }
   svg.setAttribute("aria-label", label + ". Choose a register.");
   if (!drawing) {
     note.textContent = "The map did not load. The ranking still opens a register.";
@@ -1314,9 +1320,13 @@ function displayName(name) {
   if (!letters.length || letters.some((ch) => ch !== ch.toUpperCase())) return text;
   let capital = true;
   let out = "";
+  const turkish = /[İıŞşĞğÜüÖöÇç]/.test(text);
   for (const ch of text) {
     if (/\p{L}/u.test(ch)) {
-      out += capital ? ch.toLocaleUpperCase("und") : ch.toLocaleLowerCase("und");
+      let lower = ch.toLocaleLowerCase("und");
+      if (ch === "İ") lower = "i";
+      else if (turkish && ch === "I") lower = "ı";
+      out += capital ? ch.toLocaleUpperCase("und") : lower;
       capital = false;
     } else {
       out += ch;
