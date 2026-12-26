@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Turkey
+
+- **Date:** 2026-12-26
+- **Status:** shipped
+- **Commit:** `e3c636b`
+- **Shipped:** Turkey is the Turkish Statistical Institute’s national top 30 of each sex, 2018–2025, grade B, on Europe. In 2025 traditional is 59.5, modern 40.5, foreign is 0, and local is 100. Alparslan is 7,509 and Alya is 8,739. Europe lists a top 30 over more than five years. A top 20 stays off Europe. The ranking shows the country name in the text face, and the selected row has a gold bar. The map names the selected country.
+- **Limits:** 2026 is not in the file. A province is not added. The living-name table is not used. The birth bulletin is not mixed in. Yusuf, Zeynep, Alparslan, Alya, and Defne are traditional. Göktuğ, Metehan, Miran, Gökçe, Umay, and Atlas are modern. Portugal, Germany, Luxembourg, Iceland, Bulgaria, Romania, the Czech Republic, and South Africa stay off. The page lists twenty-eight registers.
+
 ### Spelling sex, Korean romaji, and a top 20
 
 - **Date:** 2026-12-26
