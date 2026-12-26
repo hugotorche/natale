@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Name text beside the chart
+
+- **Date:** 2026-12-26
+- **Status:** shipped
+- **Commit:** `610316b`
+- **Shipped:** On Names, the name, its share, and the change sit in a narrow column. The chart sits to the right and keeps the whole line. On a narrow screen the text sits above the chart. A year label is left off when it would sit on the year before the last.
+- **Limits:** The ranking stays on the left. Stock, how common, Suggest, and Look up stay above the name.
+
 ### Names year, and the whole line
 
 - **Date:** 2026-12-26

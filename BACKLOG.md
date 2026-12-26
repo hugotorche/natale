@@ -22,6 +22,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-26: On Names, the name and its change sit in a narrow column and the chart sits to the right. On a narrow screen the text sits above the chart. See `FEATURES.md`.
 - 2026-12-26: The Names year slider sits on its own row under the country and the switches. The page does not print the romaji gloss. The name chart keeps the whole line. The list label matches the rows on the page. See `FEATURES.md`.
 - 2026-12-26: Order by is quiet words. The legend is one scrolling row. Other foreign stays one figure. Origins and Names fill a desktop window. The Names year slider sits beside the country. Canada, Mexico, Australia, and the Philippines stay off. North America and South America stay two maps. See `FEATURES.md`.
 - 2026-12-26: A click on a lit country selects that register. The United States is on North America, marked `≥5`, grade B, for 1880–2025. Canada and Mexico stay dim. See `FEATURES.md`.
