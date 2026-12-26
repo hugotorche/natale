@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Fit, and a quieter year card
+
+- **Date:** 2026-12-26
+- **Status:** shipped
+- **Commit:** `040207c`
+- **Shipped:** Order by uses the same quiet words as All, Girls, and Boys. The legend stays on one row and scrolls sideways. Other foreign stays one figure, and the year card does not list the small origins inside it. On a desktop, Origins and Names fill the window and the page does not scroll. Sources may scroll. On a phone the page stacks and scrolls down, and it does not scroll sideways. The Names year slider sits to the right of the country name. Canada, Mexico, Australia, and the Philippines stay off. North America and South America stay two maps. The page still lists twenty-nine registers.
+- **Limits:** Statistics Canada table 17-10-0147 returned a security check. The Alberta workbook is a province. Mexico’s birth file has no given-name column. Australia has no national office file, and a state top is not summed. The Philippines file in hand is a top 10. A combined America map would shrink every country in the short card.
+
 ### Map click and the United States
 
 - **Date:** 2026-12-26
