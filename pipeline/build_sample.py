@@ -32,6 +32,7 @@ Argentina: Dirección Nacional de Población, given-name frequency by province a
 Belgium: Statbel, national first names of newborns, girls and boys, 1995–2025. Counts from 5. The Belgique column only. A region is not added. The vintage bar is 1995. 2026 is not in the file.
 Ecuador: INEC first given names on DIGERCIC birth inscriptions, 1900–2025, including people who have died. Every place is added once. The year is the inscription, not the birth. 1900–2024 is the legal name at the close of 2024. From 2025 the name stays as inscribed. The vintage bar is 1900. 2026 is not in the file.
 South Africa: Statistics South Africa P0305, national top 10 of first forenames, girls and boys, 2017–2024. A second forename and a surname are not used. 2014–2016 did not split first from middle. 2025 was not opened. A province is not added. The vintage bar is 2017. The page lists Africa only when at least five African registers are listed.
+United States: Social Security Administration national file, names given at least five times, 1880–2025. Card applications, not every birth. The office zip returned 403. The counts are the national year files of that release. A state file is not added. A territory file is not added. The vintage bar is 1880.
 
 A quarter is produced only when all three months of that quarter were published.
 None of these registers publish months, so every shipped series stays annual.
@@ -6413,6 +6414,186 @@ def build_turkey() -> dict:
     )
 
 
+US_DIR = RAW / "united-states"
+US_URL = "https://www.ssa.gov/oact/babynames/names.zip"
+US_TOTALS = {
+    1880: 201484, 1881: 192688, 1882: 221533, 1883: 216945, 1884: 243460, 1885: 240854, 1886: 255316, 1887: 247391,
+    1888: 299474, 1889: 288946, 1890: 301401, 1891: 286673, 1892: 334374, 1893: 325223, 1894: 338690, 1895: 351020,
+    1896: 357483, 1897: 346957, 1898: 381454, 1899: 339233, 1900: 450258, 1901: 345812, 1902: 386733, 1903: 381200,
+    1904: 403484, 1905: 423923, 1906: 428451, 1907: 465390, 1908: 488648, 1909: 511224, 1910: 590711, 1911: 644279,
+    1912: 988061, 1913: 1137112, 1914: 1416343, 1915: 1832427, 1916: 1934414, 1917: 2006749, 1918: 2171111, 1919: 2110239,
+    1920: 2262645, 1921: 2334507, 1922: 2289157, 1923: 2302468, 1924: 2381614, 1925: 2333303, 1926: 2295906, 1927: 2319346,
+    1928: 2260931, 1929: 2192176, 1930: 2223305, 1931: 2104393, 1932: 2111305, 1933: 1999456, 1934: 2076821, 1935: 2089928,
+    1936: 2077595, 1937: 2130692, 1938: 2212603, 1939: 2203464, 1940: 2302700, 1941: 2436437, 1942: 2731880, 1943: 2822590,
+    1944: 2690098, 1945: 2652945, 1946: 3195328, 1947: 3602365, 1948: 3452526, 1949: 3484816, 1950: 3503316, 1951: 3683696,
+    1952: 3797968, 1953: 3853600, 1954: 3980666, 1955: 4015166, 1956: 4123005, 1957: 4202087, 1958: 4134028, 1959: 4157980,
+    1960: 4154261, 1961: 4142690, 1962: 4035375, 1963: 3958585, 1964: 3887553, 1965: 3625307, 1966: 3475638, 1967: 3394836,
+    1968: 3378363, 1969: 3475190, 1970: 3606373, 1971: 3432270, 1972: 3142852, 1973: 3016785, 1974: 3039868, 1975: 3019218,
+    1976: 3034106, 1977: 3176366, 1978: 3173696, 1979: 3326804, 1980: 3444258, 1981: 3459237, 1982: 3507772, 1983: 3463173,
+    1984: 3488665, 1985: 3569038, 1986: 3557062, 1987: 3605616, 1988: 3695137, 1989: 3844480, 1990: 3952585, 1991: 3895335,
+    1992: 3841340, 1993: 3770400, 1994: 3717784, 1995: 3662249, 1996: 3647307, 1997: 3625850, 1998: 3678315, 1999: 3693973,
+    2000: 3780037, 2001: 3743505, 2002: 3738396, 2003: 3802494, 2004: 3821229, 2005: 3845147, 2006: 3956482, 2007: 3998031,
+    2008: 3931088, 2009: 3820687, 2010: 3696271, 2011: 3658318, 2012: 3657999, 2013: 3646327, 2014: 3707226, 2015: 3701841,
+    2016: 3669760, 2017: 3577417, 2018: 3517232, 2019: 3472582, 2020: 3342625, 2021: 3390343, 2022: 3386139, 2023: 3315158,
+    2024: 3343078, 2025: 3315343,
+}
+
+
+def read_united_states() -> tuple[dict, dict, dict]:
+    """National year files, one spelling, one sex, one count.
+
+    The office zip is names.zip. A line with a state or a fourth field is
+    the state file and is refused. A count under 5 is already absent.
+    """
+    paths = sorted(US_DIR.glob("yob*.txt"))
+    got = {int(path.stem[3:]) for path in paths if path.stem[3:].isdigit()}
+    if got != set(range(1880, 2026)):
+        missing = sorted(set(range(1880, 2026)) - got)
+        raise SystemExit(
+            f"US national year files are incomplete ({missing[:8]}). "
+            f"The file is {US_URL}. An HTML refusal is not saved."
+        )
+    window: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    girls: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    boys: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for path in paths:
+        year = int(path.stem[3:])
+        if year not in range(1880, 2026):
+            continue
+        seen: set[tuple[str, str]] = set()
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            parts = line.split(",")
+            if len(parts) != 3:
+                raise SystemExit(f"US {year} is not the national file: {line!r}")
+            name, sex, raw = parts
+            if sex not in {"F", "M"} or not name:
+                raise SystemExit(f"US {year} has a row that is not a name and a sex: {line!r}")
+            count = int(raw)
+            if count < 5:
+                raise SystemExit(f"US {year} {name} is under 5, which this file does not publish")
+            key = (name, sex)
+            if key in seen:
+                raise SystemExit(f"US {year} repeats {name} {sex}")
+            seen.add(key)
+            window[year][name] += count
+            (girls if sex == "F" else boys)[year][name] += count
+    return window, girls, boys
+
+
+def build_united_states() -> dict:
+    """National Social Security card applications, 1880–2025.
+
+    Names given fewer than five times are already absent. The state file
+    and the territory file are different cuts and are not added. Counts
+    before 1937 are applications, and many people born then never applied.
+    """
+    window, girls, boys = read_united_states()
+    for year, total in US_TOTALS.items():
+        if sum(window[year].values()) != total:
+            raise SystemExit(f"US {year} published total drifted: {sum(window[year].values())} != {total}")
+    if (
+        girls[1880]["Mary"] != 7065
+        or boys[1880]["John"] != 9655
+        or boys[1880]["William"] != 9532
+        or girls[1880]["Emma"] != 2003
+        or girls[1880]["Olivia"] != 44
+        or boys[1880]["Noah"] != 103
+        or girls[1880].get("Liam", 0) != 0
+        or boys[1880].get("Liam", 0) != 0
+        or boys[2024]["Liam"] != 22252
+        or girls[2024].get("Liam", 0) != 36
+        or girls[2024]["Olivia"] != 14772
+        or boys[2024].get("Olivia", 0) != 16
+        or boys[2025]["Liam"] != 20818
+        or boys[2025]["Noah"] != 20358
+        or girls[2025]["Olivia"] != 13544
+        or girls[2025]["Charlotte"] != 13400
+        or girls[2025]["Emma"] != 12754
+    ):
+        raise SystemExit("US leaders drifted")
+    folded_year: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    for year, rows in window.items():
+        for name, count in rows.items():
+            folded_year[fold(name)][year] += count
+    bar = common_bar(sum(window[1880].values()))
+    if bar != 40:
+        raise SystemExit(f"US bar drifted to {bar}")
+    origin_of: dict[str, str] = {}
+    cat_of = classify(folded_year, {}, 1880, bar, "US", origin_of)
+    rows, girl_rows, boy_rows = finish_register(
+        "US", window, girls, boys, cat_of, 1880, 2025,
+        {
+            fold("Mary"): "traditional",
+            fold("John"): "traditional",
+            fold("Emma"): "traditional",
+            fold("Noah"): "traditional",
+            fold("Olivia"): "traditional",
+            fold("Liam"): "modern",
+            fold("Mateo"): "modern",
+            fold("Sofia"): "modern",
+        },
+        180_000, 4_300_000, origin_of,
+    )
+    by_period = {row["period"]: row for row in rows}
+    if (
+        by_period["1880"]["births"] != 201_484
+        or by_period["1880"]["traditional"] != 92.5
+        or by_period["1880"]["modern"] != 7.5
+        or by_period["1880"]["foreign"] != 0
+        or by_period["1950"]["births"] != 3_503_316
+        or by_period["1950"]["traditional"] != 52.6
+        or by_period["1950"]["modern"] != 47.4
+        or by_period["2024"]["births"] != 3_343_078
+        or by_period["2025"]["births"] != 3_315_343
+        or by_period["2025"]["traditional"] != 23.7
+        or by_period["2025"]["modern"] != 76.2
+        or by_period["2025"]["foreign"] != 0.1
+        or by_period["2025"]["unclassified"] != 0.0
+        or girl_rows[0]["births"] != 90_994
+        or boy_rows[0]["births"] != 110_490
+        or girl_rows[-1]["births"] != 1_607_267
+        or boy_rows[-1]["births"] != 1_708_076
+    ):
+        raise SystemExit(f"US bands drifted: {by_period['1880']} {by_period['2025']}")
+    print("US pins checked", by_period["2025"]["births"], by_period["2025"]["traditional"], by_period["2025"]["modern"])
+    print_snapshot("US", rows, (1880, 2025))
+    return with_sex(
+        {
+            "iso2": "US",
+            "name": "United States",
+            "granularity": "year",
+            "confidence": "B",
+            "coverage": "≥5",
+            "continent": "north-america",
+            "confidence_note": "Grade B. Social Security card applications for people born in the United States, not the birth register. A name given fewer than five times is left out. Many people born before 1937 never applied. The categories are a reading of the spellings, not an office classification.",
+            "grain_note": "Annual national file, girls and boys, 1880 to 2025. Names under five are omitted, not set to zero. A state is not added. A territory is not added.",
+            "vintage_note": bar_sentence(bar, 1880) + " John, Mary, William, Emma, Noah, and Olivia already clear that bar, so they stay traditional. Liam is absent in 1880 and first clears it in 1963, so Liam is modern. Mateo and Sofia join later and are modern. English and the shared European stock stay local. The language reading does not move a name the bar already placed.",
+            "denominator": "Published national counts of Social Security card applications, by year of birth. A name given fewer than five times is absent, not set to zero. The total of all births is not the denominator. The state file and the territory file are not added.",
+            "sources": [
+                {
+                    "label": "Social Security Administration, national names from card applications, 1880–2025",
+                    "url": US_URL,
+                },
+                {"label": "Ruleset v1", "url": GITHUB_RULES},
+            ],
+            "methodology": [
+                "The counts are the Social Security Administration’s national file of first names on card applications, by year of birth, from 1880 to 2025. Each year file is a spelling, a sex, and a count. A name given fewer than five times is already absent. The office zip returned 403 from this machine on 26 December 2026, so the counts are the national year files of that May 2026 release. The 1880 file still opens Mary, F, 7,065, which is the national file and not a later edition of the counts.",
+                "The state file is a different cut and is not added. The territory file is not added. In 2024 the national file counts Liam at 22,252 boys and 36 girls. A press pair that prints 22,288 and 22,252 is those two cuts of this file, and neither reprint is the source.",
+                "These are applications, not every birth. Many people born before 1937 never applied for a card, so the early years are a smaller pool. The denominator is the published file. In 1880 it is 201,484 applications. In 2025 it is 3,315,343.",
+                "The vintage bar is 1880. The scaled share of 100 children in France in 1950 is under 40, so the bar stays at 40. John had 9,655 boys that year and Mary had 7,065 girls. Emma, Noah, and Olivia also clear 40, so they are traditional. Liam does not appear in 1880. The name first reaches 40 in 1963, so Liam is modern. Mateo and Sofia are modern.",
+                "Girls and boys are in the file. They use the same categories. The commonness test is run on both sexes together. English and the shared European stock stay local. A spelling under the bar from another language is foreign. There is no separate foreign list.",
+            ],
+            "categories": CATS,
+            "ruleset": "v1",
+            "series": rows,
+        },
+        girl_rows,
+        boy_rows,
+    )
+
+
 def listed_on_page(payload: dict) -> bool:
     """List a register when the pool is deep enough and the file has more than one year.
 
@@ -6488,12 +6669,14 @@ def main() -> None:
     belgium = build_belgium()
     ecuador = build_ecuador()
     south_africa = build_south_africa()
+    united_states = build_united_states()
     payloads = (
         france, ireland, england, scotland, northern_ireland,
         austria, switzerland, poland, sweden, slovenia, latvia, norway,
         germany, denmark, spain, italy, netherlands, slovakia, hungary, finland,
         czechia, croatia, turkey, portugal, luxembourg, iceland, bulgaria, romania, brazil,
         japan, chile, korea, argentina, belgium, ecuador, south_africa,
+        united_states,
     )
     for payload in payloads:
         if payload["granularity"] != "year":

@@ -51,6 +51,7 @@ const state = {
   southAmerica: null,
   asia: null,
   africa: null,
+  northAmerica: null,
   continent: "europe",
   country: null,
   iso: "FR",
@@ -447,7 +448,7 @@ function renderRank(reveal) {
     const onContinent = state.index.countries.some((country) => continentOf(country) === state.continent);
     empty.textContent = onContinent
       ? "No register publishes a year in this range."
-      : "No register here has a counted name pool across several years. Europe needs at least a top 50, and also lists a top 30 when it covers more than five years. South America and Asia also list a top 20 when it covers more than five years. Africa appears once five registers are listed.";
+      : "No register here has a counted name pool across several years. Europe needs at least a top 50, and also lists a top 30 when it covers more than five years. South America and Asia also list a top 20 when it covers more than five years. North America lists a counted national file. Africa appears once five registers are listed.";
     $("rank").replaceChildren(empty);
     return;
   }
@@ -527,14 +528,16 @@ function listedOnContinent(id) {
 }
 
 function continentExposed(id) {
-  if (id !== "africa") return true;
-  return listedOnContinent("africa") >= 5;
+  if (id === "africa") return listedOnContinent("africa") >= 5;
+  if (id === "north-america") return listedOnContinent("north-america") >= 1;
+  return true;
 }
 
 function continentLabel(id) {
   if (id === "south-america") return "South America";
   if (id === "asia") return "Asia";
   if (id === "africa") return "Africa";
+  if (id === "north-america") return "North America";
   return "Europe";
 }
 
@@ -542,6 +545,7 @@ function activeMap() {
   if (state.continent === "south-america") return state.southAmerica;
   if (state.continent === "asia") return state.asia;
   if (state.continent === "africa") return state.africa;
+  if (state.continent === "north-america") return state.northAmerica;
   return state.europe;
 }
 
@@ -551,7 +555,7 @@ function renderContinents() {
   if (!continentExposed(state.continent)) state.continent = "europe";
   host.hidden = false;
   host.replaceChildren();
-  for (const [id, label] of [["europe", "Europe"], ["south-america", "South America"], ["asia", "Asia"], ["africa", "Africa"]]) {
+  for (const [id, label] of [["europe", "Europe"], ["north-america", "North America"], ["south-america", "South America"], ["asia", "Asia"], ["africa", "Africa"]]) {
     if (!continentExposed(id)) continue;
     const button = document.createElement("button");
     button.type = "button";
@@ -598,7 +602,7 @@ function renderMap() {
   }
   const ns = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", drawing.viewBox);
-  const meet = state.continent === "south-america" || state.continent === "asia" || state.continent === "africa";
+  const meet = state.continent === "south-america" || state.continent === "asia" || state.continent === "africa" || state.continent === "north-america";
   svg.setAttribute("preserveAspectRatio", meet ? "xMidYMid meet" : "none");
   const box = drawing.viewBox.split(/[\s,]+/).map(Number);
   if (box.length === 4 && box[2] > 0 && box[3] > 0) {
@@ -2296,6 +2300,11 @@ async function main() {
     state.africa = await loadJson("data/africa.json");
   } catch (error) {
     state.africa = null;
+  }
+  try {
+    state.northAmerica = await loadJson("data/north-america.json");
+  } catch (error) {
+    state.northAmerica = null;
   }
   renderYears();
   const route = readHash();

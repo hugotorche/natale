@@ -162,8 +162,8 @@ body {
   stroke-width: 0.8;
 }
 
-#map path.live { fill: #1b4a36; stroke: #c6a35a; stroke-width: 1.5; cursor: pointer; }
-#map path.on { fill: #1f6b45; stroke: #f0d48a; stroke-width: 2.2; cursor: pointer; }
+#map path.live { fill: #1b4a36; stroke: #c6a35a; stroke-width: 1.5; cursor: pointer; pointer-events: none; }
+#map path.on { fill: #1f6b45; stroke: #f0d48a; stroke-width: 2.2; cursor: pointer; pointer-events: none; }
 #map path.live:hover, #map path.on:hover { fill: #2a7a52; }
 #map path.off { pointer-events: none; }
 #map path.hit {
@@ -172,6 +172,7 @@ body {
   stroke-width: 8;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
+  pointer-events: all;
 }
 #map path.hit:hover + path.live,
 #map path.hit:hover + path.on { fill: #2a7a52; }

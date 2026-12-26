@@ -56,6 +56,7 @@ LOCAL = {
     "AL": {"Albanian", "European"},
     "XK": {"Albanian", "European"},
     "TR": {"Turkish", "European"},
+    "US": {"English", "European"},
     "MD": {"Romanian", "European"},
     "BG": {"Bulgarian", "Slavic", "European"},
     "CY": {"Greek", "European"},
