@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Names year, and the whole line
+
+- **Date:** 2026-12-26
+- **Status:** shipped
+- **Commit:** `ab9f012`
+- **Shipped:** The Names year slider sits on its own row under the country and the switches. The page does not print the romaji gloss. A name with no printed reading stays in kanji. The name chart keeps the whole line, the baseline, and the year labels in the space left under the controls. The list label is the number of rows on the page, and those rows stay visible.
+- **Limits:** The empty-roster sentence stays. Kanji, Hangul, and Romaji stay as switches. The count stays the original spelling.
+
 ### Fit, and a quieter year card
 
 - **Date:** 2026-12-26
