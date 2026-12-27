@@ -1122,6 +1122,7 @@ summary { cursor: pointer; }
     padding: 0 12px;
     line-height: 34px;
   }
+  #continents { flex-wrap: nowrap; }
   #names-view .name-year { max-width: none; margin-left: 0; width: 100%; }
   #map { height: min(42vh, 280px); }
   .tabs { align-self: stretch; width: 100%; justify-content: flex-start; }
@@ -1168,6 +1169,52 @@ summary { cursor: pointer; }
   .across-pick { width: 100%; }
   .source-kicker { line-height: 1.45; }
   .source-links { width: 100%; }
+}
+
+@media (max-width: 759px) and (min-width: 701px) {
+  #continents { flex-wrap: nowrap; gap: 4px; }
+  #continents button {
+    padding: 0 6px;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 439px) {
+  #continents { gap: 4px; }
+  #continents button {
+    padding: 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-width: 374px) {
+  #continents button {
+    padding: 0 5px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-width: 339px) {
+  #continents { gap: 3px; }
+  #continents button {
+    padding: 0 4px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 318px) {
+  #continents { gap: 2px; }
+  #continents button {
+    padding: 0 3px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 289px) {
+  #continents button { padding: 0 2px; }
 }
 
 @media (max-width: 340px) {
