@@ -779,12 +779,31 @@ h1 {
 }
 #names-foot { margin-top: 18px; }
 #names-across { margin-top: 4px; }
-#across-lead, #across-foot { margin-top: 8px; }
-.across-countries { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 4px; }
-.across-group .kicker { margin: 0 0 6px; }
-.across-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.across-row .country[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
-#across-look { margin-top: 14px; max-width: 420px; }
+.across-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin: 8px 0 4px;
+}
+.across-chosen { display: flex; flex-wrap: wrap; gap: 8px; }
+.across-chosen .country[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+#across-add {
+  display: block;
+  width: min(240px, 100%);
+  min-height: 44px;
+  margin-top: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#across-look { margin-top: 10px; max-width: 420px; }
 #across-look input { width: 100%; }
 .across-lookup { margin-top: 12px; }
 .across-lookup:empty { display: none; margin: 0; }
@@ -799,8 +818,21 @@ h1 {
   letter-spacing: 0.04em;
 }
 #across-count { margin: 10px 0 8px; }
-#across-foot { margin-top: 10px; }
 .across-list { min-width: 0; }
+.across-method {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.across-method summary {
+  cursor: pointer;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.across-method p { margin: 8px 0 0; max-width: 68ch; }
 .across-rows { display: flex; flex-direction: column; }
 .across-row-btn {
   display: grid;
@@ -983,15 +1015,17 @@ summary { cursor: pointer; }
     overflow: auto;
   }
   body:has(#names-across:not([hidden])) .board { display: none; }
-  body:has(#names-view:not([hidden])) .across-countries {
+  body:has(#names-view:not([hidden])) .across-pick,
+  body:has(#names-view:not([hidden])) #across-look,
+  body:has(#names-view:not([hidden])) #across-lookup,
+  body:has(#names-view:not([hidden])) #across-count,
+  body:has(#names-view:not([hidden])) .across-method {
     flex: 0 0 auto;
-    max-height: none;
-    overflow: visible;
   }
   body:has(#names-view:not([hidden])) .across-list {
-    flex: 0 0 auto;
+    flex: 1 1 0;
     min-height: 0;
-    overflow: visible;
+    overflow: auto;
   }
   body:has(#names-view:not([hidden])) .names-controls {
     flex: 1;
