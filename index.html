@@ -78,12 +78,29 @@
       <div class="names-head">
         <h1 id="names-name"></h1>
         <div class="head-toggles">
+          <div class="quiet-switch" id="names-scope" role="group" aria-label="Names search"></div>
           <div class="quiet-switch" id="names-sexes" role="group" aria-label="Sex"></div>
           <div class="quiet-switch" id="names-scripts" role="group" aria-label="Script" hidden></div>
         </div>
       </div>
       <div class="name-year" id="name-year" hidden></div>
       <p class="map-note" id="names-note" hidden></p>
+      <div id="names-across" hidden>
+        <div class="across-pick">
+          <div class="across-chosen" id="across-chosen"></div>
+          <select id="across-add" aria-label="Add a country"></select>
+        </div>
+        <label id="across-look">Look up a name
+          <input id="across-query" type="search" autocomplete="off" spellcheck="false" placeholder="Luca" enterkeyhint="search">
+        </label>
+        <div class="across-lookup" id="across-lookup"></div>
+        <p class="kicker" id="across-count"></p>
+        <div class="across-list" id="across-list"></div>
+        <details class="across-method">
+          <summary>How matching works</summary>
+          <p>Each chosen register uses its latest published list. Capitals and accents are folded. C and K count as a close spelling, so Luca and Luka meet. Japan and South Korea also use the reading already on this page. A Japanese name with no printed reading stays in kanji. The search does not invent a reading. A top or a floor is not every birth. A name left out of that list is absent, not zero. Japan’s kanji best 100 from 2011 to 2025 does not print Luca.</p>
+        </details>
+      </div>
       <div class="names-controls" id="names-controls">
         <div class="names-pair">
           <div class="name-top" id="name-top"></div>

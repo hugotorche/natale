@@ -73,6 +73,11 @@ const state = {
   nameBand: "common",
   namePick: null,
   nameYear: null,
+  nameScope: "one",
+  acrossIsos: [],
+  acrossRosters: {},
+  acrossReadings: {},
+  acrossPick: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1095,6 +1100,9 @@ function renderSources(country) {
     p.textContent = text;
     method.append(p);
   }
+  const across = document.createElement("p");
+  across.textContent = "Across countries, on Names, matches the latest published lists. Capitals and accents are folded. C and K count as a close spelling. Japan and South Korea also use the reading already kept for that spelling. A Japanese name with no printed reading stays in kanji. The search does not invent a reading. A top or a floor is not every birth. Japan’s kanji best 100 from 2011 to 2025 does not print Luca.";
+  method.append(across);
   const list = $("sources");
   list.replaceChildren();
   for (const source of country.sources) {
@@ -1136,8 +1144,9 @@ function sexAvailable() {
 
 function renderSex() {
   const hosts = [$("sexes"), $("names-sexes")].filter(Boolean);
-  const available = sexAvailable();
-  const deduced = sexNote();
+  const across = state.view === "names" && state.nameScope === "across";
+  const available = across ? true : sexAvailable();
+  const deduced = across ? acrossSexNote() : sexNote();
   if (!available) state.sex = "all";
   for (const host of hosts) {
     host.replaceChildren();
@@ -1174,7 +1183,7 @@ function renderSex() {
 }
 
 function renderScript() {
-  const on = scriptCountry();
+  const on = scriptCountry() && !(state.view === "names" && state.nameScope === "across");
   if (!on) state.script = "kanji";
   const hosts = [$("scripts"), $("names-scripts")].filter(Boolean);
   for (const host of hosts) {
@@ -1221,9 +1230,9 @@ function printedReadings(name) {
   return [readings.all && readings.all[name], readings.g && readings.g[name], readings.b && readings.b[name]];
 }
 
-function displayName(name) {
+function displayName(name, printed) {
   if (String(name || "").trim().toUpperCase() === "NOMBRE UNICO") return "Once-only spellings";
-  const gloss = readingLabel(name);
+  const gloss = printed ? "" : readingLabel(name);
   if (gloss) return gloss;
   const text = String(name || "");
   const letters = [...text].filter((ch) => /\p{L}/u.test(ch));
@@ -1965,6 +1974,25 @@ async function renderNames() {
   const iso = state.iso;
   if (!country || state.view !== "names") return;
   $("names-name").textContent = country.name;
+  renderScope();
+  const across = state.nameScope === "across";
+  $("names-across").hidden = !across;
+  if (across) {
+    $("names-controls").hidden = true;
+    $("name-or").hidden = true;
+    $("name-year").hidden = true;
+    $("names-note").hidden = true;
+    $("names-note").textContent = "";
+    $("names-foot").textContent = "";
+    $("name-top").replaceChildren();
+    $("name-result").replaceChildren();
+    $("name-evol").replaceChildren();
+    hideNameTip();
+    renderSex();
+    renderScript();
+    await renderAcross();
+    return;
+  }
   const roster = await ensureRoster();
   await ensureTracks();
   if (!roster || state.iso !== iso || state.view !== "names") return;
@@ -2006,6 +2034,408 @@ async function renderNames() {
   if ($("name-query").value.trim()) lookupName();
 }
 
+function listedCountry(iso) {
+  return (state.index && state.index.countries || []).find((country) => country.iso2 === iso) || null;
+}
+
+function acrossSexNote() {
+  const chosen = selectedAcross();
+  if (chosen.some((iso) => iso === "BR" || iso === "AR")) {
+    return "Brazil and Argentina do not publish sex. Girls and Boys are read from the spelling.";
+  }
+  return "";
+}
+
+function selectedAcross() {
+  const known = new Set((state.index && state.index.countries || []).map((country) => country.iso2));
+  const chosen = [];
+  for (const iso of state.acrossIsos) {
+    if (known.has(iso) && !chosen.includes(iso)) chosen.push(iso);
+  }
+  return chosen;
+}
+
+function ensureAcrossSeed() {
+  if (!state.iso) return;
+  if (!state.acrossIsos.includes(state.iso)) state.acrossIsos = [state.iso, ...state.acrossIsos];
+}
+
+function coveragePhrase(country) {
+  if (!country) return "the published list";
+  if (country.coverage) return "the published " + country.coverage;
+  return "the published list";
+}
+
+function absentAcrossLine(country, year) {
+  const place = country ? country.name : "this register";
+  const when = year != null ? " for " + year : "";
+  if (country && country.coverage && String(country.coverage).startsWith("top ")) {
+    return "Not in " + place + "’s published " + country.coverage + when + ". A name outside that list is absent, not zero.";
+  }
+  if (country && country.coverage) {
+    return "Not in " + place + "’s published list marked " + country.coverage + when + ". A name under that floor is absent, not zero.";
+  }
+  return place + " does not print that name in " + coveragePhrase(country) + when + ".";
+}
+
+function peopleWordFor(iso) {
+  if (iso === "AR") return state.sex === "girls" ? "girls" : state.sex === "boys" ? "boys" : "given names";
+  if (iso === "EC") return state.sex === "girls" ? "girls" : state.sex === "boys" ? "boys" : "inscriptions";
+  if (state.sex === "girls") return "girls";
+  if (state.sex === "boys") return "boys";
+  return "children";
+}
+
+function closeKey(text) {
+  return foldName(text).replaceAll("C", "K");
+}
+
+function latinLabel(text) {
+  return /^[\p{Script=Latin}\p{M}\s'.-]+$/u.test(String(text || ""));
+}
+
+function matchKeys(iso, name) {
+  const keys = new Set();
+  const folded = foldName(name);
+  if (folded) {
+    keys.add(folded);
+    keys.add(closeKey(name));
+  }
+  for (const reading of readingFor(iso, name)) {
+    const read = foldName(reading);
+    if (!read) continue;
+    keys.add(read);
+    keys.add(closeKey(reading));
+  }
+  return keys;
+}
+
+function groupKey(iso, name) {
+  const readings = readingFor(iso, name);
+  return closeKey(readings[0] || name);
+}
+
+function indexAcrossRoster(roster, iso) {
+  const want = state.sex === "girls" ? "g" : state.sex === "boys" ? "b" : null;
+  const byFold = new Map();
+  const byKey = new Map();
+  let total = 0;
+  for (const row of roster.names || []) {
+    const name = row[0];
+    const count = row[1];
+    const sexCode = row[2];
+    if (want && sexCode !== want) continue;
+    if (!name || count <= 0) continue;
+    total += count;
+    if (String(name).trim().toUpperCase() === "NOMBRE UNICO") continue;
+    const key = groupKey(iso, name);
+    let entry = byFold.get(key);
+    if (!entry) {
+      entry = { key, spellings: [], names: [], readings: [], parts: [], count: 0 };
+      byFold.set(key, entry);
+    }
+    entry.count += count;
+    if (!entry.names.includes(name)) entry.names.push(name);
+    const printed = displayName(name, true);
+    if (!entry.spellings.includes(printed)) entry.spellings.push(printed);
+    entry.parts.push({ name, printed, count, readings: readingFor(iso, name) });
+    for (const reading of readingFor(iso, name)) {
+      if (!entry.readings.includes(reading)) entry.readings.push(reading);
+    }
+    for (const match of matchKeys(iso, name)) {
+      if (!byKey.has(match)) byKey.set(match, entry);
+    }
+  }
+  return { year: roster.year, total, byFold, byKey };
+}
+
+function readingFor(iso, name) {
+  const readings = state.acrossReadings[iso];
+  if (!readings) return [];
+  const tables = state.sex === "girls" ? [readings.g] : state.sex === "boys" ? [readings.b] : [readings.all, readings.g, readings.b];
+  const found = [];
+  for (const table of tables) {
+    const value = table && table[name];
+    if (value && !found.includes(value)) found.push(value);
+  }
+  return found;
+}
+
+function findAcrossEntry(view, query) {
+  const folded = foldName(query);
+  if (!folded) return null;
+  if (view.byKey && view.byKey.has(folded)) return view.byKey.get(folded);
+  const closed = closeKey(query);
+  if (view.byKey && view.byKey.has(closed)) return view.byKey.get(closed);
+  if (view.byFold.has(folded)) return view.byFold.get(folded);
+  for (const entry of view.byFold.values()) {
+    if (entry.spellings.some((spelling) => foldName(spelling) === folded || closeKey(spelling) === closed)) return entry;
+    if (entry.names.some((name) => String(name).split("/").some((part) => foldName(part) === folded))) return entry;
+    if ((entry.readings || []).some((reading) => foldName(reading) === folded || closeKey(reading) === closed)) return entry;
+  }
+  return null;
+}
+
+function acrossViews() {
+  const views = [];
+  for (const iso of selectedAcross()) {
+    const roster = state.acrossRosters[iso];
+    const country = listedCountry(iso);
+    if (!roster || !country) continue;
+    views.push({ iso, country, ...indexAcrossRoster(roster, iso) });
+  }
+  return views;
+}
+
+function acrossIntersection(views) {
+  if (views.length < 2) return [];
+  const rows = [];
+  for (const [key, entry] of views[0].byFold) {
+    if (!views.every((view) => view.byFold.has(key) && view.byFold.get(key).names.length)) continue;
+    const parts = views.map((view) => {
+      const hit = view.byFold.get(key);
+      const share = view.total ? (hit.count * 100) / view.total : 0;
+      return { view, hit, share };
+    });
+    const minShare = Math.min(...parts.map((part) => part.share));
+    const latin = parts.flatMap((part) => [...(part.hit.readings || []), ...part.hit.spellings]).find((value) => latinLabel(value));
+    rows.push({ key, label: latin || entry.spellings[0] || key, parts, minShare });
+  }
+  rows.sort((a, b) => b.minShare - a.minShare || a.label.localeCompare(b.label));
+  return rows;
+}
+
+function spellingLine(entry) {
+  const bits = [...entry.spellings];
+  for (const reading of entry.readings || []) {
+    if (!bits.includes(reading)) bits.push(reading);
+  }
+  return bits.join(" · ");
+}
+
+function supportLine(part) {
+  const country = part.view.country;
+  const year = part.view.year;
+  const who = peopleWordFor(part.view.iso);
+  const mark = country.coverage ? " · " + country.coverage : "";
+  const lines = (part.hit.parts || []).map((item) => {
+    const reading = (item.readings || []).filter((value) => value && value !== item.printed);
+    const label = reading.length ? item.printed + " · " + reading.join(" · ") : item.printed;
+    return label + " · " + shareText(item.count, part.view.total) + " of " + coveragePhrase(country) + " · " + formatInt(item.count) + " " + who;
+  });
+  if (!lines.length) {
+    const share = shareText(part.hit.count, part.view.total) + " of " + coveragePhrase(country);
+    lines.push(spellingLine(part.hit) + " · " + share + " · " + formatInt(part.hit.count) + " " + who);
+  }
+  return country.name + mark + " · " + year + " · " + lines.join(" · ");
+}
+
+function renderScope() {
+  const host = $("names-scope");
+  if (!host) return;
+  host.replaceChildren();
+  for (const [value, label] of [["one", "This country"], ["across", "Across countries"]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", state.nameScope === value ? "true" : "false");
+    button.addEventListener("click", () => {
+      if (state.nameScope === value) return;
+      state.nameScope = value;
+      if (value === "across") ensureAcrossSeed();
+      renderSex();
+      renderScript();
+      renderNames();
+    });
+    host.append(button);
+  }
+}
+
+function renderAcrossCountries() {
+  const chosenHost = $("across-chosen");
+  const add = $("across-add");
+  if (!chosenHost || !add) return;
+  chosenHost.replaceChildren();
+  const chosen = selectedAcross();
+  for (const iso of chosen) {
+    const country = listedCountry(iso);
+    if (!country) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "country";
+    button.setAttribute("aria-pressed", "true");
+    button.textContent = country.name;
+    button.title = "Remove " + country.name;
+    button.addEventListener("click", () => {
+      state.acrossIsos = selectedAcross().filter((item) => item !== iso);
+      state.acrossPick = null;
+      renderAcross();
+    });
+    chosenHost.append(button);
+  }
+  const previous = add.value;
+  add.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = chosen.length ? "Add a country" : "Choose a country";
+  add.append(placeholder);
+  for (const country of state.index.countries || []) {
+    if (chosen.includes(country.iso2)) continue;
+    const option = document.createElement("option");
+    option.value = country.iso2;
+    option.textContent = country.coverage ? country.name + " · " + country.coverage : country.name;
+    add.append(option);
+  }
+  add.value = [...add.options].some((option) => option.value === previous) ? previous : "";
+}
+
+function paintAcrossLookup(views, query) {
+  const host = $("across-lookup");
+  host.replaceChildren();
+  if (!query || views.length < 2) return;
+  const title = document.createElement("p");
+  title.className = "across-lookup-title";
+  const strong = document.createElement("strong");
+  strong.textContent = query;
+  title.append(strong);
+  host.append(title);
+  let foundAll = true;
+  for (const view of views) {
+    const entry = findAcrossEntry(view, query);
+    if (entry) {
+      const head = document.createElement("p");
+      const mark = view.country.coverage ? " · " + view.country.coverage : "";
+      head.textContent = view.country.name + mark + " · " + view.year;
+      host.append(head);
+      for (const item of entry.parts || []) {
+        const line = document.createElement("p");
+        const reading = (item.readings || []).filter((value) => value && value !== item.printed);
+        const label = reading.length ? item.printed + " · " + reading.join(" · ") : item.printed;
+        line.textContent = label + " · " + shareText(item.count, view.total) + " · " + formatInt(item.count) + " " + peopleWordFor(view.iso);
+        host.append(line);
+      }
+    } else {
+      foundAll = false;
+      const line = document.createElement("p");
+      line.textContent = view.country.name + " · " + view.year + " · " + absentAcrossLine(view.country, view.year);
+      host.append(line);
+    }
+  }
+  if (!foundAll) {
+    const note = document.createElement("p");
+    note.className = "map-note";
+    note.textContent = "A missing name is absent from that published list.";
+    host.append(note);
+  }
+}
+
+function renderAcrossList(rows, query) {
+  const host = $("across-list");
+  const count = $("across-count");
+  host.replaceChildren();
+  const folded = foldName(query);
+  const matched = folded
+    ? rows.filter((row) => row.key === closeKey(query) || foldName(row.label).includes(folded) || row.parts.some((part) => part.hit.spellings.some((spelling) => foldName(spelling).includes(folded)) || (part.hit.readings || []).some((reading) => foldName(reading).includes(folded))))
+    : rows;
+  const shown = matched.length ? matched : rows;
+  if (!rows.length) {
+    count.textContent = "";
+    return;
+  }
+  count.textContent = shown.length === rows.length
+    ? shown.length + (shown.length === 1 ? " name" : " names")
+    : shown.length + " of " + rows.length;
+  const table = document.createElement("div");
+  table.className = "across-rows";
+  table.setAttribute("role", "list");
+  for (const row of shown) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "across-row-btn";
+    button.setAttribute("role", "listitem");
+    button.setAttribute("aria-pressed", state.acrossPick === row.key ? "true" : "false");
+    const name = document.createElement("span");
+    name.className = "across-name";
+    name.textContent = row.label;
+    const meta = document.createElement("span");
+    meta.className = "across-meta";
+    meta.textContent = row.parts.map((part) => {
+      const mark = part.view.country.coverage ? " " + part.view.country.coverage : "";
+      return part.view.country.name + mark + " " + shareText(part.hit.count, part.view.total);
+    }).join(" · ");
+    button.append(name, meta);
+    button.addEventListener("click", () => {
+      state.acrossPick = state.acrossPick === row.key ? null : row.key;
+      renderAcross();
+    });
+    table.append(button);
+    if (state.acrossPick === row.key) {
+      const detail = document.createElement("div");
+      detail.className = "across-detail";
+      for (const part of row.parts) {
+        const line = document.createElement("p");
+        line.textContent = supportLine(part);
+        detail.append(line);
+      }
+      table.append(detail);
+    }
+  }
+  host.append(table);
+}
+
+async function ensureAcrossRoster(iso) {
+  if (state.acrossRosters[iso]) return state.acrossRosters[iso];
+  try {
+    state.acrossRosters[iso] = await loadJson("data/rosters/" + iso.toLowerCase() + ".json");
+  } catch (error) {
+    state.acrossRosters[iso] = { year: null, names: [] };
+  }
+  return state.acrossRosters[iso];
+}
+
+async function ensureAcrossReadings(iso) {
+  if (iso !== "JP" && iso !== "KR") return null;
+  if (state.acrossReadings[iso]) return state.acrossReadings[iso];
+  try {
+    state.acrossReadings[iso] = await loadJson("data/readings/" + iso.toLowerCase() + ".json");
+  } catch (error) {
+    state.acrossReadings[iso] = {};
+  }
+  return state.acrossReadings[iso];
+}
+
+async function renderAcross() {
+  if (state.view !== "names" || state.nameScope !== "across") return;
+  if (!selectedAcross().length) ensureAcrossSeed();
+  renderAcrossCountries();
+  const chosen = selectedAcross();
+  $("across-count").textContent = chosen.length < 2 ? "Add another country." : "";
+  await Promise.all(chosen.map((iso) => ensureAcrossRoster(iso)));
+  await Promise.all(chosen.map((iso) => ensureAcrossReadings(iso)));
+  if (state.view !== "names" || state.nameScope !== "across") return;
+  const views = acrossViews();
+  const query = $("across-query").value.trim();
+  if (views.length < 2) {
+    $("across-lookup").replaceChildren();
+    $("across-count").textContent = "Add another country.";
+    $("across-list").replaceChildren();
+    return;
+  }
+  paintAcrossLookup(views, query);
+  const rows = acrossIntersection(views);
+  if (query) {
+    $("across-count").textContent = "";
+    $("across-list").replaceChildren();
+    return;
+  }
+  if (!rows.length) {
+    $("across-count").textContent = "No shared name in these lists.";
+    $("across-list").replaceChildren();
+    return;
+  }
+  renderAcrossList(rows, query);
+}
+
 function bindNames() {
   $("name-stock").addEventListener("change", () => {
     state.nameStock = $("name-stock").value;
@@ -2015,6 +2445,18 @@ function bindNames() {
   });
   $("name-suggest").addEventListener("click", suggestName);
   $("name-query").addEventListener("input", lookupName);
+  $("across-query").addEventListener("input", () => {
+    state.acrossPick = null;
+    renderAcross();
+  });
+  $("across-add").addEventListener("change", () => {
+    const iso = $("across-add").value;
+    if (!iso) return;
+    if (!selectedAcross().includes(iso)) state.acrossIsos = [...selectedAcross(), iso];
+    $("across-add").value = "";
+    state.acrossPick = null;
+    renderAcross();
+  });
 }
 
 function applyView() {
@@ -2098,9 +2540,13 @@ async function show(iso) {
     state.rosterIso = null;
     state.tracks = null;
     state.tracksIso = null;
+    state.acrossPick = null;
     if (iso !== "JP" && iso !== "CN" && iso !== "KR") state.script = "kanji";
   }
   state.iso = iso;
+  if (state.nameScope === "across" && !state.acrossIsos.includes(iso)) {
+    state.acrossIsos = [...state.acrossIsos, iso];
+  }
   $("status").textContent = "Loading " + iso + "…";
   try {
     state.country = await loadJson("data/countries/" + iso.toLowerCase() + ".json");
