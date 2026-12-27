@@ -78,12 +78,24 @@
       <div class="names-head">
         <h1 id="names-name"></h1>
         <div class="head-toggles">
+          <div class="quiet-switch" id="names-scope" role="group" aria-label="Names search"></div>
           <div class="quiet-switch" id="names-sexes" role="group" aria-label="Sex"></div>
           <div class="quiet-switch" id="names-scripts" role="group" aria-label="Script" hidden></div>
         </div>
       </div>
       <div class="name-year" id="name-year" hidden></div>
       <p class="map-note" id="names-note" hidden></p>
+      <div id="names-across" hidden>
+        <p class="map-note" id="across-lead"></p>
+        <div class="across-countries" id="across-countries"></div>
+        <label id="across-look">Look up a name
+          <input id="across-query" type="search" autocomplete="off" spellcheck="false" placeholder="Sofia" enterkeyhint="search">
+        </label>
+        <div class="across-lookup" id="across-lookup"></div>
+        <p class="map-note" id="across-foot"></p>
+        <p class="kicker" id="across-count"></p>
+        <div class="across-list" id="across-list"></div>
+      </div>
       <div class="names-controls" id="names-controls">
         <div class="names-pair">
           <div class="name-top" id="name-top"></div>
