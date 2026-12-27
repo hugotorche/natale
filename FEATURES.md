@@ -14,9 +14,9 @@ Nothing was added to the page that day. No official file was a full national new
 
 - **Date:** 2026-12-27
 - **Status:** shipped
-- **Commit:** `a3a00d4`
-- **Shipped:** On Names, Across countries lets a visitor choose two or more listed registers and see names printed in every chosen latest list. Capitals and accents are folded for the match. Spellings stay as each file printed them. France and Spain, 2025, share 186 folded spellings. Gabriel is 4,650 children in France, 0.8, and 1,111 in Spain’s top 100, 0.7. Sofia is 1,500 in France and 3,569 in Spain. France and Denmark share 76. Gabriel is in France and not in Denmark’s published top 50 for 2025: a name outside that list is absent, not zero. France and Japan share no printed spelling. A lookup on Japan or South Korea can use the reading already printed for that spelling. The search does not invent a reading.
-- **Limits:** Each register keeps its own latest year. Sweden’s list is 2022. Scotland’s is 2024. Argentina’s is 2024. Latvia’s is 2026. A top or a floor is not every birth. Unlisted registers stay off. This is not a language grouping. The newsletter stays pending.
+- **Commit:** `d7387a4`
+- **Shipped:** On Names, Across countries lets a visitor choose two or more listed registers and see names that meet in every chosen latest list. Capitals and accents are folded. C and K count as a close spelling. Japan and South Korea also use the reading already kept for that spelling. France and Japan, 2025, share 14 names on that reading, including Yuna: France prints Yuna 365 and Yüna 90, and Japan prints 結菜, reading Yuna, 19. Ema meets えま and 咲茉. Luca is 330 children in France in 2025. Japan’s kanji best 100 does not print Luca in 2025, and the 2011–2025 tracks do not print it either. The page says the name is absent from that top 100, not zero. The country picker stays compact. The matching note stays collapsed.
+- **Limits:** Each register keeps its own latest year. A top or a floor is not every birth. A Japanese name with no printed reading stays in kanji. The search does not invent a reading. Unlisted registers stay off. The newsletter stays pending.
 
 ### Name text beside the chart
 
