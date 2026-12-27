@@ -1070,14 +1070,21 @@ summary { cursor: pointer; }
 
 @media (max-width: 979px) {
   .board { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-  .map-card, .rank-card, .chart-card, .rail { height: auto; display: block; min-width: 0; max-width: 100%; overflow: hidden; }
+  .map-card, .chart-card, .rail { height: auto; display: block; min-width: 0; max-width: 100%; overflow: hidden; }
+  .rank-card { height: auto; display: block; min-width: 0; max-width: 100%; overflow: hidden; }
   .plot, #chart, #chart-view, #view { min-width: 0; max-width: 100%; }
   #map { height: min(46vh, 320px); }
   .rank-head { justify-content: flex-start; height: auto; }
-  #rank { max-height: 368px; }
+  #rank { max-height: 368px; overflow: auto; }
+  .score-head { flex-wrap: wrap; }
+  .score-head .score-meta { text-align: left; }
+  #sources-view h1, #names-view h1 { font-size: 32px; }
+  .across-pick, #across-look, #across-look input, #across-add { max-width: 100%; }
+  #across-add, #across-look, #across-look input { width: 100%; }
 }
 
 @media (max-width: 700px) {
+  .top, .screen { width: min(1760px, calc(100% - 28px)); }
   .names-pair { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .across-row-btn { grid-template-columns: minmax(0, 1fr); }
   .name-pick { display: flex; flex-direction: column; align-items: stretch; }
@@ -1092,14 +1099,124 @@ summary { cursor: pointer; }
     min-height: 200px;
     margin-top: 10px;
   }
-  .name-or-word { margin-bottom: 0; }
-  .top, .rank-head, .brand, .mast, .names-head { flex-direction: column; align-items: flex-start; }
+  .name-or-word { margin: 0; }
+  .top, .rank-head, .mast, .names-head { flex-direction: column; align-items: stretch; }
+  .brand {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    width: 100%;
+  }
+  .mark, .tagline {
+    font-size: 20px;
+    letter-spacing: 0.08em;
+  }
+  .star { margin-right: 8px; }
+  .tagline { white-space: nowrap; }
+  .mast { gap: 12px; width: 100%; }
+  #continents { width: 100%; }
+  #continents button {
+    min-height: 34px;
+    height: 34px;
+    padding: 0 12px;
+    line-height: 34px;
+  }
+  #continents { flex-wrap: nowrap; }
   #names-view .name-year { max-width: none; margin-left: 0; width: 100%; }
   #map { height: min(42vh, 280px); }
-  .tabs { align-self: flex-end; }
-  .tagline { white-space: normal; }
-  h1 { font-size: 32px; }
-  .rank-table .quiet { display: none; }
-  .sorts { width: 100%; flex-wrap: wrap; row-gap: 4px; }
-  .country-head { align-items: flex-start; }
+  .tabs { align-self: stretch; width: 100%; justify-content: flex-start; }
+  h1, #sources-view h1, #names-view h1 { font-size: 30px; }
+  .rank-head { width: 100%; gap: 8px; }
+  .years { width: 100%; max-width: none; }
+  .year-range { max-width: none; }
+  .sorts { width: 100%; flex-wrap: wrap; gap: 8px 12px; row-gap: 6px; }
+  .sorts button { letter-spacing: 0.08em; }
+  .rank-table { width: max-content; min-width: 100%; }
+  .rank-table th, .rank-table td { padding: 6px 4px; white-space: nowrap; }
+  #rank { overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .country-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .country-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+  .pills { width: 100%; }
+  .head-toggles {
+    justify-content: flex-start;
+    width: 100%;
+    gap: 8px 16px;
+  }
+  .quiet-switch { flex-wrap: nowrap; }
+  .names-head { width: 100%; gap: 8px; }
+  .name-or {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+  .name-filters { width: 100%; }
+  .name-filters label { width: 100%; }
+  .names-controls select,
+  #name-look,
+  #name-look input { width: 100%; max-width: none; }
+  #name-look { flex: 1 1 auto; }
+  .across-pick { width: 100%; }
+  .source-kicker { line-height: 1.45; }
+  .source-links { width: 100%; }
+}
+
+@media (max-width: 759px) and (min-width: 701px) {
+  #continents { flex-wrap: nowrap; gap: 4px; }
+  #continents button {
+    padding: 0 6px;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 439px) {
+  #continents { gap: 4px; }
+  #continents button {
+    padding: 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-width: 374px) {
+  #continents button {
+    padding: 0 5px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-width: 339px) {
+  #continents { gap: 3px; }
+  #continents button {
+    padding: 0 4px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 318px) {
+  #continents { gap: 2px; }
+  #continents button {
+    padding: 0 3px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 289px) {
+  #continents button { padding: 0 2px; }
+}
+
+@media (max-width: 340px) {
+  .sorts .order-by { flex: 1 0 100%; }
 }
