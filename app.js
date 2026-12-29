@@ -2541,6 +2541,21 @@ function compatibilityScore(parts, chosen) {
   return Math.round(100 * (parts.length / chosen) * fit);
 }
 
+function countryScore(hit, view) {
+  return Math.round(100 * countryFit(hit, view));
+}
+
+function countryScores(parts, views) {
+  const found = new Map(parts.map((part) => [part.view.iso, part]));
+  return views.map((view) => {
+    const part = found.get(view.iso);
+    return {
+      name: view.country.name,
+      score: part ? countryScore(part.hit, part.view) : null,
+    };
+  });
+}
+
 function acrossIntersection(views) {
   if (views.length < 2) return [];
   const keys = new Set();
@@ -2568,6 +2583,7 @@ function acrossIntersection(views) {
       label: representativeLabel(parts) || key,
       parts,
       score,
+      countryScores: countryScores(parts, views),
       complete: parts.length === views.length,
     });
   }
@@ -2778,13 +2794,8 @@ function renderAcrossList(rows, query) {
     name.textContent = row.label + sexMark + " · " + row.score;
     const meta = document.createElement("span");
     meta.className = "across-meta";
-    meta.textContent = row.parts.map((part) => {
-      const mark = part.view.country.coverage ? " " + part.view.country.coverage : "";
-      const span = yearSpan(part.hit.first, part.hit.last);
-      if (part.hit.last === part.view.year) {
-        return part.view.country.name + mark + " " + span + " " + shareText(part.hit.count, part.view.total);
-      }
-      return part.view.country.name + mark + " " + span;
+    meta.textContent = (row.countryScores || []).map((item) => {
+      return item.name + " " + (item.score == null ? "absent" : item.score);
     }).join(" · ");
     button.append(name, meta);
     button.addEventListener("click", () => {
