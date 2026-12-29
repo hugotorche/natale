@@ -26,7 +26,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 - 2026-12-29: On a phone, a floating up-arrow returns to the top of the page after the visitor has scrolled down. Choosing a register still scrolls to that country. See `FEATURES.md`.
 - 2026-12-29: On a phone, choosing a register from the map or the ranking on Origins or Names scrolls to that country. See `FEATURES.md`.
-- 2026-12-29: Across countries rows show the compatibility score and one score per chosen country. A missing country is marked absent. See `FEATURES.md`.
+- 2026-12-29: Across countries rows show the compatibility score and one score per chosen country, as percentages. A missing country is marked absent. See `FEATURES.md`.
 - 2026-12-29: Across countries lists full matches before partial matches, and All keeps each sex separate. See `FEATURES.md`.
 - 2026-12-29: Across countries ranks shared names by a compatibility score, and Japan uses a sourced reading. The ranking, This country, and Compare stay on the latest year. See `FEATURES.md`.
 - 2026-12-29: Across countries keeps every name printed in a register’s covered years. The ranking, This country, and Compare stay on the latest year. The Netherlands still uses the latest roster. See `FEATURES.md`.
