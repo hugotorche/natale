@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Floating back to top on a phone
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** `27753a0`
+- **Shipped:** On a phone, the Back to ranking links are gone. A floating up-arrow sits at the bottom of the viewport after the visitor has scrolled down, and it returns to the top of the page. Choosing a register from the map or the ranking on Origins or Names still scrolls to that country’s section. Desktop is unchanged.
+- **Limits:** The arrow stays hidden at the top of the page. A reduced-motion preference skips the smooth scroll. Hugo has not approved a release.
+
 ### Mobile jump to the chosen country
 
 - **Date:** 2026-12-29

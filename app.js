@@ -117,10 +117,15 @@ function maybeJumpToCountry() {
   });
 }
 
-function goToRanking() {
-  const rank = document.querySelector(".rank-card");
-  if (!rank) return;
-  rank.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+function goToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: scrollBehavior() });
+}
+
+function syncTopArrow() {
+  const button = $("to-top");
+  if (!button) return;
+  const show = stackedLayout() && window.scrollY > 80;
+  button.hidden = !show;
 }
 
 function selectRegister(iso) {
@@ -3159,10 +3164,11 @@ function bindChart() {
 }
 
 function bindCountryJump() {
-  for (const id of ["back-rank-chart", "back-rank-names"]) {
-    const button = $(id);
-    if (button) button.addEventListener("click", goToRanking);
-  }
+  const button = $("to-top");
+  if (button) button.addEventListener("click", goToTop);
+  window.addEventListener("scroll", syncTopArrow, { passive: true });
+  window.addEventListener("resize", syncTopArrow);
+  syncTopArrow();
 }
 
 async function main() {
