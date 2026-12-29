@@ -16,7 +16,7 @@ Nothing was added to the page that day. No official file was a full national new
 - **Status:** proposed
 - **Commit:** `e7c95c8`
 - **Shipped:** Across countries keeps every first name printed at least once in a register’s covered years. A name counts for a country if that register printed it in any of those years. The years sit beside the name. A share is shown only when the name is still in the latest year. The ranking, This country, Compare, and Origins stay on the latest roster and the tracks of names still printed in that latest year.
-- **Limits:** A top or a floor is not every birth. A missing year is not zero. A Japanese name with no printed reading stays in kanji. Denmark, the Netherlands, Finland, Poland, Brazil, and the United States could not be rebuilt from this machine, so Across countries still uses their latest roster until those sources open again. Italy and Argentina were rebuilt. Hugo has not approved a release.
+- **Limits:** A top or a floor is not every birth. A missing year is not zero. A Japanese name with no printed reading stays in kanji. Denmark, Finland, Poland, Brazil, and the United States now have a covered-year history. The Netherlands still uses the latest roster: the official 2021 boys’ and girls’ files are empty, and the 2021 archive pages do not publish the list. Brazil’s 2025 top still matches the roster. The portal’s 2020 total is 660,259, three above the pinned 660,256, and the 2024 total is 608,436, two above the pinned 608,434. The history uses that current portal reading. The ranking, roster, and tracks stay on the earlier snapshot. Hugo has not approved a release.
 
 ### Compare two names
 
