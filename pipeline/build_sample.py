@@ -837,6 +837,7 @@ def write_roster(
     )
     print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size} bytes, {len(names)} names, {year})")
     write_tracks(iso, window, girls, boys, cat_of, origin_of)
+    write_history(iso, window, girls, boys, cat_of, origin_of)
 
 
 def series_key(name: str) -> str:
@@ -927,6 +928,89 @@ def write_tracks(
     path = DATA / "tracks" / f"{iso.lower()}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"years": years, "g": totals_g, "b": totals_b, "rows": rows}
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size} bytes, {len(rows)} names, {years[0]}–{years[-1]})")
+
+
+def write_history(
+    iso: str,
+    window: dict,
+    girls: dict,
+    boys: dict,
+    cat_of: dict[str, str],
+    origin_of: dict[str, str],
+) -> None:
+    """Every name printed in any covered year, for Across countries only.
+
+    The ranking, This country, and Compare keep the latest roster and the
+    tracks of names still printed in that latest year. A year that does not
+    print the name is omitted. It is not stored as zero.
+    """
+    years = sorted(int(year) for year in window)
+    if not years:
+        raise SystemExit(f"{iso} history has no year")
+
+    def accept(name: str, count: int) -> bool:
+        if count <= 0:
+            return False
+        folded = fold(name)
+        cat = cat_of.get(folded)
+        return bool(cat) and cat != "unclassified" and not residual(folded)
+
+    def collect(table: dict) -> tuple[list[int], dict]:
+        totals = []
+        kept: dict[str, dict] = {}
+        for year in years:
+            seen: dict[str, int] = {}
+            total = 0
+            for name, count in table.get(year, {}).items():
+                count = int(count)
+                if not accept(name, count):
+                    continue
+                key = series_key(name)
+                if key in seen:
+                    if seen[key] != count:
+                        raise SystemExit(
+                            f"{iso} {year} {name!r} disagrees with the same row ({count} vs {seen[key]})"
+                        )
+                    continue
+                seen[key] = count
+                total += count
+                slot = kept.setdefault(key, {"first": year, "last": year, "count": count, "label": name})
+                slot["first"] = min(slot["first"], year)
+                slot["last"] = year
+                slot["count"] = count
+                slot["label"] = name
+            totals.append(total)
+        return totals, kept
+
+    if sex_pairs(window, girls, boys) == (("g", window),):
+        totals_g, girls_kept = collect(window)
+        totals_b = [0 for _ in years]
+        boys_kept = {}
+    else:
+        totals_g, girls_kept = collect(girls)
+        totals_b, boys_kept = collect(boys)
+    rows = []
+    for code, kept in (("g", girls_kept), ("b", boys_kept)):
+        for slot in kept.values():
+            rows.append([slot["label"], code, slot["first"], slot["last"], slot["count"]])
+    if len(rows) < 2:
+        raise SystemExit(f"{iso} history has {len(rows)} names")
+    rows.sort(key=lambda item: (-item[4], item[0], item[1]))
+    path = DATA / "history" / f"{iso.lower()}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "from": years[0],
+        "to": years[-1],
+        "years": years,
+        "g": totals_g,
+        "b": totals_b,
+        "names": rows,
+    }
     path.write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",

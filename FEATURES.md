@@ -10,6 +10,38 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Across countries shows one score per country
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** `ad7d89e`
+- **Shipped:** Each Across countries row shows the compatibility score and one score per chosen country, each with a % sign. Lookup shows the same scores. A country that does not print the name is marked absent. The sex label stays in All. The ranking is unchanged.
+- **Limits:** A country’s score uses that name’s share of the published list in its last printed year, and how close that year is to the register’s latest year. A top or a floor is not every birth. Hugo has not approved a release.
+
+### Across countries keeps full matches first
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** `6be43ce`
+- **Shipped:** Across countries lists every name present in all chosen countries before a name missing from one. In All, a match stays within girls or within boys. The label is the spelling or reading printed for the most chosen countries, so Ren stays Ren. The list shows the first 40 names.
+- **Limits:** A name missing from one chosen country can still appear, after the full matches. A top or a floor is not every birth. Hugo has not approved a release.
+
+### Across countries score and Japanese readings
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** `2b74c6c`
+- **Shipped:** Across countries ranks shared names by a score from presence, the share of each published list, and the last printed year. A name missing from one chosen country can still appear, with a lower score. Japan uses a sourced reading for Across countries only. L and R meet between a Japanese reading and a Latin spelling. The Names tab still shows the first reading printed beside the kanji.
+- **Limits:** 523 of the 877 Japanese history rows have a reading used for that sex. A reading comes from the Meiji Yasuda survey or from JMnedict, and only when that source gives one or two readings. A longer dictionary list stays unread. South Korea already has a reading for all 94 history rows. A top or a floor is not every birth. Hugo has not approved a release.
+
+### Names across the covered years
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** `e7c95c8`
+- **Shipped:** Across countries keeps every first name printed at least once in a register’s covered years. A name counts for a country if that register printed it in any of those years. The years sit beside the name. A share is shown only when the name is still in the latest year. The ranking, This country, Compare, and Origins stay on the latest roster and the tracks of names still printed in that latest year.
+- **Limits:** A top or a floor is not every birth. A missing year is not zero. A Japanese name with no printed reading stays in kanji. Denmark, Finland, Poland, Brazil, and the United States now have a covered-year history. The Netherlands still uses the latest roster: the official 2021 boys’ and girls’ files are empty, and the 2021 archive pages do not publish the list. Brazil’s 2025 top still matches the roster. The portal’s 2020 total is 660,259, three above the pinned 660,256, and the 2024 total is 608,436, two above the pinned 608,434. The history uses that current portal reading. The ranking, roster, and tracks stay on the earlier snapshot. Hugo has not approved a release.
+
 ### Compare two names
 
 - **Date:** 2026-12-29

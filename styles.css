@@ -911,10 +911,13 @@ h1 {
 }
 .across-row-btn[aria-pressed="true"] { background: rgba(212, 175, 90, 0.12); }
 .across-name { color: var(--gold); }
+.across-score { color: var(--muted); font-family: ui-monospace, "SFMono-Regular", monospace; font-size: 13px; }
 .across-meta {
   color: var(--muted);
   font-family: ui-monospace, "SFMono-Regular", monospace;
   font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .across-detail { padding: 8px 2px 12px; }
 .across-detail p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; }

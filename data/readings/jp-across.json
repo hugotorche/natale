@@ -1,0 +1,4812 @@
+{
+  "all": {
+    "あおい": [
+      "Aoi"
+    ],
+    "あかり": [
+      "Akari"
+    ],
+    "いちか": [
+      "Ichika"
+    ],
+    "いろは": [
+      "Iroha"
+    ],
+    "えま": [
+      "Ema"
+    ],
+    "くるみ": [
+      "Kurumi"
+    ],
+    "こころ": [
+      "Kokoro"
+    ],
+    "こはる": [
+      "Koharu"
+    ],
+    "さくら": [
+      "Sakura"
+    ],
+    "しおり": [
+      "Shiori"
+    ],
+    "すず": [
+      "Suzu"
+    ],
+    "すみれ": [
+      "Sumire"
+    ],
+    "そら": [
+      "Sora"
+    ],
+    "つむぎ": [
+      "Tsumugi"
+    ],
+    "にこ": [
+      "Niko"
+    ],
+    "のどか": [
+      "Nodoka"
+    ],
+    "はな": [
+      "Hana"
+    ],
+    "はるか": [
+      "Haruka"
+    ],
+    "ひかり": [
+      "Hikari"
+    ],
+    "ひな": [
+      "Hina"
+    ],
+    "ひなた": [
+      "Hinata"
+    ],
+    "ひなの": [
+      "Hinano"
+    ],
+    "ひまり": [
+      "Himari"
+    ],
+    "ひより": [
+      "Hiyori"
+    ],
+    "ほのか": [
+      "Honoka"
+    ],
+    "まお": [
+      "Mao"
+    ],
+    "みう": [
+      "Miu"
+    ],
+    "みなみ": [
+      "Minami"
+    ],
+    "みのり": [
+      "Minori"
+    ],
+    "めい": [
+      "Mei"
+    ],
+    "りん": [
+      "Rin"
+    ],
+    "レン": [
+      "Ren"
+    ],
+    "一希": [
+      "Itsuki",
+      "Kazuki"
+    ],
+    "一心": [
+      "Isshin",
+      "Kazumune"
+    ],
+    "一桜": [
+      "Ichio",
+      "Kazusa"
+    ],
+    "一翔": [
+      "Itto",
+      "Kazuto"
+    ],
+    "一花": [
+      "Ichika"
+    ],
+    "一華": [
+      "Ichika"
+    ],
+    "一輝": [
+      "Ikki",
+      "Kazuteru"
+    ],
+    "一颯": [
+      "Issa"
+    ],
+    "七海": [
+      "Shichimi",
+      "Naumi"
+    ],
+    "七瀬": [
+      "Nanase"
+    ],
+    "丈太郎": [
+      "Jotaro"
+    ],
+    "世凪": [
+      "Sena"
+    ],
+    "乃愛": [
+      "Noa",
+      "Noe"
+    ],
+    "乙葉": [
+      "Otoha"
+    ],
+    "亮太": [
+      "Ryota",
+      "Riyota"
+    ],
+    "伊吹": [
+      "Itsuki",
+      "Ifuki"
+    ],
+    "伊織": [
+      "Iori"
+    ],
+    "佑斗": [
+      "Yuto"
+    ],
+    "佑真": [
+      "Yuma"
+    ],
+    "侑真": [
+      "Yuma"
+    ],
+    "依茉": [
+      "Ema"
+    ],
+    "健太": [
+      "Kenta"
+    ],
+    "健太郎": [
+      "Kentaro"
+    ],
+    "健斗": [
+      "Kento",
+      "Taketo"
+    ],
+    "優亜": [
+      "Yua"
+    ],
+    "優太": [
+      "Yuta"
+    ],
+    "優奈": [
+      "Yuna"
+    ],
+    "優希": [
+      "Yuki"
+    ],
+    "優愛": [
+      "Yua"
+    ],
+    "優成": [
+      "Yusei"
+    ],
+    "優斗": [
+      "Yuto"
+    ],
+    "優真": [
+      "Yuma"
+    ],
+    "優翔": [
+      "Yuto"
+    ],
+    "優衣": [
+      "Yui"
+    ],
+    "優那": [
+      "Hirona"
+    ],
+    "光希": [
+      "Koki"
+    ],
+    "光莉": [
+      "Kirari",
+      "Hikari"
+    ],
+    "凌久": [
+      "Riku"
+    ],
+    "凌空": [
+      "Riku"
+    ],
+    "凛": [
+      "Rin"
+    ],
+    "凛太郎": [
+      "Rintaro"
+    ],
+    "凛桜": [
+      "Rio"
+    ],
+    "凛花": [
+      "Rika",
+      "Rinka"
+    ],
+    "凜": [
+      "Rin"
+    ],
+    "凜太郎": [
+      "Rintaro"
+    ],
+    "凪": [
+      "Nagi"
+    ],
+    "凪咲": [
+      "Nagie",
+      "Nagisa"
+    ],
+    "凪桜": [
+      "Nagisa"
+    ],
+    "凪沙": [
+      "Nagisa"
+    ],
+    "凪紗": [
+      "Nagisa"
+    ],
+    "凪葵": [
+      "Nagi"
+    ],
+    "創太": [
+      "Sota"
+    ],
+    "勇斗": [
+      "Yuto"
+    ],
+    "勇翔": [
+      "Yusho"
+    ],
+    "匠真": [
+      "Takuma",
+      "Shoma"
+    ],
+    "千夏": [
+      "Kazuna"
+    ],
+    "千尋": [
+      "Kazuhiro",
+      "Senjin"
+    ],
+    "千晴": [
+      "Chiharu"
+    ],
+    "千紗": [
+      "Zuchisa"
+    ],
+    "千隼": [
+      "Chihaya"
+    ],
+    "双葉": [
+      "Soyo",
+      "Futaba"
+    ],
+    "叶翔": [
+      "Kanato"
+    ],
+    "向葵": [
+      "Himari"
+    ],
+    "和奏": [
+      "Nodoka",
+      "Wakana"
+    ],
+    "和希": [
+      "Kazune"
+    ],
+    "和真": [
+      "Kazuma",
+      "Kazumasa"
+    ],
+    "和輝": [
+      "Kazuteru",
+      "Kazuki"
+    ],
+    "咲": [
+      "Saki"
+    ],
+    "咲凪": [
+      "Sana"
+    ],
+    "咲希": [
+      "Saki"
+    ],
+    "咲月": [
+      "Shogetsu",
+      "Satsuki"
+    ],
+    "咲玖": [
+      "Saku"
+    ],
+    "咲空": [
+      "Saku",
+      "Sakura"
+    ],
+    "咲耶": [
+      "Emika"
+    ],
+    "咲良": [
+      "Sakura"
+    ],
+    "咲茉": [
+      "Ema"
+    ],
+    "咲那": [
+      "Sana"
+    ],
+    "唯": [
+      "Yui"
+    ],
+    "唯斗": [
+      "Yuito"
+    ],
+    "唯華": [
+      "Yuka",
+      "Yuika"
+    ],
+    "啓太": [
+      "Keita"
+    ],
+    "圭佑": [
+      "Keisuke",
+      "Keiyu"
+    ],
+    "圭吾": [
+      "Keigo"
+    ],
+    "壮真": [
+      "Soma"
+    ],
+    "夏向": [
+      "Kanata"
+    ],
+    "夏妃": [
+      "Natsuki"
+    ],
+    "夏希": [
+      "Natsuki"
+    ],
+    "夏芽": [
+      "Natsume"
+    ],
+    "大和": [
+      "Yamato"
+    ],
+    "大晟": [
+      "Taisei",
+      "Hiroaki"
+    ],
+    "大晴": [
+      "Taisei"
+    ],
+    "大智": [
+      "Taichi",
+      "Hirotomo"
+    ],
+    "大河": [
+      "Taiga"
+    ],
+    "大空": [
+      "Sora"
+    ],
+    "大翔": [
+      "Hiroto",
+      "Haruto"
+    ],
+    "大芽": [
+      "Taiga"
+    ],
+    "大雅": [
+      "Hiromasa",
+      "Taiga"
+    ],
+    "太一": [
+      "Takakatsu"
+    ],
+    "奈々": [
+      "Nana"
+    ],
+    "奈央": [
+      "Nao",
+      "Nanaka"
+    ],
+    "奏佑": [
+      "Sosuke"
+    ],
+    "奏和": [
+      "Sowa"
+    ],
+    "奏多": [
+      "Sota",
+      "Kanata"
+    ],
+    "奏太": [
+      "Sota"
+    ],
+    "奏愛": [
+      "Kanae"
+    ],
+    "奏斗": [
+      "Kanato"
+    ],
+    "奏汰": [
+      "Kanata"
+    ],
+    "奏良": [
+      "Sora",
+      "Soro"
+    ],
+    "奏輔": [
+      "Sosuke"
+    ],
+    "奏音": [
+      "Kanato"
+    ],
+    "妃那": [
+      "Hina"
+    ],
+    "姫菜": [
+      "Hina"
+    ],
+    "孝太郎": [
+      "Kotaro",
+      "Takataro"
+    ],
+    "宙": [
+      "Takashi",
+      "Hiroshi"
+    ],
+    "実桜": [
+      "Mio"
+    ],
+    "寛太": [
+      "Kanta",
+      "Hirota"
+    ],
+    "寧々": [
+      "Nene"
+    ],
+    "寧音": [
+      "Nao"
+    ],
+    "小春": [
+      "Koharu"
+    ],
+    "帆夏": [
+      "Hanna"
+    ],
+    "帆花": [
+      "Honoka"
+    ],
+    "希帆": [
+      "Kiho",
+      "Mareho"
+    ],
+    "幸星": [
+      "Kosei",
+      "Saho"
+    ],
+    "康太": [
+      "Kota",
+      "Yasuta"
+    ],
+    "廉": [
+      "Ren"
+    ],
+    "彩晴": [
+      "Iroha"
+    ],
+    "彩花": [
+      "Saeka"
+    ],
+    "彩葉": [
+      "Iroha"
+    ],
+    "彪雅": [
+      "Hyoga"
+    ],
+    "律": [
+      "Ritsu"
+    ],
+    "律人": [
+      "Ritsuto"
+    ],
+    "律花": [
+      "Ritsuka"
+    ],
+    "心優": [
+      "Miyu"
+    ],
+    "心寧": [
+      "Kokona",
+      "Kokone"
+    ],
+    "心春": [
+      "Koharu"
+    ],
+    "心晴": [
+      "Koharu"
+    ],
+    "心暖": [
+      "Koharu"
+    ],
+    "心海": [
+      "Shinkai"
+    ],
+    "心結": [
+      "Miyu"
+    ],
+    "心美": [
+      "Shimbi"
+    ],
+    "心菜": [
+      "Kokona",
+      "Korona"
+    ],
+    "心葉": [
+      "Kokoha"
+    ],
+    "心遥": [
+      "Koharu",
+      "Miharu"
+    ],
+    "心那": [
+      "Kokona",
+      "Mina"
+    ],
+    "心都": [
+      "Koto",
+      "Haato"
+    ],
+    "心陽": [
+      "Koharu"
+    ],
+    "志帆": [
+      "Shiho"
+    ],
+    "志歩": [
+      "Shiho"
+    ],
+    "志音": [
+      "Shion"
+    ],
+    "快": [
+      "Hayashi"
+    ],
+    "快斗": [
+      "Kaito"
+    ],
+    "怜央": [
+      "Reo"
+    ],
+    "怜奈": [
+      "Reina",
+      "Rena"
+    ],
+    "恵茉": [
+      "Ema"
+    ],
+    "悠之介": [
+      "Yunosuke"
+    ],
+    "悠人": [
+      "Yuto"
+    ],
+    "悠介": [
+      "Yusuke"
+    ],
+    "悠大": [
+      "Hiromasa",
+      "Yudai"
+    ],
+    "悠太": [
+      "Yuta"
+    ],
+    "悠希": [
+      "Haruki"
+    ],
+    "悠愛": [
+      "Yua"
+    ],
+    "悠成": [
+      "Yusei"
+    ],
+    "悠斗": [
+      "Yuto"
+    ],
+    "悠晴": [
+      "Yusei"
+    ],
+    "悠月": [
+      "Yuzuki",
+      "Yutsuki"
+    ],
+    "悠生": [
+      "Yusei",
+      "Haruki"
+    ],
+    "悠真": [
+      "Yuma"
+    ],
+    "悠翔": [
+      "Yuto"
+    ],
+    "悠聖": [
+      "Yusei"
+    ],
+    "悠誠": [
+      "Yusei"
+    ],
+    "悠輝": [
+      "Yuki"
+    ],
+    "悠陽": [
+      "Haruhi",
+      "Yuhi"
+    ],
+    "悠雅": [
+      "Haruka",
+      "Yuga"
+    ],
+    "悠馬": [
+      "Yuma"
+    ],
+    "想": [
+      "So"
+    ],
+    "想乃": [
+      "Sono"
+    ],
+    "想太": [
+      "Sota"
+    ],
+    "想空": [
+      "Sora"
+    ],
+    "愛": [
+      "Ai"
+    ],
+    "愛佳": [
+      "Yorika"
+    ],
+    "愛唯": [
+      "Mei"
+    ],
+    "愛斗": [
+      "Chikato"
+    ],
+    "愛梨": [
+      "Airi"
+    ],
+    "愛海": [
+      "Yoshimi"
+    ],
+    "愛理": [
+      "Airi"
+    ],
+    "愛翔": [
+      "Aito",
+      "Manaka"
+    ],
+    "愛茉": [
+      "Ema"
+    ],
+    "愛莉": [
+      "Airi"
+    ],
+    "愛菜": [
+      "Mana"
+    ],
+    "慶": [
+      "Keiji"
+    ],
+    "慶太": [
+      "Keita",
+      "Yoshihiro"
+    ],
+    "拓実": [
+      "Takumi"
+    ],
+    "拓海": [
+      "Takumi"
+    ],
+    "拓真": [
+      "Takuma"
+    ],
+    "斗真": [
+      "Toma"
+    ],
+    "新": [
+      "Arata"
+    ],
+    "新大": [
+      "Arata"
+    ],
+    "新太": [
+      "Arata",
+      "Shinta"
+    ],
+    "日向": [
+      "Hinata"
+    ],
+    "日菜": [
+      "Nichina"
+    ],
+    "日葵": [
+      "Hibiki"
+    ],
+    "旭": [
+      "Asahi"
+    ],
+    "旭陽": [
+      "Asahi"
+    ],
+    "明莉": [
+      "Akari"
+    ],
+    "明里": [
+      "Akari"
+    ],
+    "春翔": [
+      "Haruto"
+    ],
+    "春輝": [
+      "Haruki"
+    ],
+    "春陽": [
+      "Shun'yo",
+      "Haruaki"
+    ],
+    "晴": [
+      "Haru"
+    ],
+    "晴大": [
+      "Haruhiro"
+    ],
+    "晴太": [
+      "Seita",
+      "Haruta"
+    ],
+    "晴斗": [
+      "Haruto"
+    ],
+    "晴翔": [
+      "Haruto"
+    ],
+    "晴陽": [
+      "Haruhi"
+    ],
+    "暖": [
+      "Dan"
+    ],
+    "朔": [
+      "Saku"
+    ],
+    "朔久": [
+      "Sakuhisa"
+    ],
+    "朔也": [
+      "Sakuya"
+    ],
+    "朔太郎": [
+      "Sakutaro"
+    ],
+    "朝陽": [
+      "Asahi"
+    ],
+    "未桜": [
+      "Mio"
+    ],
+    "朱莉": [
+      "Akari"
+    ],
+    "朱里": [
+      "Akari"
+    ],
+    "杏": [
+      "An"
+    ],
+    "杏奈": [
+      "Anna",
+      "Kyona"
+    ],
+    "杏樹": [
+      "Kyoju"
+    ],
+    "杏莉": [
+      "Anri"
+    ],
+    "柊斗": [
+      "Shuto"
+    ],
+    "柊馬": [
+      "Shuma"
+    ],
+    "柚乃": [
+      "Yuno",
+      "Yuzuno"
+    ],
+    "柚咲": [
+      "Yuzusa"
+    ],
+    "柚子": [
+      "Yushi"
+    ],
+    "柚希": [
+      "Yuzuki",
+      "Yuki"
+    ],
+    "柚花": [
+      "Yuka",
+      "Yuzuka"
+    ],
+    "柚菜": [
+      "Yuna",
+      "Yuzuna"
+    ],
+    "柚葵": [
+      "Yuki",
+      "Yuzuki"
+    ],
+    "栞": [
+      "Shiori"
+    ],
+    "栞奈": [
+      "Anna",
+      "Kanna"
+    ],
+    "栞那": [
+      "Kana",
+      "Kanna"
+    ],
+    "桃佳": [
+      "Moka",
+      "Momoka"
+    ],
+    "桃花": [
+      "Momoka"
+    ],
+    "桃音": [
+      "Mone",
+      "Momone"
+    ],
+    "桔平": [
+      "Kippei",
+      "Keppei"
+    ],
+    "桜": [
+      "Sakura"
+    ],
+    "桜叶": [
+      "Oka"
+    ],
+    "桜都": [
+      "Oto",
+      "Sato"
+    ],
+    "梨央": [
+      "Rio"
+    ],
+    "椿": [
+      "Tsubaki"
+    ],
+    "楓夏": [
+      "Fuka"
+    ],
+    "楓果": [
+      "Sayaka",
+      "Fuka"
+    ],
+    "楓真": [
+      "Fuma"
+    ],
+    "楓花": [
+      "Kaede",
+      "Fuka"
+    ],
+    "樹": [
+      "Itsuki"
+    ],
+    "樹希": [
+      "Itsuki"
+    ],
+    "樹生": [
+      "Itsuki"
+    ],
+    "櫂": [
+      "Kai"
+    ],
+    "歩夢": [
+      "Atomu",
+      "Ayumu"
+    ],
+    "歩武": [
+      "Ayumu"
+    ],
+    "永茉": [
+      "Ema"
+    ],
+    "海斗": [
+      "Kaito"
+    ],
+    "海翔": [
+      "Kaito"
+    ],
+    "海音": [
+      "Unane",
+      "Kaion"
+    ],
+    "涼太": [
+      "Ryota"
+    ],
+    "涼真": [
+      "Ryoma"
+    ],
+    "涼葉": [
+      "Ryoyo",
+      "Suzuha"
+    ],
+    "渚": [
+      "Sho"
+    ],
+    "湊": [
+      "Minato"
+    ],
+    "湊人": [
+      "Minato"
+    ],
+    "湊大": [
+      "Sota"
+    ],
+    "湊太": [
+      "Sota"
+    ],
+    "湊斗": [
+      "Minato"
+    ],
+    "湊翔": [
+      "Minato"
+    ],
+    "湊音": [
+      "Minato"
+    ],
+    "漣": [
+      "Ren"
+    ],
+    "澪": [
+      "Mio"
+    ],
+    "然": [
+      "Zen"
+    ],
+    "煌": [
+      "Akira",
+      "Koo"
+    ],
+    "爽": [
+      "Sugashi",
+      "Takashi"
+    ],
+    "玲": [
+      "Tooru",
+      "Reiki"
+    ],
+    "玲央": [
+      "Reo"
+    ],
+    "珠希": [
+      "Tamaki",
+      "Miki"
+    ],
+    "珠愛": [
+      "Juna"
+    ],
+    "珠莉": [
+      "Shuri",
+      "Juri"
+    ],
+    "理仁": [
+      "Rijin",
+      "Rimi"
+    ],
+    "理央": [
+      "Rio"
+    ],
+    "理玖": [
+      "Riku"
+    ],
+    "琉偉": [
+      "Rui"
+    ],
+    "琉斗": [
+      "Ryuto"
+    ],
+    "琉生": [
+      "Rui"
+    ],
+    "琉空": [
+      "Riku"
+    ],
+    "琉維": [
+      "Rui"
+    ],
+    "琉翔": [
+      "Ryuzo",
+      "Ruka"
+    ],
+    "琉聖": [
+      "Ryusei"
+    ],
+    "琥太郎": [
+      "Kotaro"
+    ],
+    "琥珀": [
+      "Ko",
+      "Kohaku"
+    ],
+    "琴": [
+      "Kinji"
+    ],
+    "琴葉": [
+      "Kotoha"
+    ],
+    "琴音": [
+      "Kotone"
+    ],
+    "瑚都": [
+      "Koto"
+    ],
+    "瑛介": [
+      "Eisuke"
+    ],
+    "瑛士": [
+      "Eiji",
+      "Eito"
+    ],
+    "瑛大": [
+      "Akimasa"
+    ],
+    "瑛太": [
+      "Eita"
+    ],
+    "瑛斗": [
+      "Eito",
+      "Akito"
+    ],
+    "瑛翔": [
+      "Akito"
+    ],
+    "瑞己": [
+      "Mizuki"
+    ],
+    "瑞希": [
+      "Miki",
+      "Mizuki"
+    ],
+    "瑞樹": [
+      "Mizuki"
+    ],
+    "瑠夏": [
+      "Runa",
+      "Ruka"
+    ],
+    "瑠奈": [
+      "Runa"
+    ],
+    "瑠心": [
+      "Rumi"
+    ],
+    "瑠璃": [
+      "Ruri"
+    ],
+    "瑠花": [
+      "Ruka"
+    ],
+    "瑠菜": [
+      "Ruina",
+      "Runa"
+    ],
+    "璃子": [
+      "Riko"
+    ],
+    "璃桜": [
+      "Rio"
+    ],
+    "璃空": [
+      "Riku"
+    ],
+    "環那": [
+      "Kanna"
+    ],
+    "由依": [
+      "Yui"
+    ],
+    "由芽": [
+      "Yume"
+    ],
+    "百花": [
+      "Momoka"
+    ],
+    "百華": [
+      "Moka",
+      "Momoka"
+    ],
+    "直樹": [
+      "Naoki",
+      "Naotatsu"
+    ],
+    "直輝": [
+      "Naoki",
+      "Naoteru"
+    ],
+    "真叶": [
+      "Manato",
+      "Makana"
+    ],
+    "真奈": [
+      "Mana"
+    ],
+    "真斗": [
+      "Masato",
+      "Manato"
+    ],
+    "真菜": [
+      "Mana"
+    ],
+    "睦": [
+      "Riku"
+    ],
+    "瞬": [
+      "Shunji"
+    ],
+    "碧": [
+      "Ao",
+      "Aoi"
+    ],
+    "碧人": [
+      "Aoto"
+    ],
+    "碧斗": [
+      "Aoto"
+    ],
+    "碧海": [
+      "Omi",
+      "Tamami"
+    ],
+    "稜": [
+      "Takashi",
+      "Ryo"
+    ],
+    "穂花": [
+      "Honoka"
+    ],
+    "穂香": [
+      "Honoka"
+    ],
+    "空": [
+      "Sora"
+    ],
+    "笑茉": [
+      "Ema"
+    ],
+    "篤仁": [
+      "Atsuhito"
+    ],
+    "紗凪": [
+      "Sana"
+    ],
+    "紗奈": [
+      "Sana"
+    ],
+    "紗希": [
+      "Saki"
+    ],
+    "紗良": [
+      "Sara",
+      "Shara"
+    ],
+    "紗菜": [
+      "Sana"
+    ],
+    "紬": [
+      "Tsumugi"
+    ],
+    "紬希": [
+      "Tsumugi"
+    ],
+    "紬生": [
+      "Tsumugi"
+    ],
+    "紬葵": [
+      "Tsumugi"
+    ],
+    "絃": [
+      "Ito"
+    ],
+    "絃巴": [
+      "Itoha"
+    ],
+    "絃葉": [
+      "Itoha"
+    ],
+    "結": [
+      "Yui"
+    ],
+    "結乃": [
+      "Yuino",
+      "Yuno"
+    ],
+    "結人": [
+      "Yuito"
+    ],
+    "結仁": [
+      "Yuito"
+    ],
+    "結凪": [
+      "Yuina",
+      "Yuna"
+    ],
+    "結唯": [
+      "Yui"
+    ],
+    "結奈": [
+      "Yuna"
+    ],
+    "結彩": [
+      "Yui",
+      "Yua"
+    ],
+    "結愛": [
+      "Yua"
+    ],
+    "結斗": [
+      "Yuito"
+    ],
+    "結月": [
+      "Yuzuki"
+    ],
+    "結望": [
+      "Yumi"
+    ],
+    "結羽": [
+      "Yuiha",
+      "Yu"
+    ],
+    "結翔": [
+      "Yuito"
+    ],
+    "結花": [
+      "Yuika",
+      "Yuka"
+    ],
+    "結莉": [
+      "Yuri",
+      "Yuiri"
+    ],
+    "結菜": [
+      "Yuna",
+      "Yuina"
+    ],
+    "結華": [
+      "Yuika",
+      "Yuka"
+    ],
+    "結葵": [
+      "Yuki"
+    ],
+    "結衣": [
+      "Yui"
+    ],
+    "結那": [
+      "Yuina",
+      "Yuna"
+    ],
+    "結香": [
+      "Yuika",
+      "Yuka"
+    ],
+    "絢斗": [
+      "Ayato"
+    ],
+    "絢翔": [
+      "Kensho"
+    ],
+    "絢音": [
+      "Ayane",
+      "Sawane"
+    ],
+    "綾人": [
+      "Ayahito"
+    ],
+    "綾音": [
+      "Ayane"
+    ],
+    "美晴": [
+      "Bisei",
+      "Yoshiharu"
+    ],
+    "美桜": [
+      "Mio"
+    ],
+    "美海": [
+      "Yoshiumi"
+    ],
+    "美玲": [
+      "Miaki"
+    ],
+    "美琴": [
+      "Bigin",
+      "Mikoto"
+    ],
+    "美結": [
+      "Miyu"
+    ],
+    "美緒": [
+      "Mio"
+    ],
+    "羽琉": [
+      "Haru",
+      "Ruru"
+    ],
+    "羽菜": [
+      "Hana"
+    ],
+    "羽那": [
+      "Hana"
+    ],
+    "翔": [
+      "Shoji",
+      "Hayuru"
+    ],
+    "翔大": [
+      "Shota",
+      "Shodai"
+    ],
+    "翔太": [
+      "Shota"
+    ],
+    "翔太郎": [
+      "Shotaro"
+    ],
+    "翔斗": [
+      "Shoto"
+    ],
+    "翔真": [
+      "Shoma"
+    ],
+    "翔空": [
+      "Toa"
+    ],
+    "翔馬": [
+      "Shoma"
+    ],
+    "翠": [
+      "Sui"
+    ],
+    "翼": [
+      "Mamoru"
+    ],
+    "聡太": [
+      "Sota"
+    ],
+    "航": [
+      "Wataru",
+      "Ko"
+    ],
+    "航大": [
+      "Kota",
+      "Kodai"
+    ],
+    "航平": [
+      "Kohei"
+    ],
+    "航輝": [
+      "Koki"
+    ],
+    "花": [
+      "Hana"
+    ],
+    "花帆": [
+      "Kaho"
+    ],
+    "花歩": [
+      "Kaho"
+    ],
+    "花菜": [
+      "Hana"
+    ],
+    "花蓮": [
+      "Karen"
+    ],
+    "花音": [
+      "Kanon"
+    ],
+    "芽依": [
+      "Mei"
+    ],
+    "芽生": [
+      "Mei"
+    ],
+    "芽衣": [
+      "Mei"
+    ],
+    "芽郁": [
+      "Mei"
+    ],
+    "茉優": [
+      "Mahiro",
+      "Mayu"
+    ],
+    "茉子": [
+      "Mako",
+      "Matsuko"
+    ],
+    "茉白": [
+      "Mashiro"
+    ],
+    "茜": [
+      "Akane",
+      "Sen"
+    ],
+    "莉乃": [
+      "Rina",
+      "Rino"
+    ],
+    "莉央": [
+      "Rio"
+    ],
+    "莉子": [
+      "Riko"
+    ],
+    "莉帆": [
+      "Riho"
+    ],
+    "莉心": [
+      "Riko"
+    ],
+    "莉桜": [
+      "Rio"
+    ],
+    "莉緒": [
+      "Rio"
+    ],
+    "菜々": [
+      "Nana"
+    ],
+    "菜々子": [
+      "Nanako",
+      "Nanami"
+    ],
+    "菜々美": [
+      "Nanami"
+    ],
+    "菜乃": [
+      "Nana",
+      "Nano"
+    ],
+    "菜央": [
+      "Nao"
+    ],
+    "菫花": [
+      "Sumireka"
+    ],
+    "華": [
+      "Hana"
+    ],
+    "華音": [
+      "Kanon"
+    ],
+    "萌々香": [
+      "Momoka"
+    ],
+    "萌愛": [
+      "Moeka"
+    ],
+    "葉月": [
+      "Yogetsu"
+    ],
+    "葵": [
+      "Aoi"
+    ],
+    "葵唯": [
+      "Aoi"
+    ],
+    "葵生": [
+      "Aoi",
+      "Aki"
+    ],
+    "葵翔": [
+      "Aoto"
+    ],
+    "葵衣": [
+      "Aoi"
+    ],
+    "蒼": [
+      "Aoi",
+      "So"
+    ],
+    "蒼人": [
+      "Aoto"
+    ],
+    "蒼介": [
+      "Sosuke"
+    ],
+    "蒼依": [
+      "Aoi"
+    ],
+    "蒼和": [
+      "Sowa"
+    ],
+    "蒼士": [
+      "Soshi"
+    ],
+    "蒼大": [
+      "Sota"
+    ],
+    "蒼天": [
+      "Soma"
+    ],
+    "蒼太": [
+      "Sota"
+    ],
+    "蒼斗": [
+      "Aoto"
+    ],
+    "蒼汰": [
+      "Sota"
+    ],
+    "蒼生": [
+      "Aoi"
+    ],
+    "蒼真": [
+      "Soma"
+    ],
+    "蒼空": [
+      "Sora"
+    ],
+    "蒼翔": [
+      "Aoto"
+    ],
+    "蒼馬": [
+      "Soma"
+    ],
+    "蓮": [
+      "Ren"
+    ],
+    "蓮人": [
+      "Rento"
+    ],
+    "蓮翔": [
+      "Rento"
+    ],
+    "蓮音": [
+      "Ren'on"
+    ],
+    "藍": [
+      "Ran"
+    ],
+    "蘭": [
+      "Ran"
+    ],
+    "虎太郎": [
+      "Kotaro",
+      "Torataro"
+    ],
+    "裕太": [
+      "Yuta"
+    ],
+    "裕翔": [
+      "Yuka"
+    ],
+    "詩": [
+      "Uta"
+    ],
+    "詩織": [
+      "Shiori"
+    ],
+    "詩葉": [
+      "Utaha",
+      "Kotoha"
+    ],
+    "貫太": [
+      "Kanta"
+    ],
+    "迅": [
+      "Jin",
+      "Hayashi"
+    ],
+    "遥": [
+      "Haruka"
+    ],
+    "遥大": [
+      "Haruto"
+    ],
+    "遥希": [
+      "Haruki"
+    ],
+    "遥斗": [
+      "Haruto"
+    ],
+    "遥翔": [
+      "Haruto"
+    ],
+    "遥輝": [
+      "Haruki"
+    ],
+    "遥香": [
+      "Haruka"
+    ],
+    "遼": [
+      "Ryoji"
+    ],
+    "遼太": [
+      "Ryota"
+    ],
+    "那奈": [
+      "Tomona",
+      "Nana"
+    ],
+    "里咲": [
+      "Satoe",
+      "Rie"
+    ],
+    "里桜": [
+      "Rio"
+    ],
+    "鈴": [
+      "Rin"
+    ],
+    "銀": [
+      "Ginji",
+      "Gin"
+    ],
+    "陸": [
+      "Riku"
+    ],
+    "陸人": [
+      "Rikuto"
+    ],
+    "陸斗": [
+      "Rikuto"
+    ],
+    "陸翔": [
+      "Rikuto"
+    ],
+    "陽": [
+      "Haru"
+    ],
+    "陽介": [
+      "Yosuke"
+    ],
+    "陽向": [
+      "Hinata"
+    ],
+    "陽和": [
+      "Haruyasu",
+      "Yaai"
+    ],
+    "陽咲": [
+      "Yae"
+    ],
+    "陽大": [
+      "Hinata"
+    ],
+    "陽太": [
+      "Hinata"
+    ],
+    "陽奏": [
+      "Hinata"
+    ],
+    "陽希": [
+      "Haruki"
+    ],
+    "陽彩": [
+      "Yosai"
+    ],
+    "陽愛": [
+      "Hina"
+    ],
+    "陽斗": [
+      "Haruto"
+    ],
+    "陽琉": [
+      "Haru"
+    ],
+    "陽生": [
+      "Haruki"
+    ],
+    "陽翔": [
+      "Haruto"
+    ],
+    "陽花": [
+      "Hika"
+    ],
+    "陽菜": [
+      "Hina"
+    ],
+    "陽菜乃": [
+      "Hinano"
+    ],
+    "陽葵": [
+      "Himari",
+      "Haruki"
+    ],
+    "陽香": [
+      "Hika"
+    ],
+    "隼人": [
+      "Hayato"
+    ],
+    "隼士": [
+      "Hayato",
+      "Shunji"
+    ],
+    "雪乃": [
+      "Yukino"
+    ],
+    "雪穂": [
+      "Setsuho",
+      "Yukiho"
+    ],
+    "雫": [
+      "Shizuku",
+      "Rei"
+    ],
+    "響": [
+      "Kyoji"
+    ],
+    "類": [
+      "Tagui",
+      "Rui"
+    ],
+    "風花": [
+      "Fuka",
+      "Yuki"
+    ],
+    "風雅": [
+      "Kazami",
+      "Fuga"
+    ],
+    "颯": [
+      "Hayate",
+      "Riku",
+      "So"
+    ],
+    "颯一": [
+      "Soichi",
+      "Hayakazu"
+    ],
+    "颯人": [
+      "Hayato"
+    ],
+    "颯介": [
+      "Sosuke"
+    ],
+    "颯士": [
+      "Hayato"
+    ],
+    "颯大": [
+      "Sota"
+    ],
+    "颯太": [
+      "Sota"
+    ],
+    "颯斗": [
+      "Hayato"
+    ],
+    "颯汰": [
+      "Sota"
+    ],
+    "颯真": [
+      "Soma"
+    ],
+    "颯馬": [
+      "Soma"
+    ],
+    "香帆": [
+      "Kaho"
+    ],
+    "香歩": [
+      "Kaho"
+    ],
+    "駈": [
+      "Kakeru"
+    ],
+    "駿介": [
+      "Shunsuke"
+    ],
+    "駿太": [
+      "Shunta"
+    ],
+    "駿斗": [
+      "Shunto",
+      "Hayato"
+    ],
+    "麗": [
+      "Fumoto"
+    ],
+    "麗奈": [
+      "Reina",
+      "Rena"
+    ],
+    "麦": [
+      "Mugi"
+    ],
+    "麻央": [
+      "Mao"
+    ],
+    "龍希": [
+      "Tatsuki",
+      "Ryuki"
+    ],
+    "龍成": [
+      "Ryusei"
+    ],
+    "龍星": [
+      "Ryusei"
+    ],
+    "龍生": [
+      "Ryusei"
+    ]
+  },
+  "b": {
+    "あおい": [
+      "Aoi"
+    ],
+    "あかり": [
+      "Akari"
+    ],
+    "いちか": [
+      "Ichika"
+    ],
+    "いろは": [
+      "Iroha"
+    ],
+    "えま": [
+      "Ema"
+    ],
+    "くるみ": [
+      "Kurumi"
+    ],
+    "こころ": [
+      "Kokoro"
+    ],
+    "こはる": [
+      "Koharu"
+    ],
+    "さくら": [
+      "Sakura"
+    ],
+    "しおり": [
+      "Shiori"
+    ],
+    "すず": [
+      "Suzu"
+    ],
+    "すみれ": [
+      "Sumire"
+    ],
+    "そら": [
+      "Sora"
+    ],
+    "つむぎ": [
+      "Tsumugi"
+    ],
+    "にこ": [
+      "Niko"
+    ],
+    "のどか": [
+      "Nodoka"
+    ],
+    "はな": [
+      "Hana"
+    ],
+    "はるか": [
+      "Haruka"
+    ],
+    "ひかり": [
+      "Hikari"
+    ],
+    "ひな": [
+      "Hina"
+    ],
+    "ひなた": [
+      "Hinata"
+    ],
+    "ひなの": [
+      "Hinano"
+    ],
+    "ひまり": [
+      "Himari"
+    ],
+    "ひより": [
+      "Hiyori"
+    ],
+    "ほのか": [
+      "Honoka"
+    ],
+    "まお": [
+      "Mao"
+    ],
+    "みう": [
+      "Miu"
+    ],
+    "みなみ": [
+      "Minami"
+    ],
+    "みのり": [
+      "Minori"
+    ],
+    "めい": [
+      "Mei"
+    ],
+    "りん": [
+      "Rin"
+    ],
+    "レン": [
+      "Ren"
+    ],
+    "一心": [
+      "Isshin",
+      "Kazumune"
+    ],
+    "一桜": [
+      "Ichio"
+    ],
+    "一翔": [
+      "Itto",
+      "Kazuto"
+    ],
+    "一花": [
+      "Ichika"
+    ],
+    "一華": [
+      "Ichika"
+    ],
+    "一輝": [
+      "Ikki",
+      "Kazuteru"
+    ],
+    "一颯": [
+      "Issa"
+    ],
+    "七海": [
+      "Shichimi",
+      "Naumi"
+    ],
+    "丈太郎": [
+      "Jotaro"
+    ],
+    "世凪": [
+      "Sena"
+    ],
+    "亮太": [
+      "Ryota",
+      "Riyota"
+    ],
+    "伊吹": [
+      "Itsuki",
+      "Ifuki"
+    ],
+    "伊織": [
+      "Iori"
+    ],
+    "佑真": [
+      "Yuma"
+    ],
+    "侑真": [
+      "Yuma"
+    ],
+    "依茉": [
+      "Ema"
+    ],
+    "健太": [
+      "Kenta"
+    ],
+    "健太郎": [
+      "Kentaro"
+    ],
+    "健斗": [
+      "Kento",
+      "Taketo"
+    ],
+    "優太": [
+      "Yuta"
+    ],
+    "優奈": [
+      "Yuna"
+    ],
+    "優希": [
+      "Yuki"
+    ],
+    "優愛": [
+      "Yua"
+    ],
+    "優成": [
+      "Yusei"
+    ],
+    "優斗": [
+      "Yuto"
+    ],
+    "優真": [
+      "Yuma"
+    ],
+    "優翔": [
+      "Yuto"
+    ],
+    "優衣": [
+      "Yui"
+    ],
+    "優那": [
+      "Hirona"
+    ],
+    "光希": [
+      "Koki"
+    ],
+    "凌久": [
+      "Riku"
+    ],
+    "凌空": [
+      "Riku"
+    ],
+    "凛": [
+      "Rin"
+    ],
+    "凛太郎": [
+      "Rintaro"
+    ],
+    "凜": [
+      "Rin"
+    ],
+    "凜太郎": [
+      "Rintaro"
+    ],
+    "凪": [
+      "Nagi"
+    ],
+    "凪咲": [
+      "Nagie"
+    ],
+    "創太": [
+      "Sota"
+    ],
+    "勇斗": [
+      "Yuto"
+    ],
+    "勇翔": [
+      "Yusho"
+    ],
+    "匠真": [
+      "Takuma",
+      "Shoma"
+    ],
+    "千夏": [
+      "Kazuna"
+    ],
+    "千尋": [
+      "Kazuhiro",
+      "Senjin"
+    ],
+    "千紗": [
+      "Zuchisa"
+    ],
+    "双葉": [
+      "Soyo"
+    ],
+    "叶翔": [
+      "Kanato"
+    ],
+    "向葵": [
+      "Himari"
+    ],
+    "和希": [
+      "Kazune"
+    ],
+    "和真": [
+      "Kazuma",
+      "Kazumasa"
+    ],
+    "和輝": [
+      "Kazuteru"
+    ],
+    "咲": [
+      "Saki"
+    ],
+    "咲凪": [
+      "Sana"
+    ],
+    "咲希": [
+      "Saki"
+    ],
+    "咲月": [
+      "Shogetsu"
+    ],
+    "咲耶": [
+      "Emika"
+    ],
+    "咲良": [
+      "Sakura"
+    ],
+    "咲茉": [
+      "Ema"
+    ],
+    "咲那": [
+      "Sana"
+    ],
+    "唯": [
+      "Yui"
+    ],
+    "唯斗": [
+      "Yuito"
+    ],
+    "唯華": [
+      "Yuka"
+    ],
+    "啓太": [
+      "Keita"
+    ],
+    "圭佑": [
+      "Keisuke",
+      "Keiyu"
+    ],
+    "圭吾": [
+      "Keigo"
+    ],
+    "壮真": [
+      "Soma"
+    ],
+    "大和": [
+      "Yamato"
+    ],
+    "大晟": [
+      "Taisei",
+      "Hiroaki"
+    ],
+    "大晴": [
+      "Taisei"
+    ],
+    "大智": [
+      "Taichi",
+      "Hirotomo"
+    ],
+    "大空": [
+      "Sora"
+    ],
+    "大翔": [
+      "Hiroto",
+      "Haruto"
+    ],
+    "大芽": [
+      "Taiga"
+    ],
+    "大雅": [
+      "Hiromasa"
+    ],
+    "奏佑": [
+      "Sosuke"
+    ],
+    "奏和": [
+      "Sowa"
+    ],
+    "奏多": [
+      "Sota"
+    ],
+    "奏太": [
+      "Sota"
+    ],
+    "奏斗": [
+      "Kanato"
+    ],
+    "奏良": [
+      "Sora"
+    ],
+    "奏輔": [
+      "Sosuke"
+    ],
+    "奏音": [
+      "Kanato"
+    ],
+    "妃那": [
+      "Hina"
+    ],
+    "姫菜": [
+      "Hina"
+    ],
+    "孝太郎": [
+      "Kotaro",
+      "Takataro"
+    ],
+    "宙": [
+      "Takashi",
+      "Hiroshi"
+    ],
+    "実桜": [
+      "Mio"
+    ],
+    "寛太": [
+      "Kanta",
+      "Hirota"
+    ],
+    "寧音": [
+      "Nao"
+    ],
+    "小春": [
+      "Koharu"
+    ],
+    "帆夏": [
+      "Hanna"
+    ],
+    "帆花": [
+      "Honoka"
+    ],
+    "幸星": [
+      "Kosei"
+    ],
+    "康太": [
+      "Kota",
+      "Yasuta"
+    ],
+    "廉": [
+      "Ren"
+    ],
+    "彩晴": [
+      "Iroha"
+    ],
+    "彩花": [
+      "Saeka"
+    ],
+    "彩葉": [
+      "Iroha"
+    ],
+    "彪雅": [
+      "Hyoga"
+    ],
+    "律": [
+      "Ritsu"
+    ],
+    "律人": [
+      "Ritsuto"
+    ],
+    "心優": [
+      "Miyu"
+    ],
+    "心春": [
+      "Koharu"
+    ],
+    "心晴": [
+      "Koharu"
+    ],
+    "心暖": [
+      "Koharu"
+    ],
+    "心海": [
+      "Shinkai"
+    ],
+    "心結": [
+      "Miyu"
+    ],
+    "心美": [
+      "Shimbi"
+    ],
+    "心陽": [
+      "Koharu"
+    ],
+    "快": [
+      "Hayashi"
+    ],
+    "快斗": [
+      "Kaito"
+    ],
+    "恵茉": [
+      "Ema"
+    ],
+    "悠之介": [
+      "Yunosuke"
+    ],
+    "悠人": [
+      "Yuto"
+    ],
+    "悠介": [
+      "Yusuke"
+    ],
+    "悠大": [
+      "Hiromasa",
+      "Yudai"
+    ],
+    "悠太": [
+      "Yuta"
+    ],
+    "悠希": [
+      "Haruki"
+    ],
+    "悠愛": [
+      "Yua"
+    ],
+    "悠成": [
+      "Yusei"
+    ],
+    "悠斗": [
+      "Yuto"
+    ],
+    "悠晴": [
+      "Yusei"
+    ],
+    "悠生": [
+      "Yusei",
+      "Haruki"
+    ],
+    "悠真": [
+      "Yuma"
+    ],
+    "悠翔": [
+      "Yuto"
+    ],
+    "悠聖": [
+      "Yusei"
+    ],
+    "悠誠": [
+      "Yusei"
+    ],
+    "悠馬": [
+      "Yuma"
+    ],
+    "想": [
+      "So"
+    ],
+    "想太": [
+      "Sota"
+    ],
+    "想空": [
+      "Sora"
+    ],
+    "愛": [
+      "Ai"
+    ],
+    "愛佳": [
+      "Yorika"
+    ],
+    "愛唯": [
+      "Mei"
+    ],
+    "愛斗": [
+      "Chikato"
+    ],
+    "愛梨": [
+      "Airi"
+    ],
+    "愛海": [
+      "Yoshimi"
+    ],
+    "愛理": [
+      "Airi"
+    ],
+    "愛翔": [
+      "Aito",
+      "Manaka"
+    ],
+    "愛茉": [
+      "Ema"
+    ],
+    "愛莉": [
+      "Airi"
+    ],
+    "愛菜": [
+      "Mana"
+    ],
+    "慶": [
+      "Keiji"
+    ],
+    "慶太": [
+      "Keita",
+      "Yoshihiro"
+    ],
+    "拓実": [
+      "Takumi"
+    ],
+    "拓海": [
+      "Takumi"
+    ],
+    "拓真": [
+      "Takuma"
+    ],
+    "斗真": [
+      "Toma"
+    ],
+    "新": [
+      "Arata"
+    ],
+    "新大": [
+      "Arata"
+    ],
+    "新太": [
+      "Arata",
+      "Shinta"
+    ],
+    "日向": [
+      "Hinata"
+    ],
+    "日菜": [
+      "Nichina"
+    ],
+    "日葵": [
+      "Hibiki"
+    ],
+    "旭": [
+      "Asahi"
+    ],
+    "旭陽": [
+      "Asahi"
+    ],
+    "明莉": [
+      "Akari"
+    ],
+    "明里": [
+      "Akari"
+    ],
+    "春翔": [
+      "Haruto"
+    ],
+    "春輝": [
+      "Haruki"
+    ],
+    "春陽": [
+      "Shun'yo",
+      "Haruaki"
+    ],
+    "晴": [
+      "Haru"
+    ],
+    "晴大": [
+      "Haruhiro"
+    ],
+    "晴太": [
+      "Seita",
+      "Haruta"
+    ],
+    "晴斗": [
+      "Haruto"
+    ],
+    "晴翔": [
+      "Haruto"
+    ],
+    "暖": [
+      "Dan"
+    ],
+    "朔": [
+      "Saku"
+    ],
+    "朔久": [
+      "Sakuhisa"
+    ],
+    "朔也": [
+      "Sakuya"
+    ],
+    "朔太郎": [
+      "Sakutaro"
+    ],
+    "朝陽": [
+      "Asahi"
+    ],
+    "未桜": [
+      "Mio"
+    ],
+    "朱莉": [
+      "Akari"
+    ],
+    "朱里": [
+      "Akari"
+    ],
+    "杏": [
+      "An"
+    ],
+    "杏樹": [
+      "Kyoju"
+    ],
+    "柊馬": [
+      "Shuma"
+    ],
+    "柚子": [
+      "Yushi"
+    ],
+    "柚希": [
+      "Yuzuki"
+    ],
+    "桃花": [
+      "Momoka"
+    ],
+    "桔平": [
+      "Kippei",
+      "Keppei"
+    ],
+    "桜": [
+      "Sakura"
+    ],
+    "梨央": [
+      "Rio"
+    ],
+    "楓真": [
+      "Fuma"
+    ],
+    "樹": [
+      "Itsuki"
+    ],
+    "樹希": [
+      "Itsuki"
+    ],
+    "樹生": [
+      "Itsuki"
+    ],
+    "歩夢": [
+      "Atomu",
+      "Ayumu"
+    ],
+    "歩武": [
+      "Ayumu"
+    ],
+    "海斗": [
+      "Kaito"
+    ],
+    "海翔": [
+      "Kaito"
+    ],
+    "海音": [
+      "Unane",
+      "Kaion"
+    ],
+    "涼太": [
+      "Ryota"
+    ],
+    "涼真": [
+      "Ryoma"
+    ],
+    "涼葉": [
+      "Ryoyo"
+    ],
+    "渚": [
+      "Sho"
+    ],
+    "湊": [
+      "Minato"
+    ],
+    "湊人": [
+      "Minato"
+    ],
+    "湊大": [
+      "Sota"
+    ],
+    "湊太": [
+      "Sota"
+    ],
+    "湊斗": [
+      "Minato"
+    ],
+    "湊翔": [
+      "Minato"
+    ],
+    "湊音": [
+      "Minato"
+    ],
+    "漣": [
+      "Ren"
+    ],
+    "澪": [
+      "Mio"
+    ],
+    "然": [
+      "Zen"
+    ],
+    "煌": [
+      "Akira",
+      "Koo"
+    ],
+    "爽": [
+      "Sugashi",
+      "Takashi"
+    ],
+    "玲": [
+      "Tooru",
+      "Reiki"
+    ],
+    "珠愛": [
+      "Juna"
+    ],
+    "理仁": [
+      "Rijin"
+    ],
+    "理央": [
+      "Rio"
+    ],
+    "理玖": [
+      "Riku"
+    ],
+    "琉斗": [
+      "Ryuto"
+    ],
+    "琉生": [
+      "Rui"
+    ],
+    "琉空": [
+      "Riku"
+    ],
+    "琉翔": [
+      "Ryuzo"
+    ],
+    "琉聖": [
+      "Ryusei"
+    ],
+    "琥太郎": [
+      "Kotaro"
+    ],
+    "琥珀": [
+      "Ko"
+    ],
+    "琴": [
+      "Kinji"
+    ],
+    "琴葉": [
+      "Kotoha"
+    ],
+    "瑛介": [
+      "Eisuke"
+    ],
+    "瑛士": [
+      "Eiji",
+      "Eito"
+    ],
+    "瑛太": [
+      "Eita"
+    ],
+    "瑛斗": [
+      "Eito",
+      "Akito"
+    ],
+    "瑛翔": [
+      "Akito"
+    ],
+    "璃子": [
+      "Riko"
+    ],
+    "璃桜": [
+      "Rio"
+    ],
+    "璃空": [
+      "Riku"
+    ],
+    "環那": [
+      "Kanna"
+    ],
+    "由依": [
+      "Yui"
+    ],
+    "百花": [
+      "Momoka"
+    ],
+    "直樹": [
+      "Naoki",
+      "Naotatsu"
+    ],
+    "直輝": [
+      "Naoki",
+      "Naoteru"
+    ],
+    "真叶": [
+      "Manato"
+    ],
+    "真奈": [
+      "Mana"
+    ],
+    "真斗": [
+      "Masato"
+    ],
+    "真菜": [
+      "Mana"
+    ],
+    "睦": [
+      "Riku"
+    ],
+    "瞬": [
+      "Shunji"
+    ],
+    "碧": [
+      "Ao",
+      "Aoi"
+    ],
+    "碧人": [
+      "Aoto"
+    ],
+    "碧斗": [
+      "Aoto"
+    ],
+    "碧海": [
+      "Omi",
+      "Tamami"
+    ],
+    "稜": [
+      "Takashi"
+    ],
+    "穂花": [
+      "Honoka"
+    ],
+    "穂香": [
+      "Honoka"
+    ],
+    "空": [
+      "Sora"
+    ],
+    "篤仁": [
+      "Atsuhito"
+    ],
+    "紗凪": [
+      "Sana"
+    ],
+    "紗奈": [
+      "Sana"
+    ],
+    "紗希": [
+      "Saki"
+    ],
+    "紗菜": [
+      "Sana"
+    ],
+    "紬": [
+      "Tsumugi"
+    ],
+    "紬希": [
+      "Tsumugi"
+    ],
+    "紬生": [
+      "Tsumugi"
+    ],
+    "紬葵": [
+      "Tsumugi"
+    ],
+    "結": [
+      "Yui"
+    ],
+    "結人": [
+      "Yuito"
+    ],
+    "結仁": [
+      "Yuito"
+    ],
+    "結唯": [
+      "Yui"
+    ],
+    "結奈": [
+      "Yuna"
+    ],
+    "結愛": [
+      "Yua"
+    ],
+    "結斗": [
+      "Yuito"
+    ],
+    "結月": [
+      "Yuzuki"
+    ],
+    "結翔": [
+      "Yuito"
+    ],
+    "結菜": [
+      "Yuna",
+      "Yuina"
+    ],
+    "結衣": [
+      "Yui"
+    ],
+    "絢翔": [
+      "Kensho"
+    ],
+    "美晴": [
+      "Bisei",
+      "Yoshiharu"
+    ],
+    "美桜": [
+      "Mio"
+    ],
+    "美海": [
+      "Yoshiumi"
+    ],
+    "美玲": [
+      "Miaki"
+    ],
+    "美結": [
+      "Miyu"
+    ],
+    "美緒": [
+      "Mio"
+    ],
+    "羽菜": [
+      "Hana"
+    ],
+    "羽那": [
+      "Hana"
+    ],
+    "翔": [
+      "Shoji",
+      "Hayuru"
+    ],
+    "翔大": [
+      "Shota",
+      "Shodai"
+    ],
+    "翔太": [
+      "Shota"
+    ],
+    "翔太郎": [
+      "Shotaro"
+    ],
+    "翔真": [
+      "Shoma"
+    ],
+    "翔馬": [
+      "Shoma"
+    ],
+    "翠": [
+      "Sui"
+    ],
+    "翼": [
+      "Mamoru"
+    ],
+    "聡太": [
+      "Sota"
+    ],
+    "航": [
+      "Wataru"
+    ],
+    "航大": [
+      "Kota",
+      "Kodai"
+    ],
+    "航平": [
+      "Kohei"
+    ],
+    "航輝": [
+      "Koki"
+    ],
+    "花": [
+      "Hana"
+    ],
+    "花菜": [
+      "Hana"
+    ],
+    "花音": [
+      "Kanon"
+    ],
+    "芽依": [
+      "Mei"
+    ],
+    "芽生": [
+      "Mei"
+    ],
+    "芽衣": [
+      "Mei"
+    ],
+    "芽郁": [
+      "Mei"
+    ],
+    "茉白": [
+      "Mashiro"
+    ],
+    "莉央": [
+      "Rio"
+    ],
+    "莉子": [
+      "Riko"
+    ],
+    "莉桜": [
+      "Rio"
+    ],
+    "莉緒": [
+      "Rio"
+    ],
+    "菫花": [
+      "Sumireka"
+    ],
+    "華": [
+      "Hana"
+    ],
+    "華音": [
+      "Kanon"
+    ],
+    "萌々香": [
+      "Momoka"
+    ],
+    "萌愛": [
+      "Moeka"
+    ],
+    "葉月": [
+      "Yogetsu"
+    ],
+    "葵": [
+      "Aoi"
+    ],
+    "葵翔": [
+      "Aoto"
+    ],
+    "葵衣": [
+      "Aoi"
+    ],
+    "蒼": [
+      "Aoi",
+      "So"
+    ],
+    "蒼人": [
+      "Aoto"
+    ],
+    "蒼介": [
+      "Sosuke"
+    ],
+    "蒼依": [
+      "Aoi"
+    ],
+    "蒼和": [
+      "Sowa"
+    ],
+    "蒼士": [
+      "Soshi"
+    ],
+    "蒼大": [
+      "Sota"
+    ],
+    "蒼天": [
+      "Soma"
+    ],
+    "蒼太": [
+      "Sota"
+    ],
+    "蒼斗": [
+      "Aoto"
+    ],
+    "蒼汰": [
+      "Sota"
+    ],
+    "蒼生": [
+      "Aoi"
+    ],
+    "蒼真": [
+      "Soma"
+    ],
+    "蒼空": [
+      "Sora"
+    ],
+    "蒼翔": [
+      "Aoto"
+    ],
+    "蒼馬": [
+      "Soma"
+    ],
+    "蓮": [
+      "Ren"
+    ],
+    "蓮人": [
+      "Rento"
+    ],
+    "蓮翔": [
+      "Rento"
+    ],
+    "藍": [
+      "Ran"
+    ],
+    "虎太郎": [
+      "Kotaro",
+      "Torataro"
+    ],
+    "裕太": [
+      "Yuta"
+    ],
+    "詩": [
+      "Uta"
+    ],
+    "貫太": [
+      "Kanta"
+    ],
+    "迅": [
+      "Jin",
+      "Hayashi"
+    ],
+    "遥": [
+      "Haruka"
+    ],
+    "遥大": [
+      "Haruto"
+    ],
+    "遥希": [
+      "Haruki"
+    ],
+    "遥斗": [
+      "Haruto"
+    ],
+    "遥翔": [
+      "Haruto"
+    ],
+    "遥輝": [
+      "Haruki"
+    ],
+    "遥香": [
+      "Haruka"
+    ],
+    "遼": [
+      "Ryoji"
+    ],
+    "遼太": [
+      "Ryota"
+    ],
+    "里咲": [
+      "Satoe",
+      "Rie"
+    ],
+    "里桜": [
+      "Rio"
+    ],
+    "鈴": [
+      "Rin"
+    ],
+    "銀": [
+      "Ginji"
+    ],
+    "陸": [
+      "Riku"
+    ],
+    "陸人": [
+      "Rikuto"
+    ],
+    "陸斗": [
+      "Rikuto"
+    ],
+    "陸翔": [
+      "Rikuto"
+    ],
+    "陽": [
+      "Haru"
+    ],
+    "陽介": [
+      "Yosuke"
+    ],
+    "陽向": [
+      "Hinata"
+    ],
+    "陽和": [
+      "Haruyasu",
+      "Yaai"
+    ],
+    "陽咲": [
+      "Yae"
+    ],
+    "陽大": [
+      "Hinata"
+    ],
+    "陽太": [
+      "Hinata"
+    ],
+    "陽奏": [
+      "Hinata"
+    ],
+    "陽希": [
+      "Haruki"
+    ],
+    "陽彩": [
+      "Yosai"
+    ],
+    "陽愛": [
+      "Hina"
+    ],
+    "陽斗": [
+      "Haruto"
+    ],
+    "陽琉": [
+      "Haru"
+    ],
+    "陽生": [
+      "Haruki"
+    ],
+    "陽翔": [
+      "Haruto"
+    ],
+    "陽花": [
+      "Hika"
+    ],
+    "陽菜": [
+      "Hina"
+    ],
+    "陽葵": [
+      "Himari",
+      "Haruki"
+    ],
+    "陽香": [
+      "Hika"
+    ],
+    "隼人": [
+      "Hayato"
+    ],
+    "隼士": [
+      "Hayato",
+      "Shunji"
+    ],
+    "響": [
+      "Kyoji"
+    ],
+    "類": [
+      "Tagui",
+      "Rui"
+    ],
+    "颯": [
+      "Hayate",
+      "Riku",
+      "So"
+    ],
+    "颯一": [
+      "Soichi",
+      "Hayakazu"
+    ],
+    "颯人": [
+      "Hayato"
+    ],
+    "颯介": [
+      "Sosuke"
+    ],
+    "颯士": [
+      "Hayato"
+    ],
+    "颯大": [
+      "Sota"
+    ],
+    "颯太": [
+      "Sota"
+    ],
+    "颯斗": [
+      "Hayato"
+    ],
+    "颯汰": [
+      "Sota"
+    ],
+    "颯真": [
+      "Soma"
+    ],
+    "颯馬": [
+      "Soma"
+    ],
+    "駈": [
+      "Kakeru"
+    ],
+    "駿介": [
+      "Shunsuke"
+    ],
+    "駿太": [
+      "Shunta"
+    ],
+    "駿斗": [
+      "Shunto",
+      "Hayato"
+    ],
+    "麗": [
+      "Fumoto"
+    ],
+    "麻央": [
+      "Mao"
+    ],
+    "龍希": [
+      "Tatsuki",
+      "Ryuki"
+    ],
+    "龍成": [
+      "Ryusei"
+    ],
+    "龍星": [
+      "Ryusei"
+    ],
+    "龍生": [
+      "Ryusei"
+    ]
+  },
+  "g": {
+    "あおい": [
+      "Aoi"
+    ],
+    "あかり": [
+      "Akari"
+    ],
+    "いちか": [
+      "Ichika"
+    ],
+    "いろは": [
+      "Iroha"
+    ],
+    "えま": [
+      "Ema"
+    ],
+    "くるみ": [
+      "Kurumi"
+    ],
+    "こころ": [
+      "Kokoro"
+    ],
+    "こはる": [
+      "Koharu"
+    ],
+    "さくら": [
+      "Sakura"
+    ],
+    "しおり": [
+      "Shiori"
+    ],
+    "すず": [
+      "Suzu"
+    ],
+    "すみれ": [
+      "Sumire"
+    ],
+    "そら": [
+      "Sora"
+    ],
+    "つむぎ": [
+      "Tsumugi"
+    ],
+    "にこ": [
+      "Niko"
+    ],
+    "のどか": [
+      "Nodoka"
+    ],
+    "はな": [
+      "Hana"
+    ],
+    "はるか": [
+      "Haruka"
+    ],
+    "ひかり": [
+      "Hikari"
+    ],
+    "ひな": [
+      "Hina"
+    ],
+    "ひなた": [
+      "Hinata"
+    ],
+    "ひなの": [
+      "Hinano"
+    ],
+    "ひまり": [
+      "Himari"
+    ],
+    "ひより": [
+      "Hiyori"
+    ],
+    "ほのか": [
+      "Honoka"
+    ],
+    "まお": [
+      "Mao"
+    ],
+    "みう": [
+      "Miu"
+    ],
+    "みなみ": [
+      "Minami"
+    ],
+    "みのり": [
+      "Minori"
+    ],
+    "めい": [
+      "Mei"
+    ],
+    "りん": [
+      "Rin"
+    ],
+    "レン": [
+      "Ren"
+    ],
+    "一希": [
+      "Itsuki",
+      "Kazuki"
+    ],
+    "一桜": [
+      "Ichio",
+      "Kazusa"
+    ],
+    "一花": [
+      "Ichika"
+    ],
+    "一華": [
+      "Ichika"
+    ],
+    "七瀬": [
+      "Nanase"
+    ],
+    "世凪": [
+      "Sena"
+    ],
+    "乃愛": [
+      "Noa",
+      "Noe"
+    ],
+    "乙葉": [
+      "Otoha"
+    ],
+    "亮太": [
+      "Ryota",
+      "Riyota"
+    ],
+    "伊織": [
+      "Iori"
+    ],
+    "佑斗": [
+      "Yuto"
+    ],
+    "佑真": [
+      "Yuma"
+    ],
+    "侑真": [
+      "Yuma"
+    ],
+    "依茉": [
+      "Ema"
+    ],
+    "健太": [
+      "Kenta"
+    ],
+    "優亜": [
+      "Yua"
+    ],
+    "優奈": [
+      "Yuna"
+    ],
+    "優希": [
+      "Yuki"
+    ],
+    "優愛": [
+      "Yua"
+    ],
+    "優成": [
+      "Yusei"
+    ],
+    "優斗": [
+      "Yuto"
+    ],
+    "優真": [
+      "Yuma"
+    ],
+    "優翔": [
+      "Yuto"
+    ],
+    "優衣": [
+      "Yui"
+    ],
+    "光希": [
+      "Koki"
+    ],
+    "光莉": [
+      "Kirari",
+      "Hikari"
+    ],
+    "凌久": [
+      "Riku"
+    ],
+    "凌空": [
+      "Riku"
+    ],
+    "凛": [
+      "Rin"
+    ],
+    "凛桜": [
+      "Rio"
+    ],
+    "凛花": [
+      "Rika",
+      "Rinka"
+    ],
+    "凜": [
+      "Rin"
+    ],
+    "凪": [
+      "Nagi"
+    ],
+    "凪咲": [
+      "Nagie",
+      "Nagisa"
+    ],
+    "凪桜": [
+      "Nagisa"
+    ],
+    "凪沙": [
+      "Nagisa"
+    ],
+    "凪紗": [
+      "Nagisa"
+    ],
+    "凪葵": [
+      "Nagi"
+    ],
+    "創太": [
+      "Sota"
+    ],
+    "勇斗": [
+      "Yuto"
+    ],
+    "勇翔": [
+      "Yusho"
+    ],
+    "匠真": [
+      "Takuma"
+    ],
+    "千晴": [
+      "Chiharu"
+    ],
+    "千隼": [
+      "Chihaya"
+    ],
+    "双葉": [
+      "Soyo",
+      "Futaba"
+    ],
+    "叶翔": [
+      "Kanato"
+    ],
+    "向葵": [
+      "Himari"
+    ],
+    "和奏": [
+      "Nodoka",
+      "Wakana"
+    ],
+    "和真": [
+      "Kazuma",
+      "Kazumasa"
+    ],
+    "和輝": [
+      "Kazuki",
+      "Kazuteru"
+    ],
+    "咲": [
+      "Saki"
+    ],
+    "咲凪": [
+      "Sana"
+    ],
+    "咲希": [
+      "Saki"
+    ],
+    "咲月": [
+      "Satsuki",
+      "Shogetsu"
+    ],
+    "咲玖": [
+      "Saku"
+    ],
+    "咲空": [
+      "Saku",
+      "Sakura"
+    ],
+    "咲良": [
+      "Sakura"
+    ],
+    "咲茉": [
+      "Ema"
+    ],
+    "咲那": [
+      "Sana"
+    ],
+    "唯": [
+      "Yui"
+    ],
+    "唯斗": [
+      "Yuito"
+    ],
+    "唯華": [
+      "Yuika",
+      "Yuka"
+    ],
+    "啓太": [
+      "Keita"
+    ],
+    "圭佑": [
+      "Keisuke",
+      "Keiyu"
+    ],
+    "圭吾": [
+      "Keigo"
+    ],
+    "壮真": [
+      "Soma"
+    ],
+    "夏向": [
+      "Kanata"
+    ],
+    "夏妃": [
+      "Natsuki"
+    ],
+    "夏希": [
+      "Natsuki"
+    ],
+    "夏芽": [
+      "Natsume"
+    ],
+    "大和": [
+      "Yamato"
+    ],
+    "大晟": [
+      "Taisei",
+      "Hiroaki"
+    ],
+    "大晴": [
+      "Taisei"
+    ],
+    "大河": [
+      "Taiga"
+    ],
+    "大空": [
+      "Sora"
+    ],
+    "大翔": [
+      "Hiroto",
+      "Haruto"
+    ],
+    "大芽": [
+      "Taiga"
+    ],
+    "大雅": [
+      "Taiga",
+      "Hiromasa"
+    ],
+    "太一": [
+      "Takakatsu"
+    ],
+    "奈々": [
+      "Nana"
+    ],
+    "奈央": [
+      "Nao",
+      "Nanaka"
+    ],
+    "奏佑": [
+      "Sosuke"
+    ],
+    "奏多": [
+      "Kanata",
+      "Sota"
+    ],
+    "奏太": [
+      "Sota"
+    ],
+    "奏愛": [
+      "Kanae"
+    ],
+    "奏斗": [
+      "Kanato"
+    ],
+    "奏汰": [
+      "Kanata"
+    ],
+    "奏良": [
+      "Sora",
+      "Soro"
+    ],
+    "奏輔": [
+      "Sosuke"
+    ],
+    "妃那": [
+      "Hina"
+    ],
+    "姫菜": [
+      "Hina"
+    ],
+    "実桜": [
+      "Mio"
+    ],
+    "寛太": [
+      "Kanta",
+      "Hirota"
+    ],
+    "寧々": [
+      "Nene"
+    ],
+    "小春": [
+      "Koharu"
+    ],
+    "帆花": [
+      "Honoka"
+    ],
+    "希帆": [
+      "Kiho",
+      "Mareho"
+    ],
+    "幸星": [
+      "Kosei",
+      "Saho"
+    ],
+    "康太": [
+      "Kota",
+      "Yasuta"
+    ],
+    "廉": [
+      "Ren"
+    ],
+    "彩晴": [
+      "Iroha"
+    ],
+    "彩葉": [
+      "Iroha"
+    ],
+    "彪雅": [
+      "Hyoga"
+    ],
+    "律": [
+      "Ritsu"
+    ],
+    "律人": [
+      "Ritsuto"
+    ],
+    "律花": [
+      "Ritsuka"
+    ],
+    "心優": [
+      "Miyu"
+    ],
+    "心寧": [
+      "Kokona",
+      "Kokone"
+    ],
+    "心春": [
+      "Koharu"
+    ],
+    "心晴": [
+      "Koharu"
+    ],
+    "心結": [
+      "Miyu"
+    ],
+    "心菜": [
+      "Kokona",
+      "Korona"
+    ],
+    "心葉": [
+      "Kokoha"
+    ],
+    "心遥": [
+      "Koharu",
+      "Miharu"
+    ],
+    "心那": [
+      "Kokona",
+      "Mina"
+    ],
+    "心都": [
+      "Koto",
+      "Haato"
+    ],
+    "心陽": [
+      "Koharu"
+    ],
+    "志帆": [
+      "Shiho"
+    ],
+    "志歩": [
+      "Shiho"
+    ],
+    "志音": [
+      "Shion"
+    ],
+    "快斗": [
+      "Kaito"
+    ],
+    "怜央": [
+      "Reo"
+    ],
+    "怜奈": [
+      "Reina",
+      "Rena"
+    ],
+    "恵茉": [
+      "Ema"
+    ],
+    "悠人": [
+      "Yuto"
+    ],
+    "悠介": [
+      "Yusuke"
+    ],
+    "悠大": [
+      "Hiromasa",
+      "Yudai"
+    ],
+    "悠太": [
+      "Yuta"
+    ],
+    "悠希": [
+      "Haruki"
+    ],
+    "悠愛": [
+      "Yua"
+    ],
+    "悠成": [
+      "Yusei"
+    ],
+    "悠斗": [
+      "Yuto"
+    ],
+    "悠晴": [
+      "Yusei"
+    ],
+    "悠月": [
+      "Yuzuki",
+      "Yutsuki"
+    ],
+    "悠生": [
+      "Yusei",
+      "Haruki"
+    ],
+    "悠真": [
+      "Yuma"
+    ],
+    "悠翔": [
+      "Yuto"
+    ],
+    "悠聖": [
+      "Yusei"
+    ],
+    "悠誠": [
+      "Yusei"
+    ],
+    "悠輝": [
+      "Yuki"
+    ],
+    "悠陽": [
+      "Haruhi",
+      "Yuhi"
+    ],
+    "悠雅": [
+      "Haruka",
+      "Yuga"
+    ],
+    "悠馬": [
+      "Yuma"
+    ],
+    "想": [
+      "So"
+    ],
+    "想乃": [
+      "Sono"
+    ],
+    "想太": [
+      "Sota"
+    ],
+    "想空": [
+      "Sora"
+    ],
+    "愛": [
+      "Ai"
+    ],
+    "愛唯": [
+      "Mei"
+    ],
+    "愛梨": [
+      "Airi"
+    ],
+    "愛理": [
+      "Airi"
+    ],
+    "愛茉": [
+      "Ema"
+    ],
+    "愛莉": [
+      "Airi"
+    ],
+    "愛菜": [
+      "Mana"
+    ],
+    "慶太": [
+      "Keita",
+      "Yoshihiro"
+    ],
+    "拓実": [
+      "Takumi"
+    ],
+    "拓海": [
+      "Takumi"
+    ],
+    "拓真": [
+      "Takuma"
+    ],
+    "斗真": [
+      "Toma"
+    ],
+    "新": [
+      "Arata"
+    ],
+    "新大": [
+      "Arata"
+    ],
+    "新太": [
+      "Arata",
+      "Shinta"
+    ],
+    "日向": [
+      "Hinata"
+    ],
+    "旭": [
+      "Asahi"
+    ],
+    "旭陽": [
+      "Asahi"
+    ],
+    "明莉": [
+      "Akari"
+    ],
+    "明里": [
+      "Akari"
+    ],
+    "春翔": [
+      "Haruto"
+    ],
+    "春輝": [
+      "Haruki"
+    ],
+    "晴": [
+      "Haru"
+    ],
+    "晴大": [
+      "Haruhiro"
+    ],
+    "晴太": [
+      "Seita",
+      "Haruta"
+    ],
+    "晴斗": [
+      "Haruto"
+    ],
+    "晴翔": [
+      "Haruto"
+    ],
+    "晴陽": [
+      "Haruhi"
+    ],
+    "暖": [
+      "Dan"
+    ],
+    "朔": [
+      "Saku"
+    ],
+    "朔久": [
+      "Sakuhisa"
+    ],
+    "朔也": [
+      "Sakuya"
+    ],
+    "朝陽": [
+      "Asahi"
+    ],
+    "未桜": [
+      "Mio"
+    ],
+    "朱莉": [
+      "Akari"
+    ],
+    "朱里": [
+      "Akari"
+    ],
+    "杏": [
+      "An"
+    ],
+    "杏奈": [
+      "Anna",
+      "Kyona"
+    ],
+    "杏莉": [
+      "Anri"
+    ],
+    "柊斗": [
+      "Shuto"
+    ],
+    "柊馬": [
+      "Shuma"
+    ],
+    "柚乃": [
+      "Yuno",
+      "Yuzuno"
+    ],
+    "柚咲": [
+      "Yuzusa"
+    ],
+    "柚希": [
+      "Yuki",
+      "Yuzuki"
+    ],
+    "柚花": [
+      "Yuka",
+      "Yuzuka"
+    ],
+    "柚菜": [
+      "Yuna",
+      "Yuzuna"
+    ],
+    "柚葵": [
+      "Yuki",
+      "Yuzuki"
+    ],
+    "栞": [
+      "Shiori"
+    ],
+    "栞奈": [
+      "Anna",
+      "Kanna"
+    ],
+    "栞那": [
+      "Kana",
+      "Kanna"
+    ],
+    "桃佳": [
+      "Moka",
+      "Momoka"
+    ],
+    "桃花": [
+      "Momoka"
+    ],
+    "桃音": [
+      "Mone",
+      "Momone"
+    ],
+    "桔平": [
+      "Kippei",
+      "Keppei"
+    ],
+    "桜": [
+      "Sakura"
+    ],
+    "桜叶": [
+      "Oka"
+    ],
+    "桜都": [
+      "Oto",
+      "Sato"
+    ],
+    "梨央": [
+      "Rio"
+    ],
+    "椿": [
+      "Tsubaki"
+    ],
+    "楓夏": [
+      "Fuka"
+    ],
+    "楓果": [
+      "Sayaka",
+      "Fuka"
+    ],
+    "楓花": [
+      "Kaede",
+      "Fuka"
+    ],
+    "樹": [
+      "Itsuki"
+    ],
+    "樹希": [
+      "Itsuki"
+    ],
+    "樹生": [
+      "Itsuki"
+    ],
+    "櫂": [
+      "Kai"
+    ],
+    "歩武": [
+      "Ayumu"
+    ],
+    "永茉": [
+      "Ema"
+    ],
+    "海斗": [
+      "Kaito"
+    ],
+    "海翔": [
+      "Kaito"
+    ],
+    "涼太": [
+      "Ryota"
+    ],
+    "涼真": [
+      "Ryoma"
+    ],
+    "涼葉": [
+      "Suzuha",
+      "Ryoyo"
+    ],
+    "湊": [
+      "Minato"
+    ],
+    "湊人": [
+      "Minato"
+    ],
+    "湊大": [
+      "Sota"
+    ],
+    "湊太": [
+      "Sota"
+    ],
+    "湊斗": [
+      "Minato"
+    ],
+    "湊翔": [
+      "Minato"
+    ],
+    "湊音": [
+      "Minato"
+    ],
+    "漣": [
+      "Ren"
+    ],
+    "澪": [
+      "Mio"
+    ],
+    "玲央": [
+      "Reo"
+    ],
+    "珠希": [
+      "Tamaki",
+      "Miki"
+    ],
+    "珠莉": [
+      "Shuri",
+      "Juri"
+    ],
+    "理仁": [
+      "Rijin",
+      "Rimi"
+    ],
+    "理央": [
+      "Rio"
+    ],
+    "理玖": [
+      "Riku"
+    ],
+    "琉偉": [
+      "Rui"
+    ],
+    "琉斗": [
+      "Ryuto"
+    ],
+    "琉生": [
+      "Rui"
+    ],
+    "琉空": [
+      "Riku"
+    ],
+    "琉維": [
+      "Rui"
+    ],
+    "琉翔": [
+      "Ryuzo",
+      "Ruka"
+    ],
+    "琉聖": [
+      "Ryusei"
+    ],
+    "琥珀": [
+      "Ko",
+      "Kohaku"
+    ],
+    "琴葉": [
+      "Kotoha"
+    ],
+    "琴音": [
+      "Kotone"
+    ],
+    "瑚都": [
+      "Koto"
+    ],
+    "瑛介": [
+      "Eisuke"
+    ],
+    "瑛士": [
+      "Eiji",
+      "Eito"
+    ],
+    "瑛大": [
+      "Akimasa"
+    ],
+    "瑛太": [
+      "Eita"
+    ],
+    "瑛斗": [
+      "Eito"
+    ],
+    "瑛翔": [
+      "Akito"
+    ],
+    "瑞己": [
+      "Mizuki"
+    ],
+    "瑞希": [
+      "Miki",
+      "Mizuki"
+    ],
+    "瑞樹": [
+      "Mizuki"
+    ],
+    "瑠夏": [
+      "Runa",
+      "Ruka"
+    ],
+    "瑠奈": [
+      "Runa"
+    ],
+    "瑠心": [
+      "Rumi"
+    ],
+    "瑠璃": [
+      "Ruri"
+    ],
+    "瑠花": [
+      "Ruka"
+    ],
+    "瑠菜": [
+      "Ruina",
+      "Runa"
+    ],
+    "璃子": [
+      "Riko"
+    ],
+    "璃空": [
+      "Riku"
+    ],
+    "環那": [
+      "Kanna"
+    ],
+    "由依": [
+      "Yui"
+    ],
+    "由芽": [
+      "Yume"
+    ],
+    "百花": [
+      "Momoka"
+    ],
+    "百華": [
+      "Moka",
+      "Momoka"
+    ],
+    "直樹": [
+      "Naoki",
+      "Naotatsu"
+    ],
+    "直輝": [
+      "Naoki",
+      "Naoteru"
+    ],
+    "真叶": [
+      "Makana",
+      "Manato"
+    ],
+    "真奈": [
+      "Mana"
+    ],
+    "真斗": [
+      "Masato",
+      "Manato"
+    ],
+    "真菜": [
+      "Mana"
+    ],
+    "睦": [
+      "Riku"
+    ],
+    "碧": [
+      "Ao",
+      "Aoi"
+    ],
+    "碧人": [
+      "Aoto"
+    ],
+    "碧斗": [
+      "Aoto"
+    ],
+    "稜": [
+      "Takashi",
+      "Ryo"
+    ],
+    "穂花": [
+      "Honoka"
+    ],
+    "穂香": [
+      "Honoka"
+    ],
+    "空": [
+      "Sora"
+    ],
+    "笑茉": [
+      "Ema"
+    ],
+    "篤仁": [
+      "Atsuhito"
+    ],
+    "紗凪": [
+      "Sana"
+    ],
+    "紗奈": [
+      "Sana"
+    ],
+    "紗希": [
+      "Saki"
+    ],
+    "紗良": [
+      "Sara",
+      "Shara"
+    ],
+    "紗菜": [
+      "Sana"
+    ],
+    "紬": [
+      "Tsumugi"
+    ],
+    "紬希": [
+      "Tsumugi"
+    ],
+    "紬生": [
+      "Tsumugi"
+    ],
+    "紬葵": [
+      "Tsumugi"
+    ],
+    "絃": [
+      "Ito"
+    ],
+    "絃巴": [
+      "Itoha"
+    ],
+    "絃葉": [
+      "Itoha"
+    ],
+    "結": [
+      "Yui"
+    ],
+    "結乃": [
+      "Yuino",
+      "Yuno"
+    ],
+    "結人": [
+      "Yuito"
+    ],
+    "結仁": [
+      "Yuito"
+    ],
+    "結凪": [
+      "Yuina",
+      "Yuna"
+    ],
+    "結唯": [
+      "Yui"
+    ],
+    "結奈": [
+      "Yuna"
+    ],
+    "結彩": [
+      "Yui",
+      "Yua"
+    ],
+    "結愛": [
+      "Yua"
+    ],
+    "結斗": [
+      "Yuito"
+    ],
+    "結月": [
+      "Yuzuki"
+    ],
+    "結望": [
+      "Yumi"
+    ],
+    "結羽": [
+      "Yuiha",
+      "Yu"
+    ],
+    "結翔": [
+      "Yuito"
+    ],
+    "結花": [
+      "Yuika",
+      "Yuka"
+    ],
+    "結莉": [
+      "Yuri",
+      "Yuiri"
+    ],
+    "結菜": [
+      "Yuna",
+      "Yuina"
+    ],
+    "結華": [
+      "Yuika",
+      "Yuka"
+    ],
+    "結葵": [
+      "Yuki"
+    ],
+    "結衣": [
+      "Yui"
+    ],
+    "結那": [
+      "Yuina",
+      "Yuna"
+    ],
+    "結香": [
+      "Yuika",
+      "Yuka"
+    ],
+    "絢斗": [
+      "Ayato"
+    ],
+    "絢翔": [
+      "Kensho"
+    ],
+    "絢音": [
+      "Ayane",
+      "Sawane"
+    ],
+    "綾人": [
+      "Ayahito"
+    ],
+    "綾音": [
+      "Ayane"
+    ],
+    "美桜": [
+      "Mio"
+    ],
+    "美琴": [
+      "Bigin",
+      "Mikoto"
+    ],
+    "美結": [
+      "Miyu"
+    ],
+    "美緒": [
+      "Mio"
+    ],
+    "羽琉": [
+      "Haru",
+      "Ruru"
+    ],
+    "羽菜": [
+      "Hana"
+    ],
+    "羽那": [
+      "Hana"
+    ],
+    "翔大": [
+      "Shota",
+      "Shodai"
+    ],
+    "翔斗": [
+      "Shoto"
+    ],
+    "翔真": [
+      "Shoma"
+    ],
+    "翔空": [
+      "Toa"
+    ],
+    "翔馬": [
+      "Shoma"
+    ],
+    "翠": [
+      "Sui"
+    ],
+    "聡太": [
+      "Sota"
+    ],
+    "航": [
+      "Ko",
+      "Wataru"
+    ],
+    "航大": [
+      "Kota",
+      "Kodai"
+    ],
+    "航平": [
+      "Kohei"
+    ],
+    "航輝": [
+      "Koki"
+    ],
+    "花": [
+      "Hana"
+    ],
+    "花帆": [
+      "Kaho"
+    ],
+    "花歩": [
+      "Kaho"
+    ],
+    "花菜": [
+      "Hana"
+    ],
+    "花蓮": [
+      "Karen"
+    ],
+    "花音": [
+      "Kanon"
+    ],
+    "芽依": [
+      "Mei"
+    ],
+    "芽生": [
+      "Mei"
+    ],
+    "芽衣": [
+      "Mei"
+    ],
+    "芽郁": [
+      "Mei"
+    ],
+    "茉優": [
+      "Mahiro",
+      "Mayu"
+    ],
+    "茉子": [
+      "Mako",
+      "Matsuko"
+    ],
+    "茉白": [
+      "Mashiro"
+    ],
+    "茜": [
+      "Akane",
+      "Sen"
+    ],
+    "莉乃": [
+      "Rina",
+      "Rino"
+    ],
+    "莉央": [
+      "Rio"
+    ],
+    "莉子": [
+      "Riko"
+    ],
+    "莉帆": [
+      "Riho"
+    ],
+    "莉心": [
+      "Riko"
+    ],
+    "莉桜": [
+      "Rio"
+    ],
+    "莉緒": [
+      "Rio"
+    ],
+    "菜々": [
+      "Nana"
+    ],
+    "菜々子": [
+      "Nanako",
+      "Nanami"
+    ],
+    "菜々美": [
+      "Nanami"
+    ],
+    "菜乃": [
+      "Nana",
+      "Nano"
+    ],
+    "菜央": [
+      "Nao"
+    ],
+    "華": [
+      "Hana"
+    ],
+    "華音": [
+      "Kanon"
+    ],
+    "萌々香": [
+      "Momoka"
+    ],
+    "葵": [
+      "Aoi"
+    ],
+    "葵唯": [
+      "Aoi"
+    ],
+    "葵生": [
+      "Aoi",
+      "Aki"
+    ],
+    "葵翔": [
+      "Aoto"
+    ],
+    "葵衣": [
+      "Aoi"
+    ],
+    "蒼": [
+      "Aoi",
+      "So"
+    ],
+    "蒼人": [
+      "Aoto"
+    ],
+    "蒼介": [
+      "Sosuke"
+    ],
+    "蒼依": [
+      "Aoi"
+    ],
+    "蒼和": [
+      "Sowa"
+    ],
+    "蒼士": [
+      "Soshi"
+    ],
+    "蒼大": [
+      "Sota"
+    ],
+    "蒼太": [
+      "Sota"
+    ],
+    "蒼斗": [
+      "Aoto"
+    ],
+    "蒼汰": [
+      "Sota"
+    ],
+    "蒼生": [
+      "Aoi"
+    ],
+    "蒼真": [
+      "Soma"
+    ],
+    "蒼空": [
+      "Sora"
+    ],
+    "蒼翔": [
+      "Aoto"
+    ],
+    "蒼馬": [
+      "Soma"
+    ],
+    "蓮": [
+      "Ren"
+    ],
+    "蓮人": [
+      "Rento"
+    ],
+    "蓮翔": [
+      "Rento"
+    ],
+    "蓮音": [
+      "Ren'on"
+    ],
+    "藍": [
+      "Ran"
+    ],
+    "蘭": [
+      "Ran"
+    ],
+    "裕太": [
+      "Yuta"
+    ],
+    "裕翔": [
+      "Yuka"
+    ],
+    "詩": [
+      "Uta"
+    ],
+    "詩織": [
+      "Shiori"
+    ],
+    "詩葉": [
+      "Utaha",
+      "Kotoha"
+    ],
+    "貫太": [
+      "Kanta"
+    ],
+    "迅": [
+      "Jin",
+      "Hayashi"
+    ],
+    "遥": [
+      "Haruka"
+    ],
+    "遥希": [
+      "Haruki"
+    ],
+    "遥斗": [
+      "Haruto"
+    ],
+    "遥翔": [
+      "Haruto"
+    ],
+    "遥輝": [
+      "Haruki"
+    ],
+    "遥香": [
+      "Haruka"
+    ],
+    "那奈": [
+      "Tomona",
+      "Nana"
+    ],
+    "里桜": [
+      "Rio"
+    ],
+    "鈴": [
+      "Rin"
+    ],
+    "銀": [
+      "Gin",
+      "Ginji"
+    ],
+    "陸": [
+      "Riku"
+    ],
+    "陸斗": [
+      "Rikuto"
+    ],
+    "陸翔": [
+      "Rikuto"
+    ],
+    "陽": [
+      "Haru"
+    ],
+    "陽介": [
+      "Yosuke"
+    ],
+    "陽向": [
+      "Hinata"
+    ],
+    "陽大": [
+      "Hinata"
+    ],
+    "陽太": [
+      "Hinata"
+    ],
+    "陽奏": [
+      "Hinata"
+    ],
+    "陽希": [
+      "Haruki"
+    ],
+    "陽愛": [
+      "Hina"
+    ],
+    "陽斗": [
+      "Haruto"
+    ],
+    "陽琉": [
+      "Haru"
+    ],
+    "陽生": [
+      "Haruki"
+    ],
+    "陽翔": [
+      "Haruto"
+    ],
+    "陽菜": [
+      "Hina"
+    ],
+    "陽菜乃": [
+      "Hinano"
+    ],
+    "陽葵": [
+      "Himari",
+      "Haruki"
+    ],
+    "隼人": [
+      "Hayato"
+    ],
+    "隼士": [
+      "Hayato"
+    ],
+    "雪乃": [
+      "Yukino"
+    ],
+    "雪穂": [
+      "Setsuho",
+      "Yukiho"
+    ],
+    "雫": [
+      "Shizuku",
+      "Rei"
+    ],
+    "類": [
+      "Tagui",
+      "Rui"
+    ],
+    "風花": [
+      "Fuka",
+      "Yuki"
+    ],
+    "風雅": [
+      "Kazami",
+      "Fuga"
+    ],
+    "颯": [
+      "Hayate",
+      "Riku",
+      "So"
+    ],
+    "颯一": [
+      "Soichi",
+      "Hayakazu"
+    ],
+    "颯人": [
+      "Hayato"
+    ],
+    "颯介": [
+      "Sosuke"
+    ],
+    "颯士": [
+      "Hayato"
+    ],
+    "颯大": [
+      "Sota"
+    ],
+    "颯太": [
+      "Sota"
+    ],
+    "颯斗": [
+      "Hayato"
+    ],
+    "颯汰": [
+      "Sota"
+    ],
+    "颯真": [
+      "Soma"
+    ],
+    "颯馬": [
+      "Soma"
+    ],
+    "香帆": [
+      "Kaho"
+    ],
+    "香歩": [
+      "Kaho"
+    ],
+    "駈": [
+      "Kakeru"
+    ],
+    "駿介": [
+      "Shunsuke"
+    ],
+    "駿太": [
+      "Shunta"
+    ],
+    "駿斗": [
+      "Shunto",
+      "Hayato"
+    ],
+    "麗奈": [
+      "Reina",
+      "Rena"
+    ],
+    "麦": [
+      "Mugi"
+    ],
+    "龍希": [
+      "Tatsuki",
+      "Ryuki"
+    ],
+    "龍成": [
+      "Ryusei"
+    ],
+    "龍星": [
+      "Ryusei"
+    ],
+    "龍生": [
+      "Ryusei"
+    ]
+  },
+  "source": "Meiji Yasuda name survey, printed readings and the main writings of a reading; JMnedict, EDRDG, https://www.edrdg.org/enamdict/enamdict_doc.html"
+}
