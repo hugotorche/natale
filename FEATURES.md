@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Names across the covered years
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** pending
+- **Shipped:** Across countries keeps every first name printed at least once in a register’s covered years. A name counts for a country if that register printed it in any of those years. The years sit beside the name. A share is shown only when the name is still in the latest year. The ranking, This country, Compare, and Origins stay on the latest roster and the tracks of names still printed in that latest year.
+- **Limits:** A top or a floor is not every birth. A missing year is not zero. A Japanese name with no printed reading stays in kanji. Denmark, the Netherlands, Finland, Poland, Brazil, and the United States could not be rebuilt from this machine, so Across countries still uses their latest roster until those sources open again. Italy and Argentina were rebuilt. Hugo has not approved a release.
+
 ### Compare two names
 
 - **Date:** 2026-12-29

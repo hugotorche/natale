@@ -229,6 +229,11 @@ def spellings() -> tuple[dict[tuple[str, str], int], set[str]]:
         names.add(row[0])
     for row in tracks["rows"]:
         names.add(row[0])
+    history_path = ROOT / "data" / "history" / "jp.json"
+    if history_path.exists():
+        history = json.loads(history_path.read_text(encoding="utf-8"))
+        for row in history.get("names") or []:
+            names.add(row[0])
     return counts, names
 
 
