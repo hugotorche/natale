@@ -23,6 +23,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-29: On Names, Compare draws a second name on the same chart. A missing year stays a gap. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-27: On Names, Across countries finds names that meet in two or more listed registers, including a reading already kept for Japan or South Korea. Luca is in France and not in Japan’s kanji best 100. See `FEATURES.md`.
 - 2026-12-26: On Names, the name and its change sit in a narrow column and the chart sits to the right. On a narrow screen the text sits above the chart. See `FEATURES.md`.
 - 2026-12-26: The Names year slider sits on its own row under the country and the switches. The page does not print the romaji gloss. The name chart keeps the whole line. The list label matches the rows on the page. See `FEATURES.md`.

@@ -616,6 +616,9 @@ h1 {
 }
 #name-look { flex: 1 1 240px; max-width: 420px; }
 #name-look input { width: 100%; }
+#name-compare-look { flex: 1 1 160px; max-width: 220px; }
+#name-compare-look[hidden] { display: none !important; }
+#name-compare-look input { width: 100%; }
 .names-controls select {
   display: block;
   width: min(280px, 100%);
@@ -692,7 +695,7 @@ h1 {
 .name-pick {
   display: grid;
   grid-template-columns: minmax(160px, 28ch) minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto auto auto;
   column-gap: 36px;
   row-gap: 6px;
   align-items: start;
@@ -747,15 +750,71 @@ h1 {
 }
 .name-plot {
   position: relative;
+  display: flex;
+  flex-direction: column;
   grid-column: 2;
-  grid-row: 2 / 4;
+  grid-row: 2 / 5;
   align-self: stretch;
   height: min(306px, 34vh);
   min-height: 180px;
   margin-top: 0;
 }
-.name-canvas { position: absolute; inset: 0; min-width: 0; cursor: crosshair; }
+.name-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+}
+.name-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.name-legend > span > span { color: var(--ink); }
+.name-legend i {
+  display: block;
+  width: 16px;
+  height: 0;
+  border-top: 2.4px solid currentColor;
+}
+.name-legend { position: relative; z-index: 1; }
+.name-canvas {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  cursor: crosshair;
+}
 .name-canvas svg { display: block; width: 100%; height: 100%; }
+.name-compare {
+  grid-column: 1;
+  grid-row: 4;
+  max-width: 28ch;
+  min-width: 0;
+}
+.name-compare[hidden] { display: none !important; }
+.name-compare-result,
+.name-compare-evol {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.name-compare-result:empty,
+.name-compare-evol:empty { display: none; }
+.name-compare-result strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--holly);
+  font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.name-row[data-compare="true"] { background: rgba(225, 91, 106, 0.12); }
 .name-result {
   grid-column: 1;
   grid-row: 2;
@@ -1058,7 +1117,7 @@ summary { cursor: pointer; }
   body:has(#names-view:not([hidden])) .name-pick {
     min-height: 0;
     overflow: hidden;
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
   }
   body:has(#names-view:not([hidden])) .name-plot {
     height: auto;
@@ -1066,6 +1125,15 @@ summary { cursor: pointer; }
     margin-top: 0;
   }
   body:has(#names-view:not([hidden])) .name-result strong { font-size: 32px; }
+  body:has(#names-view:not([hidden])) .name-compare-result { font-size: 13px; }
+  body:has(#names-view:not([hidden])) .name-compare-result strong {
+    display: inline;
+    margin: 0 6px 0 0;
+    font-size: 16px;
+  }
+  body:has(#names-view:not([hidden])) .name-compare-evol { display: none; }
+  body:has(#names-view:not([hidden])) #name-look { flex-basis: 160px; max-width: 200px; }
+  body:has(#names-view:not([hidden])) #name-compare-look { flex-basis: 140px; max-width: 180px; }
 }
 
 @media (max-width: 979px) {
@@ -1088,10 +1156,13 @@ summary { cursor: pointer; }
   .names-pair { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .across-row-btn { grid-template-columns: minmax(0, 1fr); }
   .name-pick { display: flex; flex-direction: column; align-items: stretch; }
-  .name-evol { display: flex; flex-direction: column; align-items: stretch; width: 100%; margin-top: 8px; }
-  .name-evol p { max-width: none; }
-  .name-result { max-width: none; }
+  .name-or { order: 0; }
+  .name-result { order: 1; max-width: none; }
+  .name-evol { display: contents; }
+  .name-evol p { order: 2; max-width: none; margin-top: 8px; }
+  .name-compare { order: 3; max-width: none; width: 100%; }
   .name-plot {
+    order: 4;
     width: 100%;
     grid-column: auto;
     grid-row: auto;
@@ -1164,8 +1235,10 @@ summary { cursor: pointer; }
   .name-filters label { width: 100%; }
   .names-controls select,
   #name-look,
-  #name-look input { width: 100%; max-width: none; }
-  #name-look { flex: 1 1 auto; }
+  #name-look input,
+  #name-compare-look,
+  #name-compare-look input { width: 100%; max-width: none; }
+  #name-look, #name-compare-look { flex: 1 1 auto; }
   .across-pick { width: 100%; }
   .source-kicker { line-height: 1.45; }
   .source-links { width: 100%; }

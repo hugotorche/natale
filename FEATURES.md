@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Compare two names
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** `26bf610`
+- **Shipped:** On Names, after a name is chosen, Compare draws a second name on the same chart. The first line stays gold. The second is holly and dashed. Both names are labelled. A year that leaves a name out is a gap, not zero. The tooltip shows a dash for that year.
+- **Limits:** Both names come from the latest published list of that register. A top or a floor is not every birth. The hash does not carry the pair. Hugo has not approved a release.
+
 ### Names across countries
 
 - **Date:** 2026-12-27
