@@ -2545,6 +2545,10 @@ function countryScore(hit, view) {
   return Math.round(100 * countryFit(hit, view));
 }
 
+function scoreText(score) {
+  return score + "%";
+}
+
 function countryScores(parts, views) {
   const found = new Map(parts.map((part) => [part.view.iso, part]));
   return views.map((view) => {
@@ -2722,9 +2726,16 @@ function paintAcrossLookup(views, query, sex) {
   }
   const score = document.createElement("span");
   score.className = "across-score";
-  score.textContent = " " + compatibilityScore(hits, views.length);
+  score.textContent = " " + scoreText(compatibilityScore(hits, views.length));
   title.append(score);
   host.append(title);
+  const countryLine = document.createElement("p");
+  countryLine.className = "across-meta";
+  countryLine.textContent = views.map((view) => {
+    const hit = hits.find((item) => item.view.iso === view.iso);
+    return view.country.name + " " + (hit ? scoreText(countryScore(hit.hit, hit.view)) : "absent");
+  }).join(" · ");
+  host.append(countryLine);
   let foundAll = true;
   for (const view of views) {
     const entry = findAcrossEntry(view, query);
@@ -2791,11 +2802,11 @@ function renderAcrossList(rows, query) {
     const name = document.createElement("span");
     name.className = "across-name";
     const sexMark = state.sex === "all" ? " · " + (row.sex === "g" ? "girls" : "boys") : "";
-    name.textContent = row.label + sexMark + " · " + row.score;
+    name.textContent = row.label + sexMark + " · " + scoreText(row.score);
     const meta = document.createElement("span");
     meta.className = "across-meta";
     meta.textContent = (row.countryScores || []).map((item) => {
-      return item.name + " " + (item.score == null ? "absent" : item.score);
+      return item.name + " " + (item.score == null ? "absent" : scoreText(item.score));
     }).join(" · ");
     button.append(name, meta);
     button.addEventListener("click", () => {
