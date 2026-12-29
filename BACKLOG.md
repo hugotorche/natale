@@ -23,6 +23,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-29: On a phone, choosing a register from the map or the ranking on Origins or Names scrolls to that country. Back to ranking returns to the list. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: Across countries rows show the compatibility score and one score per chosen country. A missing country is marked absent. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: Across countries lists full matches before partial matches, and All keeps each sex separate. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: Across countries ranks shared names by a compatibility score, and Japan uses a sourced reading. The ranking, This country, and Compare stay on the latest year. See `FEATURES.md`. Awaiting Hugo’s agreement.

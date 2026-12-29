@@ -86,6 +86,53 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
+let jumpToCountry = false;
+
+function stackedLayout() {
+  return window.matchMedia("(max-width: 979px)").matches;
+}
+
+function scrollBehavior() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
+function markCountryPick() {
+  jumpToCountry = true;
+}
+
+function countryPane() {
+  if (state.view === "names") return $("names-view");
+  if (state.view === "chart") return $("view");
+  return null;
+}
+
+function maybeJumpToCountry() {
+  if (!jumpToCountry) return;
+  jumpToCountry = false;
+  if (!stackedLayout()) return;
+  const pane = countryPane();
+  if (!pane || pane.hidden) return;
+  requestAnimationFrame(() => {
+    pane.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+  });
+}
+
+function goToRanking() {
+  const rank = document.querySelector(".rank-card");
+  if (!rank) return;
+  rank.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+}
+
+function selectRegister(iso) {
+  markCountryPick();
+  const next = escapeHash(iso);
+  if (location.hash === next) {
+    maybeJumpToCountry();
+    return;
+  }
+  location.hash = next;
+}
+
 function routeHash(iso, view) {
   if (view === "sources") return "#/" + iso + "/sources";
   if (view === "names") return "#/" + iso + "/names";
@@ -490,6 +537,13 @@ function renderRank(reveal) {
     const link = document.createElement("a");
     link.href = escapeHash(country.iso2);
     link.textContent = country.name;
+    link.addEventListener("click", (event) => {
+      markCountryPick();
+      if (location.hash === link.getAttribute("href")) {
+        event.preventDefault();
+        maybeJumpToCountry();
+      }
+    });
     name.append(link);
     if (country.coverage) {
       const note = document.createElement("span");
@@ -630,7 +684,7 @@ function renderMap() {
       hitTitle.textContent = titleText;
       hit.append(hitTitle);
       hit.addEventListener("click", () => {
-        location.hash = escapeHash(iso);
+        selectRegister(iso);
       });
       svg.append(hit);
     }
@@ -2975,6 +3029,7 @@ function renderCountry() {
   renderMap();
   renderRank(true);
   applyView();
+  maybeJumpToCountry();
 }
 
 async function show(iso) {
@@ -2991,6 +3046,7 @@ async function show(iso) {
     renderMap();
     renderRank();
     applyView();
+    jumpToCountry = false;
     return;
   }
   if (state.country && state.iso === iso) {
@@ -2998,6 +3054,7 @@ async function show(iso) {
     applyView();
     renderMap();
     renderRank();
+    maybeJumpToCountry();
     return;
   }
   if (state.iso !== iso) {
@@ -3025,6 +3082,7 @@ async function show(iso) {
     $("names-view").hidden = true;
     $("status").textContent = "The figures did not load.";
     applyView();
+    jumpToCountry = false;
     return;
   }
   if (state.iso !== iso) return;
@@ -3100,9 +3158,17 @@ function bindChart() {
   });
 }
 
+function bindCountryJump() {
+  for (const id of ["back-rank-chart", "back-rank-names"]) {
+    const button = $(id);
+    if (button) button.addEventListener("click", goToRanking);
+  }
+}
+
 async function main() {
   bindChart();
   bindNames();
+  bindCountryJump();
   try {
     state.index = await loadJson("data/index.json");
   } catch (error) {
