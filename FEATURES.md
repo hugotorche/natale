@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Mobile jump to the chosen country
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** pending
+- **Shipped:** On a phone, choosing a register from the map or the ranking on Origins or Names scrolls to that country’s section. Back to ranking returns to the list. The first load stays at the top. Desktop is unchanged.
+- **Limits:** Sources keeps the stacked page. A reduced-motion preference skips the smooth scroll. Hugo has not approved a release.
+
 ### Across countries shows one score per country
 
 - **Date:** 2026-12-29
