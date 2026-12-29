@@ -13,58 +13,58 @@ Nothing was added to the page that day. No official file was a full national new
 ### Floating back to top on a phone
 
 - **Date:** 2026-12-29
-- **Status:** proposed
+- **Status:** shipped
 - **Commit:** `27753a0`
 - **Shipped:** On a phone, the Back to ranking links are gone. A floating up-arrow sits at the bottom of the viewport after the visitor has scrolled down, and it returns to the top of the page. Choosing a register from the map or the ranking on Origins or Names still scrolls to that country’s section. Desktop is unchanged.
-- **Limits:** The arrow stays hidden at the top of the page. A reduced-motion preference skips the smooth scroll. Hugo has not approved a release.
+- **Limits:** The arrow stays hidden at the top of the page. A reduced-motion preference skips the smooth scroll.
 
 ### Mobile jump to the chosen country
 
 - **Date:** 2026-12-29
-- **Status:** proposed
+- **Status:** shipped
 - **Commit:** `b80b31a`
-- **Shipped:** On a phone, choosing a register from the map or the ranking on Origins or Names scrolls to that country’s section. Back to ranking returns to the list. The first load stays at the top. Desktop is unchanged.
-- **Limits:** Sources keeps the stacked page. A reduced-motion preference skips the smooth scroll. Hugo has not approved a release.
+- **Shipped:** On a phone, choosing a register from the map or the ranking on Origins or Names scrolls to that country’s section. The first load stays at the top. Desktop is unchanged.
+- **Limits:** Sources keeps the stacked page. A reduced-motion preference skips the smooth scroll. A later change replaced Back to ranking with a floating back-to-top arrow.
 
 ### Across countries shows one score per country
 
 - **Date:** 2026-12-29
-- **Status:** proposed
+- **Status:** shipped
 - **Commit:** `ad7d89e`
 - **Shipped:** Each Across countries row shows the compatibility score and one score per chosen country, each with a % sign. Lookup shows the same scores. A country that does not print the name is marked absent. The sex label stays in All. The ranking is unchanged.
-- **Limits:** A country’s score uses that name’s share of the published list in its last printed year, and how close that year is to the register’s latest year. A top or a floor is not every birth. Hugo has not approved a release.
+- **Limits:** A country’s score uses that name’s share of the published list in its last printed year, and how close that year is to the register’s latest year. A top or a floor is not every birth.
 
 ### Across countries keeps full matches first
 
 - **Date:** 2026-12-29
-- **Status:** proposed
+- **Status:** shipped
 - **Commit:** `6be43ce`
 - **Shipped:** Across countries lists every name present in all chosen countries before a name missing from one. In All, a match stays within girls or within boys. The label is the spelling or reading printed for the most chosen countries, so Ren stays Ren. The list shows the first 40 names.
-- **Limits:** A name missing from one chosen country can still appear, after the full matches. A top or a floor is not every birth. Hugo has not approved a release.
+- **Limits:** A name missing from one chosen country can still appear, after the full matches. A top or a floor is not every birth.
 
 ### Across countries score and Japanese readings
 
 - **Date:** 2026-12-29
-- **Status:** proposed
+- **Status:** shipped
 - **Commit:** `2b74c6c`
 - **Shipped:** Across countries ranks shared names by a score from presence, the share of each published list, and the last printed year. A name missing from one chosen country can still appear, with a lower score. Japan uses a sourced reading for Across countries only. L and R meet between a Japanese reading and a Latin spelling. The Names tab still shows the first reading printed beside the kanji.
-- **Limits:** 523 of the 877 Japanese history rows have a reading used for that sex. A reading comes from the Meiji Yasuda survey or from JMnedict, and only when that source gives one or two readings. A longer dictionary list stays unread. South Korea already has a reading for all 94 history rows. A top or a floor is not every birth. Hugo has not approved a release.
+- **Limits:** 523 of the 877 Japanese history rows have a reading used for that sex. A reading comes from the Meiji Yasuda survey or from JMnedict, and only when that source gives one or two readings. A longer dictionary list stays unread. South Korea already has a reading for all 94 history rows. A top or a floor is not every birth.
 
 ### Names across the covered years
 
 - **Date:** 2026-12-29
-- **Status:** proposed
+- **Status:** shipped
 - **Commit:** `e7c95c8`
 - **Shipped:** Across countries keeps every first name printed at least once in a register’s covered years. A name counts for a country if that register printed it in any of those years. The years sit beside the name. A share is shown only when the name is still in the latest year. The ranking, This country, Compare, and Origins stay on the latest roster and the tracks of names still printed in that latest year.
-- **Limits:** A top or a floor is not every birth. A missing year is not zero. A Japanese name with no printed reading stays in kanji. Denmark, Finland, Poland, Brazil, and the United States now have a covered-year history. The Netherlands still uses the latest roster: the official 2021 boys’ and girls’ files are empty, and the 2021 archive pages do not publish the list. Brazil’s 2025 top still matches the roster. The portal’s 2020 total is 660,259, three above the pinned 660,256, and the 2024 total is 608,436, two above the pinned 608,434. The history uses that current portal reading. The ranking, roster, and tracks stay on the earlier snapshot. Hugo has not approved a release.
+- **Limits:** A top or a floor is not every birth. A missing year is not zero. A Japanese name with no printed reading stays in kanji. Denmark, Finland, Poland, Brazil, and the United States now have a covered-year history. The Netherlands still uses the latest roster: the official 2021 boys’ and girls’ files are empty, and the 2021 archive pages do not publish the list. Brazil’s 2025 top still matches the roster. The portal’s 2020 total is 660,259, three above the pinned 660,256, and the 2024 total is 608,436, two above the pinned 608,434. The history uses that current portal reading. The ranking, roster, and tracks stay on the earlier snapshot.
 
 ### Compare two names
 
 - **Date:** 2026-12-29
-- **Status:** proposed
+- **Status:** shipped
 - **Commit:** `341ec61`
 - **Shipped:** On Names, after a name is chosen, Compare draws a second name on the same chart. The first line stays gold. The second is holly and dashed. Both names are labelled. A year that leaves a name out is a gap, not zero. The tooltip shows a dash for that year.
-- **Limits:** Both names come from the latest published list of that register. A top or a floor is not every birth. The hash does not carry the pair. Hugo has not approved a release.
+- **Limits:** Both names come from the latest published list of that register. A top or a floor is not every birth. The hash does not carry the pair.
 
 ### Names across countries
 
