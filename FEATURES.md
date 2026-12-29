@@ -14,7 +14,7 @@ Nothing was added to the page that day. No official file was a full national new
 
 - **Date:** 2026-12-29
 - **Status:** proposed
-- **Commit:** `26d7504`
+- **Commit:** `ad7d89e`
 - **Shipped:** Each Across countries row shows the compatibility score and one score per chosen country, each with a % sign. Lookup shows the same scores. A country that does not print the name is marked absent. The sex label stays in All. The ranking is unchanged.
 - **Limits:** A country’s score uses that name’s share of the published list in its last printed year, and how close that year is to the register’s latest year. A top or a floor is not every birth. Hugo has not approved a release.
 
