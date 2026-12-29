@@ -23,6 +23,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-29: Across countries lists full matches before partial matches, and All keeps each sex separate. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: Across countries ranks shared names by a compatibility score, and Japan uses a sourced reading. The ranking, This country, and Compare stay on the latest year. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: Across countries keeps every name printed in a register’s covered years. The ranking, This country, and Compare stay on the latest year. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: On Names, Compare draws a second name on the same chart. A missing year stays a gap. See `FEATURES.md`. Awaiting Hugo’s agreement.

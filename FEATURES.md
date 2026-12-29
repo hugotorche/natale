@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Across countries keeps full matches first
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** pending
+- **Shipped:** Across countries lists every name present in all chosen countries before a name missing from one. In All, a match stays within girls or within boys. The label is the spelling or reading printed for the most chosen countries, so Ren stays Ren. The list shows the first 40 names.
+- **Limits:** A name missing from one chosen country can still appear, after the full matches. A top or a floor is not every birth. Hugo has not approved a release.
+
 ### Across countries score and Japanese readings
 
 - **Date:** 2026-12-29
