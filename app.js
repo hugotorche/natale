@@ -45,6 +45,9 @@ const BADGE = {
 
 const LOCAL = ["traditional", "modern", "regional"];
 
+const NAME_LINE = "#d4af5a";
+const NAME_LINE_B = "#e15b6a";
+
 const state = {
   index: null,
   europe: null,
@@ -72,6 +75,7 @@ const state = {
   nameStock: "local",
   nameBand: "common",
   namePick: null,
+  nameCompare: null,
   nameYear: null,
   nameScope: "one",
   acrossIsos: [],
@@ -1500,6 +1504,7 @@ function renderNameYear() {
       renderTop();
       refreshNamePanel();
       if ($("name-query").value.trim()) lookupName();
+      if ($("name-compare-query") && $("name-compare-query").value.trim()) lookupCompare();
     };
     input.addEventListener("input", () => choose(Number(input.value)));
     track.addEventListener("pointerdown", (event) => {
@@ -1521,8 +1526,72 @@ function refreshNamePanel() {
   const still = view.rows.find((row) => row.name === state.namePick.name);
   if (!still) return;
   state.namePick = still;
+  if (state.nameCompare) {
+    const other = view.rows.find((row) => row.name === state.nameCompare.name);
+    state.nameCompare = other && other.name !== still.name ? other : null;
+  }
   paintResult($("name-result"), still.name, focusLine(state.country, still, view));
+  paintCompare();
   paintEvolution($("name-evol"), still.name);
+}
+
+function hideCompare() {
+  const look = $("name-compare-look");
+  const host = $("name-compare");
+  if (look) look.hidden = true;
+  if (host) host.hidden = true;
+  const query = $("name-compare-query");
+  if (query) query.value = "";
+  $("name-compare-result").replaceChildren();
+  $("name-compare-evol").replaceChildren();
+}
+
+function showCompare() {
+  const look = $("name-compare-look");
+  if (look) look.hidden = !state.namePick;
+}
+
+function paintCompare() {
+  showCompare();
+  const host = $("name-compare");
+  const result = $("name-compare-result");
+  const evol = $("name-compare-evol");
+  if (!result || !evol) return;
+  result.replaceChildren();
+  evol.replaceChildren();
+  if (host) host.hidden = true;
+  if (!state.namePick || !state.country) return;
+  const view = rosterView();
+  if (!view) return;
+  if (!state.nameCompare) return;
+  const year = selectedNameYear();
+  const points = namePoints(state.nameCompare.name);
+  const point = points && year != null ? points.find((item) => item.year === year) : null;
+  const line = point
+    ? shareText(point.count, point.total)
+    : "Not in " + listPhrase(state.country) + " for " + year + ".";
+  paintResult(result, state.nameCompare.name, line);
+  if (points == null) evol.textContent = "The yearly counts did not load.";
+  else evol.textContent = evolutionLine(points);
+  if (host) host.hidden = false;
+}
+
+function findRosterNames(query) {
+  const view = rosterView();
+  if (!query || !view) return [];
+  const folded = foldName(query);
+  const found = view.rows.filter((row) => {
+    if (foldName(row.name) === folded) return true;
+    if (row.name.split("/").some((part) => foldName(part) === folded)) return true;
+    return printedReadings(row.name).some((value) => value && foldName(value) === folded);
+  });
+  found.sort((a, b) => {
+    const exactA = foldName(a.name) === folded ? 1 : 0;
+    const exactB = foldName(b.name) === folded ? 1 : 0;
+    if (exactA !== exactB) return exactB - exactA;
+    return b.count - a.count || a.name.localeCompare(b.name);
+  });
+  return found;
 }
 
 function niceShareCeiling(maxShare) {
@@ -1565,7 +1634,31 @@ function hideNameTip() {
   if (tip) tip.hidden = true;
 }
 
-function renderNameTip(year, point, event) {
+function nameSeries() {
+  const series = [];
+  if (state.namePick) {
+    series.push({
+      name: state.namePick.name,
+      color: NAME_LINE,
+      hover: "#f0d48a",
+      points: namePoints(state.namePick.name),
+    });
+  }
+  if (state.nameCompare && (!state.namePick || state.nameCompare.name !== state.namePick.name)) {
+    series.push({
+      name: state.nameCompare.name,
+      color: NAME_LINE_B,
+      hover: "#f0a0aa",
+      points: namePoints(state.nameCompare.name),
+    });
+  }
+  for (const item of series) {
+    item.byIndex = new Map((item.points || []).map((point) => [point.index, point]));
+  }
+  return series;
+}
+
+function renderNameTip(year, index, event) {
   const tip = $("name-tip");
   if (!tip) return;
   tip.replaceChildren();
@@ -1573,22 +1666,51 @@ function renderNameTip(year, point, event) {
   heading.className = "tip-year";
   heading.textContent = String(year);
   tip.append(heading);
-  const item = document.createElement("div");
-  item.className = "tip-row";
-  const swatch = document.createElement("i");
-  swatch.style.background = "#d4af5a";
-  const label = document.createElement("span");
-  label.textContent = state.namePick ? displayName(state.namePick.name) : "Share";
-  const pct = document.createElement("b");
-  pct.textContent = point ? shareText(point.count, point.total) : "—";
-  item.append(swatch, label, pct);
-  tip.append(item);
-  const births = document.createElement("p");
-  births.className = "tip-births";
-  births.textContent = point
-    ? formatInt(point.count) + " " + peopleWord(state.country) + " · of " + formatInt(point.total)
-    : "Not printed in this file.";
-  tip.append(births);
+  const series = nameSeries();
+  let total = 0;
+  let any = false;
+  for (const item of series) {
+    const point = item.byIndex.get(index) || null;
+    const row = document.createElement("div");
+    row.className = "tip-row";
+    const swatch = document.createElement("i");
+    swatch.style.background = item.color;
+    const label = document.createElement("span");
+    label.textContent = displayName(item.name);
+    const pct = document.createElement("b");
+    pct.textContent = point ? shareText(point.count, point.total) : "—";
+    row.append(swatch, label, pct);
+    tip.append(row);
+    if (point) {
+      any = true;
+      total = point.total;
+      if (series.length > 1) {
+        const births = document.createElement("p");
+        births.className = "tip-births";
+        births.textContent = formatInt(point.count) + " " + peopleWord(state.country);
+        tip.append(births);
+      }
+    } else if (series.length > 1) {
+      const missing = document.createElement("p");
+      missing.className = "tip-births";
+      missing.textContent = "Not printed in this file.";
+      tip.append(missing);
+    }
+  }
+  if (series.length === 1) {
+    const point = series[0].byIndex.get(index) || null;
+    const births = document.createElement("p");
+    births.className = "tip-births";
+    births.textContent = point
+      ? formatInt(point.count) + " " + peopleWord(state.country) + " · of " + formatInt(point.total)
+      : "Not printed in this file.";
+    tip.append(births);
+  } else if (any && total) {
+    const births = document.createElement("p");
+    births.className = "tip-births";
+    births.textContent = "of " + formatInt(total);
+    tip.append(births);
+  }
   tip.hidden = false;
   placeTip(tip, event);
 }
@@ -1603,16 +1725,35 @@ function paintEvolution(host, name) {
   else line.textContent = evolutionLine(points);
   host.append(line);
   const years = state.tracks && state.tracks.years;
-  if (!points || points.length < 2 || !years || years.length < 2) return;
-  const byIndex = new Map(points.map((point) => [point.index, point]));
+  const series = nameSeries();
+  const drawable = series.filter((item) => item.points && item.points.length >= 2);
+  if (!drawable.length || !years || years.length < 2) return;
   const plot = document.createElement("div");
   plot.className = "name-plot";
+  if (series.length > 1) {
+    const legend = document.createElement("div");
+    legend.className = "name-legend";
+    for (const item of series) {
+      const chip = document.createElement("span");
+      chip.style.color = item.color;
+      const mark = document.createElement("i");
+      if (item.color === NAME_LINE_B) mark.style.borderTopStyle = "dashed";
+      const label = document.createElement("span");
+      label.textContent = displayName(item.name);
+      chip.append(mark, label);
+      legend.append(chip);
+    }
+    plot.append(legend);
+  }
   const canvas = document.createElement("div");
   canvas.className = "name-canvas";
   plot.append(canvas);
   host.append(plot);
+  const legend = plot.querySelector(".name-legend");
+  if (legend) canvas.style.top = legend.offsetHeight + 4 + "px";
   const ns = "http://www.w3.org/2000/svg";
-  const ceiling = niceShareCeiling(Math.max(...points.map((point) => point.share), 0.1));
+  const shares = drawable.flatMap((item) => item.points.map((point) => point.share));
+  const ceiling = niceShareCeiling(Math.max(...shares, 0.1));
 
   function el(tag, attrs) {
     const node = document.createElementNS(ns, tag);
@@ -1633,7 +1774,8 @@ function paintEvolution(host, name) {
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Share from " + years[0] + " to " + years[years.length - 1]);
+    const names = series.map((item) => displayName(item.name)).join(" and ");
+    svg.setAttribute("aria-label", names + " from " + years[0] + " to " + years[years.length - 1]);
     svg.append(el("rect", { x: "0", y: "0", width: String(width), height: String(height), fill: "transparent" }));
     for (const mark of shareGrid(ceiling)) {
       const y = yAt(mark);
@@ -1649,31 +1791,48 @@ function paintEvolution(host, name) {
       label.textContent = gridLabel(mark, ceiling);
       svg.append(label);
     }
-    let path = "";
-    let previous = null;
-    for (const point of points) {
-      const command = !previous || point.index - previous.index > 1 ? "M" : "L";
-      path += command + xAt(point.index).toFixed(1) + " " + yAt(point.share).toFixed(1);
-      previous = point;
-    }
-    svg.append(el("path", {
-      d: path, fill: "none", stroke: "#d4af5a", "stroke-width": "2.4",
-      "stroke-linejoin": "round", "stroke-linecap": "round",
-    }));
+    series.forEach((item, seriesIndex) => {
+      if (!item.points || !item.points.length) return;
+      let path = "";
+      let previous = null;
+      for (const point of item.points) {
+        const command = !previous || point.index - previous.index > 1 ? "M" : "L";
+        path += command + xAt(point.index).toFixed(1) + " " + yAt(point.share).toFixed(1);
+        previous = point;
+      }
+      svg.append(el("path", {
+        d: path, fill: "none", stroke: item.color, "stroke-width": "2.4",
+        "stroke-linejoin": "round", "stroke-linecap": "round",
+        "stroke-dasharray": seriesIndex === 1 ? "7 4" : "none",
+      }));
+      for (const point of item.points) {
+        const alone = !item.byIndex.has(point.index - 1) && !item.byIndex.has(point.index + 1);
+        if (!alone) continue;
+        svg.append(el("circle", {
+          class: "name-alone-dot",
+          cx: xAt(point.index).toFixed(1), cy: yAt(point.share).toFixed(1), r: "3.5",
+          fill: item.color, stroke: "#0c100e", "stroke-width": "1.2",
+        }));
+      }
+    });
     const selected = Math.max(0, years.indexOf(selectedNameYear()));
-    const hit = byIndex.get(selected);
-    if (hit) {
+    series.forEach((item) => {
+      const hit = item.byIndex.get(selected);
+      if (!hit) return;
       svg.append(el("circle", {
         class: "name-selected-dot",
         cx: xAt(selected).toFixed(1), cy: yAt(hit.share).toFixed(1), r: "4.5",
-        fill: "#d4af5a", stroke: "#0c100e", "stroke-width": "1.5",
+        fill: item.color, stroke: "#0c100e", "stroke-width": "1.5",
       }));
-    }
-    svg.append(el("circle", {
-      class: "name-hover-dot",
-      cx: "0", cy: "0", r: "4.5",
-      fill: "#f0d48a", stroke: "#0c100e", "stroke-width": "1.5", opacity: "0",
-    }));
+    });
+    series.forEach((item, seriesIndex) => {
+      svg.append(el("circle", {
+        class: "name-hover-dot",
+        "data-series": String(seriesIndex),
+        cx: "0", cy: "0", r: "4.5",
+        fill: item.hover, stroke: "#0c100e", "stroke-width": "1.5", opacity: "0",
+      }));
+    });
     svg.append(el("line", {
       class: "name-cursor",
       x1: xAt(selected), x2: xAt(selected), y1: pad.t, y2: pad.t + innerH,
@@ -1726,18 +1885,20 @@ function paintEvolution(host, name) {
       cursor.setAttribute("y1", padTop);
       cursor.setAttribute("y2", padTop + innerH);
     }
-    const dot = svg.querySelector(".name-hover-dot");
-    const point = byIndex.get(index);
     const selected = years.indexOf(selectedNameYear());
-    if (!dot) return;
-    if (!point || index === selected) {
-      dot.setAttribute("opacity", "0");
-      return;
-    }
-    const y = padTop + (1 - point.share / ceiling) * innerH;
-    dot.setAttribute("opacity", "1");
-    dot.setAttribute("cx", x.toFixed(1));
-    dot.setAttribute("cy", y.toFixed(1));
+    series.forEach((item, seriesIndex) => {
+      const dot = svg.querySelector('.name-hover-dot[data-series="' + seriesIndex + '"]');
+      if (!dot) return;
+      const point = item.byIndex.get(index);
+      if (!point || index === selected) {
+        dot.setAttribute("opacity", "0");
+        return;
+      }
+      const y = padTop + (1 - point.share / ceiling) * innerH;
+      dot.setAttribute("opacity", "1");
+      dot.setAttribute("cx", x.toFixed(1));
+      dot.setAttribute("cy", y.toFixed(1));
+    });
   }
 
   let nameFrame = 0;
@@ -1757,7 +1918,7 @@ function paintEvolution(host, name) {
       const tip = $("name-tip");
       if (nameShown === year && tip && !tip.hidden) placeTip(tip, current);
       else {
-        renderNameTip(year, byIndex.get(index) || null, current);
+        renderNameTip(year, index, current);
         nameShown = year;
       }
     });
@@ -1780,12 +1941,14 @@ function paintEvolution(host, name) {
   draw();
   if (typeof ResizeObserver !== "undefined") {
     const observer = new ResizeObserver(() => {
+      if (legend) canvas.style.top = legend.offsetHeight + 4 + "px";
       const key = canvas.clientWidth + "x" + canvas.clientHeight;
       if (canvas.clientWidth < 40 || canvas.clientHeight < 40 || key === canvas.dataset.drawn) return;
       canvas.dataset.drawn = key;
       draw();
     });
     observer.observe(canvas);
+    observer.observe(plot);
   }
 }
 
@@ -1806,7 +1969,10 @@ function renderTop() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "name-row";
-    button.setAttribute("aria-pressed", state.namePick && state.namePick.name === row.name ? "true" : "false");
+    const primary = state.namePick && state.namePick.name === row.name;
+    const compared = state.nameCompare && state.nameCompare.name === row.name;
+    button.setAttribute("aria-pressed", primary || compared ? "true" : "false");
+    if (compared && !primary) button.dataset.compare = "true";
     const place = document.createElement("span");
     place.className = "place";
     place.textContent = String(index + 1);
@@ -1816,7 +1982,15 @@ function renderTop() {
     pct.className = "pct";
     pct.textContent = shareText(row.count, view.total);
     button.append(place, who, pct);
-    button.addEventListener("click", () => selectName(row, view));
+    button.addEventListener("click", () => {
+      const compareField = $("name-compare-query");
+      if (state.namePick && compareField && document.activeElement === compareField && row.name !== state.namePick.name) {
+        compareField.value = displayName(row.name);
+        lookupCompare();
+        return;
+      }
+      selectName(row, view);
+    });
     list.append(button);
   });
   host.append(kicker, list);
@@ -1827,7 +2001,12 @@ function selectName(row, view, source) {
   if (!current || !state.country) return;
   if (source !== "lookup") $("name-query").value = "";
   state.namePick = row;
+  if (state.nameCompare && state.nameCompare.name === row.name) {
+    state.nameCompare = null;
+    if ($("name-compare-query")) $("name-compare-query").value = "";
+  }
   paintResult($("name-result"), row.name, focusLine(state.country, row, current));
+  paintCompare();
   paintEvolution($("name-evol"), row.name);
   renderTop();
 }
@@ -1883,8 +2062,10 @@ function suggestName() {
   }
   if (!pool.length) {
     state.namePick = null;
+    state.nameCompare = null;
     paintResult(host, "", "No name in this file sits in that band.");
     $("name-evol").replaceChildren();
+    hideCompare();
     renderTop();
     return;
   }
@@ -1907,26 +2088,63 @@ function lookupName() {
   const view = rosterView();
   const shown = yearView();
   if (!query || !view || !shown || !state.country) return;
-  const folded = foldName(query);
-  const found = view.rows.filter((row) => {
-    if (foldName(row.name) === folded) return true;
-    if (row.name.split("/").some((part) => foldName(part) === folded)) return true;
-    return printedReadings(row.name).some((value) => value && foldName(value) === folded);
-  });
+  const found = findRosterNames(query);
   if (!found.length) {
     state.namePick = null;
+    state.nameCompare = null;
     paintResult($("name-result"), "", query + " is not in " + listPhrase(state.country) + " for " + view.year + ".");
     $("name-evol").replaceChildren();
+    hideCompare();
     renderTop();
     return;
   }
-  found.sort((a, b) => {
-    const exactA = foldName(a.name) === folded ? 1 : 0;
-    const exactB = foldName(b.name) === folded ? 1 : 0;
-    if (exactA !== exactB) return exactB - exactA;
-    return b.count - a.count || a.name.localeCompare(b.name);
-  });
   selectName(found[0], shown, "lookup");
+}
+
+function lookupCompare() {
+  const input = $("name-compare-query");
+  const result = $("name-compare-result");
+  const evol = $("name-compare-evol");
+  if (!input || !result || !evol) return;
+  const query = input.value.trim();
+  const view = rosterView();
+  if (!state.namePick || !view || !state.country) {
+    state.nameCompare = null;
+    result.replaceChildren();
+    evol.replaceChildren();
+    return;
+  }
+  if (!query) {
+    state.nameCompare = null;
+    result.replaceChildren();
+    evol.replaceChildren();
+    paintEvolution($("name-evol"), state.namePick.name);
+    renderTop();
+    return;
+  }
+  const found = findRosterNames(query);
+  if (!found.length) {
+    state.nameCompare = null;
+    paintResult(result, "", query + " is not in " + listPhrase(state.country) + " for " + view.year + ".");
+    evol.replaceChildren();
+    $("name-compare").hidden = false;
+    paintEvolution($("name-evol"), state.namePick.name);
+    renderTop();
+    return;
+  }
+  if (found[0].name === state.namePick.name) {
+    state.nameCompare = null;
+    paintResult(result, "", "Same name.");
+    evol.replaceChildren();
+    $("name-compare").hidden = false;
+    paintEvolution($("name-evol"), state.namePick.name);
+    renderTop();
+    return;
+  }
+  state.nameCompare = found[0];
+  paintCompare();
+  paintEvolution($("name-evol"), state.namePick.name);
+  renderTop();
 }
 
 function paintNamesFoot() {
@@ -1987,6 +2205,7 @@ async function renderNames() {
     $("name-top").replaceChildren();
     $("name-result").replaceChildren();
     $("name-evol").replaceChildren();
+    hideCompare();
     hideNameTip();
     renderSex();
     renderScript();
@@ -2008,6 +2227,7 @@ async function renderNames() {
     $("name-top").replaceChildren();
     $("name-result").replaceChildren();
     $("name-evol").replaceChildren();
+    hideCompare();
     return;
   }
   const view = rosterView();
@@ -2020,18 +2240,27 @@ async function renderNames() {
     const still = view.rows.find((row) => row.name === state.namePick.name);
     if (still) {
       state.namePick = still;
+      if (state.nameCompare) {
+        const other = view.rows.find((row) => row.name === state.nameCompare.name);
+        state.nameCompare = other && other.name !== still.name ? other : null;
+      }
       paintResult($("name-result"), still.name, focusLine(country, still, view));
+      paintCompare();
       paintEvolution($("name-evol"), still.name);
     } else {
       state.namePick = null;
+      state.nameCompare = null;
       $("name-result").replaceChildren();
       $("name-evol").replaceChildren();
+      hideCompare();
     }
   } else {
     $("name-evol").replaceChildren();
+    hideCompare();
   }
   renderTop();
   if ($("name-query").value.trim()) lookupName();
+  if (state.namePick && $("name-compare-query") && $("name-compare-query").value.trim()) lookupCompare();
 }
 
 function listedCountry(iso) {
@@ -2445,6 +2674,7 @@ function bindNames() {
   });
   $("name-suggest").addEventListener("click", suggestName);
   $("name-query").addEventListener("input", lookupName);
+  $("name-compare-query").addEventListener("input", lookupCompare);
   $("across-query").addEventListener("input", () => {
     state.acrossPick = null;
     renderAcross();
@@ -2535,7 +2765,9 @@ async function show(iso) {
   }
   if (state.iso !== iso) {
     state.namePick = null;
+    state.nameCompare = null;
     state.nameYear = null;
+    if ($("name-compare-query")) $("name-compare-query").value = "";
     state.roster = null;
     state.rosterIso = null;
     state.tracks = null;
