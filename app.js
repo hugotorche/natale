@@ -1105,7 +1105,7 @@ function renderSources(country) {
     method.append(p);
   }
   const across = document.createElement("p");
-  across.textContent = "Across countries, on Names, matches every name printed in a chosen register’s covered years. The years sit beside the name. Capitals and accents are folded. C and K count as a close spelling. Japan and South Korea also use the reading already kept for that spelling. A Japanese name with no printed reading stays in kanji. The search does not invent a reading. A top or a floor is not every birth. Japan’s kanji best 100 from 2011 to 2025 does not print Luca.";
+  across.textContent = "Across countries, on Names, matches every name printed in a chosen register’s covered years. The years sit beside the name. Capitals and accents are folded. C and K count as a close spelling. Japan also uses a sourced reading for that spelling. L and R meet between a Japanese reading and a Latin spelling. A name present in every chosen country ranks above a name missing from one. The score uses presence, the share of the published list, and how recent the last printed year is. A top or a floor is not every birth.";
   method.append(across);
   const list = $("sources");
   list.replaceChildren();
@@ -2326,29 +2326,61 @@ function closeKey(text) {
   return foldName(text).replaceAll("C", "K");
 }
 
+function kunreiKey(text) {
+  return closeKey(text)
+    .replaceAll("SHA", "SYA")
+    .replaceAll("SHU", "SYU")
+    .replaceAll("SHO", "SYO")
+    .replaceAll("CHA", "TYA")
+    .replaceAll("CHU", "TYU")
+    .replaceAll("CHO", "TYO")
+    .replaceAll("JA", "ZYA")
+    .replaceAll("JU", "ZYU")
+    .replaceAll("JO", "ZYO")
+    .replaceAll("SHI", "SI")
+    .replaceAll("CHI", "TI")
+    .replaceAll("TSU", "TU")
+    .replaceAll("FU", "HU")
+    .replaceAll("JI", "ZI");
+}
+
+function soundKeys(text, japan) {
+  const keys = new Set();
+  const plain = closeKey(text);
+  if (!plain) return keys;
+  keys.add(plain);
+  if (!japan) return keys;
+  const kunrei = kunreiKey(text);
+  keys.add(kunrei);
+  keys.add(plain.replaceAll("L", "R"));
+  keys.add(kunrei.replaceAll("L", "R"));
+  return keys;
+}
+
 function latinLabel(text) {
   return /^[\p{Script=Latin}\p{M}\s'.-]+$/u.test(String(text || ""));
 }
 
-function matchKeys(iso, name) {
+function matchKeys(iso, name, japan) {
   const keys = new Set();
-  const folded = foldName(name);
-  if (folded) {
-    keys.add(folded);
-    keys.add(closeKey(name));
-  }
+  for (const key of soundKeys(name, japan)) keys.add(key);
   for (const reading of readingFor(iso, name)) {
-    const read = foldName(reading);
-    if (!read) continue;
-    keys.add(read);
-    keys.add(closeKey(reading));
+    for (const key of soundKeys(reading, japan)) keys.add(key);
   }
   return keys;
 }
 
-function groupKey(iso, name) {
+function groupKeys(iso, name, japan) {
   const readings = readingFor(iso, name);
-  return closeKey(readings[0] || name);
+  const keys = new Set();
+  if (!readings.length) {
+    for (const key of soundKeys(name, japan)) keys.add(key);
+    return keys;
+  }
+  for (const reading of readings) {
+    for (const key of soundKeys(reading, japan)) keys.add(key);
+  }
+  return keys;
 }
 
 function historyTotal(roster, year) {
@@ -2362,7 +2394,7 @@ function historyTotal(roster, year) {
   return girls + boys;
 }
 
-function indexAcrossRoster(roster, iso) {
+function indexAcrossRoster(roster, iso, japan) {
   const want = state.sex === "girls" ? "g" : state.sex === "boys" ? "b" : null;
   const byFold = new Map();
   const byKey = new Map();
@@ -2378,31 +2410,36 @@ function indexAcrossRoster(roster, iso) {
     if (!name || count <= 0) continue;
     if (!roster.history) total += count;
     if (String(name).trim().toUpperCase() === "NOMBRE UNICO") continue;
-    const key = groupKey(iso, name);
-    let entry = byFold.get(key);
-    if (!entry) {
-      entry = { key, spellings: [], names: [], readings: [], parts: [], count: 0, first, last, total: 0 };
-      byFold.set(key, entry);
-    }
-    entry.first = Math.min(entry.first, first);
-    if (last > entry.last) {
-      entry.last = last;
-      entry.count = 0;
-      entry.total = 0;
-    }
-    if (last === entry.last) {
-      entry.count += count;
-      entry.total = roster.history ? historyTotal(roster, last) : total;
-    }
-    if (!entry.names.includes(name)) entry.names.push(name);
-    const printed = displayName(name, true);
-    if (!entry.spellings.includes(printed)) entry.spellings.push(printed);
-    entry.parts.push({ name, printed, count, first, last, readings: readingFor(iso, name) });
-    for (const reading of readingFor(iso, name)) {
-      if (!entry.readings.includes(reading)) entry.readings.push(reading);
-    }
-    for (const match of matchKeys(iso, name)) {
-      if (!byKey.has(match)) byKey.set(match, entry);
+    const keys = groupKeys(iso, name, japan);
+    for (const key of keys) {
+      let entry = byFold.get(key);
+      if (!entry) {
+        entry = { key, spellings: [], names: [], readings: [], parts: [], count: 0, first, last, total: 0 };
+        byFold.set(key, entry);
+      }
+      entry.first = Math.min(entry.first, first);
+      if (last > entry.last) {
+        entry.last = last;
+        entry.count = 0;
+        entry.total = 0;
+      }
+      if (last === entry.last) {
+        entry.count += count;
+        entry.total = roster.history ? historyTotal(roster, last) : total;
+      }
+      if (!entry.names.includes(name)) entry.names.push(name);
+      const printed = displayName(name, true);
+      if (!entry.spellings.includes(printed)) entry.spellings.push(printed);
+      const readings = readingFor(iso, name);
+      if (!entry.parts.some((part) => part.name === name)) {
+        entry.parts.push({ name, printed, count, first, last, readings });
+      }
+      for (const reading of readings) {
+        if (!entry.readings.includes(reading)) entry.readings.push(reading);
+      }
+      for (const match of matchKeys(iso, name, japan)) {
+        if (!byKey.has(match)) byKey.set(match, entry);
+      }
     }
   }
   if (!roster.history) {
@@ -2414,11 +2451,19 @@ function indexAcrossRoster(roster, iso) {
 function readingFor(iso, name) {
   const readings = state.acrossReadings[iso];
   if (!readings) return [];
+  if (readings.names) {
+    const value = readings.names[name];
+    if (!value) return [];
+    return Array.isArray(value) ? value.filter(Boolean) : [value];
+  }
   const tables = state.sex === "girls" ? [readings.g] : state.sex === "boys" ? [readings.b] : [readings.all, readings.g, readings.b];
   const found = [];
   for (const table of tables) {
     const value = table && table[name];
-    if (value && !found.includes(value)) found.push(value);
+    const list = Array.isArray(value) ? value : value ? [value] : [];
+    for (const reading of list) {
+      if (reading && !found.includes(reading)) found.push(reading);
+    }
   }
   return found;
 }
@@ -2426,10 +2471,12 @@ function readingFor(iso, name) {
 function findAcrossEntry(view, query) {
   const folded = foldName(query);
   if (!folded) return null;
-  if (view.byKey && view.byKey.has(folded)) return view.byKey.get(folded);
+  const japan = selectedAcross().includes("JP");
+  for (const key of soundKeys(query, japan)) {
+    if (view.byKey && view.byKey.has(key)) return view.byKey.get(key);
+    if (view.byFold.has(key)) return view.byFold.get(key);
+  }
   const closed = closeKey(query);
-  if (view.byKey && view.byKey.has(closed)) return view.byKey.get(closed);
-  if (view.byFold.has(folded)) return view.byFold.get(folded);
   for (const entry of view.byFold.values()) {
     if (entry.spellings.some((spelling) => foldName(spelling) === folded || closeKey(spelling) === closed)) return entry;
     if (entry.names.some((name) => String(name).split("/").some((part) => foldName(part) === folded))) return entry;
@@ -2440,32 +2487,73 @@ function findAcrossEntry(view, query) {
 
 function acrossViews() {
   const views = [];
+  const japan = selectedAcross().includes("JP");
   for (const iso of selectedAcross()) {
     const roster = state.acrossRosters[iso];
     const country = listedCountry(iso);
     if (!roster || !country) continue;
-    views.push({ iso, country, ...indexAcrossRoster(roster, iso) });
+    views.push({ iso, country, ...indexAcrossRoster(roster, iso, japan) });
   }
   return views;
 }
 
+function countryFit(hit, view) {
+  const denom = hit.total || view.total || 0;
+  const share = denom ? hit.count / denom : 0;
+  const span = Math.max(1, (view.year || 0) - (view.from || view.year || 0));
+  const age = Math.max(0, (view.year || 0) - (hit.last || 0));
+  const recency = Math.max(0, 1 - age / span);
+  const common = Math.min(1, Math.log1p(share * 100) / Math.log1p(5));
+  return 0.65 * common + 0.35 * recency;
+}
+
+function compatibilityScore(parts, chosen) {
+  if (!parts.length || !chosen) return 0;
+  const fit = parts.reduce((sum, part) => sum + countryFit(part.hit, part.view), 0) / parts.length;
+  return Math.round(100 * (parts.length / chosen) * fit);
+}
+
 function acrossIntersection(views) {
   if (views.length < 2) return [];
+  const keys = new Set();
+  for (const view of views) {
+    for (const key of view.byFold.keys()) keys.add(key);
+  }
   const rows = [];
-  for (const [key, entry] of views[0].byFold) {
-    if (!views.every((view) => view.byFold.has(key) && view.byFold.get(key).names.length)) continue;
-    const parts = views.map((view) => {
+  const seen = new Set();
+  for (const key of keys) {
+    const parts = [];
+    for (const view of views) {
       const hit = view.byFold.get(key);
+      if (!hit || !hit.names.length) continue;
       const denom = hit.total || view.total;
       const share = denom ? (hit.count * 100) / denom : 0;
-      return { view, hit, share };
+      parts.push({ view, hit, share });
+    }
+    if (parts.length < 2) continue;
+    const signature = parts.map((part) => part.view.iso + ":" + part.hit.names.join("/")).join("|");
+    if (seen.has(signature)) continue;
+    seen.add(signature);
+    const latin = parts.flatMap((part) => [...part.hit.spellings, ...(part.hit.readings || [])]).find((value) => latinLabel(value));
+    const score = compatibilityScore(parts, views.length);
+    rows.push({
+      key,
+      label: latin || parts[0].hit.spellings[0] || key,
+      parts,
+      score,
+      complete: parts.length === views.length,
     });
-    const minShare = Math.min(...parts.map((part) => part.share));
-    const latin = parts.flatMap((part) => [...(part.hit.readings || []), ...part.hit.spellings]).find((value) => latinLabel(value));
-    rows.push({ key, label: latin || entry.spellings[0] || key, parts, minShare });
   }
-  rows.sort((a, b) => b.minShare - a.minShare || a.label.localeCompare(b.label));
-  return rows;
+  const best = new Map();
+  for (const row of rows) {
+    const previous = best.get(row.label);
+    if (!previous || row.parts.length > previous.parts.length || (row.parts.length === previous.parts.length && row.score > previous.score)) {
+      best.set(row.label, row);
+    }
+  }
+  const kept = [...best.values()];
+  kept.sort((a, b) => b.score - a.score || Number(b.complete) - Number(a.complete) || a.label.localeCompare(b.label));
+  return kept;
 }
 
 function spellingLine(entry) {
@@ -2569,6 +2657,15 @@ function paintAcrossLookup(views, query) {
   const strong = document.createElement("strong");
   strong.textContent = query;
   title.append(strong);
+  const hits = [];
+  for (const view of views) {
+    const entry = findAcrossEntry(view, query);
+    if (entry) hits.push({ view, hit: entry, share: 0 });
+  }
+  const score = document.createElement("span");
+  score.className = "across-score";
+  score.textContent = " " + compatibilityScore(hits, views.length);
+  title.append(score);
   host.append(title);
   let foundAll = true;
   for (const view of views) {
@@ -2580,7 +2677,8 @@ function paintAcrossLookup(views, query) {
       host.append(head);
       for (const item of entry.parts || []) {
         const line = document.createElement("p");
-        const reading = (item.readings || []).filter((value) => value && value !== item.printed);
+        const queryKeys = soundKeys(query, selectedAcross().includes("JP"));
+        const reading = (item.readings || []).filter((value) => value && value !== item.printed && [...soundKeys(value, selectedAcross().includes("JP"))].some((key) => queryKeys.has(key)));
         const label = reading.length ? item.printed + " · " + reading.join(" · ") : item.printed;
         const years = yearSpan(item.first, item.last);
         if (item.last === view.year) {
@@ -2632,7 +2730,7 @@ function renderAcrossList(rows, query) {
     button.setAttribute("aria-pressed", state.acrossPick === row.key ? "true" : "false");
     const name = document.createElement("span");
     name.className = "across-name";
-    name.textContent = row.label;
+    name.textContent = row.label + " · " + row.score;
     const meta = document.createElement("span");
     meta.className = "across-meta";
     meta.textContent = row.parts.map((part) => {
@@ -2693,7 +2791,8 @@ async function ensureAcrossReadings(iso) {
   if (iso !== "JP" && iso !== "KR") return null;
   if (state.acrossReadings[iso]) return state.acrossReadings[iso];
   try {
-    state.acrossReadings[iso] = await loadJson("data/readings/" + iso.toLowerCase() + ".json");
+    const file = iso === "JP" ? "data/readings/jp-across.json" : "data/readings/" + iso.toLowerCase() + ".json";
+    state.acrossReadings[iso] = await loadJson(file);
   } catch (error) {
     state.acrossReadings[iso] = {};
   }

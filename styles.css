@@ -911,6 +911,7 @@ h1 {
 }
 .across-row-btn[aria-pressed="true"] { background: rgba(212, 175, 90, 0.12); }
 .across-name { color: var(--gold); }
+.across-score { color: var(--muted); font-family: ui-monospace, "SFMono-Regular", monospace; font-size: 13px; }
 .across-meta {
   color: var(--muted);
   font-family: ui-monospace, "SFMono-Regular", monospace;

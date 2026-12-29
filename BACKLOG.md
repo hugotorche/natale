@@ -23,6 +23,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2026-12-29: Across countries ranks shared names by a compatibility score, and Japan uses a sourced reading. The ranking, This country, and Compare stay on the latest year. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: Across countries keeps every name printed in a register’s covered years. The ranking, This country, and Compare stay on the latest year. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-29: On Names, Compare draws a second name on the same chart. A missing year stays a gap. See `FEATURES.md`. Awaiting Hugo’s agreement.
 - 2026-12-27: On Names, Across countries finds names that meet in two or more listed registers, including a reading already kept for Japan or South Korea. Luca is in France and not in Japan’s kanji best 100. See `FEATURES.md`.

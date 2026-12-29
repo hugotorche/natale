@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Across countries score and Japanese readings
+
+- **Date:** 2026-12-29
+- **Status:** proposed
+- **Commit:** pending
+- **Shipped:** Across countries ranks shared names by a score from presence, the share of each published list, and the last printed year. A name missing from one chosen country can still appear, with a lower score. Japan uses a sourced reading for Across countries only. L and R meet between a Japanese reading and a Latin spelling. The Names tab still shows the first reading printed beside the kanji.
+- **Limits:** 523 of the 877 Japanese history rows have a reading used for that sex. A reading comes from the Meiji Yasuda survey or from JMnedict, and only when that source gives one or two readings. A longer dictionary list stays unread. South Korea already has a reading for all 94 history rows. A top or a floor is not every birth. Hugo has not approved a release.
+
 ### Names across the covered years
 
 - **Date:** 2026-12-29
