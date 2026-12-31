@@ -82,7 +82,12 @@ const state = {
   acrossRosters: {},
   acrossReadings: {},
   acrossPick: null,
+  favourites: [],
+  pendingOpen: null,
 };
+
+const FAV_KEY = "natale.favourites";
+let favStore = "memory";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1414,13 +1419,296 @@ function placeLine(country, item, total, year) {
   return share + " · " + kind + origin + " · " + formatInt(item.count) + " " + who + " · " + year;
 }
 
+function canFavourite(name) {
+  return !!name && String(name).trim().toUpperCase() !== "NOMBRE UNICO";
+}
+
+function favStorage() {
+  try {
+    const probe = FAV_KEY + ".probe";
+    localStorage.setItem(probe, "1");
+    localStorage.removeItem(probe);
+    return localStorage;
+  } catch (error) {
+    return null;
+  }
+}
+
+function cleanFavourites(raw) {
+  const list = Array.isArray(raw) ? raw : raw && Array.isArray(raw.names) ? raw.names : [];
+  const seen = new Set();
+  const out = [];
+  for (const item of list) {
+    if (!item || typeof item.iso !== "string" || typeof item.name !== "string") continue;
+    const iso = item.iso.toUpperCase();
+    const name = item.name;
+    if (!/^[A-Z0-9-]{2,12}$/.test(iso) || !canFavourite(name)) continue;
+    const key = iso + "\t" + name;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ iso, name });
+  }
+  return out;
+}
+
+function loadFavourites() {
+  const store = favStorage();
+  if (!store) {
+    favStore = "memory";
+    return;
+  }
+  favStore = "local";
+  try {
+    const raw = store.getItem(FAV_KEY);
+    state.favourites = raw ? cleanFavourites(JSON.parse(raw)) : [];
+  } catch (error) {
+    state.favourites = [];
+  }
+}
+
+function saveFavourites() {
+  const store = favStorage();
+  if (!store) {
+    favStore = "memory";
+    return;
+  }
+  try {
+    store.setItem(FAV_KEY, JSON.stringify(state.favourites));
+    favStore = "local";
+  } catch (error) {
+    favStore = "memory";
+  }
+}
+
+function isFavourite(iso, name) {
+  return state.favourites.some((item) => item.iso === iso && item.name === name);
+}
+
+function setFavourite(iso, name, on) {
+  if (!iso || !canFavourite(name)) return;
+  const kept = state.favourites.filter((item) => !(item.iso === iso && item.name === name));
+  state.favourites = on ? [...kept, { iso, name }] : kept;
+}
+
+function toggleFavourite(iso, name) {
+  setFavourite(iso, name, !isFavourite(iso, name));
+  saveFavourites();
+  refreshFavouriteMarks();
+}
+
+function favButton(iso, name) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "fav-btn";
+  const on = isFavourite(iso, name);
+  const label = displayName(name);
+  button.setAttribute("aria-pressed", on ? "true" : "false");
+  button.setAttribute("aria-label", (on ? "Remove " : "Save ") + label + " as a favourite");
+  button.textContent = on ? "★" : "☆";
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleFavourite(iso, name);
+  });
+  return button;
+}
+
+function acrossPrintedName(part, label) {
+  const hit = part && part.hit;
+  if (!hit) return "";
+  const want = foldName(label);
+  const printed = hit.parts || [];
+  const exact = printed.find((item) => canFavourite(item.name) && (foldName(item.name) === want || foldName(item.printed) === want));
+  if (exact) return exact.name;
+  const ranked = [...printed].sort((a, b) => (b.count || 0) - (a.count || 0));
+  for (const item of ranked) {
+    if (canFavourite(item.name)) return item.name;
+  }
+  for (const name of hit.names || []) {
+    if (canFavourite(name)) return name;
+  }
+  return "";
+}
+
+function acrossFavTargets(row) {
+  const targets = [];
+  const seen = new Set();
+  for (const part of row.parts || []) {
+    const iso = part.view && part.view.iso;
+    const name = acrossPrintedName(part, row.label);
+    if (!iso || !name) continue;
+    const key = iso + "\t" + name;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    targets.push({ iso, name });
+  }
+  return targets;
+}
+
+function acrossFavButton(row) {
+  const targets = acrossFavTargets(row);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "fav-btn";
+  const on = targets.length > 0 && targets.every((item) => isFavourite(item.iso, item.name));
+  button.setAttribute("aria-pressed", on ? "true" : "false");
+  button.setAttribute("aria-label", (on ? "Remove " : "Save ") + row.label + " as a favourite");
+  button.textContent = on ? "★" : "☆";
+  button.disabled = !targets.length;
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!targets.length) return;
+    for (const item of targets) setFavourite(item.iso, item.name, !on);
+    saveFavourites();
+    refreshFavouriteMarks();
+  });
+  return button;
+}
+
+function refreshFavouriteMarks() {
+  if (state.view !== "names" || !state.country) {
+    renderFavourites();
+    return;
+  }
+  if (state.nameScope === "across") renderAcross();
+  else {
+    const view = yearView();
+    if (state.namePick && view) {
+      paintResult($("name-result"), state.namePick.name, focusLine(state.country, state.namePick, view));
+    }
+    paintCompare();
+    renderTop();
+  }
+  renderFavourites();
+}
+
+function renderFavourites() {
+  const host = $("name-favs");
+  if (!host) return;
+  const show = state.view === "names" && !!state.country;
+  host.hidden = !show;
+  if (!show) {
+    host.replaceChildren();
+    return;
+  }
+  host.replaceChildren();
+  const kicker = document.createElement("p");
+  kicker.className = "kicker";
+  kicker.textContent = "Favourites";
+  host.append(kicker);
+  if (favStore !== "local") {
+    const note = document.createElement("span");
+    note.className = "fav-note";
+    note.textContent = "Saved on this page only.";
+    host.append(note);
+  }
+  const list = document.createElement("div");
+  list.className = "fav-list";
+  list.setAttribute("role", "list");
+  if (!state.favourites.length) {
+    const empty = document.createElement("span");
+    empty.className = "fav-empty";
+    empty.textContent = "None saved";
+    list.append(empty);
+  } else {
+    for (const item of state.favourites) {
+      const chip = document.createElement("span");
+      chip.className = "fav-chip";
+      chip.setAttribute("role", "listitem");
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "fav-open";
+      const country = listedCountry(item.iso);
+      open.textContent = displayName(item.name) + " · " + (country ? country.name : item.iso);
+      open.addEventListener("click", () => openFavourite(item, false));
+      chip.append(open);
+      const canCompare = state.nameScope === "one" && state.namePick && state.iso === item.iso && state.namePick.name !== item.name;
+      if (canCompare) {
+        const compare = document.createElement("button");
+        compare.type = "button";
+        compare.className = "fav-compare";
+        compare.textContent = "Compare";
+        compare.addEventListener("click", () => openFavourite(item, true));
+        chip.append(compare);
+      }
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "fav-remove";
+      remove.setAttribute("aria-label", "Remove " + displayName(item.name) + " from favourites");
+      remove.textContent = "×";
+      remove.addEventListener("click", () => toggleFavourite(item.iso, item.name));
+      chip.append(remove);
+      list.append(chip);
+    }
+  }
+  host.append(list);
+}
+
+function findFavouriteRow(name) {
+  const view = rosterView();
+  if (!view) return null;
+  const exact = view.rows.find((row) => row.name === name);
+  if (exact) return exact;
+  const found = findRosterNames(name);
+  return found[0] || null;
+}
+
+function applyPendingOpen() {
+  const pending = state.pendingOpen;
+  if (!pending || pending.iso !== state.iso || state.view !== "names" || state.nameScope !== "one") return;
+  state.pendingOpen = null;
+  const view = rosterView();
+  const shown = yearView();
+  if (!view || !shown || !state.country) return;
+  const row = findFavouriteRow(pending.name);
+  if (!row) {
+    state.namePick = null;
+    state.nameCompare = null;
+    paintResult($("name-result"), "", displayName(pending.name) + " is not in " + listPhrase(state.country) + " for " + view.year + ".");
+    $("name-evol").replaceChildren();
+    hideCompare();
+    renderTop();
+    return;
+  }
+  if (pending.compare && state.namePick && state.namePick.name !== row.name) {
+    const field = $("name-compare-query");
+    if (field) field.value = displayName(row.name);
+    lookupCompare();
+    return;
+  }
+  selectName(row, shown);
+}
+
+function openFavourite(item, asCompare) {
+  if (!item || !item.iso || !item.name) return;
+  const keepPick = asCompare && state.iso === item.iso && state.namePick && state.view === "names" && state.nameScope === "one";
+  state.nameScope = "one";
+  state.pendingOpen = { iso: item.iso, name: item.name, compare: !!asCompare && !!keepPick };
+  if (state.sex !== "all") state.sex = "all";
+  const next = "#/" + item.iso + "/names";
+  if (location.hash !== next) {
+    location.hash = next;
+    return;
+  }
+  if (state.iso !== item.iso || !state.country) {
+    show(item.iso);
+    return;
+  }
+  applyView();
+}
+
 function paintResult(host, name, line) {
   host.replaceChildren();
   if (!line) return;
   if (name) {
+    const head = document.createElement("span");
+    head.className = "name-result-head";
     const strong = document.createElement("strong");
     strong.textContent = displayName(name);
-    host.append(strong);
+    head.append(strong);
+    if (state.iso && canFavourite(name)) head.append(favButton(state.iso, name));
+    host.append(head);
   }
   host.append(document.createTextNode(line));
 }
@@ -2025,6 +2313,8 @@ function renderTop() {
   list.setAttribute("role", "group");
   list.setAttribute("aria-label", "Top " + shown.length + " in " + view.year);
   shown.forEach((row, index) => {
+    const line = document.createElement("div");
+    line.className = "name-line";
     const button = document.createElement("button");
     button.type = "button";
     button.className = "name-row";
@@ -2050,7 +2340,9 @@ function renderTop() {
       }
       selectName(row, view);
     });
-    list.append(button);
+    line.append(button);
+    if (state.iso && canFavourite(row.name)) line.append(favButton(state.iso, row.name));
+    list.append(line);
   });
   host.append(kicker, list);
 }
@@ -2068,6 +2360,7 @@ function selectName(row, view, source) {
   paintCompare();
   paintEvolution($("name-evol"), row.name);
   renderTop();
+  renderFavourites();
 }
 
 function fillStock(view) {
@@ -2155,6 +2448,7 @@ function lookupName() {
     $("name-evol").replaceChildren();
     hideCompare();
     renderTop();
+    renderFavourites();
     return;
   }
   selectName(found[0], shown, "lookup");
@@ -2179,6 +2473,7 @@ function lookupCompare() {
     evol.replaceChildren();
     paintEvolution($("name-evol"), state.namePick.name);
     renderTop();
+    renderFavourites();
     return;
   }
   const found = findRosterNames(query);
@@ -2189,6 +2484,7 @@ function lookupCompare() {
     $("name-compare").hidden = false;
     paintEvolution($("name-evol"), state.namePick.name);
     renderTop();
+    renderFavourites();
     return;
   }
   if (found[0].name === state.namePick.name) {
@@ -2198,12 +2494,14 @@ function lookupCompare() {
     $("name-compare").hidden = false;
     paintEvolution($("name-evol"), state.namePick.name);
     renderTop();
+    renderFavourites();
     return;
   }
   state.nameCompare = found[0];
   paintCompare();
   paintEvolution($("name-evol"), state.namePick.name);
   renderTop();
+  renderFavourites();
 }
 
 function paintNamesFoot() {
@@ -2268,7 +2566,9 @@ async function renderNames() {
     hideNameTip();
     renderSex();
     renderScript();
+    renderFavourites();
     await renderAcross();
+    renderFavourites();
     return;
   }
   const roster = await ensureRoster();
@@ -2287,6 +2587,7 @@ async function renderNames() {
     $("name-result").replaceChildren();
     $("name-evol").replaceChildren();
     hideCompare();
+    renderFavourites();
     return;
   }
   const view = rosterView();
@@ -2295,7 +2596,11 @@ async function renderNames() {
   $("names-note").textContent = "";
   renderNameYear();
   paintNamesFoot();
-  if (state.namePick) {
+  renderSex();
+  renderScript();
+  if (state.pendingOpen && state.pendingOpen.iso === iso) {
+    applyPendingOpen();
+  } else if (state.namePick) {
     const still = view.rows.find((row) => row.name === state.namePick.name);
     if (still) {
       state.namePick = still;
@@ -2318,8 +2623,10 @@ async function renderNames() {
     hideCompare();
   }
   renderTop();
+  renderFavourites();
   if ($("name-query").value.trim()) lookupName();
   if (state.namePick && $("name-compare-query") && $("name-compare-query").value.trim()) lookupCompare();
+  renderFavourites();
 }
 
 function listedCountry(iso) {
@@ -2787,6 +3094,30 @@ function paintAcrossLookup(views, query, sex) {
   score.className = "across-score";
   score.textContent = " " + scoreText(compatibilityScore(hits, views.length));
   title.append(score);
+  const lookupHits = [];
+  for (const view of views) {
+    const entry = findAcrossEntry(view, query);
+    if (!entry) continue;
+    const name = acrossPrintedName({ hit: entry }, query);
+    if (name) lookupHits.push({ iso: view.iso, name });
+  }
+  if (lookupHits.length) {
+    const on = lookupHits.every((item) => isFavourite(item.iso, item.name));
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "fav-btn";
+    star.setAttribute("aria-pressed", on ? "true" : "false");
+    star.setAttribute("aria-label", (on ? "Remove " : "Save ") + query + " as a favourite");
+    star.textContent = on ? "★" : "☆";
+    star.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      for (const item of lookupHits) setFavourite(item.iso, item.name, !on);
+      saveFavourites();
+      refreshFavouriteMarks();
+    });
+    title.append(star);
+  }
   host.append(title);
   const countryLine = document.createElement("p");
   countryLine.className = "across-meta";
@@ -2853,10 +3184,12 @@ function renderAcrossList(rows, query) {
   table.className = "across-rows";
   table.setAttribute("role", "list");
   for (const row of shown) {
+    const line = document.createElement("div");
+    line.className = "across-line";
+    line.setAttribute("role", "listitem");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "across-row-btn";
-    button.setAttribute("role", "listitem");
     button.setAttribute("aria-pressed", state.acrossPick === row.pick ? "true" : "false");
     const name = document.createElement("span");
     name.className = "across-name";
@@ -2872,14 +3205,15 @@ function renderAcrossList(rows, query) {
       state.acrossPick = state.acrossPick === row.pick ? null : row.pick;
       renderAcross();
     });
-    table.append(button);
+    line.append(button, acrossFavButton(row));
+    table.append(line);
     if (state.acrossPick === row.pick) {
       const detail = document.createElement("div");
       detail.className = "across-detail";
       for (const part of row.parts) {
-        const line = document.createElement("p");
-        line.textContent = supportLine(part);
-        detail.append(line);
+        const bit = document.createElement("p");
+        bit.textContent = supportLine(part);
+        detail.append(bit);
       }
       table.append(detail);
     }
@@ -2968,7 +3302,10 @@ function bindNames() {
   $("name-band").addEventListener("change", () => {
     state.nameBand = $("name-band").value;
   });
-  $("name-suggest").addEventListener("click", suggestName);
+  $("name-suggest").addEventListener("click", () => {
+    suggestName();
+    renderFavourites();
+  });
   $("name-query").addEventListener("input", lookupName);
   $("name-compare-query").addEventListener("input", lookupCompare);
   $("across-query").addEventListener("input", () => {
@@ -2991,7 +3328,11 @@ function applyView() {
   $("chart-view").hidden = sources || names;
   $("sources-view").hidden = !sources;
   $("names-view").hidden = !names;
-  if (!names) hideNameTip();
+  if (!names) {
+    hideNameTip();
+    const favs = $("name-favs");
+    if (favs) favs.hidden = true;
+  }
   const iso = state.iso || (state.index && state.index.featured) || "FR";
   $("tab-chart").href = "#/" + iso;
   $("tab-names").href = "#/" + iso + "/names";
@@ -3172,9 +3513,16 @@ function bindCountryJump() {
 }
 
 async function main() {
+  loadFavourites();
   bindChart();
   bindNames();
   bindCountryJump();
+  window.addEventListener("storage", (event) => {
+    if (event.key !== FAV_KEY) return;
+    loadFavourites();
+    if (state.view === "names") renderNames();
+    else renderFavourites();
+  });
   try {
     state.index = await loadJson("data/index.json");
   } catch (error) {
