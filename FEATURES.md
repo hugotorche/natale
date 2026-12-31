@@ -10,6 +10,14 @@ Nothing was added to the page that day. No official file was a full national new
 
 ## Shipped
 
+### Favourites saved in the browser
+
+- **Date:** 2026-12-31
+- **Status:** shipped
+- **Commit:** pending
+- **Shipped:** On Names, a star saves a first name as a favourite from the top of the year, from a chosen name, and from Compare. Across countries has the same star on a result and on a lookup. The compact Favourites list opens a saved name on the Names tab. When a name is already open, Compare on another favourite from that same register draws the pair. The list is kept in the browser. A reload keeps it. There is no account.
+- **Limits:** Favourites stay on that browser. If the browser blocks storage, the list lasts for the open page only. Compare stays within one register. A name left out of the latest published list is absent.
+
 ### Floating back to top on a phone
 
 - **Date:** 2026-12-29
