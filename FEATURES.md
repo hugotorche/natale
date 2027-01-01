@@ -14,7 +14,7 @@ Nothing was added to the page that day. No official file was a full national new
 
 - **Date:** 2027-01-01
 - **Status:** shipped
-- **Commit:** `011374f`
+- **Commit:** `3ea8714`
 - **Shipped:** Under Favourites on Names, Close shows a short row of first names from the selected country that sit near the saved favourites. A suggestion opens on Names and can be starred with one tap. Each chip says why, in a few words, such as same style as Emma or similar spelling. There is no Close row when nothing is saved. The work stays in the browser.
 - **Limits:** Close keeps the sex of the favourite, even in All. A spelling that matches a favourite once accents and case are folded is left out. The list ranks mainly names of the same stock or listed origin, with a similar share and trend, and still in use. One or two similar spellings may appear when they are reasonably common. C and K count as a close spelling. Japan and South Korea also compare a reading already kept for that spelling. A top or a floor is not every birth. A name left out of that list is absent.
 
