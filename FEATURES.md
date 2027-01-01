@@ -14,7 +14,7 @@ Nothing was added to the page that day. No official file was a full national new
 
 - **Date:** 2027-01-01
 - **Status:** shipped
-- **Commit:** pending
+- **Commit:** `011374f`
 - **Shipped:** Under Favourites on Names, Close shows a short row of first names from the selected country that sit near the saved favourites. A suggestion opens on Names and can be starred with one tap. Each chip says why, in a few words. There is no Close row when nothing is saved. The work stays in the browser.
 - **Limits:** Close uses the latest published list for the sex on the page. Spelling folds capitals and accents, and C and K count as a close spelling. Japan and South Korea also compare a reading already kept for that spelling. A name already saved for that register is left out. A top or a floor is not every birth. A name left out of that list is absent.
 
