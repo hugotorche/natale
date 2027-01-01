@@ -1593,15 +1593,17 @@ function renderFavourites() {
     return;
   }
   host.replaceChildren();
+  const head = document.createElement("div");
+  head.className = "fav-block";
   const kicker = document.createElement("p");
   kicker.className = "kicker";
   kicker.textContent = "Favourites";
-  host.append(kicker);
+  head.append(kicker);
   if (favStore !== "local") {
     const note = document.createElement("span");
     note.className = "fav-note";
     note.textContent = "Saved on this page only.";
-    host.append(note);
+    head.append(note);
   }
   const list = document.createElement("div");
   list.className = "fav-list";
@@ -1642,7 +1644,301 @@ function renderFavourites() {
       list.append(chip);
     }
   }
-  host.append(list);
+  head.append(list);
+  host.append(head);
+  const near = closeFavouriteNames();
+  if (near.length) host.append(renderCloseFavourites(near));
+}
+
+function editDistance(a, b) {
+  const aa = [...String(a || "")];
+  const bb = [...String(b || "")];
+  const n = aa.length;
+  const m = bb.length;
+  if (!n) return m;
+  if (!m) return n;
+  let prev = Array.from({ length: m + 1 }, (_, index) => index);
+  for (let i = 1; i <= n; i++) {
+    const cur = [i];
+    for (let j = 1; j <= m; j++) {
+      const cost = aa[i - 1] === bb[j - 1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    prev = cur;
+  }
+  return prev[m];
+}
+
+function spellingKeys(name) {
+  const keys = new Set();
+  const plain = closeKey(name);
+  if (plain) keys.add(plain);
+  for (const reading of printedReadings(name)) {
+    const key = reading ? closeKey(reading) : "";
+    if (key) keys.add(key);
+  }
+  return [...keys];
+}
+
+function spellingGap(a, b) {
+  let best = Infinity;
+  const left = spellingKeys(a);
+  const right = spellingKeys(b);
+  for (const ka of left) {
+    for (const kb of right) {
+      if (ka === kb) return 0;
+      best = Math.min(best, editDistance(ka, kb));
+    }
+  }
+  return best;
+}
+
+function sharePoints(a, b) {
+  const high = Math.max(a, b);
+  const low = Math.max(Math.min(a, b), 0.001);
+  const ratio = high / low;
+  if (ratio <= 1.5) return 3;
+  if (ratio <= 2.5) return 2;
+  if (ratio <= 4) return 1;
+  return 0;
+}
+
+function namePointsFor(name, sex) {
+  const tracks = state.tracks;
+  if (!tracks || tracks.missing) return null;
+  const entry = tracks.byName.get(name);
+  if (!entry) return [];
+  const series = sex === "g" ? entry.g : entry.b;
+  const totals = sex === "g" ? tracks.g : tracks.b;
+  const points = [];
+  for (let i = 0; i < tracks.years.length; i++) {
+    if (!series.has(i)) continue;
+    const count = series.get(i);
+    const total = Number(totals[i]) || 0;
+    if (!total || count <= 0) continue;
+    points.push({
+      year: tracks.years[i],
+      share: Math.round((count * 1000) / total) / 10,
+    });
+  }
+  return points;
+}
+
+function nameTrendFor(name, sex) {
+  const points = namePointsFor(name, sex);
+  if (!points || points.length < 2) return 0;
+  return Math.round((points[points.length - 1].share - points[0].share) * 10) / 10;
+}
+
+function trendPoints(a, b) {
+  if (Math.abs(a) < 0.1 && Math.abs(b) < 0.1) return 2;
+  if (a === 0 || b === 0) return 0;
+  if (Math.sign(a) !== Math.sign(b)) return 0;
+  return Math.abs(a - b) <= 0.3 ? 2 : 1;
+}
+
+function closePool() {
+  const roster = state.roster;
+  if (!roster || !Array.isArray(roster.names)) return null;
+  const want = state.sex === "girls" ? "g" : state.sex === "boys" ? "b" : null;
+  const totals = { g: 0, b: 0 };
+  const merged = new Map();
+  for (const row of roster.names) {
+    const name = row[0];
+    const count = row[1];
+    const sex = row[2];
+    const cat = row[3];
+    const origin = row[4] || "";
+    if (want && sex !== want) continue;
+    if (!name || count <= 0 || (sex !== "g" && sex !== "b")) continue;
+    totals[sex] += count;
+    const key = name + "\t" + sex;
+    const prev = merged.get(key);
+    if (prev) prev.count += count;
+    else merged.set(key, { name, count, sex, cat, origin });
+  }
+  return { rows: [...merged.values()], totals };
+}
+
+function closeShare(row, pool) {
+  const total = pool.totals[row.sex] || 0;
+  return total ? (row.count * 100) / total : 0;
+}
+
+function inUse(share) {
+  return share >= 0.1;
+}
+
+function favouriteFolds() {
+  const folds = new Set();
+  for (const item of state.favourites) {
+    const folded = foldName(item.name);
+    if (folded) folds.add(folded);
+  }
+  return folds;
+}
+
+function closeSeeds(pool) {
+  const seeds = [];
+  const seen = new Set();
+  for (const item of state.favourites) {
+    const folded = foldName(item.name);
+    let matches = pool.rows.filter((row) => row.name === item.name);
+    if (!matches.length) matches = pool.rows.filter((row) => foldName(row.name) === folded);
+    if (!matches.length) {
+      matches = pool.rows.filter((row) => printedReadings(row.name).some((value) => value && foldName(value) === folded));
+    }
+    if (!matches.length) continue;
+    matches.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    const row = matches[0];
+    const key = row.name + "\t" + row.sex;
+    if (seen.has(key) || !canFavourite(row.name)) continue;
+    seen.add(key);
+    seeds.push(row);
+  }
+  return seeds;
+}
+
+function spellingNeighbour(seed, cand) {
+  if (seed.sex !== cand.sex) return false;
+  if (foldName(seed.name) === foldName(cand.name)) return false;
+  const gap = spellingGap(seed.name, cand.name);
+  if (gap === 0) return true;
+  const shorter = Math.min(closeKey(seed.name).length, closeKey(cand.name).length);
+  return gap === 1 && shorter >= 4;
+}
+
+function styleScore(seed, cand, seedShare, candShare, seedTrend, candTrend) {
+  if (seed.sex !== cand.sex || seed.cat !== cand.cat) return null;
+  if (seed.cat === "foreign" && seed.origin && cand.origin && seed.origin !== cand.origin) return null;
+  if (!inUse(candShare)) return null;
+  const share = sharePoints(seedShare, candShare);
+  if (share < 2) return null;
+  const trend = trendPoints(seedTrend, candTrend);
+  const origin = seed.cat === "foreign" && seed.origin && seed.origin === cand.origin ? 2 : 0;
+  return cand.count + share * 20 + trend * 10 + origin * 10;
+}
+
+function closeFavouriteNames() {
+  if (!state.favourites.length || state.nameScope !== "one" || !state.country) return [];
+  const pool = closePool();
+  if (!pool || !pool.rows.length) return [];
+  const seeds = closeSeeds(pool);
+  if (!seeds.length) return [];
+  const taken = favouriteFolds();
+  const seedMeta = seeds.map((row) => ({
+    row,
+    share: closeShare(row, pool),
+    trend: nameTrendFor(row.name, row.sex),
+  }));
+  const styleBySeed = seedMeta.map(() => []);
+  const spelling = [];
+  for (const cand of pool.rows) {
+    if (!canFavourite(cand.name) || taken.has(foldName(cand.name)) || isFavourite(state.iso, cand.name)) continue;
+    const candShare = closeShare(cand, pool);
+    const candTrend = nameTrendFor(cand.name, cand.sex);
+    let styled = false;
+    let bestSpell = null;
+    seedMeta.forEach((seed, index) => {
+      const score = styleScore(seed.row, cand, seed.share, candShare, seed.trend, candTrend);
+      if (score != null) {
+        styled = true;
+        styleBySeed[index].push({
+          row: cand,
+          score,
+          reason: "same style as " + displayName(seed.row.name),
+        });
+      }
+      if (inUse(candShare) && spellingNeighbour(seed.row, cand)) {
+        const spellScore = cand.count + (closeKey(seed.row.name) === closeKey(cand.name) ? 100000 : 0);
+        if (!bestSpell || spellScore > bestSpell.score) {
+          bestSpell = {
+            row: cand,
+            score: spellScore,
+            reason: "similar spelling",
+          };
+        }
+      }
+    });
+    if (!styled && bestSpell) spelling.push(bestSpell);
+  }
+  for (const list of styleBySeed) {
+    list.sort((a, b) => b.score - a.score || b.row.count - a.row.count || a.row.name.localeCompare(b.row.name));
+  }
+  spelling.sort((a, b) => b.score - a.score || b.row.count - a.row.count || a.row.name.localeCompare(b.row.name));
+  const out = [];
+  const keys = new Set();
+  const take = (item) => {
+    const key = foldName(item.row.name) || item.row.name;
+    if (keys.has(key)) return false;
+    keys.add(key);
+    out.push(item);
+    return true;
+  };
+  const cursor = styleBySeed.map(() => 0);
+  let added = true;
+  while (out.length < 5 && added) {
+    added = false;
+    for (let i = 0; i < styleBySeed.length && out.length < 5; i++) {
+      while (cursor[i] < styleBySeed[i].length) {
+        const item = styleBySeed[i][cursor[i]++];
+        if (take(item)) {
+          added = true;
+          break;
+        }
+      }
+    }
+  }
+  let spellingKept = 0;
+  for (const item of spelling) {
+    if (spellingKept >= 2 || out.length >= 7) break;
+    if (take(item)) spellingKept += 1;
+  }
+  added = true;
+  while (out.length < 7 && added) {
+    added = false;
+    for (let i = 0; i < styleBySeed.length && out.length < 7; i++) {
+      while (cursor[i] < styleBySeed[i].length) {
+        const item = styleBySeed[i][cursor[i]++];
+        if (take(item)) {
+          added = true;
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function renderCloseFavourites(near) {
+  const block = document.createElement("div");
+  block.className = "fav-near";
+  const kicker = document.createElement("p");
+  kicker.className = "kicker";
+  kicker.textContent = "Close";
+  kicker.title = "Close keeps the sex of the favourite and ranks names of the same style.";
+  block.append(kicker);
+  const list = document.createElement("div");
+  list.className = "fav-list";
+  list.setAttribute("role", "list");
+  for (const item of near) {
+    const chip = document.createElement("span");
+    chip.className = "fav-chip fav-near-chip";
+    chip.setAttribute("role", "listitem");
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "fav-open";
+    open.textContent = displayName(item.row.name);
+    open.addEventListener("click", () => openFavourite({ iso: state.iso, name: item.row.name }, false));
+    const why = document.createElement("span");
+    why.className = "fav-why";
+    why.textContent = item.reason;
+    chip.append(open, why);
+    if (state.iso && canFavourite(item.row.name)) chip.append(favButton(state.iso, item.row.name));
+    list.append(chip);
+  }
+  block.append(list);
+  return block;
 }
 
 function findFavouriteRow(name) {
@@ -2508,6 +2804,9 @@ function paintNamesFoot() {
   const country = state.country;
   if (!country) return;
   let text = "The percentage is a share of " + listPhrase(country) + ", for the sex selected. The change runs from the first year that prints the name to the last. A year that leaves it out is not counted as zero. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
+  if (state.favourites.length) {
+    text += " Close keeps the sex of the favourite. It ranks names of the same style, and may add one or two similar spellings still in use.";
+  }
   const latest = rosterView();
   const year = selectedNameYear();
   if (latest && year != null && year !== latest.year) {
