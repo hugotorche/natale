@@ -769,17 +769,25 @@ h1 {
 .fav-btn:disabled { color: rgba(168, 155, 136, 0.35); cursor: default; }
 .name-favs {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
   min-width: 0;
   margin: 0 0 8px;
 }
+.fav-block, .fav-near {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
 .name-favs .kicker { flex: 0 0 auto; }
-.fav-note, .fav-empty {
+.fav-note, .fav-empty, .fav-why {
   color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
 }
+.fav-why { font-size: 12px; }
 .fav-list {
   display: flex;
   flex-wrap: nowrap;
@@ -1232,8 +1240,9 @@ summary { cursor: pointer; }
     line-height: 22px;
     font-size: 14px;
   }
-  body:has(#names-view:not([hidden])) .name-favs { margin: 0 0 4px; }
+  body:has(#names-view:not([hidden])) .name-favs { margin: 0 0 4px; gap: 4px; }
   body:has(#names-view:not([hidden])) .fav-chip { min-height: 28px; }
+  body:has(#names-view:not([hidden])) .fav-why { font-size: 11px; }
   body:has(#names-view:not([hidden])) .name-pick {
     min-height: 0;
     overflow: hidden;
@@ -1306,7 +1315,7 @@ summary { cursor: pointer; }
   .top, .screen { width: min(1760px, calc(100% - 28px)); }
   .names-pair { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .across-row-btn { grid-template-columns: minmax(0, 1fr); }
-  .name-favs { flex-wrap: nowrap; }
+  .fav-block, .fav-near { flex-wrap: nowrap; }
   .fav-list { flex: 1 1 auto; width: auto; }
   .name-pick { display: flex; flex-direction: column; align-items: stretch; }
   .name-or { order: 0; }

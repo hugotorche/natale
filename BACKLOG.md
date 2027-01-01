@@ -24,6 +24,7 @@ Each new register still needs a national count file. Do not invent the missing o
 
 ## Shipped
 
+- 2027-01-01: Under Favourites, Close suggests names from the selected country that sit near the saved names. See `FEATURES.md`.
 - 2026-12-31: A visitor can save a first name as a favourite from Names and from Across countries. The list stays in the browser. See `FEATURES.md`.
 - 2026-12-29: On a phone, a floating up-arrow returns to the top of the page after the visitor has scrolled down. Choosing a register still scrolls to that country. See `FEATURES.md`.
 - 2026-12-29: On a phone, choosing a register from the map or the ranking on Origins or Names scrolls to that country. See `FEATURES.md`.

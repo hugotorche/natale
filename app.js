@@ -1593,15 +1593,17 @@ function renderFavourites() {
     return;
   }
   host.replaceChildren();
+  const head = document.createElement("div");
+  head.className = "fav-block";
   const kicker = document.createElement("p");
   kicker.className = "kicker";
   kicker.textContent = "Favourites";
-  host.append(kicker);
+  head.append(kicker);
   if (favStore !== "local") {
     const note = document.createElement("span");
     note.className = "fav-note";
     note.textContent = "Saved on this page only.";
-    host.append(note);
+    head.append(note);
   }
   const list = document.createElement("div");
   list.className = "fav-list";
@@ -1642,7 +1644,208 @@ function renderFavourites() {
       list.append(chip);
     }
   }
-  host.append(list);
+  head.append(list);
+  host.append(head);
+  const near = closeFavouriteNames();
+  if (near.length) host.append(renderCloseFavourites(near));
+}
+
+function editDistance(a, b) {
+  const aa = [...String(a || "")];
+  const bb = [...String(b || "")];
+  const n = aa.length;
+  const m = bb.length;
+  if (!n) return m;
+  if (!m) return n;
+  let prev = Array.from({ length: m + 1 }, (_, index) => index);
+  for (let i = 1; i <= n; i++) {
+    const cur = [i];
+    for (let j = 1; j <= m; j++) {
+      const cost = aa[i - 1] === bb[j - 1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    prev = cur;
+  }
+  return prev[m];
+}
+
+function spellingKeys(name) {
+  const keys = new Set();
+  const plain = closeKey(name);
+  if (plain) keys.add(plain);
+  for (const reading of printedReadings(name)) {
+    const key = reading ? closeKey(reading) : "";
+    if (key) keys.add(key);
+  }
+  return [...keys];
+}
+
+function spellingGap(a, b) {
+  let best = Infinity;
+  const left = spellingKeys(a);
+  const right = spellingKeys(b);
+  for (const ka of left) {
+    for (const kb of right) {
+      if (ka === kb) return 0;
+      best = Math.min(best, editDistance(ka, kb));
+    }
+  }
+  return best;
+}
+
+function spellingPoints(seed, cand) {
+  const gap = spellingGap(seed, cand);
+  if (gap === 0) return 10;
+  const shorter = Math.min(closeKey(seed).length, closeKey(cand).length);
+  if (gap === 1 && shorter >= 4) return 7;
+  if (gap === 2 && shorter >= 6) return 4;
+  return 0;
+}
+
+function sharePoints(a, b) {
+  const high = Math.max(a, b);
+  const low = Math.max(Math.min(a, b), 0.001);
+  const ratio = high / low;
+  if (ratio <= 1.5) return 3;
+  if (ratio <= 2.5) return 2;
+  if (ratio <= 4) return 1;
+  return 0;
+}
+
+function nameTrend(name) {
+  const points = namePoints(name);
+  if (!points || points.length < 2) return 0;
+  return Math.round((points[points.length - 1].share - points[0].share) * 10) / 10;
+}
+
+function trendPoints(a, b) {
+  if (Math.abs(a) < 0.1 && Math.abs(b) < 0.1) return 2;
+  if (a === 0 || b === 0) return 0;
+  if (Math.sign(a) !== Math.sign(b)) return 0;
+  return Math.abs(a - b) <= 0.3 ? 2 : 1;
+}
+
+function bandOf(share) {
+  if (share >= 0.5) return "common";
+  if (share >= 0.1) return "present";
+  return "uncommon";
+}
+
+function favouriteSeeds(view) {
+  const seeds = [];
+  const seen = new Set();
+  for (const item of state.favourites) {
+    let row = null;
+    if (item.iso === state.iso) {
+      row = view.rows.find((entry) => entry.name === item.name) || null;
+      if (!row) {
+        const found = findRosterNames(item.name);
+        row = found[0] || null;
+      }
+    } else {
+      const folded = foldName(item.name);
+      row = view.rows.find((entry) => foldName(entry.name) === folded) || null;
+    }
+    if (!row || seen.has(row.name) || !canFavourite(row.name)) continue;
+    seen.add(row.name);
+    seeds.push(row);
+  }
+  return seeds;
+}
+
+function closeReason(seed, spell, sameCat, sameOrigin, share, trend) {
+  const who = displayName(seed.name);
+  if (spell >= 4) return "close spelling to " + who;
+  if (sameOrigin) return "same origin as " + who;
+  if (sameCat) return "same stock as " + who;
+  if (share >= 2) return "similar share to " + who;
+  if (trend >= 1) return "similar trend to " + who;
+  return "close to " + who;
+}
+
+function closeFavouriteNames() {
+  if (!state.favourites.length || state.nameScope !== "one" || !state.country) return [];
+  const view = rosterView();
+  if (!view || !view.total) return [];
+  const seeds = favouriteSeeds(view);
+  if (!seeds.length) return [];
+  const seedMeta = seeds.map((row) => ({
+    row,
+    share: (row.count * 100) / view.total,
+    trend: nameTrend(row.name),
+  }));
+  const taken = new Set(seeds.map((row) => row.name));
+  for (const item of state.favourites) {
+    if (item.iso === state.iso) taken.add(item.name);
+  }
+  const ranked = [];
+  for (const cand of view.rows) {
+    if (!canFavourite(cand.name) || taken.has(cand.name) || isFavourite(state.iso, cand.name)) continue;
+    const candShare = (cand.count * 100) / view.total;
+    const candTrend = nameTrend(cand.name);
+    let best = null;
+    for (const seed of seedMeta) {
+      const spell = spellingPoints(seed.row.name, cand.name);
+      const sameCat = seed.row.cat === cand.cat;
+      const sameOrigin = !!(seed.row.origin && cand.origin && seed.row.origin === cand.origin && seed.row.cat === "foreign" && cand.cat === "foreign");
+      const share = sharePoints(seed.share, candShare);
+      const trend = trendPoints(seed.trend, candTrend);
+      const sameBand = bandOf(seed.share) === bandOf(candShare);
+      if (!(spell >= 4 || (sameCat && share >= 2))) continue;
+      const score = spell * 4 + (sameCat ? 3 : 0) + (sameOrigin ? 2 : 0) + (sameBand ? 2 : 0) + share * 2 + trend;
+      if (!best || score > best.score) {
+        best = {
+          row: cand,
+          score,
+          spell,
+          reason: closeReason(seed.row, spell, sameCat, sameOrigin, share, trend),
+        };
+      }
+    }
+    if (best) ranked.push(best);
+  }
+  ranked.sort((a, b) => b.score - a.score || b.row.count - a.row.count || a.row.name.localeCompare(b.row.name));
+  const out = [];
+  const keys = new Set();
+  for (const item of ranked) {
+    const key = closeKey(item.row.name) || item.row.name;
+    if (keys.has(key)) continue;
+    keys.add(key);
+    out.push(item);
+    if (out.length >= 7) break;
+  }
+  return out;
+}
+
+function renderCloseFavourites(near) {
+  const block = document.createElement("div");
+  block.className = "fav-near";
+  const kicker = document.createElement("p");
+  kicker.className = "kicker";
+  kicker.textContent = "Close";
+  kicker.title = "Close uses spelling, stock, origin, share, and trend from this list.";
+  block.append(kicker);
+  const list = document.createElement("div");
+  list.className = "fav-list";
+  list.setAttribute("role", "list");
+  for (const item of near) {
+    const chip = document.createElement("span");
+    chip.className = "fav-chip fav-near-chip";
+    chip.setAttribute("role", "listitem");
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "fav-open";
+    open.textContent = displayName(item.row.name);
+    open.addEventListener("click", () => openFavourite({ iso: state.iso, name: item.row.name }, false));
+    const why = document.createElement("span");
+    why.className = "fav-why";
+    why.textContent = item.reason;
+    chip.append(open, why);
+    if (state.iso && canFavourite(item.row.name)) chip.append(favButton(state.iso, item.row.name));
+    list.append(chip);
+  }
+  block.append(list);
+  return block;
 }
 
 function findFavouriteRow(name) {
@@ -2508,6 +2711,9 @@ function paintNamesFoot() {
   const country = state.country;
   if (!country) return;
   let text = "The percentage is a share of " + listPhrase(country) + ", for the sex selected. The change runs from the first year that prints the name to the last. A year that leaves it out is not counted as zero. A top or a floor is not every birth. Local stock is traditional, modern, and regional. An origin is a reading of the spelling.";
+  if (state.favourites.length) {
+    text += " Close uses spelling, stock, origin, share, and trend from this list.";
+  }
   const latest = rosterView();
   const year = selectedNameYear();
   if (latest && year != null && year !== latest.year) {
